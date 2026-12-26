@@ -205,15 +205,13 @@ public final class KuaYueShapeBindingSpec {
             );
         }
         try {
-            return switch (selections.get(wanted)) {
-                case ShapeSelection.Geometry geometry -> geometry.shape();
-                case ShapeSelection.Empty ignored -> Shape.empty();
-                case ShapeSelection.Alias alias ->
-                        resolveGeometry(selections, alias.target(), visiting);
-                case ShapeSelection.Native ignored -> null;
-                case null -> null;
-                case ShapeSelection.Missing ignored -> null;
-            };
+            ShapeSelection selection = selections.get(wanted);
+            if (selection == null) return null;
+            if (selection instanceof ShapeSelection.Geometry geometry) return geometry.shape();
+            if (selection instanceof ShapeSelection.Alias alias)
+                return resolveGeometry(selections, alias.target(), visiting);
+            if (selection instanceof ShapeSelection.Empty) return Shape.empty();
+            return null;
         } finally {
             visiting.remove(wanted);
         }

@@ -1,57 +1,14 @@
 pluginManagement {
-    apply from: file('gradle/lattice-dependency.gradle')
-    def lattice = settings.ext.latticeDependency
-    if (lattice.useLocal) {
-        includeBuild(new File(lattice.localDirectory, 'modules/gradle-plugin'))
-    } else {
-        repositories {
-            exclusiveContent {
-                forRepository {
-                    if (lattice.mavenLocal) {
-                        settings.pluginManagement.repositories.mavenLocal()
-                    } else {
-                        maven {
-                            name = 'LatticePlugins'
-                            url = lattice.mavenUrl
-                            allowInsecureProtocol = lattice.allowInsecure
-                        }
-                    }
-                }
-                filter { includeGroup('lattice.build') }
-            }
-        }
-        resolutionStrategy {
-            eachPlugin {
-                if (requested.id.id.startsWith('builder.lattice.')) {
-                    useModule(lattice.pluginModule)
-                }
-            }
-        }
-    }
     repositories {
         gradlePluginPortal()
+        maven { url = 'https://maven.minecraftforge.net/' }
     }
 }
 
 plugins {
-    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
 }
 
+rootProject.name = 'KuaYue'
 
-include ':modules:core'
-include ':modules:coupling'
-include ':modules:train-parts'
-include ':modules:scheduling'
-include ':modules:ui'
-include ':modules:tech-tree'
-include ':modules:signage'
-
-include ':temporal:migration'
-include 'temporal:migration'
-findProject(':temporal:migration')?.name = 'migration'
-
-include ':modules:provisions'
-include ':modules:update'
-include ':modules:build'
-include ':modules:signal', ':modules:interlocking', ':modules:driving'
-include ':distribution'
+// Forge 1.20.1 port: all feature modules are compiled as one ForgeGradle project.

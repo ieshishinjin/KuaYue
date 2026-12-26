@@ -1622,52 +1622,51 @@ public final class CbiRuntimeEngine implements InterlockingHostEndpoint {
             boolean next = !Boolean.TRUE.equals(latchedControls.get(port.encode()));
             return setLatchPort(clientSourceId, port, next);
         }
-        return switch (port) {
-            case SignalPort sp -> {
-                var prev = pendingStartByClient.remove(clientSourceId);
-                if (prev != null && prev.expired(tickCount, now)) {
-                    prev = null;
-                }
-                if (prev == null) {
-                    pendingStartByClient.put(
-                            clientSourceId,
-                            new PendingStart(
-                                    sp,
-                                    tickCount + PENDING_START_TIMEOUT_TICKS,
-                                    now + PENDING_START_TIMEOUT_TICKS));
-                    yield ActionResult.ok("已选始端: " + sp.signalId());
-                }
-                var match = findRouteByButtons(prev.port(), sp);
-                if (match.isEmpty()) {
-                    pendingStartByClient.put(
-                            clientSourceId,
-                            new PendingStart(
-                                    sp,
-                                    tickCount + PENDING_START_TIMEOUT_TICKS,
-                                    now + PENDING_START_TIMEOUT_TICKS));
-                    yield ActionResult.reject("未找到匹配进路，已切换始端至: " + sp.signalId());
-                }
-                yield requestRoute(match.get().id());
+        if (port instanceof SignalPort sp) {
+            var prev = pendingStartByClient.remove(clientSourceId);
+            if (prev != null && prev.expired(tickCount, now)) {
+                prev = null;
             }
-            case PointPort pp -> {
-                pendingStartByClient.remove(clientSourceId);
-                var fb = pointFeedbackValue(pp.forkId());
-                boolean nextNormal = fb.position() != PointPosition.NORMAL;
-                yield commandManualPoint(pp.forkId(), nextNormal);
+            if (prev == null) {
+                pendingStartByClient.put(
+                        clientSourceId,
+                        new PendingStart(
+                                sp,
+                                tickCount + PENDING_START_TIMEOUT_TICKS,
+                                now + PENDING_START_TIMEOUT_TICKS));
+                return ActionResult.ok("已选始端: " + sp.signalId());
             }
-            case BlockPort bp -> {
-                pendingStartByClient.remove(clientSourceId);
-                yield triggerBlockButton(bp.gateId(), bp.role(), confirmed);
+            var match = findRouteByButtons(prev.port(), sp);
+            if (match.isEmpty()) {
+                pendingStartByClient.put(
+                        clientSourceId,
+                        new PendingStart(
+                                sp,
+                                tickCount + PENDING_START_TIMEOUT_TICKS,
+                                now + PENDING_START_TIMEOUT_TICKS));
+                return ActionResult.reject("未找到匹配进路，已切换始端至: " + sp.signalId());
             }
-            case SectionPort sp -> {
-                pendingStartByClient.remove(clientSourceId);
-                yield triggerSectionFaultRelease(sp.sectionId(), confirmed);
-            }
-            case ZonePort zp -> {
-                pendingStartByClient.remove(clientSourceId);
-                yield ActionResult.reject("咽喉功能按钮请使用组合操作");
-            }
-        };
+            return requestRoute(match.get().id());
+        }
+        if (port instanceof PointPort pp) {
+            pendingStartByClient.remove(clientSourceId);
+            var fb = pointFeedbackValue(pp.forkId());
+            boolean nextNormal = fb.position() != PointPosition.NORMAL;
+            return commandManualPoint(pp.forkId(), nextNormal);
+        }
+        if (port instanceof BlockPort bp) {
+            pendingStartByClient.remove(clientSourceId);
+            return triggerBlockButton(bp.gateId(), bp.role(), confirmed);
+        }
+        if (port instanceof SectionPort sp) {
+            pendingStartByClient.remove(clientSourceId);
+            return triggerSectionFaultRelease(sp.sectionId(), confirmed);
+        }
+        if (port instanceof ZonePort zp) {
+            pendingStartByClient.remove(clientSourceId);
+            return ActionResult.reject("咽喉功能按钮请使用组合操作");
+        }
+        return ActionResult.reject("未知端口");
     }
 
     @Override

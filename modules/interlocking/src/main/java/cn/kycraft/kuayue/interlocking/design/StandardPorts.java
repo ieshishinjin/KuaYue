@@ -49,20 +49,17 @@ public final class StandardPorts {
         Role role();
 
         default String encode() {
-            return switch (this) {
-                case SignalPort s -> "S|" + s.area() + "|" + s.signalId() + "|" + s.role().name();
-                case PointPort p -> "P|" + p.area() + "|" + p.forkId() + "|" + p.role().name();
-                case SectionPort s ->
-                        "T|" + s.area() + "|" + s.sectionId() + "|" + s.role().name();
-                case ZonePort z ->
-                        "Z|"
-                                + z.area()
-                                + "|"
-                                + String.join(",", z.forkIds())
-                                + "|"
-                                + z.role().name();
-                case BlockPort b -> "B|" + b.area() + "|" + b.gateId() + "|" + b.role().name();
-            };
+            if (this instanceof SignalPort s)
+                return "S|" + s.area() + "|" + s.signalId() + "|" + s.role().name();
+            if (this instanceof PointPort p)
+                return "P|" + p.area() + "|" + p.forkId() + "|" + p.role().name();
+            if (this instanceof SectionPort s)
+                return "T|" + s.area() + "|" + s.sectionId() + "|" + s.role().name();
+            if (this instanceof ZonePort z)
+                return "Z|" + z.area() + "|" + String.join(",", z.forkIds()) + "|" + z.role().name();
+            if (this instanceof BlockPort b)
+                return "B|" + b.area() + "|" + b.gateId() + "|" + b.role().name();
+            throw new IllegalArgumentException("Unknown port: " + this);
         }
 
         static StandardPortId decode(String encoded) {
@@ -210,93 +207,92 @@ public final class StandardPorts {
                 List<PortBindingDescriptor> descriptors, StandardPortId requested) {
             Objects.requireNonNull(descriptors, "descriptors");
             Objects.requireNonNull(requested, "requested");
-            return switch (requested) {
-                case SignalPort req -> {
-                    PortBindingDescriptor found = null;
-                    for (var d : descriptors) {
-                        if (d.primaryPort() instanceof SignalPort p
-                                && p.area().equals(req.area())
-                                && p.signalId().equals(req.signalId())
-                                && p.role() == req.role()) {
-                            if (found != null)
-                                yield Resolution.mismatch("信号机端口绑定重复: " + req.encode());
-                            found = d;
+            if (requested instanceof SignalPort req) {
+                PortBindingDescriptor found = null;
+                for (var d : descriptors) {
+                    if (d.primaryPort() instanceof SignalPort p
+                            && p.area().equals(req.area())
+                            && p.signalId().equals(req.signalId())
+                            && p.role() == req.role()) {
+                        if (found != null)
+                            return Resolution.mismatch("信号机端口绑定重复: " + req.encode());
+                        found = d;
+                    }
+                }
+                return found != null
+                        ? Resolution.matched(found)
+                        : Resolution.missing("未找到信号机端口: " + req.encode());
+            }
+            if (requested instanceof PointPort req) {
+                PortBindingDescriptor found = null;
+                for (var d : descriptors) {
+                    if (d.primaryPort() instanceof PointPort p
+                            && p.area().equals(req.area())
+                            && p.role() == req.role()
+                            && d.memberForks().contains(req.forkId())) {
+                        if (found != null)
+                            return Resolution.mismatch("道岔控制组重叠: " + req.encode());
+                        found = d;
+                    }
+                }
+                return found != null
+                        ? Resolution.matched(found)
+                        : Resolution.missing("未找到道岔端口: " + req.encode());
+            }
+            if (requested instanceof SectionPort req) {
+                PortBindingDescriptor found = null;
+                for (var d : descriptors) {
+                    if (d.primaryPort() instanceof SectionPort p
+                            && p.area().equals(req.area())
+                            && p.sectionId().equals(req.sectionId())
+                            && p.role() == req.role()) {
+                        if (found != null)
+                            return Resolution.mismatch("区段端口绑定重复: " + req.encode());
+                        found = d;
+                    }
+                }
+                return found != null
+                        ? Resolution.matched(found)
+                        : Resolution.missing("未找到区段端口: " + req.encode());
+            }
+            if (requested instanceof ZonePort req) {
+                PortBindingDescriptor exact = null;
+                boolean sawOverlap = false;
+                for (var d : descriptors) {
+                    if (d.primaryPort() instanceof ZonePort p
+                            && p.area().equals(req.area())
+                            && p.role() == req.role()) {
+                        if (d.memberForks().equals(req.forkIds())) {
+                            if (exact != null)
+                                return Resolution.mismatch("咽喉端口绑定重复: " + req.encode());
+                            exact = d;
+                        } else if (!Collections.disjoint(d.memberForks(), req.forkIds())) {
+                            sawOverlap = true;
                         }
                     }
-                    yield found != null
-                            ? Resolution.matched(found)
-                            : Resolution.missing("未找到信号机端口: " + req.encode());
                 }
-                case PointPort req -> {
-                    PortBindingDescriptor found = null;
-                    for (var d : descriptors) {
-                        if (d.primaryPort() instanceof PointPort p
-                                && p.area().equals(req.area())
-                                && p.role() == req.role()
-                                && d.memberForks().contains(req.forkId())) {
-                            if (found != null)
-                                yield Resolution.mismatch("道岔控制组重叠: " + req.encode());
-                            found = d;
-                        }
+                if (exact != null) return Resolution.matched(exact);
+                return sawOverlap
+                        ? Resolution.mismatch("咽喉道岔集合与机架图纸不匹配: " + req.encode())
+                        : Resolution.missing("未找到咽喉端口: " + req.encode());
+            }
+            if (requested instanceof BlockPort req) {
+                PortBindingDescriptor found = null;
+                for (var d : descriptors) {
+                    if (d.primaryPort() instanceof BlockPort p
+                            && p.area().equals(req.area())
+                            && p.gateId().equals(req.gateId())
+                            && p.role() == req.role()) {
+                        if (found != null)
+                            return Resolution.mismatch("闭塞端口绑定重复: " + req.encode());
+                        found = d;
                     }
-                    yield found != null
-                            ? Resolution.matched(found)
-                            : Resolution.missing("未找到道岔端口: " + req.encode());
                 }
-                case SectionPort req -> {
-                    PortBindingDescriptor found = null;
-                    for (var d : descriptors) {
-                        if (d.primaryPort() instanceof SectionPort p
-                                && p.area().equals(req.area())
-                                && p.sectionId().equals(req.sectionId())
-                                && p.role() == req.role()) {
-                            if (found != null)
-                                yield Resolution.mismatch("区段端口绑定重复: " + req.encode());
-                            found = d;
-                        }
-                    }
-                    yield found != null
-                            ? Resolution.matched(found)
-                            : Resolution.missing("未找到区段端口: " + req.encode());
-                }
-                case ZonePort req -> {
-                    PortBindingDescriptor exact = null;
-                    boolean sawOverlap = false;
-                    for (var d : descriptors) {
-                        if (d.primaryPort() instanceof ZonePort p
-                                && p.area().equals(req.area())
-                                && p.role() == req.role()) {
-                            if (d.memberForks().equals(req.forkIds())) {
-                                if (exact != null)
-                                    yield Resolution.mismatch("咽喉端口绑定重复: " + req.encode());
-                                exact = d;
-                            } else if (!Collections.disjoint(d.memberForks(), req.forkIds())) {
-                                sawOverlap = true;
-                            }
-                        }
-                    }
-                    if (exact != null) yield Resolution.matched(exact);
-                    yield sawOverlap
-                            ? Resolution.mismatch("咽喉道岔集合与机架图纸不匹配: " + req.encode())
-                            : Resolution.missing("未找到咽喉端口: " + req.encode());
-                }
-                case BlockPort req -> {
-                    PortBindingDescriptor found = null;
-                    for (var d : descriptors) {
-                        if (d.primaryPort() instanceof BlockPort p
-                                && p.area().equals(req.area())
-                                && p.gateId().equals(req.gateId())
-                                && p.role() == req.role()) {
-                            if (found != null)
-                                yield Resolution.mismatch("闭塞端口绑定重复: " + req.encode());
-                            found = d;
-                        }
-                    }
-                    yield found != null
-                            ? Resolution.matched(found)
-                            : Resolution.missing("未找到闭塞端口: " + req.encode());
-                }
-            };
+                return found != null
+                        ? Resolution.matched(found)
+                        : Resolution.missing("未找到闭塞端口: " + req.encode());
+            }
+            return Resolution.missing("未知端口: " + requested.encode());
         }
     }
 

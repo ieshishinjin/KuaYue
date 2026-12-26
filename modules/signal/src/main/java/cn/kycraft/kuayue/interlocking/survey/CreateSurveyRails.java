@@ -259,13 +259,11 @@ public final class CreateSurveyRails {
                 return;
             }
             var signal = (ConfiguredSignal) p;
-            SignalKind kind =
-                    switch (signal) {
-                        case StationEntry entry -> SignalKind.ENTRY;
-                        case StationExit exit -> SignalKind.EXIT;
-                        case ShuntSignal shunt -> SignalKind.SHUNT;
-                        default -> SignalKind.BLOCK;
-                    };
+            SignalKind kind;
+            if (signal instanceof StationEntry) kind = SignalKind.ENTRY;
+            else if (signal instanceof StationExit) kind = SignalKind.EXIT;
+            else if (signal instanceof ShuntSignal) kind = SignalKind.SHUNT;
+            else kind = SignalKind.BLOCK;
             out.add(
                     new Gate(
                             point(e, p.getLocationOn(e)),

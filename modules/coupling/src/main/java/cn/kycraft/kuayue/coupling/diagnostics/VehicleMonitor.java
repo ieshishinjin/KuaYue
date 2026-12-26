@@ -174,27 +174,24 @@ public final class VehicleMonitor implements PlayerUIMenuType.PlayerUIHolder {
     }
 
     private static String summary(Object value) {
-        return switch (value) {
-            case CarriageEventBus.Readout r -> r.readout();
-            case TrainInputEvents.Speed s ->
-                    String.format(Locale.ROOT, "%.2f km/h", s.metersPerSecond() * 3.6);
-            case TrainInputEvents.SourceValidity v ->
-                    v.valid() ? "有效" : Objects.toString(v.reason(), "无效").replace("本tick", "本周期");
-            case TrainInputEvents.JointLevel j -> j.high() ? "高电平" : "低电平";
-            case TrainInputEvents.JointPassage j -> j.direction() > 0 ? "正向" : "反向";
-            case TrainInputEvents.TrackCodes c ->
-                    c.forward().isEmpty() && c.reverse().isEmpty()
-                            ? "双端掉码"
-                            : codes(c.forward()) + " / " + codes(c.reverse());
-            case TrainInputEvents.Signal s -> !s.valid() ? "无效" : s.red() ? "红灯" : "非红灯";
-            case CarriageAir.Reading a ->
-                    String.format(
-                            Locale.ROOT, "列%.0f 总%.0f 缸%.0f", a.train(), a.main(), a.cylinder());
-            case String s -> s;
-            case Number n -> n.toString();
-            case Boolean b -> b ? "1" : "0";
-            default -> value.getClass().getSimpleName();
-        };
+        if (value instanceof CarriageEventBus.Readout r) return r.readout();
+        if (value instanceof TrainInputEvents.Speed s)
+            return String.format(Locale.ROOT, "%.2f km/h", s.metersPerSecond() * 3.6);
+        if (value instanceof TrainInputEvents.SourceValidity v)
+            return v.valid() ? "有效" : Objects.toString(v.reason(), "无效").replace("本tick", "本周期");
+        if (value instanceof TrainInputEvents.JointLevel j) return j.high() ? "高电平" : "低电平";
+        if (value instanceof TrainInputEvents.JointPassage j) return j.direction() > 0 ? "正向" : "反向";
+        if (value instanceof TrainInputEvents.TrackCodes c)
+            return c.forward().isEmpty() && c.reverse().isEmpty()
+                    ? "双端掉码"
+                    : codes(c.forward()) + " / " + codes(c.reverse());
+        if (value instanceof TrainInputEvents.Signal s) return !s.valid() ? "无效" : s.red() ? "红灯" : "非红灯";
+        if (value instanceof CarriageAir.Reading a)
+            return String.format(Locale.ROOT, "列%.0f 总%.0f 缸%.0f", a.train(), a.main(), a.cylinder());
+        if (value instanceof String s) return s;
+        if (value instanceof Number n) return n.toString();
+        if (value instanceof Boolean b) return b ? "1" : "0";
+        return value.getClass().getSimpleName();
     }
 
     private static String codes(Map<String, String> codes) {

@@ -994,11 +994,12 @@ final class KuaYueOsSession {
 
     private boolean saveEditors() {
         for (var entry : List.copyOf(windows.entrySet())) {
-            boolean saved = switch (entry.getValue()) {
-                case DesktopUtilityScreen utility -> utility.saveIfDirty();
-                case KuaYueNetworkScreen console -> console.saveEditorIfDirty();
-                default -> true;
-            };
+            Object window = entry.getValue();
+            boolean saved = window instanceof DesktopUtilityScreen utility
+                    ? utility.saveIfDirty()
+                    : window instanceof KuaYueNetworkScreen console
+                            ? console.saveEditorIfDirty()
+                            : true;
             if (!saved) {
                 focusWindow(entry.getKey());
                 return false;
