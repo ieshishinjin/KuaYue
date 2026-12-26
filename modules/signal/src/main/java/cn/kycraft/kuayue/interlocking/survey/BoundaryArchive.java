@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.compat.saved.SavedDataFactory;
+
 import cn.kycraft.kuayue.interlocking.survey.BoundaryLinks.Link;
 
 import net.minecraft.core.BlockPos;
@@ -15,12 +17,12 @@ final class BoundaryArchive extends SavedData {
     static BoundaryArchive get(ServerLevel level) {
         return level.getDataStorage()
                 .computeIfAbsent(
-                        new Factory<>(BoundaryArchive::new, BoundaryArchive::load),
+                        new SavedDataFactory<>(BoundaryArchive::new, BoundaryArchive::load),
                         "kuayue_signal_boundaries");
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider provider) {
+    public CompoundTag save(CompoundTag tag) {
         var list = new ListTag();
         for (var owner : links.index.owners())
             for (var link : links.index.targets(owner)) {

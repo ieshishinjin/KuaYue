@@ -127,14 +127,14 @@ public class SignalModule {
     public void init() {
         cn.kycraft.kuayue.radio.GsmEquipment.register(eventBus);
         cn.kycraft.kuayue.storage.Workstation.Programs.drawings(new cn.kycraft.kuayue.interlocking.survey.SurveyScan());
-        eventBus.addListener(RegisterPayloadHandlersEvent.class, SurveyInput::register);
-        eventBus.addListener(RegisterPayloadHandlersEvent.class, BoundaryEditor::register);
-        eventBus.addListener(RegisterPayloadHandlersEvent.class, TerminalLabels::register);
-        eventBus.addListener(RegisterPayloadHandlersEvent.class, PaperPacket::register);
-        eventBus.addListener(RegisterPayloadHandlersEvent.class, TurnoutItem::register);
-        eventBus.addListener(RegisterPayloadHandlersEvent.class, SignalConfigurationPackets::register);
+        eventBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, RegisterPayloadHandlersEvent.class, SurveyInput::register);
+        eventBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, RegisterPayloadHandlersEvent.class, BoundaryEditor::register);
+        eventBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, RegisterPayloadHandlersEvent.class, TerminalLabels::register);
+        eventBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, RegisterPayloadHandlersEvent.class, PaperPacket::register);
+        eventBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, RegisterPayloadHandlersEvent.class, TurnoutItem::register);
+        eventBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, RegisterPayloadHandlersEvent.class, SignalConfigurationPackets::register);
         this.eventBus.addListener(this::onFMLCommonSetupEvent);
-        this.eventBus.addListener(RegisterEvent.class, e->e.register(Registries.SOUND_EVENT, registry->
+        this.eventBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, RegisterEvent.class, e->e.register(Registries.SOUND_EVENT, registry->
                 registry.register(LogicalTurnoutBlockEntity.MOTOR.getLocation(),LogicalTurnoutBlockEntity.MOTOR)));
         this.eventBus.addListener(
                 (BuildCreativeModeTabContentsEvent event) -> {
@@ -150,7 +150,7 @@ public class SignalModule {
                         event.accept(LOGICAL_TURNOUT.getBlock().getEntry());
                     }
                 });
-        this.eventBus.addListener(RegisterEvent.class, event -> event.register(Registries.RECIPE_SERIALIZER,
+        this.eventBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, RegisterEvent.class, event -> event.register(Registries.RECIPE_SERIALIZER,
                 new ResourceLocation(KuaYue.MODID, "copy_survey_document"), () -> CopySurveyDocument.SERIALIZER));
         PaperMenu.register();
         SignalConfigurationMenu.register();

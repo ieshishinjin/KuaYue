@@ -39,16 +39,14 @@ public final class GsmEquipment {
     private GsmEquipment() {}
 
     public static void register(IEventBus bus) {
-        bus.addListener(
-                net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent.class,
+        bus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent.class,
                 GsmPanel::register);
         for (var id : List.of(SWITCH, TERMINAL)) {
             KuaYue.reserveClaim("minecraft:block", id);
             KuaYue.reserveClaim("minecraft:item", id);
         }
         KuaYue.reserveClaim("minecraft:block_entity_type", TERMINAL);
-        bus.addListener(
-                RegisterEvent.class,
+        bus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, RegisterEvent.class,
                 e -> {
                     e.register(
                             Registries.BLOCK,
@@ -73,8 +71,7 @@ public final class GsmEquipment {
                                                                     Terminal::new, terminal)
                                                             .build(null)));
                 });
-        bus.addListener(
-                BuildCreativeModeTabContentsEvent.class,
+        bus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, BuildCreativeModeTabContentsEvent.class,
                 e -> {
                     if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
                         e.accept(exchange);
@@ -156,7 +153,7 @@ public final class GsmEquipment {
         public void setPlacedBy(
                 Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
             if (level.isClientSide || !(level.getBlockEntity(pos) instanceof Terminal t)) return;
-            var data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+            var data = CustomData.of(cn.kycraft.kuayue.compat.ItemComponents.copyTag(stack)).copyTag();
             if (data.hasUUID("Device")) {
                 t.restoreIdentity(data);
                 t.setChanged();
@@ -307,15 +304,15 @@ public final class GsmEquipment {
         }
 
         @Override
-        protected void saveAdditional(CompoundTag t, HolderLookup.Provider registries) {
-            super.saveAdditional(t, registries);
+        protected void saveAdditional(CompoundTag t) {
+            super.saveAdditional(t);
             writeIdentity(t);
             t.putLongArray("Links", links.stream().mapToLong(BlockPos::asLong).toArray());
         }
 
         @Override
-        protected void loadAdditional(CompoundTag t, HolderLookup.Provider registries) {
-            super.loadAdditional(t, registries);
+        public void load(CompoundTag t) {
+            super.load(t);
             loadedFromNbt = true;
             restoreIdentity(t);
             links.clear();

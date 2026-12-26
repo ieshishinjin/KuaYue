@@ -257,7 +257,7 @@ public final class PaperMenu implements PlayerUIMenuType.PlayerUIHolder {
         if (arg.length() > 80) return;
         if (kind == Kind.DESK && action.equals("clear") && sheet.measured()) {
             StockSurvey.stop(player);
-            owner.remove(cn.kycraft.lattice.core.saved.SavedSystem.ITEM_SAVE_ID.getEntry());
+            cn.kycraft.lattice.compat.component.ItemComponents.remove(owner, cn.kycraft.lattice.core.saved.SavedSystem.ITEM_SAVE_ID.getEntry());
             player.closeContainer();
             player.inventoryMenu.broadcastChanges();
             player.displayClientMessage(Component.literal("已清空手中图纸，原档案已保留"), true);
@@ -286,7 +286,7 @@ public final class PaperMenu implements PlayerUIMenuType.PlayerUIHolder {
                     var incoming = StationSheet.of(slots.getItem(0));
                     var merged = SheetMerge.merge(sheet, incoming, action.equals("merge"));
                     output = owner.copyWithCount(1);
-                    output.remove(cn.kycraft.lattice.core.saved.SavedSystem.ITEM_SAVE_ID.getEntry());
+                    cn.kycraft.lattice.compat.component.ItemComponents.remove(output, cn.kycraft.lattice.core.saved.SavedSystem.ITEM_SAVE_ID.getEntry());
                     merged.save(output);
                     String warning = SheetMerge.mismatch(sheet, incoming);
                     if (!warning.isEmpty())

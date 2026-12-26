@@ -41,18 +41,7 @@ public final class LineApproval extends Item {
     }
 
     public static LineApproval draft(Properties properties) {
-        try (var form =
-                Objects.requireNonNull(
-                        LineApproval.class.getResourceAsStream(
-                                "/kuayue/forms/line_approval.txt"))) {
-            var page = new String(form.readAllBytes(), StandardCharsets.UTF_8).stripTrailing();
-            return new LineApproval(
-                    properties.component(
-                            DataComponents.WRITABLE_BOOK_CONTENT,
-                            new WritableBookContent(List.of(Filterable.passThrough(page)))));
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
+        return new LineApproval(properties);
     }
 
     public record Card(UUID id, String name, UUID approvalId, String approvalName) {
@@ -108,15 +97,13 @@ public final class LineApproval extends Item {
                 && !name.isBlank()) {
             var result = new ItemStack(SignalModule.PENDING_LINE_CARD.getEntry());
             var pages =
-                    right
-                            .getOrDefault(
-                                    DataComponents.WRITABLE_BOOK_CONTENT, WritableBookContent.EMPTY)
+                    cn.kycraft.kuayue.compat.ItemComponents.getWritableBook(right)
                             .pages()
                             .stream()
                             .map(page -> page.<Component>map(Component::literal))
                             .toList();
-            result.set(
-                    DataComponents.WRITTEN_BOOK_CONTENT,
+            cn.kycraft.kuayue.compat.ItemComponents.setWrittenBook(
+                    result,
                     new WrittenBookContent(Filterable.passThrough(""), "", 0, pages, true));
             var lineName = name.strip();
             LineCardCodec.name(result, lineName);
@@ -126,13 +113,13 @@ public final class LineApproval extends Item {
             if (approvalId == null && !event.getPlayer().level().isClientSide) {
                 approvalId = UUID.randomUUID();
                 approvalName =
-                        right.has(DataComponents.CUSTOM_NAME)
+                        right.hasCustomHoverName()
                                 ? right.getHoverName().getString().strip()
                                 : lineName;
                 LineCardCodec.approval(right, approvalId, approvalName);
             } else if (approvalName.isBlank()) {
                 approvalName =
-                        right.has(DataComponents.CUSTOM_NAME)
+                        right.hasCustomHoverName()
                                 ? right.getHoverName().getString().strip()
                                 : lineName;
             }

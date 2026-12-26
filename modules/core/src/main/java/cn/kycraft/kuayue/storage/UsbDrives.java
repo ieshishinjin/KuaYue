@@ -26,7 +26,7 @@ public final class UsbDrives {
     /** Read the existing disk UUID without mutating the item stack. Returns {@code null} if uninitialized. */
     public static UUID existingIdentity(ItemStack stack) {
         if (!isUsb(stack)) return null;
-        return readIdentity(stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag());
+        return readIdentity(CustomData.of(cn.kycraft.kuayue.compat.ItemComponents.copyTag(stack)).copyTag());
     }
 
     /** Return the disk UUID, generating and persisting a new UUID on first use. */

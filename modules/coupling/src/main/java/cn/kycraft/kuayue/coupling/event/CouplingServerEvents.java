@@ -237,7 +237,8 @@ public final class CouplingServerEvents {
                     req.shouldReverseCarriages(),
                     req.spacing()
             );
-            if (MinecraftForge.EVENT_BUS.post(preEvent).isCanceled()) {
+            MinecraftForge.EVENT_BUS.post(preEvent);
+            if (preEvent.isCanceled()) {
                 continue;
             }
 

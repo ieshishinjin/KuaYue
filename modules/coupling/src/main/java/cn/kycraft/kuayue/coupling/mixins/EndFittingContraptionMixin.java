@@ -74,7 +74,7 @@ public abstract class EndFittingContraptionMixin {
                                 .setValue(DUAL, false)
                                 .setValue(OPEN, port.exposed())
                                 .setValue(OTHER_OPEN, true);
-                var tag = be.saveWithFullMetadata(level.registryAccess());
+                var tag = be.saveWithFullMetadata();
                 tag.remove("OtherPort");
                 tag.put("Port", port.save());
                 addBlock(level, pos, Pair.of(new StructureBlockInfo(pos, state, tag), null));

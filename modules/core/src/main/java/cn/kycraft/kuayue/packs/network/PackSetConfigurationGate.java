@@ -59,7 +59,7 @@ public final class PackSetConfigurationGate implements ICustomConfigurationTask 
     }
 
     @Override
-    public void run(Consumer<net.minecraft.network.protocol.common.custom.CustomPacketPayload> sender) {
+    public void run(Consumer<cn.kycraft.lattice.compat.network.CustomPacketPayload> sender) {
         sender.accept(PackSetPayloads.Query.INSTANCE);
     }
 

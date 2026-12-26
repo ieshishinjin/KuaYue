@@ -537,8 +537,8 @@ public final class InterfaceCabinet6502 {
         // ---- NBT persistence ----
 
         @Override
-        protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-            super.saveAdditional(tag, registries);
+        protected void saveAdditional(CompoundTag tag) {
+            super.saveAdditional(tag);
             tag.putUUID(KEY_SOURCE_ID, sourceUnitId);
             if (bridge.plantId() != null) tag.putUUID(KEY_PLANT_ID, bridge.plantId());
             if (bridge.rackUnitId() != null) tag.putUUID(KEY_RACK_ID, bridge.rackUnitId());
@@ -549,8 +549,8 @@ public final class InterfaceCabinet6502 {
         }
 
         @Override
-        protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-            super.loadAdditional(tag, registries);
+        public void load(CompoundTag tag) {
+            super.load(tag);
             sourceUnitId = tag.hasUUID(KEY_SOURCE_ID) ? tag.getUUID(KEY_SOURCE_ID) : UUID.randomUUID();
             bridge = buildBridge();
             UUID pId = tag.hasUUID(KEY_PLANT_ID) ? tag.getUUID(KEY_PLANT_ID) : null;

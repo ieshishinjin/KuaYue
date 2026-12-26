@@ -280,14 +280,12 @@ public final class KuaYuePackBootstrap {
         PackRuntimeState.install(snapshot.config());
         KuaYueTrainCatalog.clear();
         SNAPSHOT.set(snapshot);
-        MinecraftForge.EVENT_BUS.addListener(
-                ServerAboutToStartEvent.class,
+        MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, ServerAboutToStartEvent.class,
                 PackHistoryGuard::onServerAboutToStart
         );
-        MinecraftForge.EVENT_BUS.addListener(LevelEvent.Load.class, PackHistoryGuard::onLevelLoad);
-        MinecraftForge.EVENT_BUS.addListener(LevelEvent.Save.class, PackHistoryGuard::onLevelSave);
-        MinecraftForge.EVENT_BUS.addListener(
-                ServerStoppedEvent.class,
+        MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, LevelEvent.Load.class, PackHistoryGuard::onLevelLoad);
+        MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, LevelEvent.Save.class, PackHistoryGuard::onLevelSave);
+        MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, ServerStoppedEvent.class,
                 PackHistoryGuard::onServerStopped
         );
         LOGGER.info(

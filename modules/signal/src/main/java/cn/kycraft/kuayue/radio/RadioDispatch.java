@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.radio;
 
+import cn.kycraft.lattice.compat.saved.SavedDataFactory;
+
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 import cn.kycraft.kuayue.time.RailwayClock;
@@ -74,7 +76,7 @@ public final class RadioDispatch extends SavedData {
                 .overworld()
                 .getDataStorage()
                 .computeIfAbsent(
-                        new Factory<>(RadioDispatch::new, RadioDispatch::load),
+                        new SavedDataFactory<>(RadioDispatch::new, RadioDispatch::load),
                         "kuayue_radio_dispatch");
     }
 
@@ -325,7 +327,7 @@ public final class RadioDispatch extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag t, HolderLookup.Provider provider) {
+    public CompoundTag save(CompoundTag t) {
         var list = new ListTag();
         for (var entry : journal.values()) list.add(StringTag.valueOf(JSON.toJson(entry)));
         t.put("Journal", list);

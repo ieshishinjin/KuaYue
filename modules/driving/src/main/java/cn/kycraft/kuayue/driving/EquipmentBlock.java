@@ -68,7 +68,7 @@ public abstract class EquipmentBlock extends Block
                 || !(level.getBlockEntity(pos) instanceof DeviceContainerEntity host)) return;
         if (layout.fixed() != null) host.devices().insert(0, stack.copyWithCount(1));
         else {
-            var data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+            var data = CustomData.of(cn.kycraft.kuayue.compat.ItemComponents.copyTag(stack)).copyTag();
             if (data.contains("Rack"))
                 host.devices().read(data.getCompound("Rack"), level.registryAccess());
         }
@@ -210,7 +210,7 @@ public abstract class EquipmentBlock extends Block
                 host.devices().takeLoose();
                 var data = new CompoundTag();
                 data.put("Rack", tag);
-                stack.set(DataComponents.CUSTOM_DATA, CustomData.of(data));
+                cn.kycraft.kuayue.compat.ItemComponents.setTag(stack, data);
                 for (int i = 0; i < deviceSlots(); i++) host.devices().remove(i);
             }
             level.removeBlock(pos, false);

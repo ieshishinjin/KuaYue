@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.storage;
 
+import cn.kycraft.lattice.compat.saved.SavedDataFactory;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.*;
@@ -23,7 +25,7 @@ public final class ServerRacks extends SavedData {
         var data =
                 level.getDataStorage()
                         .computeIfAbsent(
-                                new Factory<>(ServerRacks::new, ServerRacks::load),
+                                new SavedDataFactory<>(ServerRacks::new, ServerRacks::load),
                                 "kuayue_server_racks");
         data.level = level;
         return data;
@@ -303,7 +305,7 @@ public final class ServerRacks extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider provider) {
+    public CompoundTag save(CompoundTag tag) {
         var list = new ListTag();
         for (var r : racks.values()) {
             var t = new CompoundTag();

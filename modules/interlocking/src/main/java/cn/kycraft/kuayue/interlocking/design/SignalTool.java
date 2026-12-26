@@ -60,7 +60,7 @@ final class SignalTool extends Item {
         if (target == null) return "请先安装图纸";
         if (pliers) return WirePackets.cut(player, hit, target);
         String dim = level.dimension().location().toString();
-        var tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        var tag = CustomData.of(cn.kycraft.kuayue.compat.ItemComponents.copyTag(stack)).copyTag();
         if (!DeviceLinks.hasSelection(tag)) {
             CustomData.update(
                     DataComponents.CUSTOM_DATA,
@@ -85,7 +85,7 @@ final class SignalTool extends Item {
     private boolean sneak(Player player, ItemStack stack) {
         if (!pliers
                 && DeviceLinks.hasSelection(
-                        stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY)
+                        CustomData.of(cn.kycraft.kuayue.compat.ItemComponents.copyTag(stack))
                                 .copyTag())) {
             if (player instanceof ServerPlayer sp && DeviceLinks.cancel(stack))
                 RelayEquipment.tell(sp, "已取消接线");
@@ -110,7 +110,7 @@ final class SignalTool extends Item {
     @Override
     public void appendHoverText(
             ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-        var tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        var tag = CustomData.of(cn.kycraft.kuayue.compat.ItemComponents.copyTag(stack)).copyTag();
         lines.add(
                 Component.translatable(getDescriptionId() + ".hint")
                         .withStyle(ChatFormatting.GRAY));

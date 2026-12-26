@@ -73,7 +73,7 @@ public final class DeviceLinks {
     /** Clear pending selection on the cable item. Returns {@code true} if a selection was cleared. */
     public static boolean cancel(ItemStack cable) {
         if (cable == null || cable.isEmpty()) return false;
-        var existing = cable.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        var existing = CustomData.of(cn.kycraft.kuayue.compat.ItemComponents.copyTag(cable)).copyTag();
         if (!hasSelection(existing)) return false;
         CustomData.update(DataComponents.CUSTOM_DATA, cable, DeviceLinks::clear);
         return true;

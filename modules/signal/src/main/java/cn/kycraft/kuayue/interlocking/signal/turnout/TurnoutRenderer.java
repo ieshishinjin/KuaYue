@@ -73,9 +73,9 @@ public final class TurnoutRenderer implements BlockEntityRenderer<LogicalTurnout
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void scroll(InputEvent.MouseScrollingEvent e) {
         var f = held();
-        if (f == null || !NEXT.isDown() || e.getScrollDeltaY() == 0) return;
+        if (f == null || !NEXT.isDown() || e.getScrollDelta() == 0) return;
         e.setCanceled(true);
-        PacketDistributor.sendToServer(new TurnoutItem.Cycle(e.getScrollDeltaY() > 0 ? 1 : -1));
+        PacketDistributor.sendToServer(new TurnoutItem.Cycle(e.getScrollDelta() > 0 ? 1 : -1));
     }
 
     @SubscribeEvent

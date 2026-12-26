@@ -15,7 +15,7 @@ import java.util.Map;
 import java.util.List;
 import java.util.ArrayDeque;
 import cn.kycraft.lattice.compat.network.PacketDistributor;
-import net.neoforged.neoforge.network.registration.NetworkRegistry;
+import cn.kycraft.lattice.compat.network.NetworkRegistry;
 import java.util.WeakHashMap;
 
 public final class KynNetwork {

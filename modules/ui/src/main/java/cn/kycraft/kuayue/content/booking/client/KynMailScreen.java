@@ -16,7 +16,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSequence;
 import cn.kycraft.lattice.compat.network.PacketDistributor;
-import net.neoforged.neoforge.network.registration.NetworkRegistry;
+import cn.kycraft.lattice.compat.network.NetworkRegistry;
 import org.lwjgl.glfw.GLFW;
 
 import java.time.Instant;

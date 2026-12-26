@@ -95,8 +95,7 @@ public final class EffectUtil {
     }
 
     private static @Nullable FoodProperties foodOf(ItemStack stack) {
-        Item item = stack.getItem();
-        // 1.21.1: food data可以挂在 Item.Properties 上，也可能通过数据组件提供。
-        return stack.get(net.minecraft.core.component.DataComponents.FOOD);
+        // Forge 1.20.1: food data lives on Item.Properties and is read from the item.
+        return stack.getItem().getFoodProperties();
     }
 }

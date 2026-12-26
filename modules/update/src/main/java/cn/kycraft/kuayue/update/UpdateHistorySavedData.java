@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.update;
 
+import cn.kycraft.lattice.compat.saved.SavedDataFactory;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -23,8 +25,8 @@ public final class UpdateHistorySavedData extends SavedData {
     private static final String TAG_MIGRATED_COUNT = "migrated_count";
     private static final String TAG_TIMESTAMP = "timestamp";
 
-    public static final SavedData.Factory<UpdateHistorySavedData> FACTORY =
-            new SavedData.Factory<>(UpdateHistorySavedData::new, UpdateHistorySavedData::load);
+    public static final SavedDataFactory<UpdateHistorySavedData> FACTORY =
+            new SavedDataFactory<>(UpdateHistorySavedData::new, UpdateHistorySavedData::load);
 
     public record UpgradeRecord(String upgraderId, int migratedCount, long timestampMillis) {}
 
@@ -33,7 +35,7 @@ public final class UpdateHistorySavedData extends SavedData {
     public UpdateHistorySavedData() {}
 
     public static UpdateHistorySavedData get(ServerLevel overworld) {
-        return overworld.getDataStorage().computeIfAbsent(FACTORY, DATA_NAME);
+        return cn.kycraft.kuayue.compat.SavedDataCompat.computeIfAbsent(overworld, FACTORY, DATA_NAME);
     }
 
     public static UpdateHistorySavedData load(CompoundTag tag, HolderLookup.Provider registries) {

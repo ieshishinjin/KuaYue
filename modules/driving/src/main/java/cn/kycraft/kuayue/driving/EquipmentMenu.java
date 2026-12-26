@@ -272,7 +272,7 @@ public final class EquipmentMenu implements PlayerUIMenuType.PlayerUIHolder {
             var next = menu.snapshot();
             if (!next.equals(menu.view)) {
                 menu.view = next;
-                net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(
+                cn.kycraft.lattice.compat.network.PacketDistributor.sendToPlayer(
                         p, new EquipmentPackets.View(m.containerId, next));
             }
         }

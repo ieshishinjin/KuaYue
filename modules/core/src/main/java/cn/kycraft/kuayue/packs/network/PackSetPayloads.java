@@ -10,12 +10,12 @@ public final class PackSetPayloads {
             new CustomPacketPayload.Type<>(new ResourceLocation(
                     "kuayue",
                     "configuration/pack_set/query"
-            ));
+            ), Query.class);
     public static final CustomPacketPayload.Type<Declaration> DECLARATION_TYPE =
             new CustomPacketPayload.Type<>(new ResourceLocation(
                     "kuayue",
                     "configuration/pack_set/declaration"
-            ));
+            ), Declaration.class);
 
     private PackSetPayloads() {
     }

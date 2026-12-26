@@ -15,7 +15,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.chat.Component;
 import cn.kycraft.lattice.compat.network.PacketDistributor;
-import net.neoforged.neoforge.network.registration.NetworkRegistry;
+import cn.kycraft.lattice.compat.network.NetworkRegistry;
 import org.lwjgl.glfw.GLFW;
 
 import java.io.IOException;

@@ -69,8 +69,7 @@ public final class RelayEquipment {
         cn.kycraft.kuayue.KuaYue.reserveClaim("minecraft:block_entity_type", id("relay_equipment"));
         cn.kycraft.kuayue.KuaYue.reserveClaim(
                 "minecraft:block_entity_type", id(InterfaceCabinet6502.ID));
-        bus.addListener(
-                RegisterEvent.class,
+        bus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, RegisterEvent.class,
                 e -> {
                     e.register(
                             Registries.SOUND_EVENT,
@@ -137,8 +136,7 @@ public final class RelayEquipment {
                                                         .build(null));
                             });
                 });
-        bus.addListener(
-                BuildCreativeModeTabContentsEvent.class,
+        bus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, BuildCreativeModeTabContentsEvent.class,
                 e -> {
                     if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
                         blocks.values().forEach(e::accept);
@@ -193,7 +191,7 @@ public final class RelayEquipment {
     }
 
     static UUID read(ItemStack stack, String key) {
-        var t = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        var t = CustomData.of(cn.kycraft.kuayue.compat.ItemComponents.copyTag(stack)).copyTag();
         return t.hasUUID(key) ? t.getUUID(key) : null;
     }
 
@@ -320,7 +318,7 @@ public final class RelayEquipment {
         @Override
         public Component getName(ItemStack stack) {
             String name =
-                    stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY)
+                    CustomData.of(cn.kycraft.kuayue.compat.ItemComponents.copyTag(stack))
                             .copyTag()
                             .getString("Name");
             return name.isBlank()

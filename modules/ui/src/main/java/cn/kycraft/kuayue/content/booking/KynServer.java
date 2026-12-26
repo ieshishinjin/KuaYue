@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking;
 
+import cn.kycraft.lattice.compat.saved.SavedDataFactory;
+
 import cn.kycraft.lattice.rendering.compat.Compat;
 
 import cn.kycraft.kuayue.time.RailwayClock;
@@ -43,7 +45,7 @@ import java.util.concurrent.ThreadLocalRandom;
 public final class KynServer {
     private static final ResourceKey<net.minecraft.world.damagesource.DamageType> TRAIN_DAMAGE =
             ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("create", "run_over"));
-    private static final SavedData.Factory<Archive> FACTORY = new SavedData.Factory<>(Archive::new, Archive::load);
+    private static final SavedDataFactory<Archive> FACTORY = new SavedDataFactory<>(Archive::new, Archive::load);
 
     private KynServer() {}
 
@@ -54,7 +56,7 @@ public final class KynServer {
     }
 
     private static Archive archive(MinecraftServer server) {
-        return server.overworld().getDataStorage().computeIfAbsent(FACTORY, "kuayue_kyn");
+        return cn.kycraft.kuayue.compat.SavedDataCompat.computeIfAbsent(server.overworld(), FACTORY, "kuayue_kyn");
     }
 
     private static void tick(ServerTickEvent event) {
@@ -210,7 +212,7 @@ public final class KynServer {
             return archive;
         }
 
-        @Override public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+        @Override public CompoundTag save(CompoundTag tag) {
             KynFeed.write(tag, "news", news);
             KynFeed.write(tag, "ads", ads);
             KynFeed.write(tag, "posts", posts);

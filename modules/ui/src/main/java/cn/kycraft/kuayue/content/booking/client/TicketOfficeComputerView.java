@@ -34,8 +34,8 @@ final class TicketOfficeComputerView {
 
     private static void zoom(ScreenEvent.MouseScrolled.Pre event) {
         var view = TicketOfficeComputerPanel.activeView();
-        if (view == null || !Screen.hasShiftDown() || event.getScrollDeltaY() == 0) return;
-        view.zoom = Compat.clamp(view.zoom * Math.pow(.82, event.getScrollDeltaY()), .24, 1.0);
+        if (view == null || !Screen.hasShiftDown() || event.getScrollDelta() == 0) return;
+        view.zoom = Compat.clamp(view.zoom * Math.pow(.82, event.getScrollDelta()), .24, 1.0);
         event.setCanceled(true);
     }
 

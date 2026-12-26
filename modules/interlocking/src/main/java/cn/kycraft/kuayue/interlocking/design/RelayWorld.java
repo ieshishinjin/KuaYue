@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.compat.saved.SavedDataFactory;
+
 import static cn.kycraft.kuayue.interlocking.design.RelayEquipment.*;
 import static cn.kycraft.kuayue.interlocking.design.RelayPlant.*;
 
@@ -72,7 +74,7 @@ final class RelayWorld extends SavedData {
     static RelayWorld get(ServerLevel level) {
         return level.getDataStorage()
                 .computeIfAbsent(
-                        new Factory<>(RelayWorld::new, RelayWorld::load), "kuayue_relay_plants");
+                        new SavedDataFactory<>(RelayWorld::new, RelayWorld::load), "kuayue_relay_plants");
     }
 
     static RelayWorld load(CompoundTag tag, HolderLookup.Provider registry) {
@@ -99,7 +101,7 @@ final class RelayWorld extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registry) {
+    public CompoundTag save(CompoundTag tag) {
         var records = new ListTag();
         plants.values().forEach(plant -> records.add(plant.save()));
         archived.values().forEach(record -> records.add(record.copy()));

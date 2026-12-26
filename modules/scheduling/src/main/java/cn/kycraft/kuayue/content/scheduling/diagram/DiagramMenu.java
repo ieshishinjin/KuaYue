@@ -51,7 +51,7 @@ public final class DiagramMenu implements PlayerUIMenuType.PlayerUIHolder {
 
         @PostConstruct
         public void install() {
-            bus.addListener(RegisterPayloadHandlersEvent.class, DiagramMenu::register);
+            bus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, RegisterPayloadHandlersEvent.class, DiagramMenu::register);
             PlayerUIMenuType.register(ID, p -> new DiagramMenu(null));
             Workstation.Programs.register(Workstation.Software.TIMETABLE, DiagramMenu::open);
         }

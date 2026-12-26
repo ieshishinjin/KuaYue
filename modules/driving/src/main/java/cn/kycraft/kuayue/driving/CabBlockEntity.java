@@ -63,8 +63,8 @@ public final class CabBlockEntity extends BlockEntity implements DeviceContainer
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        var tag = saveWithoutMetadata(registries);
+    public CompoundTag getUpdateTag() {
+        var tag = saveWithoutMetadata();
         if (tag.contains("Cab", Tag.TAG_COMPOUND)) {
             var cab = tag.getCompound("Cab");
             for (var raw : cab.getList(DeviceInventory.KEY, Tag.TAG_COMPOUND)) {
@@ -95,15 +95,15 @@ public final class CabBlockEntity extends BlockEntity implements DeviceContainer
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         tag.putUUID("DeviceId", deviceId);
         tag.put("Cab", CabPersistence.write(state, registries));
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         if (tag.hasUUID("DeviceId")) deviceId = tag.getUUID("DeviceId");
         readState(tag.getCompound("Cab"), registries);
     }

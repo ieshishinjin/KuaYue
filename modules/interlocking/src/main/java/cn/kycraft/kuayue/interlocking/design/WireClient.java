@@ -187,9 +187,9 @@ public final class WireClient {
 
     @SubscribeEvent
     public static void scroll(InputEvent.MouseScrollingEvent event) {
-        if (!visible() || pinned || event.getScrollDeltaY() == 0 || view.peers().size() < 2) return;
+        if (!visible() || pinned || event.getScrollDelta() == 0 || view.peers().size() < 2) return;
         var peers = view.peers();
-        int next = peers.indexOf(selected()) + (event.getScrollDeltaY() > 0 ? -1 : 1);
+        int next = peers.indexOf(selected()) + (event.getScrollDelta() > 0 ? -1 : 1);
         chosen = peers.get(Math.floorMod(next, peers.size())).id();
         poll();
         event.setCanceled(true);

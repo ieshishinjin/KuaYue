@@ -76,9 +76,9 @@ public class CommonBogeyBlockEntity extends AbstractBogeyBlockEntity
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+    public void load(CompoundTag tag) {
         ResourceLocation oldStyle = currentStyleId();
-        super.loadAdditional(tag, registries);
+        super.load(tag);
         invalidateIfStyleChanged(oldStyle);
     }
 

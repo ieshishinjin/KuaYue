@@ -110,9 +110,9 @@ public final class SurveyClient {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void scroll(InputEvent.MouseScrollingEvent event) {
-        if (Minecraft.getInstance().screen != null || !holding() || !toolDown() || event.getScrollDeltaY() == 0) return;
+        if (Minecraft.getInstance().screen != null || !holding() || !toolDown() || event.getScrollDelta() == 0) return;
         event.setCanceled(true);
-        choose(SurveyInput.Op.CYCLE, event.getScrollDeltaY() > 0 ? 1 : -1);
+        choose(SurveyInput.Op.CYCLE, event.getScrollDelta() > 0 ? 1 : -1);
     }
 
     static void choose(SurveyInput.Op op, int step) {

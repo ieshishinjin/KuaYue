@@ -67,8 +67,7 @@ public final class CbiEquipment {
         KuaYue.reserveClaim("minecraft:block", BLOCK_ID);
         KuaYue.reserveClaim("minecraft:item", BLOCK_ID);
         KuaYue.reserveClaim("minecraft:block_entity_type", BLOCK_ID);
-        modBus.addListener(
-                RegisterEvent.class,
+        modBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, RegisterEvent.class,
                 e -> {
                     e.register(
                             Registries.BLOCK,
@@ -90,8 +89,7 @@ public final class CbiEquipment {
                                                                     BLOCK)
                                                             .build(null)));
                 });
-        modBus.addListener(
-                BuildCreativeModeTabContentsEvent.class,
+        modBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, BuildCreativeModeTabContentsEvent.class,
                 e -> {
                     if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES && ITEM != null) {
                         e.accept(ITEM);
@@ -430,8 +428,8 @@ public final class CbiEquipment {
         }
 
         @Override
-        protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registry) {
-            super.saveAdditional(tag, registry);
+        protected void saveAdditional(CompoundTag tag) {
+            super.saveAdditional(tag);
             tag.putInt("UsbIndex", usbPlanIndex);
             tag.putLongArray(
                     "LinkedDevices", linkedDevices.stream().mapToLong(BlockPos::asLong).toArray());
@@ -440,8 +438,8 @@ public final class CbiEquipment {
         }
 
         @Override
-        protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registry) {
-            super.loadAdditional(tag, registry);
+        public void load(CompoundTag tag) {
+            super.load(tag);
             usbPlanIndex = tag.getInt("UsbIndex");
             linkedDevices.clear();
             for (long raw : tag.getLongArray("LinkedDevices")) linkedDevices.add(BlockPos.of(raw));

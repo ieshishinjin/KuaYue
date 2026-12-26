@@ -24,8 +24,8 @@ public class CompanyTrainBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         tag.putInt("px", parentPos.getX());
         tag.putInt("py", parentPos.getY());
         tag.putInt("pz", parentPos.getZ());
@@ -33,8 +33,8 @@ public class CompanyTrainBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         this.parentPos = new BlockPos(tag.getInt("px"), tag.getInt("py"), tag.getInt("pz"));
         this.direction = NBTHelper.readEnum(tag, "direction", Direction.class);
     }
@@ -46,7 +46,7 @@ public class CompanyTrainBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag() {
         CompoundTag tag = super.getUpdateTag(registries);
         saveAdditional(tag, registries);
         return tag;

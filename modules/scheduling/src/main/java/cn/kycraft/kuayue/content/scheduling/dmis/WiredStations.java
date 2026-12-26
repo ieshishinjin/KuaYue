@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.dmis;
 
+import cn.kycraft.lattice.compat.saved.SavedDataFactory;
+
 import cn.kycraft.lattice.rendering.compat.Compat;
 
 import static cn.kycraft.kuayue.content.scheduling.dmis.DispatchCentre.*;
@@ -26,7 +28,7 @@ final class WiredStations extends SavedData {
     static WiredStations get(ServerLevel level) {
         return level.getDataStorage()
                 .computeIfAbsent(
-                        new Factory<>(WiredStations::new, WiredStations::read), "kuayue_stpc");
+                        new SavedDataFactory<>(WiredStations::new, WiredStations::read), "kuayue_stpc");
     }
 
     static final class Terminal {
@@ -535,7 +537,7 @@ final class WiredStations extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider p) {
+    public CompoundTag save(CompoundTag tag) {
         var rows = new ListTag();
         for (var t : desks.values()) {
             var n = new CompoundTag();

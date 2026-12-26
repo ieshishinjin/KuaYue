@@ -123,7 +123,7 @@ public final class TurnoutItem extends BlockItem {
     }
 
     static Selection selection(ItemStack stack, Level l) {
-        var c = stack.get(DataComponents.CUSTOM_DATA);
+        var c = CustomData.of(cn.kycraft.kuayue.compat.ItemComponents.copyTag(stack));
         var sel = c == null ? null : Selection.read(c.copyTag().getCompound("Turnout"));
         return sel != null && sel.site.dimension.equals(l.dimension()) ? sel : null;
     }

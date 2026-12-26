@@ -40,16 +40,16 @@ public final class MultiCellCompanionBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         tag.putInt("parent_x", parentOffset.getX());
         tag.putInt("parent_y", parentOffset.getY());
         tag.putInt("parent_z", parentOffset.getZ());
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         parentOffset = new BlockPos(
                 tag.getInt("parent_x"),
                 tag.getInt("parent_y"),
@@ -64,7 +64,7 @@ public final class MultiCellCompanionBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag() {
         CompoundTag tag = super.getUpdateTag(registries);
         saveAdditional(tag, registries);
         return tag;

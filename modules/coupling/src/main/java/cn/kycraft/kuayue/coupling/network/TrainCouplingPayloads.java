@@ -235,7 +235,8 @@ public final class TrainCouplingPayloads {
             int splitIndex = validated.splitIndex();
             UUID newTrainId = UUID.randomUUID();
             TrainCouplerPreDivideEvent preEvent = new TrainCouplerPreDivideEvent(trainId, newTrainId, splitIndex);
-            if (MinecraftForge.EVENT_BUS.post(preEvent).isCanceled()) {
+            MinecraftForge.EVENT_BUS.post(preEvent);
+            if (preEvent.isCanceled()) {
                 return;
             }
 

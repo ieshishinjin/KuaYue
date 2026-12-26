@@ -194,14 +194,14 @@ public class BlueprintTableBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         tag.putString("selected_group", selectedGroup);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         selectedGroup = tag.getString("selected_group");
         // "yaw" is deliberately not read back: rotation follows the block state now. Old tables keep the
         // stale float in their NBT, which simply goes unused.
@@ -213,7 +213,7 @@ public class BlueprintTableBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag() {
         CompoundTag tag = new CompoundTag();
         saveAdditional(tag, registries);
         return tag;

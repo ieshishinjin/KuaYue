@@ -14,7 +14,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
 import net.minecraft.resources.ResourceLocation;
 import cn.kycraft.lattice.compat.network.PacketDistributor;
-import net.neoforged.neoforge.network.registration.NetworkRegistry;
+import cn.kycraft.lattice.compat.network.NetworkRegistry;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.List;

@@ -105,25 +105,10 @@ public class PlacementFoodBlock extends Block {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
-    @Override
-    protected InteractionResult use(BlockState state, Level level, BlockPos pos,
-                                              Player player, InteractionHand hand, BlockHitResult hit) {
-        // 1.21.1 中“方块被右键”走 useItemOn；转交给 1.0 风格的 use() 逻辑。
-        return toItemResult(use(state, level, pos, player, hand, hit));
-    }
-
-    private static InteractionResult toItemResult(InteractionResult result) {
-        return switch (result) {
-            case SUCCESS, SUCCESS_NO_ITEM_USED -> InteractionResult.SUCCESS;
-            case CONSUME -> InteractionResult.CONSUME;
-            case FAIL -> InteractionResult.FAIL;
-            default -> InteractionResult.PASS;
-        };
-    }
-
     /**
      * 1.0 风格的使用入口。子类覆盖 {@link #eat}，其余情况按原逻辑返回。
      */
+    @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
                                  InteractionHand hand, BlockHitResult hit) {
         ItemStack stack = player.getItemInHand(hand);

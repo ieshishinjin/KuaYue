@@ -41,7 +41,7 @@ public class CouplingApplication {
         CouplingDeviceSystem.register();
         CouplingSounds.register(modEventBus);
         DefaultConductorProvider.registerBuiltinTags();
-        modEventBus.addListener(RegisterPayloadHandlersEvent.class, TrainCouplingPayloads::register);
+        modEventBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, RegisterPayloadHandlersEvent.class, TrainCouplingPayloads::register);
         MinecraftForge.EVENT_BUS.register(new CouplingServerEvents());
         if (FMLEnvironment.dist.isClient()) {
             CouplingClientSetup.register(modEventBus);

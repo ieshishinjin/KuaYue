@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.compat.saved.SavedDataFactory;
+
 import cn.kycraft.kuayue.interlocking.dispatch.StationFeed;
 import cn.kycraft.kuayue.time.RailwayClock;
 
@@ -25,7 +27,7 @@ final class DmisStations extends SavedData {
     static DmisStations get(ServerLevel level) {
         return level.getDataStorage()
                 .computeIfAbsent(
-                        new Factory<>(DmisStations::new, DmisStations::load),
+                        new SavedDataFactory<>(DmisStations::new, DmisStations::load),
                         "kuayue_dmis_stations");
     }
 
@@ -67,7 +69,7 @@ final class DmisStations extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registry) {
+    public CompoundTag save(CompoundTag tag) {
         var list = new ListTag();
         for (var station : stations.values()) {
             prune(station.tracker());

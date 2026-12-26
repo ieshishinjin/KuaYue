@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.signal.line;
 
+import cn.kycraft.lattice.compat.saved.SavedDataFactory;
+
 import cn.kycraft.lattice.rendering.compat.Compat;
 
 import static cn.kycraft.kuayue.interlocking.signal.SignalModule.*;
@@ -30,7 +32,7 @@ public final class TerminalLines extends SavedData {
         var data =
                 level.getDataStorage()
                         .computeIfAbsent(
-                                new Factory<>(TerminalLines::new, TerminalLines::load),
+                                new SavedDataFactory<>(TerminalLines::new, TerminalLines::load),
                                 "kuayue_outside_lines");
         data.level = level;
         return data;
@@ -447,7 +449,7 @@ public final class TerminalLines extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag root, HolderLookup.Provider provider) {
+    public CompoundTag save(CompoundTag root) {
         var list = new ListTag();
         for (var r : rows.values()) {
             var t = SurveyDocumentCodec.terminal(r.terminal);

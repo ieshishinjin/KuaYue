@@ -168,7 +168,7 @@ public final class DmisMenu implements PlayerUIMenuType.PlayerUIHolder, StationM
 
         @PostConstruct
         public void install() {
-            bus.addListener(RegisterPayloadHandlersEvent.class, DmisMenu::register);
+            bus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, RegisterPayloadHandlersEvent.class, DmisMenu::register);
             MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, PlayerTickEvent.class, DmisMenu::refresh);
             PlayerUIMenuType.register(ID, p -> new DmisMenu(null, null, null));
             for (var app : List.of(DMIS, STPC, DMIS_MAINT))

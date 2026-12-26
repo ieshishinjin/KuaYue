@@ -3,7 +3,8 @@ package cn.kycraft.kuayue.interlocking.signal;
 import com.lowdragmc.lowdraglib2.gui.holder.ModularUIContainerMenu;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.codec.*;
+import cn.kycraft.lattice.compat.network.StreamCodec;
+import cn.kycraft.lattice.compat.network.ByteBufCodecs;
 import cn.kycraft.lattice.compat.network.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent;

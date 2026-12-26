@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.compat.saved.SavedDataFactory;
+
 import com.mojang.datafixers.DataFixer;
 
 import cn.kycraft.lattice.Lattice;
@@ -65,7 +67,7 @@ public final class PaperArchive extends ScopedNbtSavedData<PaperArchive.Document
     }
 
     public static UUID id(ItemStack stack) {
-        return stack.get(SavedSystem.ITEM_SAVE_ID.getEntry());
+        return cn.kycraft.lattice.compat.component.ItemComponents.get(stack, SavedSystem.ITEM_SAVE_ID.getEntry());
     }
 
     static Document get(ItemStack stack) {
@@ -81,7 +83,7 @@ public final class PaperArchive extends ScopedNbtSavedData<PaperArchive.Document
         if (id != null)
             return Objects.requireNonNull(archive().get(id), "Missing external survey " + id);
         id = UUID.randomUUID();
-        stack.set(SavedSystem.ITEM_SAVE_ID.getEntry(), id);
+        cn.kycraft.lattice.compat.component.ItemComponents.set(stack, SavedSystem.ITEM_SAVE_ID.getEntry(), id);
         return archive().computeIfAbsent(id.toString());
     }
 
@@ -169,7 +171,7 @@ public final class PaperArchive extends ScopedNbtSavedData<PaperArchive.Document
         target.pages = List.copyOf(pages);
         target.changed();
         var output = source.copyWithCount(1);
-        output.set(SavedSystem.ITEM_SAVE_ID.getEntry(), id);
+        cn.kycraft.lattice.compat.component.ItemComponents.set(output, SavedSystem.ITEM_SAVE_ID.getEntry(), id);
         return output;
     }
 
@@ -178,12 +180,12 @@ public final class PaperArchive extends ScopedNbtSavedData<PaperArchive.Document
         if (id(source) == null) return output;
         var id = UUID.randomUUID();
         createCopy(source, id);
-        output.set(SavedSystem.ITEM_SAVE_ID.getEntry(), id);
+        cn.kycraft.lattice.compat.component.ItemComponents.set(output, SavedSystem.ITEM_SAVE_ID.getEntry(), id);
         return output;
     }
 
     static final class Document extends SavedData {
-        static final Factory<Document> FACTORY = new Factory<>(Document::new, Document::read, null);
+        static final Factory<Document> FACTORY = new SavedDataFactory<>(Document::new, Document::read);
         SurveyDocument sheet = new SurveyDocument();
         FieldTarget field;
         List<ItemContainerContents> pages = List.of();
@@ -195,11 +197,11 @@ public final class PaperArchive extends ScopedNbtSavedData<PaperArchive.Document
         }
 
         @Override
-        public CompoundTag save(CompoundTag out, HolderLookup.Provider provider) {
+        public CompoundTag save(CompoundTag out) {
             out.put("Sheet", SurveyDocumentCodec.encode(sheet));
             if (field != null) out.put("Field", SurveyDocumentCodec.field(field));
             if (!pages.isEmpty()) {
-                var ops = provider.createSerializationContext(NbtOps.INSTANCE);
+                var ops = NbtOps.INSTANCE;
                 out.put(
                         "Pages",
                         ItemContainerContents.CODEC.listOf().encodeStart(ops, pages).getOrThrow());
@@ -215,7 +217,7 @@ public final class PaperArchive extends ScopedNbtSavedData<PaperArchive.Document
             if (tag.contains("Field"))
                 doc.field = SurveyDocumentCodec.field(tag.getCompound("Field"));
             if (tag.contains("Pages")) {
-                var ops = provider.createSerializationContext(NbtOps.INSTANCE);
+                var ops = NbtOps.INSTANCE;
                 doc.pages =
                         ItemContainerContents.CODEC
                                 .listOf(0, AtlasPages.LIMIT)

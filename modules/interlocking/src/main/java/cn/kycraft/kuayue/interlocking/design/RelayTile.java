@@ -73,7 +73,7 @@ final class RelayTile extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registry) {
+    public CompoundTag getUpdateTag() {
         return buildUpdateTag(true);
     }
 

@@ -48,7 +48,7 @@ public final class TerminalBox extends Block {
     }
 
     private static CompoundTag data(ItemStack s) {
-        return s.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        return CustomData.of(cn.kycraft.kuayue.compat.ItemComponents.copyTag(s)).copyTag();
     }
 
     private static void tell(Player p, String s) {
@@ -72,15 +72,15 @@ public final class TerminalBox extends Block {
         }
 
         private static String label(ItemStack stack) {
-            var name = stack.get(DataComponents.CUSTOM_NAME);
+            var name = cn.kycraft.kuayue.compat.ItemComponents.getCustomName(stack);
             return name == null ? "" : name.getString();
         }
 
         static ItemStack item(Card c) {
             var stack = new ItemStack(SignalModule.LINE_MODULE.getEntry());
-            stack.set(DataComponents.CUSTOM_DATA, CustomData.of(c.save()));
+            cn.kycraft.kuayue.compat.ItemComponents.setTag(stack, c.save());
             if (!c.label().isEmpty())
-                stack.set(DataComponents.CUSTOM_NAME, Component.literal(c.label()));
+                stack.setHoverName(Component.literal(c.label()));
             return stack;
         }
 
@@ -201,7 +201,7 @@ public final class TerminalBox extends Block {
                             n.remove(key);
                     }
                 }
-                stack.set(DataComponents.CUSTOM_DATA, CustomData.of(n));
+                cn.kycraft.kuayue.compat.ItemComponents.setTag(stack, n);
                 return InteractionResult.SUCCESS;
             } catch (IllegalArgumentException ex) {
                 tell(player, ex.getMessage());

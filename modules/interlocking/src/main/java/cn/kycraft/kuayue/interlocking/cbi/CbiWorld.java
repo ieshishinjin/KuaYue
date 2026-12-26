@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.cbi;
 
+import cn.kycraft.lattice.compat.saved.SavedDataFactory;
+
 import cn.kycraft.kuayue.interlocking.design.FieldControl;
 import cn.kycraft.kuayue.interlocking.design.RelayExchange;
 
@@ -19,7 +21,7 @@ public final class CbiWorld extends SavedData {
 
     public static CbiWorld get(ServerLevel level) {
         return level.getDataStorage()
-                .computeIfAbsent(new Factory<>(CbiWorld::new, CbiWorld::load), DATA_NAME);
+                .computeIfAbsent(new SavedDataFactory<>(CbiWorld::new, CbiWorld::load), DATA_NAME);
     }
 
     public static CbiWorld load(CompoundTag tag, HolderLookup.Provider registry) {
@@ -59,7 +61,7 @@ public final class CbiWorld extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registry) {
+    public CompoundTag save(CompoundTag tag) {
         var list = new ListTag();
         var bindings = new ListTag();
         machines.forEach((pos, plant) -> {

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking;
 
+import cn.kycraft.lattice.compat.saved.SavedDataFactory;
+
 import cn.kycraft.lattice.rendering.compat.Compat;
 
 import cn.kycraft.kuayue.time.RailwayClock;
@@ -20,7 +22,7 @@ import java.util.WeakHashMap;
 
 final class KynMailbox extends SavedData {
     private static final int CAPACITY = 64;
-    private static final Factory<KynMailbox> FACTORY = new Factory<>(KynMailbox::new, KynMailbox::load);
+    private static final Factory<KynMailbox> FACTORY = new SavedDataFactory<>(KynMailbox::new, KynMailbox::load);
     private static final WeakHashMap<ServerPlayer, Long> LAST_SEND = new WeakHashMap<>();
     private final CompoundTag mailboxes = new CompoundTag();
 
@@ -33,7 +35,7 @@ final class KynMailbox extends SavedData {
     }
 
     private static KynMailbox mailbox(ServerPlayer player) {
-        return player.server.overworld().getDataStorage().computeIfAbsent(FACTORY, "kuayue_kyn_mail");
+        return cn.kycraft.kuayue.compat.SavedDataCompat.computeIfAbsent(player.server.overworld(), FACTORY, "kuayue_kyn_mail");
     }
 
     private static KynMailbox load(CompoundTag tag, HolderLookup.Provider registries) {
@@ -42,7 +44,7 @@ final class KynMailbox extends SavedData {
         return result;
     }
 
-    @Override public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+    @Override public CompoundTag save(CompoundTag tag) {
         tag.put("mailboxes", mailboxes.copy());
         return tag;
     }

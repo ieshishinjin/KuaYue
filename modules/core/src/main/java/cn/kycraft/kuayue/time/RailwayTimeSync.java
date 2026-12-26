@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.time;
 
+import cn.kycraft.lattice.compat.saved.SavedDataFactory;
+
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.HolderLookup;
@@ -56,7 +58,7 @@ public final class RailwayTimeSync {
         }
 
         @Override
-        public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+        public CompoundTag save(CompoundTag tag) {
             tag.putLong("mcDayOffset", offset);
             return tag;
         }
@@ -111,7 +113,7 @@ public final class RailwayTimeSync {
         anchor =
                 level.getDataStorage()
                         .computeIfAbsent(
-                                new SavedData.Factory<>(
+                                new SavedDataFactory<>(
                                         () -> Anchor.initial(level),
                                         (tag, registries) ->
                                                 tag.contains("mcDayOffset")

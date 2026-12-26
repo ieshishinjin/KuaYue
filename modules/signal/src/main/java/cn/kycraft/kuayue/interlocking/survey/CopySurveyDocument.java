@@ -60,7 +60,7 @@ public final class CopySurveyDocument extends CustomRecipe {
         var output = stack.copyWithCount(1);
         if (SurveyPaper.isSheet(stack) && PaperArchive.onServer()) {
             var id = previews.computeIfAbsent(stack, ignored -> UUID.randomUUID());
-            output.set(SavedSystem.ITEM_SAVE_ID.getEntry(), id);
+            cn.kycraft.lattice.compat.component.ItemComponents.set(output, SavedSystem.ITEM_SAVE_ID.getEntry(), id);
         }
         return output;
     }

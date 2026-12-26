@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.packs.history;
 
+import cn.kycraft.lattice.compat.saved.SavedDataFactory;
+
 import cn.kycraft.kuayue.packs.SemanticVersion;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -21,8 +23,8 @@ import java.util.Set;
 public final class PackHistorySavedData extends SavedData {
     public static final String DATA_NAME = PackHistoryState.DATA_NAME;
     public static final int SCHEMA_VERSION = 1;
-    public static final SavedData.Factory<PackHistorySavedData> FACTORY =
-            new SavedData.Factory<>(PackHistorySavedData::new, PackHistorySavedData::load);
+    public static final SavedDataFactory<PackHistorySavedData> FACTORY =
+            new SavedDataFactory<>(PackHistorySavedData::new, PackHistorySavedData::load);
 
     private static final String SCHEMA_VERSION_FIELD = "schema_version";
     private static final String INITIALIZED_FIELD = "initialized";
@@ -107,7 +109,7 @@ public final class PackHistorySavedData extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag payload, HolderLookup.Provider registries) {
+    public CompoundTag save(CompoundTag payload) {
         Objects.requireNonNull(payload, "payload");
         Objects.requireNonNull(registries, "registries");
         if (!state.initialized()) {

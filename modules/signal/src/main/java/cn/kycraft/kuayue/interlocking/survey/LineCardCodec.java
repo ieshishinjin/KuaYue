@@ -11,7 +11,7 @@ final class LineCardCodec {
     private LineCardCodec() {}
 
     static LineApproval.Card read(ItemStack item) {
-        var t = item.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        var t = CustomData.of(cn.kycraft.kuayue.compat.ItemComponents.copyTag(item)).copyTag();
         return new LineApproval.Card(
                 t.hasUUID("LineId") ? t.getUUID("LineId") : null,
                 t.getString("LineName"),

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.radio;
 
+import cn.kycraft.lattice.compat.saved.SavedDataFactory;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.*;
@@ -76,7 +78,7 @@ public final class GsmNetwork extends SavedData {
         return level.getServer()
                 .overworld()
                 .getDataStorage()
-                .computeIfAbsent(new Factory<>(GsmNetwork::new, GsmNetwork::load), "kuayue_gsmr");
+                .computeIfAbsent(new SavedDataFactory<>(GsmNetwork::new, GsmNetwork::load), "kuayue_gsmr");
     }
 
     void exchange(String site, boolean present) {
@@ -310,7 +312,7 @@ public final class GsmNetwork extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag t, HolderLookup.Provider provider) {
+    public CompoundTag save(CompoundTag t) {
         t.putInt("NextChannel", nextChannel);
         var frequencies = new ListTag();
         for (var c : channels.values()) {

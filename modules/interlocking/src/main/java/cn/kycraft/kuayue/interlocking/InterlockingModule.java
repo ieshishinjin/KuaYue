@@ -32,8 +32,8 @@ public final class InterlockingModule {
         InterlockingDispatch.registerProvider(RelayDispatch::stations);
         RelayEquipment.register(modEventBus);
         CbiEquipment.register(modEventBus);
-        modEventBus.addListener(RegisterPayloadHandlersEvent.class, DesignMenu::register);
-        modEventBus.addListener(RegisterPayloadHandlersEvent.class, CbiOperatorPackets::register);
+        modEventBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, RegisterPayloadHandlersEvent.class, DesignMenu::register);
+        modEventBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, RegisterPayloadHandlersEvent.class, CbiOperatorPackets::register);
         PlayerUIMenuType.register(DesignMenu.ID, DesignMenu::new);
         PlayerUIMenuType.register(CbiOperatorMenu.ID, CbiOperatorMenu::new);
         Workstation.Programs.register(Workstation.Software.DESIGN, DesignMenu::open);

@@ -77,7 +77,7 @@ final class ServerRackBlock extends HorizontalDirectionalBlock implements Entity
     public BlockState getStateForPlacement(BlockPlaceContext c) {
         var l = c.getLevel();
         var p = c.getClickedPos();
-        var tag = c.getItemInHand().getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        var tag = CustomData.of(cn.kycraft.kuayue.compat.ItemComponents.copyTag(c.getItemInHand())).copyTag();
         String originDim = tag.getString("Dim");
         if (!originDim.isEmpty() && !originDim.equals(l.dimension().location().toString())) {
             if (!l.isClientSide && c.getPlayer() != null) {
@@ -95,7 +95,7 @@ final class ServerRackBlock extends HorizontalDirectionalBlock implements Entity
     @Override
     public void setPlacedBy(Level l, BlockPos p, BlockState s, LivingEntity who, ItemStack item) {
         if (!(l instanceof ServerLevel world)) return;
-        var tag = item.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        var tag = CustomData.of(cn.kycraft.kuayue.compat.ItemComponents.copyTag(item)).copyTag();
         String originDim = tag.getString("Dim");
         if (!originDim.isEmpty() && !originDim.equals(world.dimension().location().toString())) {
             if (who instanceof Player player) {
@@ -117,7 +117,7 @@ final class ServerRackBlock extends HorizontalDirectionalBlock implements Entity
         var r =
                 ServerRacks.get(world)
                         .place(p, who == null ? new UUID(0, 0) : who.getUUID(), transfer);
-        if (item.has(DataComponents.CUSTOM_NAME)) {
+        if (item.hasCustomHoverName()) {
             String name = item.getHoverName().getString().strip();
             if (!name.isEmpty() && name.length() <= 48) r.rename(name);
         }
