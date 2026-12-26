@@ -28,7 +28,7 @@ final class LineApprovalScreen extends BookEditScreen {
     }
 
     @Override
-    protected void init() {
+    public void init() {
         super.init();
         var buttons =
                 children().stream()

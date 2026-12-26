@@ -53,7 +53,7 @@ public abstract class FloatingResizableScreen<T extends AbstractContainerMenu> e
     }
 
     @Override
-    protected void init() {
+    public void init() {
         this.imageWidth = Mth.clamp(this.imageWidth, minWidth, Math.max(minWidth, this.width - 16));
         this.imageHeight = Mth.clamp(this.imageHeight, minHeight, Math.max(minHeight, this.height - 16));
         if (!positionInitialized) {
@@ -73,8 +73,8 @@ public abstract class FloatingResizableScreen<T extends AbstractContainerMenu> e
     protected abstract void layoutWidgets();
 
     @Override
-    public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        this.renderBg(guiGraphics, partialTick, mouseX, mouseY);
+    public void renderBackground(GuiGraphics guiGraphics) {
+        this.renderBg(guiGraphics, 0.0f, 0, 0);
     }
 
     protected void renderWindowFrame(GuiGraphics guiGraphics, int mouseX, int mouseY) {

@@ -351,7 +351,7 @@ final class PlanWindows {
                 () -> {
                     p.text("起始车站", 43, 35);
                     var all = new ArrayList<>(d.names());
-                    all.addFirst("〈所有〉");
+                    Compat.addFirst(all, "〈所有〉");
                     f.combo(
                             "station",
                             122,
@@ -539,7 +539,7 @@ final class PlanWindows {
         f.paint =
                 () -> {
                     var names = new ArrayList<>(d.names());
-                    names.addFirst("全部区段");
+                    Compat.addFirst(names, "全部区段");
                     p.text("车站：", 44, 46);
                     f.combo("station", 92, 42, 100, names);
                     for (int i = 0; i < 4; i++)
@@ -789,7 +789,7 @@ final class PlanWindows {
         var t = g.require();
         var f = owner.window(n, 356, 172);
         var trains = d.book.trains.stream().filter(x -> x != t).map(x -> x.number).toList();
-        f.put("train", trains.isEmpty() ? "" : trains.getFirst());
+        f.put("train", trains.isEmpty() ? "" : Compat.first(trains));
         f.confirm =
                 () -> {
                     d.book.notes.put(n + "/" + t.number, trainNumber(f.val("train")));

@@ -47,13 +47,13 @@ final class TemplateShelf extends ResourceProviderContainer<Pack> {
         }
 
         @Override
-        protected ResourceInstance<Pack> createResourceInstance() {
+        public ResourceInstance<Pack> createResourceInstance() {
             return new ResourceInstance<>(this) {
                 @Override
-                protected void loadResource() {}
+                public void loadResource() {}
 
                 @Override
-                protected void saveResource() {}
+                public void saveResource() {}
             };
         }
     }
@@ -82,7 +82,7 @@ final class TemplateShelf extends ResourceProviderContainer<Pack> {
         if (packs.isEmpty())
             scrollerView.addScrollViewChild(
                     new Label()
-                            .setText(Component.literal("暂无模板").withColor(0x9caaba))
+                            .setText(Component.literal("暂无模板").withStyle(__style -> __style.withColor(0x9caaba)))
                             .layout(l -> l.paddingAll(8)));
     }
 
@@ -103,7 +103,7 @@ final class TemplateShelf extends ResourceProviderContainer<Pack> {
         row.addChildren(
                 icon(texture("template"), 16),
                 new Label()
-                        .setText(Component.literal(t.id).withColor(0xb4dffd))
+                        .setText(Component.literal(t.id).withStyle(__style -> __style.withColor(0xb4dffd)))
                         .textStyle(s -> s.textWrap(TextWrap.HOVER_ROLL))
                         .layout(l -> l.flex(1))
                         .setOverflowVisible(false));
@@ -119,7 +119,7 @@ final class TemplateShelf extends ResourceProviderContainer<Pack> {
     }
 
     @Override
-    protected UIElement createResourceUI(IResourcePath key) {
+    public UIElement createResourceUI(IResourcePath key) {
         var tile = super.createResourceUI(key);
         var pack = resourceProvider.getResource(key);
         var t = pack.main();

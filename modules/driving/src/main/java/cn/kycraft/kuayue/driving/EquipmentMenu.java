@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving;
 
+
+import net.minecraftforge.network.NetworkHooks;
 import cn.kycraft.kuayue.interlocking.signal.passing.PassingSignalBlockEntity;
 import cn.kycraft.kuayue.interlocking.signal.turnout.*;
 
@@ -45,13 +47,11 @@ public final class EquipmentMenu implements PlayerUIMenuType.PlayerUIHolder {
         holder.pos = pos.immutable();
         holder.entity = entity;
         if (!holder.isStillValid(player)) return;
-        player.openMenu(
-                new SimpleMenuProvider(
+        NetworkHooks.openScreen(player, new SimpleMenuProvider(
                         (id, inv, p) ->
                                 new ModularUIContainerMenu(
                                         LDMenuTypes.PLAYER_UI.get(), id, inv, holder),
-                        Component.literal("设备面板")),
-                b -> b.writeResourceLocation(ID));
+                        Component.literal("设备面板")), b -> b.writeResourceLocation(ID));
     }
 
     private net.minecraft.world.level.block.entity.BlockEntity equipment() {
@@ -262,7 +262,7 @@ public final class EquipmentMenu implements PlayerUIMenuType.PlayerUIHolder {
 
     public static void tick(PlayerTickEvent event) {
         if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
-        if (event.getEntity() instanceof ServerPlayer p
+        if (event.player instanceof ServerPlayer p
                 && p.containerMenu instanceof ModularUIContainerMenu m
                 && m.uiHolder instanceof EquipmentMenu menu) {
             if (!menu.isStillValid(p)) {

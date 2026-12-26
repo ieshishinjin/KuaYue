@@ -110,7 +110,8 @@ public class CustomRenderedDoorBlock extends TrainDoorBlock implements IBE<Custo
     }
 
     @Override
-    protected boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
+    public boolean isPathfindable(BlockState state, BlockGetter level, BlockPos pos,
+                                  PathComputationType pathComputationType) {
         return true;
     }
 

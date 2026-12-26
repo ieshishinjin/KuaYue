@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.diagram;
 
+
+import net.minecraftforge.network.NetworkHooks;
 import static cn.kycraft.kuayue.content.scheduling.diagram.Timetable.*;
 
 import cn.kycraft.kuayue.spi.ui.ClientUiHooks;
@@ -61,14 +63,13 @@ public final class DiagramMenu implements PlayerUIMenuType.PlayerUIHolder {
         var holder = new DiagramMenu(pc);
         try {
             byte[] data = holder.file.load();
-            p.openMenu(
-                            new SimpleMenuProvider(
+            NetworkHooks.openScreen(p, new SimpleMenuProvider(
                                     (id, inv, player) ->
                                             new ModularUIContainerMenu(
                                                     LDMenuTypes.PLAYER_UI.get(), id, inv, holder),
-                                    Component.literal("列车运行图编制")),
-                            buf -> buf.writeResourceLocation(ID))
-                    .ifPresent(id -> PacketDistributor.sendToPlayer(p, new View(id, data, "")));
+                                    Component.literal("列车运行图编制")), buf -> buf.writeResourceLocation(ID));
+            int id = p.containerMenu.containerId;
+            PacketDistributor.sendToPlayer(p, new View(id, data, ""));
         } catch (IOException e) {
             throw new IllegalArgumentException("读取运行图失败 " + e.getMessage());
         }

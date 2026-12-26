@@ -121,8 +121,7 @@ public final class BlueprintPreview {
                     blueprint);
         }
         try (InputStream stream = resource.get().open()) {
-            CompoundTag root = NbtIo.readCompressed(stream,
-                    NbtAccounter.create(SchematicModelData.MAX_NBT_BYTES));
+            CompoundTag root = NbtIo.readCompressed(stream);
             var decoded = SchematicModelData.structure(root, level.holderLookup(Registries.BLOCK), 0);
             BlockModelSource source = MinecraftModelSources.blocks(level, decoded);
             BLOCKS.put(blueprint, List.copyOf(decoded));
@@ -164,8 +163,7 @@ public final class BlueprintPreview {
         Optional<Resource> resource = minecraft.getResourceManager().getResource(file);
         if (resource.isEmpty()) return null;
         try (InputStream stream = resource.get().open()) {
-            CompoundTag root = NbtIo.readCompressed(stream,
-                    NbtAccounter.create(SchematicModelData.MAX_NBT_BYTES));
+            CompoundTag root = NbtIo.readCompressed(stream);
             var palette = root.contains("palettes", net.minecraft.nbt.Tag.TAG_LIST)
                     ? root.getList("palettes", net.minecraft.nbt.Tag.TAG_LIST).getList(0)
                     : root.getList("palette", net.minecraft.nbt.Tag.TAG_COMPOUND);
@@ -261,8 +259,7 @@ public final class BlueprintPreview {
                 return List.of();
             }
             try (InputStream stream = resource.get().open()) {
-                CompoundTag root = NbtIo.readCompressed(stream,
-                        NbtAccounter.create(SchematicModelData.MAX_NBT_BYTES));
+                CompoundTag root = NbtIo.readCompressed(stream);
                 var palette = root.contains("palettes", net.minecraft.nbt.Tag.TAG_LIST)
                         ? root.getList("palettes", net.minecraft.nbt.Tag.TAG_LIST).getList(0)
                         : root.getList("palette", net.minecraft.nbt.Tag.TAG_COMPOUND);

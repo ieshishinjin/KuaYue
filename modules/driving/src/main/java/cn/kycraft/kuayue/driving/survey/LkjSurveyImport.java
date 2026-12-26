@@ -132,7 +132,7 @@ public final class LkjSurveyImport {
         var fragments = extractRailway(Project.empty("导入快照"), documents, selected);
         var ordered = chosen.parts().stream().map(p -> fragments.routes().stream()
                 .filter(r -> r.id().equals(p.source().id())).findFirst().orElseThrow().number()).toList();
-        var merged = join(fragments, documents, ordered, chosen.option().pathName()).Compat.last(routes());
+        var merged = Compat.last(join(fragments, documents, ordered, chosen.option().pathName()).routes());
         var option = chosen.option();
         return new LkjData.Route(merged.id(), number, option.pathName(), merged.length(), merged.direction(),
                 option.startStationId(), option.endStationId(), merged.mileage(), merged.grades(), merged.limits(),
@@ -154,7 +154,7 @@ public final class LkjSurveyImport {
         return exits.stream()
                 .filter(s -> s.at() >= centreAt - 1e-6)
                 .min(Comparator.comparingDouble(Signal::at))
-                .orElseGet(exits::getLast);
+                .orElseGet(() -> Compat.last(exits));
     }
 
     static UUID signalId(RailwaySnapshot.Area doc, SurveyRails.Gate gate) {

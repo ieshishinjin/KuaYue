@@ -61,11 +61,7 @@ public final class TicketOfficeComputer extends HorizontalDirectionalBlock imple
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.WEST));
     }
 
-    @Override protected com.mojang.serialization.MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(TicketOfficeComputer::new);
-    }
-
-    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    @Override public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING);
     }
 
@@ -90,15 +86,15 @@ public final class TicketOfficeComputer extends HorizontalDirectionalBlock imple
         return false;
     }
 
-    @Override protected BlockState rotate(BlockState state, Rotation rotation) {
+    @Override public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
-    @Override protected BlockState mirror(BlockState state, Mirror mirror) {
+    @Override public BlockState mirror(BlockState state, Mirror mirror) {
         return rotate(state, mirror.getRotation(state.getValue(FACING)));
     }
 
-    @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPES[state.getValue(FACING).get2DDataValue()];
     }
 
@@ -122,7 +118,7 @@ public final class TicketOfficeComputer extends HorizontalDirectionalBlock imple
         }
     }
 
-    @Override protected java.util.List<net.minecraft.world.item.ItemStack> getDrops(BlockState state,
+    @Override public java.util.List<net.minecraft.world.item.ItemStack> getDrops(BlockState state,
             net.minecraft.world.level.storage.loot.LootParams.Builder params) {
         var drops = super.getDrops(state, params);
         if (params.getOptionalParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.BLOCK_ENTITY)
@@ -131,7 +127,8 @@ public final class TicketOfficeComputer extends HorizontalDirectionalBlock imple
         return drops;
     }
 
-    @Override protected net.minecraft.world.InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+    @Override public net.minecraft.world.InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+        var stack = player.getItemInHand(hand);
         if (stack.getItem() instanceof ComputerHardware.Floppy) {
             return net.minecraft.world.InteractionResult.SUCCESS;
         }
@@ -145,7 +142,7 @@ public final class TicketOfficeComputer extends HorizontalDirectionalBlock imple
         return net.minecraft.world.InteractionResult.PASS;
     }
 
-    @Override protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
+    @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
         if (!next.is(this) && level.getBlockEntity(pos) instanceof OfficeDevice pc && !level.isClientSide) {
             net.minecraft.world.Containers.dropContents(level, pos, pc.slots);
             pc.unlinkAll();
@@ -153,7 +150,7 @@ public final class TicketOfficeComputer extends HorizontalDirectionalBlock imple
         super.onRemove(state, level, pos, next, moving);
     }
 
-    @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
+    public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
                                                         Player player, BlockHitResult hit) {
         if (player instanceof net.minecraft.server.level.ServerPlayer server
                 && level.getBlockEntity(pos) instanceof OfficeDevice pc) ComputerNetwork.show(server, pc, "open", "");

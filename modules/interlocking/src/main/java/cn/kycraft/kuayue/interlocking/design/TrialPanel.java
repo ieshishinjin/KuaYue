@@ -156,7 +156,7 @@ final class TrialPanel {
                 new Button()
                         .setText(
                                 Component.literal(title)
-                                        .withColor(active ? 0x101820 : color & 0xffffff))
+                                        .withStyle(__style -> __style.withColor(active ? 0x101820 : color & 0xffffff)))
                         .setOnClick(e -> edit(action));
         button.buttonStyle(
                 style ->
@@ -177,7 +177,7 @@ final class TrialPanel {
                                 Minecraft.getInstance()
                                         .font
                                         .plainSubstrByWidth(name, ui.panelWidth(ui.inspector)))
-                        .withColor(color & 0xffffff));
+                        .withStyle(__style -> __style.withColor(color & 0xffffff)));
         label.style(s -> s.tooltips(Component.literal(name)));
         ui.row(ui.inspector, label, 15);
     }
@@ -432,12 +432,12 @@ final class TrialPanel {
             var status = ui.trial.waiting();
             focus = status == null ? "" : status.device();
             waiting.setDisplay(status != null);
-            if (status != null) waiting.setText(Component.literal(status.text()).withColor(AMBER));
+            if (status != null) waiting.setText(Component.literal(status.text()).withStyle(__style -> __style.withColor(AMBER)));
         }
         String queue = ui.trial.queued();
         pending.setText(
                 Component.literal(queue.isEmpty() ? (ui.library.running ? "" : "已暂停") : queue)
-                        .withColor(queue.isEmpty() ? GRAY : BLUE));
+                        .withStyle(__style -> __style.withColor(queue.isEmpty() ? GRAY : BLUE)));
         if (!details.equals(id)) {
             raw = false;
             details = id;

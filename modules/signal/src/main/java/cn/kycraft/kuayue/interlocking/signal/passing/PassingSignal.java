@@ -29,20 +29,15 @@ public final class PassingSignal extends ConfiguredSignal {
     }
 
     @Override
-    public void write(
-            CompoundTag tag, HolderLookup.Provider registries, DimensionPalette dimensions) {
-        super.write(tag, registries, dimensions);
+    public void write(CompoundTag tag, DimensionPalette dimensions) {
+        super.write(tag, dimensions);
         tag.putUUID("InstallationId", installation);
         tag.putBoolean("Managed", managed);
     }
 
     @Override
-    public void read(
-            CompoundTag tag,
-            HolderLookup.Provider registries,
-            boolean migration,
-            DimensionPalette dimensions) {
-        super.read(tag, registries, migration, dimensions);
+    public void read(CompoundTag tag, boolean migration, DimensionPalette dimensions) {
+        super.read(tag, migration, dimensions);
         if (tag.hasUUID("InstallationId")) installation = tag.getUUID("InstallationId");
         managed = tag.getBoolean("Managed");
     }

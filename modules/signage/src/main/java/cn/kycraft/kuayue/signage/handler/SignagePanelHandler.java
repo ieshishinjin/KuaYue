@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.signage.handler;
 
+
+import net.minecraftforge.network.NetworkHooks;
 import cn.kycraft.kuayue.signage.data.CarriageTypeSignData;
 import cn.kycraft.kuayue.signage.data.LaqueredBoardData;
 import cn.kycraft.kuayue.signage.data.PanelColorPalette;
@@ -140,7 +142,7 @@ public final class SignagePanelHandler implements SignageInteractionHandler {
             return InteractionResult.PASS;
         }
 
-        serverPlayer.openMenu(provider, buf -> {
+        NetworkHooks.openScreen(serverPlayer, provider, buf -> {
             buf.writeBlockPos(pos);
             buf.writeVarLong(revision);
             if (SignageTypes.SPEED_SIGN.equals(targetType) || SignageTypes.CARRIAGE_NUMBER.equals(targetType)) {

@@ -514,7 +514,7 @@ public final class TicketOfficeScreen extends ModularUIScreen implements KuaYueO
         }
 
         @Override
-        protected void drawInternal(GuiGraphics graphics, float mouseX, float mouseY, float x, float y,
+        public void drawInternal(GuiGraphics graphics, float mouseX, float mouseY, float x, float y,
                                     float width, float height, float partialTick) {
             pointerX = designX(mouseX);
             pointerY = designY(mouseY);

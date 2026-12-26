@@ -417,10 +417,10 @@ final class Td5View extends UIElement {
     }
 
     private String hit(XY pt) {
-        for (var f : layout.fixtures().reversed())
+        for (var f : Compat.reversed(layout.fixtures()))
             if (dist(pt, f.pos()) < f.radius() + 2) return f.element();
         for (var j : layout.junctions()) if (dist(pt, j.pos()) < 6) return j.device();
-        for (var s : layout.strips().reversed()) {
+        for (var s : Compat.reversed(layout.strips())) {
             var path = s.path();
             for (int i = 1; i < path.size(); i++) {
                 var a = path.get(i - 1);

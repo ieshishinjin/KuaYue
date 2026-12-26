@@ -24,7 +24,7 @@ public class LevelWindowBlock extends TrainOpenableWindowBlock implements IWrenc
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
         super.createBlockStateDefinition(pBuilder.add(TrainPanelProperties.TYPE));
     }
 

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+
+import net.minecraftforge.network.NetworkHooks;
 import com.lowdragmc.lowdraglib2.gui.factory.PlayerUIMenuType;
 import com.lowdragmc.lowdraglib2.gui.holder.ModularUIContainerMenu;
 import com.lowdragmc.lowdraglib2.gui.ui.*;
@@ -40,8 +42,7 @@ final class RelayMenu implements PlayerUIMenuType.PlayerUIHolder {
         menu.plant = plant;
         menu.type = type;
         menu.frame = frame;
-        p.openMenu(
-                new net.minecraft.world.SimpleMenuProvider(
+        NetworkHooks.openScreen(p, new net.minecraft.world.SimpleMenuProvider(
                         (i, inv, pl) ->
                                 new ModularUIContainerMenu(
                                         com.lowdragmc.lowdraglib2.gui.factory.LDMenuTypes.PLAYER_UI
@@ -49,8 +50,7 @@ final class RelayMenu implements PlayerUIMenuType.PlayerUIHolder {
                                         i,
                                         inv,
                                         menu),
-                        Component.literal("6502 电气集中联锁")),
-                buf -> buf.writeResourceLocation(ID));
+                        Component.literal("6502 电气集中联锁")), buf -> buf.writeResourceLocation(ID));
     }
 
     @Override

@@ -212,7 +212,7 @@ public final class LkjNoticePanel {
     // interval on both observers, and never advance to the receipt before the ACK.
     void tick(long tick) {
         if (mode != Mode.SENDING) return;
-        progress = Compat.clamp(tick - started, 0, 12);
+        progress = (int) Compat.clamp(tick - started, 0L, 12L);
         if (received >= 0 && progress == 12) {
             owner.open(LkjPanels.Page.NONE);
             progress = 0;

@@ -32,7 +32,7 @@ public final class JYMaintenanceOutriggerMovingInteraction extends SimpleBlockMo
     }
 
     @Override
-    protected BlockState handle(Player player, Contraption contraption, BlockPos pos, BlockState state) {
+    public BlockState handle(Player player, Contraption contraption, BlockPos pos, BlockState state) {
         return supports(state) ? state.cycle(JYMaintenanceOutriggerBlock.EXTENDED) : state;
     }
 

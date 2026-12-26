@@ -132,8 +132,7 @@ public final class TurnoutRenderer implements BlockEntityRenderer<LogicalTurnout
         pose.popPose();
     }
 
-    @Override
-    public AABB getRenderBoundingBox(LogicalTurnoutBlockEntity be) {
+        public AABB getRenderBoundingBox(LogicalTurnoutBlockEntity be) {
         var rails = TurnoutRails.get(be);
         return new AABB(be.getBlockPos()).inflate(rails == null ? 10 : rails.length() + 4);
     }
@@ -296,12 +295,12 @@ public final class TurnoutRenderer implements BlockEntityRenderer<LogicalTurnout
         }
 
         void vertex(Vec3 p, Vec3 normal, int color) {
-            v.addVertex(pose.last().pose(), (float) p.x, (float) p.y, (float) p.z)
-                    .setColor(color)
-                    .setUv(.5f, .5f)
-                    .setOverlay(OverlayTexture.NO_OVERLAY)
-                    .setLight(light)
-                    .setNormal(pose.last(), (float) normal.x, (float) normal.y, (float) normal.z);
+            v.vertex(pose.last().pose(), (float) p.x, (float) p.y, (float) p.z)
+                    .color(color)
+                    .uv(.5f, .5f)
+                    .overlayCoords(OverlayTexture.NO_OVERLAY)
+                    .uv2(light)
+                    .normal(pose.last().normal(), (float) normal.x, (float) normal.y, (float) normal.z).endVertex();
         }
     }
 }

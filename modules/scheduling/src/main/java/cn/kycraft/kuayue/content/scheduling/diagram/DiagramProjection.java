@@ -22,7 +22,7 @@ final class DiagramProjection {
             var ids = line.stations().stream().map(Station::id).toList();
             var indices = orders.get(ids);
             if (indices == null) {
-                var reverse = orders.get(ids.reversed());
+                var reverse = orders.get(Compat.reversed(ids));
                 indices = new int[ids.size()];
                 if (reverse != null) {
                     for (int j = 0; j < indices.length; j++)

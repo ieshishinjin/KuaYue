@@ -216,7 +216,7 @@ final class ObjectBrowser {
             float height = viewport.getContentHeight(),
                     span = ui.tree.getContainerHeight() - height;
             float y =
-                    viewport.getLocalMouse(mod.getLastMouseX(), mod.getLastMouseY()).y
+                    viewport.getLocalMouse((float) mod.getLastMouseX(), (float) mod.getLastMouseY()).y
                             - viewport.getContentY();
             if (span > 0 && (y < 12 || y > height - 12)) {
                 var scroll = ui.tree.verticalScroller;

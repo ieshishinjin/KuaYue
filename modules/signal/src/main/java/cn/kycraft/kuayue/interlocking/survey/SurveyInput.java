@@ -19,10 +19,10 @@ public record SurveyInput(Op op, UUID document, BlockPos pos, BezierTrackPointLo
         StreamCodec<FriendlyByteBuf, SurveyInput> codec = StreamCodec.of((b,m) -> {
             b.writeEnum(m.op); b.writeNullable(m.document, (buf,id) -> buf.writeUUID(id));
             b.writeNullable(m.pos, (buf,p) -> buf.writeBlockPos(p));
-            b.writeNullable(m.curve, BezierTrackPointLocation.STREAM_CODEC);
+            b.writeNullable(m.curve, (buf2, loc) -> cn.kycraft.kuayue.compat.StreamCodecs.BEZIER_TRACK_POINT.encode(buf2, loc));
             b.writeByte(m.step); b.writeUtf(m.value, 256); b.writeLong(m.token);
         }, b -> new SurveyInput(b.readEnum(Op.class), b.readNullable(FriendlyByteBuf::readUUID),
-                b.readNullable(FriendlyByteBuf::readBlockPos), b.readNullable(BezierTrackPointLocation.STREAM_CODEC),
+                b.readNullable(FriendlyByteBuf::readBlockPos), b.readNullable(cn.kycraft.kuayue.compat.StreamCodecs.BEZIER_TRACK_POINT::decode),
                 b.readByte(), b.readUtf(256), b.readLong()));
         var registrar = event.registrar("2");
         SurveyToolState.register(registrar);

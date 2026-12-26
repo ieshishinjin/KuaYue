@@ -97,7 +97,7 @@ public class CustomRenderedDoorEntity extends SmartBlockEntity implements IContr
     }
 
     @Override
-    protected AABB createRenderBoundingBox() {
+    public AABB createRenderBoundingBox() {
         return AABB.ofSize(Vec3.atCenterOf(this.getBlockPos()), 5, 5, 5);
     }
 

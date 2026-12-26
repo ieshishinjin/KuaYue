@@ -63,7 +63,7 @@ public final class SignageRegistries {
             ).setParent(SignageModule.REGISTRY_GROUP);
 
     public static final PayloadReg<LaqueredBoardUpdatePayload> LAQUERED_BOARD_UPDATE_PAYLOAD =
-            new PayloadReg<>("laquered_board_update", LaqueredBoardUpdatePayload.STREAM_CODEC)
+            new PayloadReg<>("laquered_board_update", LaqueredBoardUpdatePayload.class, LaqueredBoardUpdatePayload.STREAM_CODEC)
                     .stage(PayloadStage.PLAY)
                     .server(() -> LaqueredBoardUpdatePayload::handleOnServer)
                     .setParent(SignageModule.REGISTRY_GROUP);

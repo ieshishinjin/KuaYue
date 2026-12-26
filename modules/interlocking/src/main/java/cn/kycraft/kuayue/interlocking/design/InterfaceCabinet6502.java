@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+
+import net.minecraft.world.InteractionHand;
 import cn.kycraft.kuayue.interlocking.design.RelayPlant.Kind;
 import cn.kycraft.kuayue.interlocking.design.StandardPorts.PortBindingDescriptor;
 import cn.kycraft.kuayue.interlocking.design.StandardPorts.StandardPortId;
@@ -537,7 +539,7 @@ public final class InterfaceCabinet6502 {
         // ---- NBT persistence ----
 
         @Override
-        protected void saveAdditional(CompoundTag tag) {
+        public void saveAdditional(CompoundTag tag) {
             super.saveAdditional(tag);
             tag.putUUID(KEY_SOURCE_ID, sourceUnitId);
             if (bridge.plantId() != null) tag.putUUID(KEY_PLANT_ID, bridge.plantId());
@@ -571,7 +573,7 @@ public final class InterfaceCabinet6502 {
         }
 
         @Override
-        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+        public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
             b.add(BlockStateProperties.HORIZONTAL_FACING);
         }
 
@@ -588,9 +590,7 @@ public final class InterfaceCabinet6502 {
             return new Tile(pos, state);
         }
 
-        @Override
-        protected InteractionResult useWithoutItem(
-                BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+                public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
             if (!level.isClientSide && level.getBlockEntity(pos) instanceof Tile tile) {
                 String status = tile.hostOnline() ? "在线" : "离线/未绑定组合架";
                 RelayEquipment.tell(
@@ -606,7 +606,7 @@ public final class InterfaceCabinet6502 {
         }
 
         @Override
-        protected void onRemove(
+        public void onRemove(
                 BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
             if (!state.is(next.getBlock()) && level instanceof ServerLevel server) {
                 if (server.getBlockEntity(pos) instanceof Tile tile) {

@@ -24,7 +24,7 @@ public record DeviceAccess(DeviceInventory inventory, Consumer<DeviceInventory> 
             return null;
         var root = info.nbt() == null ? new CompoundTag() : info.nbt().copy();
         var inventory = layout.inventory();
-        inventory.read(layout.controls() ? root.getCompound("Cab") : root, player.registryAccess());
+        inventory.read(layout.controls() ? root.getCompound("Cab") : root, player.level().registryAccess());
         return new DeviceAccess(
                 inventory,
                 value -> {
@@ -34,9 +34,9 @@ public record DeviceAccess(DeviceInventory inventory, Consumer<DeviceInventory> 
                     var tag = current.nbt() == null ? new CompoundTag() : current.nbt().copy();
                     if (layout.controls()) {
                         var cab = tag.getCompound("Cab");
-                        value.write(cab, player.registryAccess());
+                        value.write(cab, player.level().registryAccess());
                         tag.put("Cab", cab);
-                    } else value.write(tag, player.registryAccess());
+                    } else value.write(tag, player.level().registryAccess());
                     carriage.getContraption()
                             .getBlocks()
                             .put(pos, new StructureBlockInfo(pos, current.state(), tag));

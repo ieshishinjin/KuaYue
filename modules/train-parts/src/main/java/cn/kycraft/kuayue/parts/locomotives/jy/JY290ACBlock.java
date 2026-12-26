@@ -45,7 +45,7 @@ public class JY290ACBlock extends Block implements IWrenchable {
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder.add(FACING, HINGE));
     }
 

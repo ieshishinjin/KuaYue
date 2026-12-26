@@ -26,9 +26,9 @@ final class WiredStations extends SavedData {
     private final Map<UUID, Terminal> desks = new LinkedHashMap<>();
 
     static WiredStations get(ServerLevel level) {
-        return level.getDataStorage()
-                .computeIfAbsent(
-                        new SavedDataFactory<>(WiredStations::new, WiredStations::read), "kuayue_stpc");
+        return cn.kycraft.kuayue.compat.SavedDataCompat.computeIfAbsent(
+                level,
+                new SavedDataFactory<>(WiredStations::new, WiredStations::read), "kuayue_stpc");
     }
 
     static final class Terminal {

@@ -31,7 +31,7 @@ public class SimpleSignScreen extends FloatingResizableScreen<SimpleSignMenu> {
     }
 
     @Override
-    protected void initWidgets() {
+    public void initWidgets() {
         contentBox = new EditBox(this.font, 0, 0, 160, 18, Component.empty());
         contentBox.setMaxLength(SimpleSignData.MAX_STRING_LENGTH);
         contentBox.setValue(data.getContent());
@@ -57,7 +57,7 @@ public class SimpleSignScreen extends FloatingResizableScreen<SimpleSignMenu> {
     }
 
     @Override
-    protected void layoutWidgets() {
+    public void layoutWidgets() {
         int left = this.leftPos;
         int top = this.topPos;
         int pad = 14;
@@ -98,12 +98,12 @@ public class SimpleSignScreen extends FloatingResizableScreen<SimpleSignMenu> {
     }
 
     @Override
-    protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
+    public void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
         renderWindowFrame(guiGraphics, mouseX, mouseY);
     }
 
     @Override
-    protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
+    public void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
         guiGraphics.drawCenteredString(this.font, this.title, this.imageWidth / 2, 6, 0xFFF0F4F8);
     }
 

@@ -75,7 +75,6 @@ public final class EndFittingPreview {
                         valid ? .35f : 1f,
                         valid ? 1f : .22f,
                         .32f,
-                        .65f,
                         LightTexture.FULL_BRIGHT,
                         OverlayTexture.NO_OVERLAY);
             }

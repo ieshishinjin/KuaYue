@@ -75,10 +75,10 @@ public final class GsmNetwork extends SavedData {
 
     /** The registry belongs to the overworld, so no global server state survives a world change. */
     public static GsmNetwork get(ServerLevel level) {
-        return level.getServer()
-                .overworld()
-                .getDataStorage()
-                .computeIfAbsent(new SavedDataFactory<>(GsmNetwork::new, GsmNetwork::load), "kuayue_gsmr");
+        return cn.kycraft.kuayue.compat.SavedDataCompat.computeIfAbsent(
+                level.getServer().overworld(),
+                new SavedDataFactory<>(GsmNetwork::new, GsmNetwork::load),
+                "kuayue_gsmr");
     }
 
     void exchange(String site, boolean present) {

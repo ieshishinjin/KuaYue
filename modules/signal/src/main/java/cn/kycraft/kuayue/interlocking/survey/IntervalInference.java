@@ -202,7 +202,7 @@ final class IntervalInference {
                         .toList();
         var journeys = new ArrayList<Journey>();
         for (var origin : origins) {
-            var journey = infer(origin, endpoint(origin, false, paths.get(origin).getLast()));
+            var journey = infer(origin, endpoint(origin, false, Compat.last(paths.get(origin))));
             if (journey != null) journeys.add(journey);
         }
         var annotations =

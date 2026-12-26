@@ -142,14 +142,14 @@ final class CircuitCanvas extends UIElement {
         if (c != null && c.bundle && !c.fields.isEmpty()) {
             if (field.isEmpty() && c.logic.nodes.size() > 0) {
                 position(c);
-                int y = c.logic.nodes.getFirst().y + 50;
+                int y = Compat.first(c.logic.nodes).y + 50;
                 field =
                         labels.keySet().stream()
                                 .min(Comparator.comparingInt(k -> Math.abs(ends.get(k).y() - y)))
                                 .map(id -> id.substring(id.indexOf(':') + 1))
                                 .orElse("");
             }
-            reveal(field.isEmpty() ? c.fields.getFirst() : field);
+            reveal(field.isEmpty() ? Compat.first(c.fields) : field);
         }
     }
 
@@ -575,7 +575,7 @@ final class CircuitCanvas extends UIElement {
     }
 
     private Hit hit() {
-        for (var h : hits.reversed()) {
+        for (var h : Compat.reversed(hits)) {
             if (h.socket == -2) {
                 if (Math.abs(mx - h.x) < 43 && Math.abs(my - h.y) < 10) return h;
             } else if (Math.hypot(mx - h.x, my - h.y) < 6) return h;

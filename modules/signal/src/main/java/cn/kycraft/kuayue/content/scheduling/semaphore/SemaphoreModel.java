@@ -600,7 +600,7 @@ public final class SemaphoreModel implements AutoCloseable {
         }
 
         @Override
-        protected Snapshot contentSnapshot(LayerLayout layout, float partialTick) {
+        public Snapshot contentSnapshot(LayerLayout layout, float partialTick) {
             Snapshot snapshot = source.snapshot(layout, partialTick);
             if (snapshot == null) return null;
             String value = text.get();
@@ -617,7 +617,7 @@ public final class SemaphoreModel implements AutoCloseable {
             return new Part("sign_text", 0, bounds, context -> {
                 context.pose().pushPose();
                 try {
-                    context.pose().mulPose(placement);
+                    context.pose().mulPoseMatrix(placement);
                     // 4 px glyphs (<= 6 px plate height) with 1 px side margins on the 22 px plate.
                     drawText(context, value, 20f / 16f, 4f / 16f, 0xFF10151C);
                 } finally {
@@ -627,7 +627,7 @@ public final class SemaphoreModel implements AutoCloseable {
         }
 
         @Override
-        protected void closeContent() {
+        public void closeContent() {
             source.close();
         }
     }

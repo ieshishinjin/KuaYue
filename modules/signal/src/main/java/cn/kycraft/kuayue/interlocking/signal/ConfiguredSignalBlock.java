@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.signal;
 
+
+import net.minecraft.world.InteractionHand;
 import com.simibubi.create.foundation.block.IBE;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 
@@ -30,9 +32,7 @@ public abstract class ConfiguredSignalBlock<T extends SmartBlockEntity> extends 
         return RenderShape.ENTITYBLOCK_ANIMATED;
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(
-            BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (player instanceof ServerPlayer server) SignalConfigurationMenu.open(server, pos);
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

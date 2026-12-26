@@ -21,7 +21,7 @@ public class BookingUiModule {
     public void init() {
         TicketOfficeComputer.register(modEventBus);
         ComputerHardware.register(modEventBus);
-        container.registerConfig(net.minecraftforge.fml.config.ModConfig.Type.CLIENT, ComputerSettings.SPEC, "kuayue-computer-client.toml");
+        net.minecraftforge.fml.ModLoadingContext.get().registerConfig(net.minecraftforge.fml.config.ModConfig.Type.CLIENT, ComputerSettings.SPEC, "kuayue-computer-client.toml");
         modEventBus.addListener(KynNetwork::register);
         KynServer.register();
         KynMailbox.register();

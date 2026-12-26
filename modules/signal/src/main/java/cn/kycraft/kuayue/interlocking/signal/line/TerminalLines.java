@@ -30,10 +30,10 @@ public final class TerminalLines extends SavedData {
 
     public static TerminalLines get(ServerLevel level) {
         var data =
-                level.getDataStorage()
-                        .computeIfAbsent(
-                                new SavedDataFactory<>(TerminalLines::new, TerminalLines::load),
-                                "kuayue_outside_lines");
+                cn.kycraft.kuayue.compat.SavedDataCompat.computeIfAbsent(
+                        level,
+                        new SavedDataFactory<>(TerminalLines::new, TerminalLines::load),
+                        "kuayue_outside_lines");
         data.level = level;
         return data;
     }

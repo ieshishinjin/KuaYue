@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+
+import net.minecraftforge.network.NetworkHooks;
 import cn.kycraft.lattice.rendering.compat.Compat;
 
 import cn.kycraft.kuayue.interlocking.design.CbiOperatorPackets.Command;
@@ -259,8 +261,7 @@ public final class CbiOperatorMenu implements PlayerUIMenuType.PlayerUIHolder {
 
     public static void open(ServerPlayer player, Workstation computer) {
         var holder = new CbiOperatorMenu(computer, false);
-        player.openMenu(
-                new SimpleMenuProvider(
+        NetworkHooks.openScreen(player, new SimpleMenuProvider(
                         (id, inventory, p) ->
                                 new ModularUIContainerMenu(
                                         com.lowdragmc.lowdraglib2.gui.factory.LDMenuTypes.PLAYER_UI
@@ -268,8 +269,7 @@ public final class CbiOperatorMenu implements PlayerUIMenuType.PlayerUIHolder {
                                         id,
                                         inventory,
                                         holder),
-                        Component.literal("计算机联锁操表")),
-                buf -> buf.writeResourceLocation(ID));
+                        Component.literal("计算机联锁操表")), buf -> buf.writeResourceLocation(ID));
     }
 
     @Override

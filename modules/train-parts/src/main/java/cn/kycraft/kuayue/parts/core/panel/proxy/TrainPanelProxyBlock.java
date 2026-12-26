@@ -62,7 +62,7 @@ public class TrainPanelProxyBlock extends TrainPanelBlock implements EntityBlock
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         BlockState mirrored = super.mirror(state, mirror);
         if (mirror == Mirror.NONE) {
             return mirrored;
@@ -121,7 +121,7 @@ public class TrainPanelProxyBlock extends TrainPanelBlock implements EntityBlock
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.ENTITYBLOCK_ANIMATED;
     }
 

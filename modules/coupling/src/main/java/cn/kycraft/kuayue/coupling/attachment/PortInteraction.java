@@ -149,7 +149,7 @@ public final class PortInteraction extends MovingInteractionBehaviour {
             }
             if (cable) {
                 source.port().installCable(port, !player.isCreative());
-                held.consume(1, player);
+                held.shrink(1);
             } else source.port().toggle(port);
             PENDING.remove(player);
             source.changed();

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.dmis;
 
+
+import net.minecraftforge.network.NetworkHooks;
 import cn.kycraft.lattice.rendering.compat.Compat;
 
 import static cn.kycraft.kuayue.storage.Workstation.Software.*;
@@ -92,7 +94,7 @@ public final class DmisMenu implements PlayerUIMenuType.PlayerUIHolder, StationM
 
     private static void refresh(PlayerTickEvent tick) {
         if (tick.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
-        if (tick.getEntity() instanceof ServerPlayer player && player.tickCount % 20 == 0) {
+        if (tick.player instanceof ServerPlayer player && player.tickCount % 20 == 0) {
             var menu = current(player, player.containerMenu.containerId);
             if (menu != null) {
                 if (menu.login != null) {
@@ -220,21 +222,17 @@ public final class DmisMenu implements PlayerUIMenuType.PlayerUIHolder, StationM
     private void show(ServerPlayer p, Workstation.Software app) {
         try {
             byte[] data = file == null ? null : file.load();
-            p.openMenu(
-                            new SimpleMenuProvider(
+            NetworkHooks.openScreen(p, new SimpleMenuProvider(
                                     (id, inv, player) ->
                                             new ModularUIContainerMenu(
                                                     LDMenuTypes.PLAYER_UI.get(), id, inv, this),
-                                    Component.literal(app.title)),
-                            buf -> buf.writeResourceLocation(ID))
-                    .ifPresent(
-                            id -> {
-                                menuId = id;
-                                if (file != null)
-                                    PacketDistributor.sendToPlayer(p, new View(id, data, ""));
-                                else sync(p, true, "");
-                                if (login == null && app == DMIS) radio(p, "");
-                            });
+                                    Component.literal(app.title)), buf -> buf.writeResourceLocation(ID));
+            int id = p.containerMenu.containerId;
+            menuId = id;
+            if (file != null)
+                PacketDistributor.sendToPlayer(p, new View(id, data, ""));
+            else sync(p, true, "");
+            if (login == null && app == DMIS) radio(p, "");
         } catch (IOException e) {
             throw new IllegalArgumentException("读取阶段计划失败 " + e.getMessage());
         }

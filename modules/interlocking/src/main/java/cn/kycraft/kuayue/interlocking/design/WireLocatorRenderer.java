@@ -198,7 +198,7 @@ public final class WireLocatorRenderer {
             double top = Math.max(active.pos().getY(), active.end().getY()) + 1.12 - eye.y;
             plate =
                     new Vector4f((float) v.x, (float) top, (float) v.z, 1)
-                            .mul(event.getModelViewMatrix())
+                            .mul(event.getPoseStack().last().pose())
                             .mul(event.getProjectionMatrix());
         }
         if (pinned && !activeVisible) return;
@@ -207,14 +207,11 @@ public final class WireLocatorRenderer {
         RenderSystem.depthMask(false);
         try {
             RenderSystem.setShader(GameRenderer::getPositionColorShader);
-            var buf =
-                    Tesselator.getInstance()
-                            .begin(
-                                    VertexFormat.Mode.DEBUG_LINES,
-                                    DefaultVertexFormat.POSITION_COLOR);
+            var buf = Tesselator.getInstance().getBuilder();
+            buf.begin(VertexFormat.Mode.DEBUG_LINES, DefaultVertexFormat.POSITION_COLOR);
             if (!pinned) box(buf, view.source(), eye, WHITE);
             if (activeVisible) box(buf, active, eye, accent(active));
-            BufferUploader.drawWithShader(buf.buildOrThrow());
+            BufferUploader.drawWithShader(buf.end());
         } finally {
             RenderSystem.setShader(() -> shader);
             RenderSystem.depthMask(true);
@@ -239,10 +236,11 @@ public final class WireLocatorRenderer {
     }
 
     private static void vertex(BufferBuilder buf, AABB box, int i, int color) {
-        buf.addVertex(
+        buf.vertex(
                         (float) ((i & 1) == 0 ? box.minX : box.maxX),
                         (float) ((i & 2) == 0 ? box.minY : box.maxY),
                         (float) ((i & 4) == 0 ? box.minZ : box.maxZ))
-                .setColor(color);
+                .color(color)
+                .endVertex();
     }
 }

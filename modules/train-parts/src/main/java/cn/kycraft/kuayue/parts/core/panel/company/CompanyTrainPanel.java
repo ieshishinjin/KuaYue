@@ -99,7 +99,7 @@ public class CompanyTrainPanel extends BaseEntityBlock implements IWrenchable {
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
         pBuilder.add(FACING, HINGE, OPEN, SHAPE_TYPE);
     }
 
@@ -127,8 +127,7 @@ public class CompanyTrainPanel extends BaseEntityBlock implements IWrenchable {
         return state.setValue(FACING, direction.rotate(state.getValue(FACING)));
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         BlockPos parentPos = getParentPos(level, pos);
         if (parentPos == null) return InteractionResult.PASS;
         BlockState parentState = level.getBlockState(parentPos);
@@ -140,11 +139,11 @@ public class CompanyTrainPanel extends BaseEntityBlock implements IWrenchable {
                 hitResult.isInside()
         );
 
-        return parentState.useWithoutItem(level, player, parentResult);
+        return cn.kycraft.kuayue.compat.BlockCompat.useWithoutItem(parentState, level, player, parentResult);
     }
 
     @Override
-    protected InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         BlockPos parentPos = getParentPos(level, pos);
         if (parentPos == null) return InteractionResult.PASS;
         BlockState parentState = level.getBlockState(parentPos);
@@ -157,11 +156,6 @@ public class CompanyTrainPanel extends BaseEntityBlock implements IWrenchable {
         );
 
         return parentState.use(level, player, hand, parentResult);
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return null;
     }
 
     public static BlockPos getParentPos(BlockGetter level, BlockPos myPos) {

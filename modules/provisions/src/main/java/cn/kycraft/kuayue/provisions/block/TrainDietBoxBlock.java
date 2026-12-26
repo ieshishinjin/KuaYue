@@ -38,7 +38,7 @@ public class TrainDietBoxBlock extends PlacementFoodBlock {
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         builder.add(EMPTY);
     }
@@ -50,7 +50,7 @@ public class TrainDietBoxBlock extends PlacementFoodBlock {
     }
 
     @Override
-    protected InteractionResult eat(Level level, BlockPos pos, BlockState state, Player player) {
+    public InteractionResult eat(Level level, BlockPos pos, BlockState state, Player player) {
         if (!player.canEat(true)) {
             return InteractionResult.PASS;
         }

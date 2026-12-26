@@ -110,8 +110,7 @@ public final class DriverSeatRenderer implements BlockEntityRenderer<DriverSeatB
         draw(be, new Matrix4f().translation(p.getX(), p.getY(), p.getZ()), be.getBlockState());
     }
 
-    @Override
-    public AABB getRenderBoundingBox(DriverSeatBlockEntity be) {
+        public AABB getRenderBoundingBox(DriverSeatBlockEntity be) {
         return new AABB(be.getBlockPos()).inflate(2);
     }
 

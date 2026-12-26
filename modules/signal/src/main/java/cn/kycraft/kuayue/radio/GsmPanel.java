@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.radio;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.kuayue.storage.DeviceLinks;
 
 import net.minecraft.core.BlockPos;
@@ -141,7 +143,7 @@ final class GsmPanel {
                 || !s.token.equals(cmd.token)
                 || !s.dimension.equals(l.dimension().location())
                 || !p.isAlive()
-                || !p.canInteractWithBlock(s.pos, 0)
+                || !Compat.canInteract(p, s.pos, 0)
                 || !l.hasChunkAt(s.pos)
                 || !l.mayInteract(p, s.pos)) return;
         var net = GsmNetwork.get(l);

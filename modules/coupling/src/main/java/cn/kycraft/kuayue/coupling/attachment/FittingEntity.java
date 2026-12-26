@@ -107,7 +107,7 @@ public final class FittingEntity extends BlockEntity
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
+    public void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         if (first != null) tag.put("Port", first.save());
         if (second != null) tag.put("OtherPort", second.save());

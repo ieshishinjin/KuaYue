@@ -164,7 +164,7 @@ public final class LkjPanels {
         }
         open(Page.ROUTE);
         flags = (siding ? 1 : 0) | (branch ? 2 : 0);
-        if (!(siding && branch)) values.removeLast();
+        if (!(siding && branch)) Compat.removeLast(values);
     }
 
     public void openRoute(List<LkjRuntime.Permission> permissions) {
@@ -255,7 +255,7 @@ public final class LkjPanels {
         }
         if (page == Page.SYSTEM_PASSWORD || page == Page.MAINTENANCE_PASSWORD) {
             if (key.equals("confirm")) {
-                if (page == Page.SYSTEM_PASSWORD && !values.getFirst().equals("831"))
+                if (page == Page.SYSTEM_PASSWORD && !Compat.first(values).equals("831"))
                     notice("密码输入有误");
                 else {
                     boolean system = page == Page.SYSTEM_PASSWORD;

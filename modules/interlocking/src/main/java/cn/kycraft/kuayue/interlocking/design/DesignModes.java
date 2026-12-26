@@ -112,7 +112,7 @@ final class DesignModes {
                                     .pressedTexture(new ColorRectTexture(0xff335470)));
             b.setText(
                     Component.literal(entry.getKey().title)
-                            .withColor(chosen ? 0xffffff : 0xc0beca));
+                            .withStyle(__style -> __style.withColor(chosen ? 0xffffff : 0xc0beca)));
         }
     }
 
@@ -340,7 +340,7 @@ final class DesignModes {
                                                     w.block()
                                                             ? "分区"
                                                             : p.basic(w.id()) ? "基本" : "经由")
-                                            .withColor(fg))
+                                            .withStyle(__style -> __style.withColor(fg)))
                             .layout(l -> l.width(60)));
             label(row, p.name(w.from()), fg, 1);
             label(row, p.name(p.plan.terminal(w)), fg, 1);
@@ -381,7 +381,7 @@ final class DesignModes {
 
     private static void label(UIElement row, String text, int color, int flex) {
         var label = new Label();
-        label.setText(Component.literal(text).withColor(color));
+        label.setText(Component.literal(text).withStyle(__style -> __style.withColor(color)));
         row.addChild(label.layout(l -> l.flex(flex)));
     }
 }

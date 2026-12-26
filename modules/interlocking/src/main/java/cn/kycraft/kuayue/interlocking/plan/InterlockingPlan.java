@@ -608,7 +608,7 @@ public final class InterlockingPlan {
             int traversed = 0;
             while (!pending.isEmpty()) {
                 var branch = pending.pop();
-                while (path.size() > branch.depth) visited.remove(path.removeLast().end());
+                while (path.size() > branch.depth) visited.remove(Compat.removeLast(path).end());
                 var s = branch.next;
                 if (!visited.add(s.end())) continue;
                 path.add(s);

@@ -647,9 +647,7 @@ public final class Station6502 {
                                                             plan.signals.get(w.from()).entry()
                                                                     && w.to().equals(
                                                                                     Compat.first(exit))
-                                                                    && w.tracks()
-                                                                            .getLast()
-                                                                            .equals(track))
+                                                                    && Compat.last(w.tracks()).equals(track))
                             || exit.size() == 2
                                     && !plan.sites
                                             .get(Compat.first(exit))

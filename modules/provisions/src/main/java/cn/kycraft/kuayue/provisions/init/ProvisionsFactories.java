@@ -42,15 +42,15 @@ public final class ProvisionsFactories {
     public static final String DRIED_NOODLES = "dried_noodles";
 
     private static final FoodProperties DIET_BOX_FOOD = new FoodProperties.Builder()
-            .nutrition(9).saturationModifier(0.5F).alwaysEdible()
+            .nutrition(9).saturationMod(0.5F).alwaysEat()
             .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 100), 1.0F)
             .build();
     private static final FoodProperties DRIED_NOODLES_FOOD = new FoodProperties.Builder()
-            .nutrition(6).saturationModifier(0.5F)
+            .nutrition(6).saturationMod(0.5F)
             .build();
     private static final FoodProperties SOAKED_NOODLES_FOOD = new FoodProperties.Builder()
-            .nutrition(10).saturationModifier(0.5F).alwaysEdible()
-            .effect(() -> new MobEffectInstance(AllEffects.WARM.getHolder(), AllEffects.WARM_DURATION_2MIN), 1.0F)
+            .nutrition(10).saturationMod(0.5F).alwaysEat()
+            .effect(() -> new MobEffectInstance(AllEffects.WARM.getEntry(), AllEffects.WARM_DURATION_2MIN), 1.0F)
             .build();
 
     private ProvisionsFactories() {
@@ -171,7 +171,7 @@ public final class ProvisionsFactories {
             reg.foodFast();
         }
         if (f.has("always_eat") && f.get("always_eat").getAsBoolean()) {
-            reg.foodAlwaysEdible();
+            reg.foodAlwaysEdible(true);
         }
     }
 }

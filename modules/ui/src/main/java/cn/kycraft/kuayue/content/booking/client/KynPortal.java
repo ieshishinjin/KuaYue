@@ -205,7 +205,7 @@ final class KynPortal {
         if (ads.entries.isEmpty()) lines(g, font, "暂无玩家广告。", 373, 175, 90, 2);
         band(g, font, "玩家发帖区", 367, 231, 102);
         link(g, font, "查看 / 发布帖子", 373, 252);
-        lines(g, font, posts.entries.isEmpty() ? "暂无玩家帖子。" : posts.entries.getFirst().text(),
+        lines(g, font, posts.entries.isEmpty() ? "暂无玩家帖子。" : Compat.first(posts.entries).text(),
                 373, 273, 90, 3);
         TrsSkin.vline(g, 91, 131, 180, tone(0xFFB5C4CE));
         TrsSkin.vline(g, 365, 131, 180, tone(0xFFB5C4CE));
@@ -230,7 +230,7 @@ final class KynPortal {
             lines(g, font, "游戏世界的列车事故、信号等待和新增车站会在这里播报。", 222, 182, 134, 5);
             return;
         }
-        var lead = news.getFirst();
+        var lead = Compat.first(news);
         if (lead.memorial()) {
             memorial(g, font, lead, 150, 77, 3);
         } else if (lead.moderation() != null) {
@@ -279,7 +279,7 @@ final class KynPortal {
 
     private void paintMourningHome(GuiGraphics g, Font font) {
         band(g, font, "KYN 讣告", 94, 131, 269);
-        memorial(g, font, mourning.getFirst(), 153, 112, 5);
+        memorial(g, font, Compat.first(mourning), 153, 112, 5);
         link(g, font, "查看讣告", 108, 272);
         if (mourning.size() > 1) link(g, font, "其他讣告", 108, 292);
     }
@@ -384,7 +384,7 @@ final class KynPortal {
         } else if (address.startsWith(NEWS + "/")) {
             if (y >= 148 && y < 168) navigate.accept(NEWS);
         } else if (mourningHome()) {
-            if (y >= 152 && y < 283) navigate.accept(NEWS + "/" + mourning.getFirst().id());
+            if (y >= 152 && y < 283) navigate.accept(NEWS + "/" + Compat.first(mourning).id());
             else if (y >= 287 && y < 311 && mourning.size() > 1) navigate.accept(NEWS);
         } else if (!news.isEmpty()) {
             if (y >= 151 && y < 231) openArticle(0);

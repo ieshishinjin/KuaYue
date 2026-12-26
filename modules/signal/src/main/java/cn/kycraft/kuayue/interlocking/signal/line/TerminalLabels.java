@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.signal.line;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.kuayue.interlocking.survey.SurveyRails.Terminal;
 
 import net.minecraft.network.FriendlyByteBuf;
@@ -67,7 +69,7 @@ public final class TerminalLabels {
         var level = p.serverLevel();
         var pos = edit.row.box;
         return p.isAlive() && p.mayBuild() && p.getMainHandItem().isEmpty()
-                && p.canInteractWithBlock(pos, 0) && level.hasChunkAt(pos) && level.mayInteract(p, pos)
+                && Compat.canInteract(p, pos, 0) && level.hasChunkAt(pos) && level.mayInteract(p, pos)
                 && level.getBlockState(pos).getBlock() instanceof TerminalBox
                 && edit.snapshot.equals(edit.row.terminal())
                 && save.name.chars().noneMatch(Character::isISOControl)

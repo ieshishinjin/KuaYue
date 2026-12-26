@@ -31,7 +31,7 @@ public final class DriverSeatBlock extends SeatBlock implements EntityBlock, IWr
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
         super.createBlockStateDefinition(b);
         b.add(FACING);
     }
@@ -43,17 +43,17 @@ public final class DriverSeatBlock extends SeatBlock implements EntityBlock, IWr
     }
 
     @Override
-    protected BlockState rotate(BlockState s, Rotation r) {
+    public BlockState rotate(BlockState s, Rotation r) {
         return s.setValue(FACING, r.rotate(s.getValue(FACING)));
     }
 
     @Override
-    protected BlockState mirror(BlockState s, Mirror m) {
+    public BlockState mirror(BlockState s, Mirror m) {
         return s.rotate(m.getRotation(s.getValue(FACING)));
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState s) {
+    public RenderShape getRenderShape(BlockState s) {
         return RenderShape.ENTITYBLOCK_ANIMATED;
     }
 
@@ -74,12 +74,13 @@ public final class DriverSeatBlock extends SeatBlock implements EntityBlock, IWr
     }
 
     @Override
-    protected InteractionResult use(BlockState state,
+    public InteractionResult use(BlockState state,
             Level level,
             BlockPos pos,
             Player player,
             InteractionHand hand,
             BlockHitResult hit) {
+        var stack = player.getItemInHand(hand);
         if (AllItems.WRENCH.isIn(stack))
             return InteractionResult.PASS;
         return useWithoutItem(state, level, pos, player, hit).consumesAction()
@@ -87,8 +88,7 @@ public final class DriverSeatBlock extends SeatBlock implements EntityBlock, IWr
                 : InteractionResult.PASS;
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(
+        public InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player.isShiftKeyDown() || player instanceof FakePlayer || player.isPassenger())
             return InteractionResult.PASS;

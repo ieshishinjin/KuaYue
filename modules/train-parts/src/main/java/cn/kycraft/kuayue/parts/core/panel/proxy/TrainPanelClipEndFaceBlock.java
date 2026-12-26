@@ -24,7 +24,7 @@ public class TrainPanelClipEndFaceBlock extends EndFaceBlock implements TrainPan
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.ENTITYBLOCK_ANIMATED;
     }
 
@@ -35,7 +35,7 @@ public class TrainPanelClipEndFaceBlock extends EndFaceBlock implements TrainPan
         }
 
         @Override
-        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
             super.createBlockStateDefinition(builder.add(BlockStateProperties.DOOR_HINGE));
         }
 

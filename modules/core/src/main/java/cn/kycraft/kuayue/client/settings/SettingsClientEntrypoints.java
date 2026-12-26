@@ -13,7 +13,7 @@ public final class SettingsClientEntrypoints {
         CreativeFilterClientEvents.install();
         container.registerExtensionPoint(
                 ConfigScreenHandler.ConfigScreenFactory.class,
-                new ConfigScreenHandler.ConfigScreenFactory(
+                () -> new ConfigScreenHandler.ConfigScreenFactory(
                         (minecraft, parent) -> KuaYueSettingsScreens.mainScreen(parent))
         );
     }

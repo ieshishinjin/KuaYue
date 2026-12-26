@@ -56,7 +56,7 @@ public final class DFH2RoofRadiatorLouverBlock extends TrainPanelProxyBlock impl
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder.add(OPEN));
     }
 
@@ -72,14 +72,7 @@ public final class DFH2RoofRadiatorLouverBlock extends TrainPanelProxyBlock impl
         return DFH2RoofRadiatorLouverProxy.create(element, OPEN, fanClip, louverClip, idPrefix);
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(
-            BlockState state,
-            Level level,
-            BlockPos pos,
-            Player player,
-            BlockHitResult hitResult
-    ) {
+        public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         return TrainDoorBlock.doorUse(
                 state,
                 level,

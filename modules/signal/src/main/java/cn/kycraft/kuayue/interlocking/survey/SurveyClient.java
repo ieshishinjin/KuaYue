@@ -13,6 +13,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.client.event.*;
+import net.minecraftforge.event.TickEvent.ClientTickEvent;
 import net.minecraftforge.client.settings.KeyConflictContext;
 import cn.kycraft.lattice.compat.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;

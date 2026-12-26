@@ -27,8 +27,7 @@ public class TrainPanelSignageRenderer implements BlockEntityRenderer<TrainPanel
         this.font = context.getFont();
     }
 
-    @Override
-    public AABB getRenderBoundingBox(TrainPanelSignageBlockEntity blockEntity) {
+        public AABB getRenderBoundingBox(TrainPanelSignageBlockEntity blockEntity) {
         return new AABB(blockEntity.getBlockPos()).inflate(1.0);
     }
 

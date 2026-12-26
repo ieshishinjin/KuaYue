@@ -75,8 +75,7 @@ public final class LkjDataCodec {
     }
 
     public static CompoundTag decompress(byte[] bytes) throws IOException {
-        return NbtIo.readCompressed(
-                new ByteArrayInputStream(bytes), NbtAccounter.create(32L * 1024 * 1024));
+        return NbtIo.readCompressed(new ByteArrayInputStream(bytes));
     }
 
     public static byte[] encodeProject(Project p) throws IOException {

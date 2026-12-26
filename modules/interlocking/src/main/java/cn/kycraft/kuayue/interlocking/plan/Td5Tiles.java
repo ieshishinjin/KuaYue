@@ -54,8 +54,8 @@ final class Td5Tiles {
         for (var r : p.runs)
             for (var l :
                     List.of(
-                            new Link(r.a(), r.b(), r.parts().getFirst().rail().edge()),
-                            new Link(r.b(), r.a(), r.parts().getLast().rail().edge())))
+                            new Link(r.a(), r.b(), Compat.first(r.parts()).rail().edge()),
+                            new Link(r.b(), r.a(), Compat.last(r.parts()).rail().edge())))
                 if (l.a.node() != null)
                     adj.computeIfAbsent(l.a.node(), k -> new ArrayList<>()).add(l);
     }
@@ -101,10 +101,10 @@ final class Td5Tiles {
             if (left.size() != 2 || right.size() != 2) continue;
             int a = Math.min(Compat.first(left).b.row(), Compat.last(left).b.row()),
                     b = Math.max(Compat.first(left).b.row(), Compat.last(left).b.row());
-            int c = Math.min(right.getFirst().b.row(), right.getLast().b.row()),
+            int c = Math.min(Compat.first(right).b.row(), Compat.last(right).b.row()),
                     d = Math.max(Compat.first(right).b.row(), Compat.last(right).b.row());
             if (a == b || c == d) throw new Limit(f.name() + " 号交叉的同侧岔臂重合");
-            int here = left.getFirst().a.row();
+            int here = Compat.first(left).a.row();
             if (a < here && here < d || c < here && here < b) continue;
             var options = new ArrayList<Double>();
             for (int i = 0; i < p.rows.size(); i++)
@@ -127,7 +127,7 @@ final class Td5Tiles {
             var r = side(f.node(), 1);
             var arms = l.size() > r.size() ? l : r;
             if (arms.size() + 1 != p.degree(f.node())) continue;
-            int here = arms.getFirst().a.row();
+            int here = Compat.first(arms).a.row();
             var levels = arms.stream().map(z -> z.b.row()).sorted().distinct().toList();
             if (levels.size() == arms.size()) {
                 int row;
@@ -145,17 +145,17 @@ final class Td5Tiles {
                     row =
                             arms.size() == 3
                                     ? levels.get(1)
-                                    : Compat.clamp(here, levels.getFirst(), levels.getLast());
+                                    : Compat.clamp(here, Compat.first(levels), Compat.last(levels));
                 moves.put(f.node(), p.rows.get(row));
             } else if (arms.size() == 3 && levels.size() == 2) {
                 if (Compat.first(arms).slope() == arms.get(1).slope()
-                        || arms.getLast().slope() == arms.get(1).slope()
-                        || arms.getFirst().b.row() >= arms.getLast().b.row())
+                        || Compat.last(arms).slope() == arms.get(1).slope()
+                        || Compat.first(arms).b.row() >= Compat.last(arms).b.row())
                     throw new Limit(f.name() + " 号三向岔无法区分出口");
                 split.add(f.node());
                 moves.put(
                         f.node(),
-                        (p.rows.get(levels.getFirst()) + p.rows.get(levels.getLast())) / 2);
+                        (p.rows.get(Compat.first(levels)) + p.rows.get(Compat.last(levels))) / 2);
             }
         }
         shift(moves);
@@ -167,7 +167,7 @@ final class Td5Tiles {
                 if (arms.size() + 1 != p.degree(f.node())
                         || arms.stream().filter(a -> a.rise() == 0).count() != 1)
                     throw new Limit(f.name() + " 号多向岔需要一条引入线和一条定位股");
-                straight.add((left.size() == 1 ? left : right).getFirst().a());
+                straight.add(Compat.first((left.size() == 1 ? left : right)).a());
                 // Only the side with two branches needs a second departure point.
                 for (int sign : new int[] {-1, 1}) {
                     var branches =
@@ -177,7 +177,7 @@ final class Td5Tiles {
                                     .toList();
                     if (branches.isEmpty() || branches.size() > 2)
                         throw new Limit(f.name() + " 号多向岔定位股两侧各需一至两个出口");
-                    if (branches.size() == 2) inset.add(branches.getFirst().a());
+                    if (branches.size() == 2) inset.add(Compat.first(branches).a());
                 }
                 continue;
             }
@@ -187,8 +187,8 @@ final class Td5Tiles {
             if (l.size() == 2 && r.size() == 2) {
                 var a = Compat.first(l);
                 var b = Compat.last(l);
-                var c = r.getFirst();
-                var d = r.getLast();
+                var c = Compat.first(r);
+                var d = Compat.last(r);
                 boolean down = a.rise() < 0 && d.rise() > 0, up = b.rise() > 0 && c.rise() < 0;
                 if (!down && !up) throw new Limit(f.name() + " 号交叉没有可用的贯通斜线");
                 boolean first =
@@ -199,7 +199,7 @@ final class Td5Tiles {
                 straight.add((first ? a : b).a);
                 straight.add((first ? d : c).a);
             } else {
-                straight.add((l.size() == 1 ? l : r).getFirst().a);
+                straight.add(Compat.first((l.size() == 1 ? l : r)).a);
                 if (split.contains(f.node())) {
                     var arms = l.size() == 3 ? l : r;
                     for (int i = 0; i < 3; i++) outlets.put(arms.get(i).a, i == 1 ? 1 : 0);
@@ -209,7 +209,7 @@ final class Td5Tiles {
         var positions = new HashMap<XY, String>();
         adj.forEach(
                 (id, links) -> {
-                    var a = links.getFirst().a;
+                    var a = Compat.first(links).a;
                     var prev = positions.put(new XY(a.u(), a.row()), id);
                     if (prev != null) {
                         crossings.add(id);
@@ -222,7 +222,7 @@ final class Td5Tiles {
         if (p.degree(a.node()) == 3) return true;
         if (a.head() != null || p.degree(a.node()) != 2) return false;
         var pair = adj.get(a.node());
-        return (pair.getFirst().b.u() > a.u()) == (pair.getLast().b.u() > a.u());
+        return (Compat.first(pair).b.u() > a.u()) == (Compat.last(pair).b.u() > a.u());
     }
 
     private void tighten() {
@@ -267,7 +267,7 @@ final class Td5Tiles {
             if (lo > hi) continue;
             int left = Compat.clamp((x + z - 1) / 2, lo, hi);
             for (var node : ends)
-                moved.put(node, left + (adj.get(node).getFirst().a.u() == k.b ? 1 : 0));
+                moved.put(node, left + (Compat.first(adj.get(node)).a.u() == k.b ? 1 : 0));
         }
     }
 
@@ -326,7 +326,7 @@ final class Td5Tiles {
             corners.add(p.cell(z, w));
             if (dx + dy == 0) throw new Limit("轨段两个端点重合 " + a.node());
             var path = new TreeMap<Double, XY>();
-            path.put(0d, corners.getFirst());
+            path.put(0d, Compat.first(corners));
             for (int i = 1; i < corners.size(); i++) {
                 var start = corners.get(i - 1);
                 var end = corners.get(i);
@@ -340,7 +340,7 @@ final class Td5Tiles {
                         throw new Limit("接点 " + a.node() + " 附近两条独立轨道光带重叠");
                     path.put(
                             dx == 0
-                                    ? Math.abs(q.y() - corners.getFirst().y()) / dy
+                                    ? Math.abs(q.y() - Compat.first(corners).y()) / dy
                                     : Math.abs(q.x() - x) / dx,
                             q);
                     last = q;
@@ -353,7 +353,7 @@ final class Td5Tiles {
                 measured += Math.abs(part.stop() - part.start()) / total;
                 double next = part == Compat.last(run.parts()) ? 1 : measured;
                 var rail = part.rail();
-                if (part != run.parts().getLast()
+                if (part != Compat.last(run.parts())
                         && dy == 0
                         && !moved.containsKey(a.node())
                         && !moved.containsKey(b.node())) {

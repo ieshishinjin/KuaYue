@@ -172,7 +172,7 @@ public final class LogicalTurnoutBlockEntity extends SmartBlockEntity {
                 UUID id = groupId != null ? groupId : UUID.randomUUID();
                 var installed = LogicalTurnout.install(g, shape, selection.slot(), worldPosition, id);
                 if (savedGroup != null && level != null) {
-                    installed.read(savedGroup, level.registryAccess(), true, DimensionPalette.read(savedGroup));
+                    installed.read(savedGroup, true, DimensionPalette.read(savedGroup));
                     savedGroup = null;
                 }
                 groupId = installed.getId();
@@ -287,8 +287,8 @@ public final class LogicalTurnoutBlockEntity extends SmartBlockEntity {
     }
 
     @Override
-    protected void write(CompoundTag n, HolderLookup.Provider r, boolean client) {
-        super.write(n, r, client);
+    public void write(CompoundTag n, boolean client) {
+        super.write(n, client);
         if (parent == null || selection == null) return;
         n.putLong("Parent", parent.asLong());
         n.putBoolean("Connected", connected);
@@ -301,8 +301,8 @@ public final class LogicalTurnoutBlockEntity extends SmartBlockEntity {
     }
 
     @Override
-    protected void read(CompoundTag n, HolderLookup.Provider r, boolean client) {
-        super.read(n, r, client);
+    public void read(CompoundTag n, boolean client) {
+        super.read(n, client);
         if (!n.contains("Parent")) return;
         boolean update = client && parent != null;
         parent = BlockPos.of(n.getLong("Parent"));

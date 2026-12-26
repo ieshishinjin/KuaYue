@@ -183,7 +183,7 @@ final class WorkstationScreen extends ModularUIScreen implements KuaYueOsSession
         } else {
             views = List.of(View.TIMETABLE, View.FARES, View.INVENTORY, View.SEATS, View.SALES);
         }
-        view = views.getFirst();
+        view = Compat.first(views);
         if (isOrderView()) date = "";
         modularUI.shouldCloseOnEsc(false);
         modularUI.setTickWhileRending(false);
@@ -207,7 +207,7 @@ final class WorkstationScreen extends ModularUIScreen implements KuaYueOsSession
     private final class Canvas extends ColorRectTexture {
         Canvas() { super(0); }
         @Override public ColorRectTexture copy() { return new Canvas(); }
-        @Override protected void drawInternal(GuiGraphics g, float mouseX, float mouseY, float x, float y,
+        @Override public void drawInternal(GuiGraphics g, float mouseX, float mouseY, float x, float y,
                                               float width, float height, float tick) {
             KuaYueDesktop.paintBehindWindow(g, font, WorkstationScreen.this.width,
                     WorkstationScreen.this.height, os, program);
@@ -390,7 +390,7 @@ final class WorkstationScreen extends ModularUIScreen implements KuaYueOsSession
         frame(g, 126, 126, 228, 108, "确认");
         String operation = isOrderView() ? "取消订单 " : view == View.QUOTAS ? "恢复票额 "
                 : view == View.PLANS ? "撤回计划 " : view == View.ROLLS ? "收回票卷 " : "删除记录 ";
-        TrsSkin.textCentered(g, font, operation + removal.row().cells().getFirst() + "？", W / 2f, 166, TrsSkin.BLACK);
+        TrsSkin.textCentered(g, font, operation + Compat.first(removal.row().cells()) + "？", W / 2f, 166, TrsSkin.BLACK);
         TrsSkin.button(g, font, "确认[Enter]", 145, 200, 94, 19, true, false);
         TrsSkin.button(g, font, "返回[Esc]", 245, 200, 89, 19, true, false);
     }
@@ -556,7 +556,7 @@ final class WorkstationScreen extends ModularUIScreen implements KuaYueOsSession
     }
 
     private List<Row> administrationRows() {
-        if (voucherView()) return os.ledger.vouchers().reversed().stream()
+        if (voucherView()) return Compat.reversed(os.ledger.vouchers()).stream()
                 .filter(item -> (view == View.VOUCHERS || item.kind() == voucherKind()) && dateMatches(item.time().toLocalDate()))
                 .filter(item -> matches(item.number(), item.reference(), item.operator(), item.status()))
                 .map(item -> row(item, item.number(), item.reference(), item.kind().title, number(item.kind().copies),
@@ -572,13 +572,13 @@ final class WorkstationScreen extends ModularUIScreen implements KuaYueOsSession
                     .filter(roll -> matches(roll.first(), roll.last(), roll.window(), roll.operator(), roll.state()))
                     .map(roll -> row(roll, roll.first(), roll.last(), roll.window(), roll.operator(), number(roll.consumed()),
                             number(roll.remaining()), roll.state())).toList();
-            case SETTLEMENTS -> os.administration.settlements().reversed().stream()
+            case SETTLEMENTS -> Compat.reversed(os.administration.settlements()).stream()
                     .filter(item -> dateMatches(item.time().toLocalDate()) && matches(item.operator(), item.shift(), item.window()))
                     .map(item -> row(item, item.time().format(CLOCK), item.window(), item.operator(), item.shift(),
                             number(item.tickets()), StationOperations.money(item.expected()), StationOperations.money(item.received()),
                             StationOperations.money(item.difference()))).toList();
             case REVENUE -> revenueRows();
-            case REMITTANCE -> os.administration.remittances().reversed().stream()
+            case REMITTANCE -> Compat.reversed(os.administration.remittances()).stream()
                     .filter(item -> dateMatches(item.time().toLocalDate()) && matches(item.number(), item.clerk(),
                             item.settlement().window(), item.settlement().operator(), item.note()))
                     .map(item -> row(item, item.number(), item.time().format(CLOCK), item.settlement().window(),
@@ -637,18 +637,18 @@ final class WorkstationScreen extends ModularUIScreen implements KuaYueOsSession
                     ? List.of(row(null, "郑州站", "101", "本机售票", "正常")) : List.of();
             case HELD -> heldRows();
             case DUPLICATES -> duplicateRows();
-            case CLEANUP_LOG -> os.ledger.events().reversed().stream()
+            case CLEANUP_LOG -> Compat.reversed(os.ledger.events()).stream()
                     .filter(event -> event.kind() == BookingLedger.EventKind.MAINTENANCE)
                     .filter(event -> dateMatches(event.time().toLocalDate()) && matches(event.operator(), event.category(), event.reference()))
                     .map(event -> row(event, event.time().format(CLOCK), event.operator(), event.category(),
                             event.reference(), number(event.count()))).toList();
-            case SALE_STUBS -> os.ledger.tickets().reversed().stream()
+            case SALE_STUBS -> Compat.reversed(os.ledger.tickets()).stream()
                     .filter(ticket -> date.isBlank() || ticket.date().equals(effectiveDate()))
                     .filter(ticket -> matches(ticket.number(), ticket.train(), ticket.from(), ticket.to()))
                     .map(ticket -> row(ticket, ticket.number(), ticket.number().startsWith("W") ? "网络" : "郑州站",
                             ticket.train(), ticket.date(), ticket.from() + "→" + ticket.to(), ticket.coach(), ticket.seat(),
                             TicketOfficeModel.formatMoney(ticket.price()))).toList();
-            case REFUND_STUBS -> os.ledger.refunds().reversed().stream()
+            case REFUND_STUBS -> Compat.reversed(os.ledger.refunds()).stream()
                     .filter(refund -> (date.isBlank() || os.ledger.events().stream().anyMatch(event ->
                             event.kind() == BookingLedger.EventKind.REFUND && event.reference().equals(refund.ticket().number())
                                     && dateMatches(event.time().toLocalDate())))
@@ -665,14 +665,14 @@ final class WorkstationScreen extends ModularUIScreen implements KuaYueOsSession
                 long reports = os.operations.exports().stream().filter(export -> export.date().equals(day)).count();
                 yield List.of(row(null, day.toString(), Long.toString(sales), Long.toString(refunds), Long.toString(reports), "未连接"));
             }
-            case AUDIT -> os.ledger.events().reversed().stream().filter(event -> dateMatches(event.time().toLocalDate()))
+            case AUDIT -> Compat.reversed(os.ledger.events()).stream().filter(event -> dateMatches(event.time().toLocalDate()))
                     .filter(event -> matches(event.reference(), event.kind().label, event.operator(), event.train(), event.station()))
                     .map(event -> row(event, event.time().format(CLOCK), event.kind().label, event.reference(),
                             event.operator(), event.train(), number(event.count()), StationOperations.money(event.amount()))).toList();
-            case MESSAGES -> os.operations.messages().reversed().stream().filter(message -> dateMatches(message.time().toLocalDate()))
+            case MESSAGES -> Compat.reversed(os.operations.messages()).stream().filter(message -> dateMatches(message.time().toLocalDate()))
                     .filter(message -> matches(message.window(), message.sender(), message.text()))
                     .map(message -> row(message, message.time().format(CLOCK), message.sender(), message.window(), message.text())).toList();
-            case EXPORTS -> os.operations.exports().reversed().stream().filter(export -> dateMatches(export.date()))
+            case EXPORTS -> Compat.reversed(os.operations.exports()).stream().filter(export -> dateMatches(export.date()))
                     .filter(export -> matches(export.title(), export.station(), export.directory().getFileName().toString()))
                     .map(export -> row(export, export.time().format(CLOCK), export.title(), export.station(),
                             export.date().toString(), export.directory().getFileName().toString())).toList();
@@ -808,7 +808,7 @@ final class WorkstationScreen extends ModularUIScreen implements KuaYueOsSession
         var orders = os.ledger.reservations().stream()
                 .filter(order -> date.isBlank() || Compat.first(order.legs()).date().equals(date))
                 .filter(order -> matches(order.number(), order.contract(), order.operator(), order.customer(), order.pickup(),
-                        order.legs().getFirst().train().number(), order.status())).toList();
+                        Compat.first(order.legs()).train().number(), order.status())).toList();
         if (view == View.WORKLOAD || view == View.CONTRACT_TOTALS) {
             Function<Reservation, String> group = view == View.WORKLOAD ? Reservation::operator : Reservation::contract;
             return orders.stream().collect(Collectors.groupingBy(group, java.util.TreeMap::new, Collectors.toList()))
@@ -820,12 +820,12 @@ final class WorkstationScreen extends ModularUIScreen implements KuaYueOsSession
                                 money(items.stream().filter(item -> !item.cancelled()).mapToDouble(Reservation::total).sum()));
                     }).toList();
         }
-        return orders.reversed().stream().filter(order -> switch (view) {
+        return Compat.reversed(orders).stream().filter(order -> switch (view) {
             case APPOINTMENTS -> order.appointment() && !order.cancelled();
             case CANCELLED -> order.cancelled();
             default -> true;
         }).map(order -> {
-            var leg = order.legs().getFirst();
+            var leg = Compat.first(order.legs());
             return row(order, order.number(), order.contract(), leg.date(), leg.train().number(),
                     number(order.quantity()), money(order.total()), order.status());
         }).toList();
@@ -944,7 +944,7 @@ final class WorkstationScreen extends ModularUIScreen implements KuaYueOsSession
             if (view == View.QUOTAS) {
                 var quota = (Quota) editor.original().key();
                 os.ledger.setQuota(quota.train(), quota.date(), quota.fare(),
-                        Integer.parseInt(editor.values().getFirst()));
+                        Integer.parseInt(Compat.first(editor.values())));
             } else if (view == View.ROUTES) {
                 var values = editor.values();
                 var previous = editor.original() == null ? null : (StationOperations.Route) editor.original().key();
@@ -972,11 +972,11 @@ final class WorkstationScreen extends ModularUIScreen implements KuaYueOsSession
                 os.administration.distribute(values.get(0).strip(), values.get(1).strip(), values.get(2).strip(), operator);
             } else if (view == View.SETTLEMENTS) {
                 var settlement = (StationAdministration.Settlement) editor.original().key();
-                long amount = new java.math.BigDecimal(editor.values().getFirst().strip()).movePointRight(2).longValueExact();
+                long amount = new java.math.BigDecimal(Compat.first(editor.values()).strip()).movePointRight(2).longValueExact();
                 os.administration.postRemittance(settlement, operator, amount, editor.values().get(1).strip());
             } else if (voucherView()) {
                 var values = editor.values();
-                String reference = values.getFirst().strip().toUpperCase(Locale.ROOT);
+                String reference = Compat.first(values).strip().toUpperCase(Locale.ROOT);
                 if (editor.original() == null) {
                     var voucher = os.ledger.registerVoucher(reference, voucherKind(), values.get(1).strip(), operator);
                     detail = row(voucher, voucher.number());

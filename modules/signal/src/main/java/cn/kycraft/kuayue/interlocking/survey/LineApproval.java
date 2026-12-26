@@ -130,7 +130,9 @@ public final class LineApproval extends Item {
                 && !data(left).name().isBlank()
                 // AnvilScreen sends an empty name when the default label was not edited.
                 && (name == null || name.isEmpty())) {
-            var result = left.transmuteCopy(SignalModule.LINE_CARD.getEntry());
+            var result = new ItemStack(SignalModule.LINE_CARD.getEntry(), 1);
+            if (left.getTag() != null) result.setTag(left.getTag().copy());
+            if (left.hasCustomHoverName()) result.setHoverName(left.getHoverName());
             // The server's result slot owns the identity for both pickup and shift-click.
             if (!event.getPlayer().level().isClientSide)
                 LineCardCodec.issue(result, UUID.randomUUID());

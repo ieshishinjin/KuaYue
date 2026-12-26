@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.lattice.compat.saved.SavedDataFactory;
 
 import cn.kycraft.kuayue.interlocking.dispatch.StationFeed;
@@ -25,10 +27,10 @@ final class DmisStations extends SavedData {
     private record Station(UUID host, long position, DmisTracker tracker) {}
 
     static DmisStations get(ServerLevel level) {
-        return level.getDataStorage()
-                .computeIfAbsent(
-                        new SavedDataFactory<>(DmisStations::new, DmisStations::load),
-                        "kuayue_dmis_stations");
+        return cn.kycraft.kuayue.compat.SavedDataCompat.computeIfAbsent(
+                level,
+                new SavedDataFactory<>(DmisStations::new, DmisStations::load),
+                "kuayue_dmis_stations");
     }
 
     static DmisStations load(CompoundTag tag, HolderLookup.Provider registry) {
@@ -206,7 +208,7 @@ final class DmisStations extends SavedData {
         // Transmit the recent log and all open windows. Older rows remain in saved data.
         var recent =
                 new LinkedHashSet<>(
-                        tracker.rows.reversed().subList(0, Math.min(100, tracker.rows.size())));
+                        Compat.reversed(tracker.rows).subList(0, Math.min(100, tracker.rows.size())));
         recent.addAll(tracker.activeRows());
         for (var r : recent) {
             var row = new CompoundTag();

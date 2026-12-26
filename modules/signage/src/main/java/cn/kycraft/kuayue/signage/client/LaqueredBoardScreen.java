@@ -118,7 +118,7 @@ public class LaqueredBoardScreen extends FloatingResizableScreen<LaqueredBoardMe
     }
 
     @Override
-    protected void initWidgets() {
+    public void initWidgets() {
         textTabButton = addRenderableWidget(BlueprintButton.tab(
                 Component.translatable("screen.kuayue.laquered_board.tab_text"),
                 b -> switchMode(Mode.TEXT)
@@ -198,7 +198,7 @@ public class LaqueredBoardScreen extends FloatingResizableScreen<LaqueredBoardMe
     }
 
     @Override
-    protected void layoutWidgets() {
+    public void layoutWidgets() {
         int left = this.leftPos;
         int top = this.topPos;
         int pad = 12;
@@ -403,7 +403,7 @@ public class LaqueredBoardScreen extends FloatingResizableScreen<LaqueredBoardMe
     }
 
     @Override
-    protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
+    public void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
         renderWindowFrame(guiGraphics, mouseX, mouseY);
         renderBoardPreview(guiGraphics);
 
@@ -531,7 +531,7 @@ public class LaqueredBoardScreen extends FloatingResizableScreen<LaqueredBoardMe
     }
 
     @Override
-    protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
+    public void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
         guiGraphics.drawCenteredString(this.font, this.title, this.imageWidth / 2, 6, 0xFFF0F4F8);
     }
 

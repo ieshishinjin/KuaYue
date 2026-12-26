@@ -149,7 +149,7 @@ final class TicketRefundScreen extends ModularUIScreen implements KuaYueOsSessio
         @Override public ColorRectTexture copy() { return new Canvas(); }
 
         @Override
-        protected void drawInternal(GuiGraphics graphics, float mouseX, float mouseY, float x, float y,
+        public void drawInternal(GuiGraphics graphics, float mouseX, float mouseY, float x, float y,
                                     float width, float height, float partialTick) {
             pointerX = (mouseX - originX) / (maximized ? maximizedScaleX : scale);
             pointerY = (mouseY - originY) / scale;

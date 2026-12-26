@@ -89,9 +89,7 @@ public final class InstrumentViews {
             inserted = snapshot.data().getBoolean("Card");
             var bytes = snapshot.data().getByteArray("View");
             var buffer =
-                    new net.minecraft.network.RegistryFriendlyByteBuf(
-                            io.netty.buffer.Unpooled.wrappedBuffer(bytes),
-                            net.minecraft.core.RegistryAccess.EMPTY);
+                    new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.wrappedBuffer(bytes));
             try {
                 view = LkjDisplayData.read(buffer).resolve(receiver);
             } finally {

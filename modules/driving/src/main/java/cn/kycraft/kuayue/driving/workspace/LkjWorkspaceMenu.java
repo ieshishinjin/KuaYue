@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.workspace;
 
+
+import net.minecraftforge.network.NetworkHooks;
 import cn.kycraft.kuayue.driving.data.*;
 import cn.kycraft.kuayue.storage.Workstation;
 import cn.kycraft.kuayue.driving.editor.LkjWorkspaceClient;
@@ -79,11 +81,10 @@ public final class LkjWorkspaceMenu implements PlayerUIMenuType.PlayerUIHolder {
 
     private static void launch(ServerPlayer player, Workstation computer, boolean card) {
         var holder = new LkjWorkspaceMenu(player, card, computer);
-        player.openMenu(new net.minecraft.world.SimpleMenuProvider(
+        NetworkHooks.openScreen(player, new net.minecraft.world.SimpleMenuProvider(
                 (id, inventory, p) -> new ModularUIContainerMenu(
                         com.lowdragmc.lowdraglib2.gui.factory.LDMenuTypes.PLAYER_UI.get(), id, inventory, holder),
-                net.minecraft.network.chat.Component.literal(card ? "跨越 IC 卡管理" : "DMKF2000")),
-                buf -> buf.writeResourceLocation(card ? CARD : EDITOR));
+                net.minecraft.network.chat.Component.literal(card ? "跨越 IC 卡管理" : "DMKF2000")), buf -> buf.writeResourceLocation(card ? CARD : EDITOR));
     }
 
     @Override

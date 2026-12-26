@@ -103,7 +103,7 @@ public final class CbiEquipment {
         }
 
         @Override
-        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+        public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
             b.add(BlockStateProperties.HORIZONTAL_FACING);
         }
 
@@ -121,12 +121,13 @@ public final class CbiEquipment {
         }
 
         @Override
-        protected InteractionResult use(BlockState state,
+        public InteractionResult use(BlockState state,
                 Level level,
                 BlockPos pos,
                 Player player,
                 InteractionHand hand,
                 BlockHitResult hit) {
+        var stack = player.getItemInHand(hand);
             if (UsbDrives.isUsb(stack)) {
                 if (player instanceof ServerPlayer sp
                         && level.getBlockEntity(pos) instanceof CbiInterlockingBlockEntity be) {
@@ -138,8 +139,7 @@ public final class CbiEquipment {
             return InteractionResult.PASS;
         }
 
-        @Override
-        protected InteractionResult useWithoutItem(
+                public InteractionResult useWithoutItem(
                 BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
             if (player instanceof ServerPlayer sp
                     && level.getBlockEntity(pos) instanceof CbiInterlockingBlockEntity be) {
@@ -169,7 +169,7 @@ public final class CbiEquipment {
         }
 
         @Override
-        protected void onRemove(
+        public void onRemove(
                 BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
             if (!state.is(next.getBlock()) && level instanceof ServerLevel server) {
                 if (level.getBlockEntity(pos) instanceof CbiInterlockingBlockEntity be) {
@@ -428,7 +428,7 @@ public final class CbiEquipment {
         }
 
         @Override
-        protected void saveAdditional(CompoundTag tag) {
+        public void saveAdditional(CompoundTag tag) {
             super.saveAdditional(tag);
             tag.putInt("UsbIndex", usbPlanIndex);
             tag.putLongArray(

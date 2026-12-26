@@ -71,11 +71,10 @@ public class MeterCarriageEndFaceBlock extends CustomRenderedEndFaceBlock {
         return super.getRenderShape(pState);
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, BlockHitResult pHitResult) {
+        public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand hand, BlockHitResult pHitResult) {
         if (DOOR_TYPE == TrainPanelProperties.DoorType.NO_DOOR) {
             return InteractionResult.PASS;
         }
-        return super.useWithoutItem(pState, pLevel, pPos, pPlayer, pHitResult);
+        return super.use(pState, pLevel, pPos, pPlayer, hand, pHitResult);
     }
 }

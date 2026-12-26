@@ -28,7 +28,7 @@ final class SurveyDialog extends Screen {
     }
     boolean owns(java.util.UUID document) { return snapshot.document().equals(document); }
 
-    @Override protected void init() {
+    @Override public void init() {
         int x=width/2-120, y=height/2-38;
         if (snapshot.dialog().equals("context")) {
             var choose = Button.builder(Component.literal(snapshot.lines().isEmpty() ? "请先在图纸中放入正式线路卡" : snapshot.lines().get(line).name()), b -> {
@@ -73,8 +73,8 @@ final class SurveyDialog extends Screen {
     @Override public void onClose() { if(!sent) send(SurveyInput.Op.DISMISS,""); super.onClose(); }
     @Override public void removed() { if(!sent) send(SurveyInput.Op.DISMISS,""); }
     @Override public boolean isPauseScreen() { return false; }
-    @Override public void renderBackground(GuiGraphics g,int mouseX,int mouseY,float partialTick) {
-        super.renderBackground(g,mouseX,mouseY,partialTick);
+    @Override public void renderBackground(GuiGraphics g) {
+        super.renderBackground(g);
         panel(g);
     }
     void preview(GuiGraphics g,String text,boolean save,float partial){

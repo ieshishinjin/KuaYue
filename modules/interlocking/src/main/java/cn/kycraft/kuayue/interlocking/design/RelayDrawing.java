@@ -72,7 +72,7 @@ final class RelayDrawing extends UIElement {
         addEventListener(
                 UIEvents.MOUSE_DOWN,
                 e -> {
-                    for (var h : hits.reversed())
+                    for (var h : Compat.reversed(hits))
                         if (mx >= h.x && my >= h.y && mx < h.x + h.w && my < h.y + h.h) {
                             h.action.run();
                             return;
@@ -356,7 +356,7 @@ final class RelayDrawing extends UIElement {
                                             ? "       "
                                             : rackNumber(Compat.first(list).rack())
                                                     + "-"
-                                                    + list.getFirst().layer()
+                                                    + Compat.first(list).layer()
                                                     + "   ")
                                     + p.name(id);
                         }
@@ -503,7 +503,7 @@ final class RelayDrawing extends UIElement {
                                                         : p.name(plan.host(id)))
                                                 : rackNumber(Compat.first(slots).rack())
                                                         + "-"
-                                                        + slots.getFirst().layer();
+                                                        + Compat.first(slots).layer();
                         center(clip(sub, size - 7), a, b + 1, FAINT);
                         if (inside(a - size / 2, b - 10, size, 20))
                             hover =
@@ -511,7 +511,7 @@ final class RelayDrawing extends UIElement {
                                             + (slots == null
                                                     ? ""
                                                     : "    "
-                                                            + slots.getFirst().address()
+                                                            + Compat.first(slots).address()
                                                             + "   "
                                                             + slots.size()
                                                             + " 只");
@@ -580,7 +580,7 @@ final class RelayDrawing extends UIElement {
         label(plan.title(focus) + "   " + (m == null ? "" : m.name()), 20, 35, INK);
         int y = 61;
         if (list != null) {
-            var s = list.getFirst();
+            var s = Compat.first(list);
             String type = type(s.type());
             label(
                     type
@@ -702,7 +702,7 @@ final class RelayDrawing extends UIElement {
             return;
         }
         boolean back = expr.op() == Op.NOT;
-        var e = back ? expr.parts().getFirst() : expr;
+        var e = back ? Compat.first(expr.parts()) : expr;
         int mid = x + 39;
         if (e.op() == Op.TRUE) {
             line(x, y, x + 78, y, INK);

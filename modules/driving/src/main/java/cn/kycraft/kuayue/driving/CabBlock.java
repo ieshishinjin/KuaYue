@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving;
 
+
+import net.minecraft.world.InteractionHand;
 import cn.kycraft.lattice.registration.lattice.equipment.DeviceContainerReg;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 
@@ -23,7 +25,7 @@ public final class CabBlock extends Block implements EntityBlock, IWrenchable, D
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
         b.add(FACING, OFFSET);
     }
 
@@ -33,17 +35,17 @@ public final class CabBlock extends Block implements EntityBlock, IWrenchable, D
     }
 
     @Override
-    protected BlockState rotate(BlockState s, Rotation r) {
+    public BlockState rotate(BlockState s, Rotation r) {
         return s.setValue(FACING, r.rotate(s.getValue(FACING)));
     }
 
     @Override
-    protected BlockState mirror(BlockState s, Mirror m) {
+    public BlockState mirror(BlockState s, Mirror m) {
         return s.rotate(m.getRotation(s.getValue(FACING)));
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState s) {
+    public RenderShape getRenderShape(BlockState s) {
         return RenderShape.ENTITYBLOCK_ANIMATED;
     }
 
@@ -71,11 +73,12 @@ public final class CabBlock extends Block implements EntityBlock, IWrenchable, D
     }
 
     @Override
-    protected net.minecraft.world.InteractionResult useWithoutItem(
+    public net.minecraft.world.InteractionResult use(
             BlockState state,
             net.minecraft.world.level.Level level,
             BlockPos pos,
             net.minecraft.world.entity.player.Player player,
+            net.minecraft.world.InteractionHand hand,
             net.minecraft.world.phys.BlockHitResult hit) {
         if (player instanceof net.minecraft.server.level.ServerPlayer server)
             EquipmentMenu.open(server, pos);
@@ -83,7 +86,7 @@ public final class CabBlock extends Block implements EntityBlock, IWrenchable, D
     }
 
     @Override
-    protected void onRemove(
+    public void onRemove(
             BlockState state,
             net.minecraft.world.level.Level level,
             BlockPos pos,

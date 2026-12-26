@@ -375,8 +375,8 @@ public final class LogicalTurnout extends SingleBlockEntityEdgePoint implements 
     }
 
     @Override
-    public void write(CompoundTag t, HolderLookup.Provider r, DimensionPalette d) {
-        super.write(t, r, d);
+    public void write(CompoundTag t, DimensionPalette d) {
+        super.write(t, d);
         if (site == null) return;
         t.putInt("Pairs", expectedCount);
         t.putInt("Normal", expectedNormal);
@@ -400,9 +400,8 @@ public final class LogicalTurnout extends SingleBlockEntityEdgePoint implements 
     }
 
     @Override
-    public void read(
-            CompoundTag t, HolderLookup.Provider r, boolean migration, DimensionPalette d) {
-        super.read(t, r, migration, d);
+    public void read(CompoundTag t, boolean migration, DimensionPalette d) {
+        super.read(t, migration, d);
         if (!t.contains("Site")) return;
         expectedCount = t.getInt("Pairs");
         expectedNormal = t.getInt("Normal");

@@ -416,7 +416,7 @@ public final class DispatchPlan {
         if (start == limit) throw new IllegalArgumentException("请检查站名和运行方向");
         for (int i = start; ; i += up ? -1 : 1) {
             train.add(i, at, online());
-            train.end().track = online() ? tracks(i).getFirst() : up ? "Ⅱ" : "Ⅰ";
+            train.end().track = online() ? Compat.first(tracks(i)) : up ? "Ⅱ" : "Ⅰ";
             if (i == limit) break;
             at += times[up ? i - 1 : i];
         }

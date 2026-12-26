@@ -82,7 +82,7 @@ public final class TechTreeRpc {
         }
 
         @Override
-        protected StreamCodec<FriendlyByteBuf, SnapshotPayload> getRequestPayloadCodec() {
+        public StreamCodec<FriendlyByteBuf, SnapshotPayload> getRequestPayloadCodec() {
             return SnapshotPayload.CODEC;
         }
 
@@ -107,12 +107,12 @@ public final class TechTreeRpc {
         }
 
         @Override
-        protected StreamCodec<? super FriendlyByteBuf, OpenPayload> getRequestPayloadCodec() {
+        public StreamCodec<? super FriendlyByteBuf, OpenPayload> getRequestPayloadCodec() {
             return OpenPayload.CODEC;
         }
 
         @Override
-        protected StreamCodec<? super FriendlyByteBuf, TreeSnapshot> getResponsePayloadCodec() {
+        public StreamCodec<? super FriendlyByteBuf, TreeSnapshot> getResponsePayloadCodec() {
             return TreeSnapshot.CODEC;
         }
 
@@ -146,12 +146,12 @@ public final class TechTreeRpc {
         }
 
         @Override
-        protected StreamCodec<? super FriendlyByteBuf, UnlockNodePayload> getRequestPayloadCodec() {
+        public StreamCodec<? super FriendlyByteBuf, UnlockNodePayload> getRequestPayloadCodec() {
             return UnlockNodePayload.CODEC;
         }
 
         @Override
-        protected StreamCodec<? super FriendlyByteBuf, CheckResult> getResponsePayloadCodec() {
+        public StreamCodec<? super FriendlyByteBuf, CheckResult> getResponsePayloadCodec() {
             return CheckResult.CODEC;
         }
 
@@ -184,12 +184,12 @@ public final class TechTreeRpc {
         }
 
         @Override
-        protected StreamCodec<? super FriendlyByteBuf, UnlockNodePayload> getRequestPayloadCodec() {
+        public StreamCodec<? super FriendlyByteBuf, UnlockNodePayload> getRequestPayloadCodec() {
             return UnlockNodePayload.CODEC;
         }
 
         @Override
-        protected StreamCodec<? super FriendlyByteBuf, TreeSnapshot> getResponsePayloadCodec() {
+        public StreamCodec<? super FriendlyByteBuf, TreeSnapshot> getResponsePayloadCodec() {
             return TreeSnapshot.CODEC;
         }
 
@@ -222,12 +222,12 @@ public final class TechTreeRpc {
         }
 
         @Override
-        protected StreamCodec<? super FriendlyByteBuf, UnlockGroupPayload> getRequestPayloadCodec() {
+        public StreamCodec<? super FriendlyByteBuf, UnlockGroupPayload> getRequestPayloadCodec() {
             return UnlockGroupPayload.CODEC;
         }
 
         @Override
-        protected StreamCodec<? super FriendlyByteBuf, TreeSnapshot> getResponsePayloadCodec() {
+        public StreamCodec<? super FriendlyByteBuf, TreeSnapshot> getResponsePayloadCodec() {
             return TreeSnapshot.CODEC;
         }
 
@@ -253,7 +253,7 @@ public final class TechTreeRpc {
         }
 
         @Override
-        protected StreamCodec<FriendlyByteBuf, ClosePayload> getRequestPayloadCodec() {
+        public StreamCodec<FriendlyByteBuf, ClosePayload> getRequestPayloadCodec() {
             return ClosePayload.CODEC;
         }
 

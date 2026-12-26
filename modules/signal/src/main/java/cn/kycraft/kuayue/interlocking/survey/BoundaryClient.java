@@ -124,7 +124,7 @@ public final class BoundaryClient {
                 PacketDistributor.sendToServer(new Request(Op.HOVER, here.pos, here.curve, null));
         }
         if (here == null || offer == null) return;
-        var at = offer.rows().isEmpty() ? here.pos.getCenter() : offer.rows().getFirst().at();
+        var at = offer.rows().isEmpty() ? here.pos.getCenter() : Compat.first(offer.rows()).at();
         link("boundary-target", start, at, offer.color());
     }
 
@@ -159,7 +159,7 @@ public final class BoundaryClient {
         }
 
         @Override
-        protected void init() {
+        public void init() {
             refresh();
         }
 

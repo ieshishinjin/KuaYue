@@ -66,7 +66,7 @@ public class DrinkCanItem extends BlockItem {
     }
 
     @Override
-    public int getUseDuration(ItemStack stack, LivingEntity entity) {
+    public int getUseDuration(ItemStack stack) {
         return 32;
     }
 
@@ -88,10 +88,10 @@ public class DrinkCanItem extends BlockItem {
             return super.finishUsingItem(stack, level, entity);
         }
         if (!level.isClientSide) {
-            player.getFoodData().eat(food.nutrition(), food.saturation());
-            for (FoodProperties.PossibleEffect possible : food.effects()) {
-                if (level.getRandom().nextFloat() < possible.probability()) {
-                    player.addEffect(new MobEffectInstance(possible.effect()));
+            player.getFoodData().eat(food.getNutrition(), food.getNutrition() * food.getSaturationModifier() * 2.0F);
+            for (var possible : food.getEffects()) {
+                if (level.getRandom().nextFloat() < possible.getSecond()) {
+                    player.addEffect(new MobEffectInstance(possible.getFirst()));
                 }
             }
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.GENERIC_DRINK,

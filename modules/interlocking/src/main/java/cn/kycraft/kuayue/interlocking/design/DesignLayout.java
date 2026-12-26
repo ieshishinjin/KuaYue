@@ -445,7 +445,7 @@ final class DesignLayout {
         if (project.edits.draft == null && !project.station.data.managedAreas.isEmpty())
             return Compat.first(project.station.data.managedAreas).toString();
         return project.edits.draft == null
-                ? project.plan.of(Kind.AREA).getFirst()
+                ? Compat.first(project.plan.of(Kind.AREA))
                 : CombinationTemplate.SELF;
     }
 
@@ -1134,7 +1134,7 @@ final class DesignLayout {
         attempt(
                 () -> {
                     edit(() -> DesignOperations.removeGroup(project, id));
-                    select(p.plan.of(Kind.AREA).getFirst());
+                    select(Compat.first(p.plan.of(Kind.AREA)));
                 });
     }
 

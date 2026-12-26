@@ -51,7 +51,7 @@ public class SoakedInstantNoodlesBlock extends Block {
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, NOODLES_STATE);
     }
 
@@ -74,7 +74,7 @@ public class SoakedInstantNoodlesBlock extends Block {
     }
 
     @Override
-    protected net.minecraft.world.InteractionResult use(BlockState state, Level level,
+    public net.minecraft.world.InteractionResult use(BlockState state, Level level,
                                                                  BlockPos pos, Player player,
                                                                  net.minecraft.world.InteractionHand hand,
                                                                  net.minecraft.world.phys.BlockHitResult hit) {
@@ -131,7 +131,7 @@ public class SoakedInstantNoodlesBlock extends Block {
     @Override
     public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
         if (entity instanceof LivingEntity living && state.getValue(NOODLES_STATE) != NoodlesState.FINISH_EATING) {
-            living.hurt(level.damageSources().source(DamageTypes.HOT_FLOOR), 0.5F);
+            living.hurt(level.damageSources().hotFloor(), 0.5F);
             if (level.isClientSide() && entity instanceof Player player) {
                 player.displayClientMessage(
                         Component.translatable("msg.kuayue.step_on_soaked_instant_noodles"), true);

@@ -137,7 +137,7 @@ final class OutsideLines {
                 a.row.state(candidates.isEmpty() ? "对方室内设备离线" : "对方端子被多个装置占用");
                 continue;
             }
-            var b = candidates.getFirst();
+            var b = Compat.first(candidates);
             handled.add(a.id());
             handled.add(b.id());
             boolean liveA = a.online(), liveB = b.online();

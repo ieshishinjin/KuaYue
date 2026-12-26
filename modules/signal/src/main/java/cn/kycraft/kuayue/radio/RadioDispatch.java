@@ -72,12 +72,10 @@ public final class RadioDispatch extends SavedData {
     private final Map<UUID, Map<UUID, Delivery>> byDesk = new HashMap<>();
 
     public static RadioDispatch get(ServerLevel level) {
-        return level.getServer()
-                .overworld()
-                .getDataStorage()
-                .computeIfAbsent(
-                        new SavedDataFactory<>(RadioDispatch::new, RadioDispatch::load),
-                        "kuayue_radio_dispatch");
+        return cn.kycraft.kuayue.compat.SavedDataCompat.computeIfAbsent(
+                level.getServer().overworld(),
+                new SavedDataFactory<>(RadioDispatch::new, RadioDispatch::load),
+                "kuayue_radio_dispatch");
     }
 
     private void store(Delivery delivery) {

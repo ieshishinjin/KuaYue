@@ -91,7 +91,7 @@ final class SignalWiring {
         if (!level.isInWorldBounds(pos) || !level.getWorldBorder().isWithinBounds(pos)) return null;
         if (!level.hasChunkAt(pos)) {
             var saved = level.getChunk(pos.getX() >> 4, pos.getZ() >> 4, ChunkStatus.EMPTY, true);
-            if (!saved.getPersistedStatus().isOrAfter(ChunkStatus.FULL)) return null;
+            if (!saved.getStatus().isOrAfter(ChunkStatus.FULL)) return null;
             level.getChunkAt(pos);
         }
         return at(level, pos);

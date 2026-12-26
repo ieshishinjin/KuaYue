@@ -63,7 +63,7 @@ public final class MovingTrainDoorInteraction extends MovingInteractionBehaviour
         if (player == null) {
             return null;
         }
-        double reach = player.blockInteractionRange() + 2.0;
+        double reach = player.getBlockReach() + 2.0;
         Vec3 worldOrigin = player.getEyePosition();
         Vec3 worldTarget = worldOrigin.add(player.getLookAngle().scale(reach));
         return raycastLocalHit(entity, contraption, localPos, state, door, worldOrigin, worldTarget);

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.kuayue.storage.DeviceLinks;
 
 import net.minecraft.ChatFormatting;
@@ -43,7 +45,7 @@ final class SignalTool extends Item {
         } else if (player instanceof ServerPlayer sp
                 && player.mayBuild()
                 && !player.isSpectator()
-                && sp.canInteractWithBlock(hit, 0)
+                && Compat.canInteract(sp, hit, 0)
                 && sp.serverLevel().mayInteract(sp, hit)) {
             try {
                 RelayEquipment.tell(sp, interact(sp, stack, hit));
@@ -77,7 +79,7 @@ final class SignalTool extends Item {
         if (!tag.hasUUID("WireOrigin") || !level.mayInteract(player, start)) return "请重新选择接线起点";
         var source = SignalWiring.loadForEdit(level, start);
         if (source == null || !tag.getUUID("WireOrigin").equals(source.id())
-                || player.serverLevel() != level || !player.canInteractWithBlock(hit,0)
+                || player.serverLevel() != level || !Compat.canInteract(player, hit, 0)
                 || target.tile().isRemoved()) return "设备已变化，请重新选择";
         return new SignalWiring(level, source).change(target, false);
     }

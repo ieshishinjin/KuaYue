@@ -111,7 +111,7 @@ final class CompilerLayout {
                 root,
                 List.of(),
                 size -> {
-                    var screen = ComputerSkin.Monitor.fit(size.width, size.height, WIDTH, HEIGHT, false);
+                    var screen = ComputerSkin.Monitor.fit((int) size.width, (int) size.height, WIDTH, HEIGHT, false);
                     scale = screen.scale();
                     offsetX = screen.x();
                     offsetY = screen.y();
@@ -1109,7 +1109,7 @@ final class CompilerLayout {
                                 "screen.kuayue.compiler.select_the_journey_in_the_tree_and_correct_its_duplicate_number_"));
             return;
         }
-        selectJourney(matches.getFirst().id(), down);
+        selectJourney(Compat.first(matches).id(), down);
     }
 
     private void selectJourney(UUID id, boolean down) {
@@ -1922,7 +1922,7 @@ final class CompilerLayout {
         if (current == null) return null;
         if (row.kind() == Kind.TRACK && row.index() >= 0 && row.index() < current.tracks().size())
             return current.tracks().get(row.index());
-        if (row.kind() == Kind.BRANCH) return track(row.values().getFirst());
+        if (row.kind() == Kind.BRANCH) return track(Compat.first(row.values()));
         return null;
     }
 
@@ -1946,17 +1946,17 @@ final class CompilerLayout {
             String trackId =
                     selectedTracks.isEmpty()
                             ? fallback.id().toString()
-                            : selectedTracks.getFirst().toString();
+                            : Compat.first(selectedTracks).toString();
             String choiceId =
                     selectedRow != null
                                     && selectedRow.kind() == Kind.BRANCH
-                                    && selectedRow.values().getFirst().equals(trackId)
+                                    && Compat.first(selectedRow.values()).equals(trackId)
                             ? selectedRow.values().get(1)
                             : "";
             branchDialog(trackId, choiceId);
             return;
         }
-        branchDialog(selectedTracks.getFirst().toString(), "");
+        branchDialog(Compat.first(selectedTracks).toString(), "");
     }
 
     /**
@@ -2231,7 +2231,7 @@ final class CompilerLayout {
                 .or(
                         () ->
                                 candidates.size() == 1
-                                        ? java.util.Optional.of(candidates.getFirst())
+                                        ? java.util.Optional.of(Compat.first(candidates))
                                         : java.util.Optional.empty())
                 .map(signal -> signal.id().toString())
                 .orElse("");
@@ -2386,7 +2386,7 @@ final class CompilerLayout {
         var current = currentRoute();
         if (current == null) return;
         var values = row.values();
-        String name = chinese(values.getFirst());
+        String name = chinese(Compat.first(values));
         boolean forward = current.direction() == LkjData.Direction.FORWARD;
         double from = Double.parseDouble(values.get(forward ? 2 : 3)),
                 to = Double.parseDouble(values.get(forward ? 3 : 2));
@@ -2780,7 +2780,7 @@ final class CompilerLayout {
             case LIMIT -> I18n.get("screen.kuayue.compiler.speed_restriction");
             case GRADE -> I18n.get("screen.kuayue.compiler.track_gradient");
             case CURVE -> I18n.get("screen.kuayue.compiler.curve");
-            case FACILITY -> chinese(row.values().getFirst());
+            case FACILITY -> chinese(Compat.first(row.values()));
             default -> kindLabel(row.kind());
         };
     }
@@ -2895,8 +2895,8 @@ final class CompilerLayout {
                         .filter(track -> track.mainLine() && station.equals(track.stationId()))
                         .toList();
         String exit =
-                tracks.size() == 1 && tracks.getFirst().exitDistance() != null
-                        ? number(tracks.getFirst().exitDistance())
+                tracks.size() == 1 && Compat.first(tracks).exitDistance() != null
+                        ? number(Compat.first(tracks).exitDistance())
                         : I18n.get("screen.kuayue.compiler.not_prepared");
         return I18n.get("screen.kuayue.compiler.station_centre")
                 + passedDistance(row)
@@ -3129,7 +3129,7 @@ final class CompilerLayout {
         if (importSubmitted) {
             importSubmitted = false;
             if (!failed && operation == IMPORT && !project().journeys().isEmpty())
-                selectJourney(project().journeys().getLast().id(), false);
+                selectJourney(Compat.last(project().journeys()).id(), false);
         }
         if (project().journeys().isEmpty()) {
             routeId = null;
@@ -3150,7 +3150,7 @@ final class CompilerLayout {
         } else if (routeId == null
                 || project().routes().stream().noneMatch(r -> r.id().equals(routeId))) {
             if (!project().journeys().isEmpty()) {
-                var journey = project().journey(journeyId).orElse(project().journeys().getFirst());
+                var journey = project().journey(journeyId).orElse(Compat.first(project().journeys()));
                 boolean known = project().journey(journeyId).isPresent();
                 selectJourney(journey.id(), known ? down : journey.upRouteId() == null);
             }

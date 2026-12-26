@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving;
 
+
+import net.minecraft.resources.ResourceLocation;
 import cn.kycraft.lattice.content.equipment.InstalledDevice;
 import cn.kycraft.lattice.create.content.train.device.*;
 import cn.kycraft.lattice.create.content.train.security.CarriageEventBus;
@@ -17,7 +19,7 @@ import java.util.*;
 public final class MonitorDeviceSystem implements CarriageDeviceSystem {
     private static final CarriageEventBus.Type<String> INDICATION =
             new CarriageEventBus.Type<>(
-                    net.minecraft.resources.new ResourceLocation("kuayue:device_indication"),
+                    new ResourceLocation("kuayue:device_indication"),
                     String.class,
                     true);
 

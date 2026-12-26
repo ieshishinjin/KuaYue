@@ -46,7 +46,7 @@ final class DesignGraphView extends GraphView {
 
     private static final class RailwayGraph extends Graph {
         @Override
-        protected CustomGraphModelImpl createGraphModel() {
+        public CustomGraphModelImpl createGraphModel() {
             return new CustomGraphModelImpl(this) {
                 @Override
                 public boolean isCompatiblePort(PortModel a, PortModel b) {
@@ -90,7 +90,7 @@ final class DesignGraphView extends GraphView {
         private Component portName(String key) {
             return available.contains(key)
                     ? Component.literal(key)
-                    : Component.literal("缺少 " + key).withColor(0xff7474);
+                    : Component.literal("缺少 " + key).withStyle(__style -> __style.withColor(0xff7474));
         }
 
         RailwayNode(DesignLayout ui, Node draft) {
@@ -208,7 +208,7 @@ final class DesignGraphView extends GraphView {
     }
 
     @Override
-    protected void initPanels() {} // no general-purpose variable blackboard
+    public void initPanels() {} // no general-purpose variable blackboard
 
     private record Tool(Op op, StateReader reader) {
         String title() {
@@ -280,7 +280,7 @@ final class DesignGraphView extends GraphView {
         String name = tool.reader == null ? tool.op.title : tool.reader.label();
         var label =
                 new Label()
-                        .setText(Component.literal(name).withColor(enabled ? 0xeeeeee : 0x858d95))
+                        .setText(Component.literal(name).withStyle(__style -> __style.withColor(enabled ? 0xeeeeee : 0x858d95)))
                         .textStyle(
                                 t ->
                                         t.textAlignHorizontal(Horizontal.CENTER)
@@ -373,7 +373,7 @@ final class DesignGraphView extends GraphView {
     }
 
     @Override
-    protected TreeBuilder.Menu createMenu(float x, float y) {
+    public TreeBuilder.Menu createMenu(float x, float y) {
         var menu = TreeBuilder.Menu.start();
         if (!editable()) return menu;
         var local = graphView.contentRoot.getLocalMouse(x, y);
@@ -550,7 +550,7 @@ final class DesignGraphView extends GraphView {
         if (chosen != ui.node) ui.selectNode(chosen);
     }
 
-    void sync() {
+    public void sync() {
         if (ui.flow != this
                 || getGraph() == null
                 || ui.graph == null

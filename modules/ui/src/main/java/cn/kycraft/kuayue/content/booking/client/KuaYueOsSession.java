@@ -303,7 +303,7 @@ final class KuaYueOsSession {
     private void activateWindow(Program program, Screen screen) {
         hiddenByShowDesktop.clear();
         minimized.remove(program);
-        windows.putLast(program, screen);
+        windows.put(program, screen);
         if (currentScreen() != screen) showScreen(screen);
     }
 
@@ -881,7 +881,7 @@ final class KuaYueOsSession {
     }
 
     private Program windowAt(double x, double y) {
-        for (var entry : windows.sequencedEntrySet().reversed()) {
+        for (var entry : cn.kycraft.lattice.rendering.compat.Compat.reversed(windows).entrySet()) {
             if (!minimized.contains(entry.getKey()) && entry.getValue() instanceof Window window
                     && window.containsWindowPoint(x, y)) return entry.getKey();
         }
@@ -901,7 +901,7 @@ final class KuaYueOsSession {
     }
 
     private void activateTopWindow() {
-        for (var program : windows.sequencedKeySet().reversed()) {
+        for (var program : cn.kycraft.lattice.rendering.compat.Compat.reversed(windows).keySet()) {
             if (!minimized.contains(program)) {
                 focusWindow(program);
                 return;

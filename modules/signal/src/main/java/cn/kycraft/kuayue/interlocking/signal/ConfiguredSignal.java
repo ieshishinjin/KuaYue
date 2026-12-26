@@ -55,21 +55,16 @@ public abstract class ConfiguredSignal extends SingleBlockEntityEdgePoint {
     }
 
     @Override
-    public void write(
-            CompoundTag tag, HolderLookup.Provider registries, DimensionPalette dimensions) {
-        super.write(tag, registries, dimensions);
+    public void write(CompoundTag tag, DimensionPalette dimensions) {
+        super.write(tag, dimensions);
         tag.put("Installation", SignalConfigurationCodec.write(configuration));
         tag.put("Filaments", filaments.save());
         if (!number.isEmpty()) tag.putString("SignalNumber", number);
     }
 
     @Override
-    public void read(
-            CompoundTag tag,
-            HolderLookup.Provider registries,
-            boolean migration,
-            DimensionPalette dimensions) {
-        super.read(tag, registries, migration, dimensions);
+    public void read(CompoundTag tag, boolean migration, DimensionPalette dimensions) {
+        super.read(tag, migration, dimensions);
         if (tag.contains("Installation"))
             configuration =
                     SignalConfigurationCodec.read(

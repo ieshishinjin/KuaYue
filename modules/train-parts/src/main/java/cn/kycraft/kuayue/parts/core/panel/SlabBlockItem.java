@@ -20,7 +20,7 @@ public class SlabBlockItem extends BlockItem {
     }
 
     @Override
-    protected boolean placeBlock(BlockPlaceContext context, BlockState state) {
+    public boolean placeBlock(BlockPlaceContext context, BlockState state) {
         SkirtBlockItem.PlacePosContext placePosContext = getPlacePos(context);
         Direction direction = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
         if(placePosContext.success() > 0) {

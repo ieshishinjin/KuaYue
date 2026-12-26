@@ -132,7 +132,7 @@ final class SignalConfigurationPreview extends UIElement {
     }
 
     @Override
-    protected void onRemoved() {
+    public void onRemoved() {
         if (camera != null) {
             camera.close();
             assembly.close();

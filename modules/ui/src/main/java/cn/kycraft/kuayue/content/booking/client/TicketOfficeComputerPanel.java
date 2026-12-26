@@ -214,7 +214,7 @@ public final class TicketOfficeComputerPanel extends Screen implements KuaYueFil
         }
     }
 
-    @Override protected void init() {
+    @Override public void init() {
         if (!world && current != null) current.resize(minecraft, width, height);
     }
 
@@ -425,8 +425,8 @@ public final class TicketOfficeComputerPanel extends Screen implements KuaYueFil
         return interactive() && dispatch("Dragging a window", screen -> screen.mouseDragged(x, y, button, dx, dy));
     }
 
-    @Override public boolean mouseScrolled(double x, double y, double dx, double dy) {
-        return interactive() && dispatch("Scrolling the workstation", screen -> screen.mouseScrolled(x, y, dx, dy));
+    @Override public boolean mouseScrolled(double x, double y, double dy) {
+        return interactive() && dispatch("Scrolling the workstation", screen -> screen.mouseScrolled(x, y, dy));
     }
 
     @Override public boolean keyPressed(int key, int scan, int modifiers) {

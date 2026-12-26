@@ -29,9 +29,9 @@ public record LaqueredBoardUpdatePayload(
 
     public static final StreamCodec<FriendlyByteBuf, LaqueredBoardUpdatePayload> STREAM_CODEC =
             StreamCodec.composite(
-                    BlockPos.STREAM_CODEC,
+                    ByteBufCodecs.BLOCK_POS,
                     LaqueredBoardUpdatePayload::pos,
-                    ResourceLocation.STREAM_CODEC,
+                    ByteBufCodecs.RESOURCE_LOCATION,
                     LaqueredBoardUpdatePayload::typeId,
                     ByteBufCodecs.VAR_LONG,
                     LaqueredBoardUpdatePayload::expectedRevision,

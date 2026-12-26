@@ -147,7 +147,7 @@ final class StationDesk {
     }
 
     private void cell(UIElement row, String value, int color, int flex) {
-        var l = new Label().setText(Component.literal(value).withColor(color));
+        var l = new Label().setText(Component.literal(value).withStyle(__style -> __style.withColor(color)));
         l.style(s -> s.tooltips(Component.literal(value)));
         row.addChild(l.layout(a -> a.flex(flex)));
     }

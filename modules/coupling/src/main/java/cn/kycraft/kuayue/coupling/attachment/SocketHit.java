@@ -140,7 +140,7 @@ public record SocketHit(
                 && !player.isSpectator()
                 && level == player.level()
                 && player.getEyePosition().distanceTo(outlet(1))
-                        <= player.blockInteractionRange() + 1
+                        <= player.getBlockReach() + 1
                 && (entity == null
                         ? level.mayInteract(player, fitting.pos())
                         : CouplingInteractionValidator.hasOperationPermission(

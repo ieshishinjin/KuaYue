@@ -29,7 +29,7 @@ import java.util.Map;
 public final class TreeSnapshot {
 
     private static final StreamCodec<FriendlyByteBuf, ItemStack> ITEM_STACK_STREAM_CODEC =
-            ItemStack.STREAM_CODEC.cast();
+            StreamCodec.of((buf, stack) -> buf.writeItem(stack), buf -> buf.readItem());
 
 
     public record NodeView(NodeLocation location, NodeType type, String nameKey, String descriptionKey,
@@ -50,18 +50,8 @@ public final class TreeSnapshot {
     public final UnlockState progress = new UnlockState();
 
     public static final StreamCodec<FriendlyByteBuf, TreeSnapshot> CODEC = StreamCodec.of(
-            (buf, snapshot) -> {
-                if (!(buf instanceof FriendlyByteBuf registry)) {
-                    throw new IllegalArgumentException("Tech tree snapshot requires a registry buffer");
-                }
-                snapshot.write(registry);
-            },
-            buf -> {
-                if (!(buf instanceof FriendlyByteBuf registry)) {
-                    throw new IllegalArgumentException("Tech tree snapshot requires a registry buffer");
-                }
-                return read(registry);
-            });
+            (buf, snapshot) -> snapshot.write(buf),
+            TreeSnapshot::read);
 
     /**
      * Content hash of this snapshot: datapack generation, every view (including item identities,
@@ -114,7 +104,7 @@ public final class TreeSnapshot {
         if (stack == null || stack.isEmpty()) return 0L;
         long hash = BuiltInRegistries.ITEM.getKey(stack.getItem()).hashCode();
         hash = 31 * hash + stack.getCount();
-        hash = 31 * hash + stack.getComponentsPatch().hashCode();
+        hash = 31 * hash + java.util.Objects.hashCode(stack.getTag());
         return hash;
     }
 

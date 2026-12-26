@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.packs;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -63,7 +65,7 @@ public final class PackSelectionDraft {
 
     /** Selected IDs in the user-facing order: highest priority first. */
     public List<String> selectedIdsByPriority() {
-        return selectedIds().reversed();
+        return Compat.reversed(selectedIds());
     }
 
     public List<String> availableIds() {

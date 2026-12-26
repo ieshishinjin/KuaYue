@@ -31,7 +31,7 @@ public class SkirtBlock extends TrainPanelBlock implements IWrenchable {
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
         super.createBlockStateDefinition(pBuilder.add(SKIRT_TYPE));
     }
 

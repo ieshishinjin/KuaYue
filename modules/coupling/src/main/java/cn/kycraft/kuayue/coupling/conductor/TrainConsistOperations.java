@@ -461,8 +461,7 @@ public final class TrainConsistOperations {
                 original.graph,
                 splitCarriages,
                 splitSpacing,
-                original.doubleEnded,
-                original.mapColorIndex
+                original.doubleEnded
         );
         newTrain.speed = original.speed;
         newTrain.name = original.name.copy();

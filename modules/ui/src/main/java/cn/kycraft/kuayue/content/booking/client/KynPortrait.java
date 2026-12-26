@@ -31,7 +31,7 @@ final class KynPortrait {
     void paint(GuiGraphics g, UUID player, int x, int y, int size) {
         if (player == null) return;
         var request = skins.computeIfAbsent(player, KynPortrait::skin);
-        if (skins.size() > KynFeed.LIMIT) skins.pollFirstEntry();
+        if (skins.size() > KynFeed.LIMIT) { var it = skins.keySet().iterator(); if (it.hasNext()) { it.next(); it.remove(); } }
         var fallback = DefaultPlayerSkin.getDefaultSkin(player);
         var selected = request.getNow(fallback);
         int[] pixels = face(g, selected);
@@ -89,10 +89,11 @@ final class KynPortrait {
                     minecraft.getSkinManager().getInsecureSkinLocation(info.getProfile()));
         }
         return CompletableFuture.supplyAsync(
-                        () -> minecraft.getMinecraftSessionService().fetchProfile(id, true))
-                .thenApply(result -> result == null
+                        () -> minecraft.getMinecraftSessionService()
+                                .fillProfileProperties(new com.mojang.authlib.GameProfile(id, ""), true))
+                .thenApply(profile -> profile == null
                         ? DefaultPlayerSkin.getDefaultSkin(id)
-                        : Minecraft.getInstance().getSkinManager().getInsecureSkinLocation(result.profile()))
+                        : Minecraft.getInstance().getSkinManager().getInsecureSkinLocation(profile))
                 .exceptionally(e -> DefaultPlayerSkin.getDefaultSkin(id));
     }
 
@@ -119,7 +120,7 @@ final class KynPortrait {
                     }
                 }
                 portraits.put(texture, pixels);
-                if (portraits.size() > KynFeed.LIMIT) portraits.pollFirstEntry();
+                if (portraits.size() > KynFeed.LIMIT) { var it = portraits.keySet().iterator(); if (it.hasNext()) { it.next(); it.remove(); } }
                 return pixels;
             }
         } catch (RuntimeException unavailable) {

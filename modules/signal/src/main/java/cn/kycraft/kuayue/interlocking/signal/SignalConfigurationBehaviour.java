@@ -133,8 +133,8 @@ public final class SignalConfigurationBehaviour extends BlockEntityBehaviour {
     }
 
     @Override
-    public void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.write(tag, registries, clientPacket);
+    public void write(CompoundTag tag, boolean clientPacket) {
+        super.write(tag, clientPacket);
         if (clientPacket) {
             var state = new CompoundTag();
             levels.forEach(state::putInt);
@@ -145,8 +145,8 @@ public final class SignalConfigurationBehaviour extends BlockEntityBehaviour {
     }
 
     @Override
-    public void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.read(tag, registries, clientPacket);
+    public void read(CompoundTag tag, boolean clientPacket) {
+        super.read(tag, clientPacket);
         if (clientPacket) {
             var values = new java.util.HashMap<String, Integer>();
             var state = tag.getCompound("Levels");

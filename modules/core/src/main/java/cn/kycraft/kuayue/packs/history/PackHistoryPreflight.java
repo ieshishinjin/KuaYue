@@ -108,9 +108,9 @@ public final class PackHistoryPreflight {
             if (second >= 0) probe.unread(second);
             if (first >= 0) probe.unread(first);
             CompoundTag root;
-            NbtAccounter accounter = NbtAccounter.create(MAX_NBT_BYTES);
+            NbtAccounter accounter = new NbtAccounter(MAX_NBT_BYTES);
             if (first == 0x1f && second == 0x8b) {
-                root = NbtIo.readCompressed(probe, accounter);
+                root = NbtIo.readCompressed(probe);
             } else {
                 root = NbtIo.read(new DataInputStream(probe), accounter);
             }

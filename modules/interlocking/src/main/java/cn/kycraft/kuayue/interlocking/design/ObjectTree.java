@@ -12,6 +12,7 @@ import com.lowdragmc.lowdraglib2.gui.ui.*;
 import com.lowdragmc.lowdraglib2.gui.ui.data.TextWrap;
 import com.lowdragmc.lowdraglib2.gui.ui.elements.*;
 import com.lowdragmc.lowdraglib2.gui.ui.event.*;
+import com.lowdragmc.lowdraglib2.gui.util.TreeList;
 import com.lowdragmc.lowdraglib2.gui.util.TreeNode;
 
 import dev.vfyjxf.taffy.style.*;
@@ -194,7 +195,7 @@ final class ObjectTree extends TreeList<TreeNode<ObjectTree.Entry, Void>> {
     }
 
     @Override
-    protected void addNodeUI(TreeNode<Entry, Void> node, int index) {
+    public void addNodeUI(TreeNode<Entry, Void> node, int index) {
         if (node.getDimension() > 1 && isOpen(node.getKey())) expandedNodes.add(node);
         super.addNodeUI(node, index);
     }
@@ -212,7 +213,7 @@ final class ObjectTree extends TreeList<TreeNode<ObjectTree.Entry, Void>> {
     }
 
     @Override
-    protected void onNodeClicked(UIEvent e, TreeNode<Entry, Void> node) {
+    public void onNodeClicked(UIEvent e, TreeNode<Entry, Void> node) {
         if (e.button != 0) return;
         var item = node.getKey();
         if (e.target == nodeUIs.get(node).getChildren().getFirst()) return;
@@ -274,14 +275,14 @@ final class ObjectTree extends TreeList<TreeNode<ObjectTree.Entry, Void>> {
                 new Label()
                         .setText(
                                 Component.literal(name)
-                                        .withColor(
+                                        .withStyle(__style -> __style.withColor(
                                                 item.pending()
                                                         ? 0xffca75
                                                         : item.link
                                                                 ? 0x8bd8ff
                                                                 : item.header()
                                                                         ? 0xc6d8eb
-                                                                        : 0xeeeeee))
+                                                                        : 0xeeeeee)))
                         .textStyle(t -> t.textWrap(TextWrap.HOVER_ROLL))
                         .setOverflowVisible(false)
                         .layout(l -> l.flex(1).height(13).paddingTop(2));
@@ -291,7 +292,7 @@ final class ObjectTree extends TreeList<TreeNode<ObjectTree.Entry, Void>> {
                     new Label()
                             .setText(
                                     Component.literal("" + node.getChildren().size())
-                                            .withColor(0x9eb2c8))
+                                            .withStyle(__style -> __style.withColor(0x9eb2c8)))
                             .layout(l -> l.width(24).paddingRight(4)));
         return line;
     }

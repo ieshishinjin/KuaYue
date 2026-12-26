@@ -214,8 +214,8 @@ public final class TechTreeClientEvents {
     public static void onPlayerTick(PlayerTickEvent event) {
         if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
         if (!ENABLED) return;
-        if (!event.getEntity().level().isClientSide()) return;
-        if (event.getEntity() != Minecraft.getInstance().player) return;
+        if (!event.player.level().isClientSide()) return;
+        if (event.player != Minecraft.getInstance().player) return;
 
         if (++tickCounter % MOUNT_TICKS != 0) return;
         TechTreeTableSurface.pruneStale();

@@ -38,7 +38,7 @@ public final class DesignTemplates {
         if (b.type == Op.OUTPUT) b.output.outputType = p.edits.outputs.get(page.owner());
         var reachable = new HashSet<Node>();
         reachable.add(b.output);
-        for (var n : b.graph.nodes.reversed())
+        for (var n : Compat.reversed(b.graph.nodes))
             if (reachable.contains(n))
                 for (int pin : n.sources) if (pin != 0) reachable.add(b.graph.get(pin));
         b.graph.nodes.removeIf(n -> !reachable.contains(n));
@@ -113,7 +113,7 @@ public final class DesignTemplates {
         }
         var depth = new HashMap<Integer, Integer>();
         int max = 0;
-        for (var n : graph.nodes.reversed()) {
+        for (var n : Compat.reversed(graph.nodes)) {
             int column = depth.getOrDefault(n.id, 0);
             for (int input : n.sources) {
                 if (input == 0) continue;

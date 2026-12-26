@@ -60,13 +60,13 @@ public record Conflict(
                             rules.platform().railwaySeconds());
             int first =
                     page.runs().stream()
-                                    .mapToInt(r -> r.calls().getFirst().departure())
+                                    .mapToInt(r -> Compat.first(r.calls()).departure())
                                     .min()
                                     .orElseThrow()
                             - gap;
             int last =
                     page.runs().stream()
-                                    .mapToInt(r -> r.calls().getLast().arrival())
+                                    .mapToInt(r -> Compat.last(r.calls()).arrival())
                                     .max()
                                     .orElseThrow()
                             + gap;
@@ -74,13 +74,13 @@ public record Conflict(
             int until = base + Compat.ceilDiv(last, DAY);
             if (base > 0) {
                 for (var run : TrainPlanner.project(page.routes(), job, base, earliest, base)) {
-                    int end = run.calls().getLast().arrival();
+                    int end = Compat.last(run.calls()).arrival();
                     if (end >= first && end < 0) add(usage, page, run, false);
                 }
             }
             if (until > next) {
                 for (var run : TrainPlanner.project(page.routes(), job, base, next, until)) {
-                    if (run.calls().getFirst().departure() < last) add(usage, page, run, false);
+                    if (Compat.first(run.calls()).departure() < last) add(usage, page, run, false);
                 }
             }
         }

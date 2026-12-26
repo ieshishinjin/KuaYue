@@ -80,12 +80,13 @@ public final class RelayRenderer implements BlockEntityRenderer<RelayTile> {
     /** Front-facing sheets share a batch. Only the cover and the cap need side walls. */
     private record Geometry(PoseStack pose, MultiBufferSource buffers, int light) {
         void vertex(VertexConsumer v, double x, double y, double z, int color, int power) {
-            v.addVertex(pose.last().pose(), (float) x, (float) y, (float) z)
-                    .setColor(color)
-                    .setUv(.5f, .5f)
-                    .setOverlay(OverlayTexture.NO_OVERLAY)
-                    .setLight(power)
-                    .setNormal(pose.last(), 0, 0, 1);
+            v.vertex(pose.last().pose(), (float) x, (float) y, (float) z)
+                    .color(color)
+                    .uv(.5f, .5f)
+                    .overlayCoords(OverlayTexture.NO_OVERLAY)
+                    .uv2(power)
+                    .normal(pose.last().normal(), 0, 0, 1)
+                    .endVertex();
         }
 
         void plane(double x, double y, double z, double w, double h, int color) {
@@ -147,14 +148,15 @@ public final class RelayRenderer implements BlockEntityRenderer<RelayTile> {
         }
 
         void tex(VertexConsumer v, double x, double y, double z, float u, float t, int power) {
-            v.addVertex(pose.last().pose(), (float) x, (float) y, (float) z)
-                    .setColor(0xffffffff)
-                    .setUv(u, t)
-                    .setOverlay(OverlayTexture.NO_OVERLAY)
-                    .setLight(power);
+            VertexConsumer chain = v.vertex(pose.last().pose(), (float) x, (float) y, (float) z)
+                    .color(0xffffffff)
+                    .uv(u, t)
+                    .overlayCoords(OverlayTexture.NO_OVERLAY)
+                    .uv2(power);
             // Write depth on the LED pixels so rear glass can't tint them a second time.
-            if (power == LightTexture.FULL_BRIGHT) v.setNormal(0, 1, 0);
-            else v.setNormal(pose.last(), 0, 0, 1);
+            if (power == LightTexture.FULL_BRIGHT) chain.normal(0, 1, 0);
+            else chain.normal(pose.last().normal(), 0, 0, 1);
+            chain.endVertex();
         }
 
         double center(RelayTile.Hole s) {

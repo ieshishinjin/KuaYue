@@ -29,7 +29,7 @@ public final class LkjInstrument implements InstrumentRuntime {
 
         void load(ServerPlayer player) {
             if (saved != null && stack.isEmpty())
-                stack = ItemStack.parseOptional(player.registryAccess(), saved);
+                stack = ItemStack.of(saved);
         }
     }
 
@@ -47,7 +47,7 @@ public final class LkjInstrument implements InstrumentRuntime {
         } else {
             if (!(carried.getItem() instanceof LkjCardItem) || carried.getCount() != 1) return;
             LkjCardItem.identity(carried, true);
-            reader.saved = (CompoundTag) carried.save(player.registryAccess());
+            reader.saved = carried.save(new CompoundTag());
             reader.stack = carried;
             menu.setCarried(ItemStack.EMPTY);
         }
@@ -387,8 +387,7 @@ public final class LkjInstrument implements InstrumentRuntime {
                 && epoch() == observer.epoch && hosts.equals(observer.hosts))
             return observer.payload.copy();
         var buffer =
-                new net.minecraft.network.RegistryFriendlyByteBuf(
-                        io.netty.buffer.Unpooled.buffer(), net.minecraft.core.RegistryAccess.EMPTY);
+                new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
         try {
             var snapshot = new LkjDisplayData.Snapshot(0, view, observer.sender, epoch());
             LkjDisplayData.write(buffer, snapshot);

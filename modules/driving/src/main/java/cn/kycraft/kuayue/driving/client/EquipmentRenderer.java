@@ -352,11 +352,11 @@ public final class EquipmentRenderer<T extends BlockEntity & DeviceContainerEnti
             float v,
             int color,
             int light) {
-        vertices.addVertex(pose.last(), x, y, z)
-                .setColor(color)
-                .setUv(u, v)
-                .setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(light)
-                .setNormal(pose.last(), 0, 0, -1);
+        vertices.vertex(pose.last().pose(), x, y, z)
+                .color(color)
+                .uv(u, v)
+                .overlayCoords(OverlayTexture.NO_OVERLAY)
+                .uv2(light)
+                .normal(pose.last().normal(), 0, 0, -1).endVertex();
     }
 }

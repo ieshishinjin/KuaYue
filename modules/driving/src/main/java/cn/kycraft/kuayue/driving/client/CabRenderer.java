@@ -146,8 +146,7 @@ public final class CabRenderer implements BlockEntityRenderer<CabBlockEntity> {
             drawSlot(pose, local, buffers, light, EquipmentRenderer.inserted(-1, p, be.devices()));
     }
 
-    @Override
-    public AABB getRenderBoundingBox(CabBlockEntity be) {
+        public AABB getRenderBoundingBox(CabBlockEntity be) {
         return new AABB(be.getBlockPos()).inflate(2);
     }
 
@@ -187,7 +186,7 @@ public final class CabRenderer implements BlockEntityRenderer<CabBlockEntity> {
     /** Same inclined plane as the screen. The exposed handle protrudes towards the driver. */
     private static void drawSlot(PoseStack pose, Matrix4f local, MultiBufferSource buffers, int light, boolean card) {
         pose.pushPose();
-        pose.mulPose(local);
+        pose.mulPoseMatrix(local);
         pose.translate(.653f, 1.115f, .426f);
         pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(22.5f));
         pose.translate(-.311f, -.092f, -.002f);

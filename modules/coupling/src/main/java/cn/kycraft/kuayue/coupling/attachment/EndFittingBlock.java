@@ -44,16 +44,19 @@ public final class EndFittingBlock extends Block implements EntityBlock, IWrench
 
     @Override
     public ItemStack getCloneItemStack(
-            BlockState state, HitResult hit, LevelReader level, BlockPos pos, Player player) {
+            BlockGetter level, BlockPos pos, BlockState state) {
         if (level.getBlockEntity(pos) instanceof FittingEntity mount) {
-            var port = mount.port(aimed(state, pos, hit.getLocation()));
-            if (port != null) return item(port);
+            var hit = net.minecraft.client.Minecraft.getInstance().hitResult;
+            if (hit instanceof BlockHitResult result) {
+                var port = mount.port(aimed(state, pos, result.getLocation()));
+                if (port != null) return item(port);
+            }
         }
         return new ItemStack(single);
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
         b.add(FACING, DUAL, LINKED, OPEN, OTHER_OPEN);
     }
 
@@ -63,12 +66,12 @@ public final class EndFittingBlock extends Block implements EntityBlock, IWrench
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation r) {
+    public BlockState rotate(BlockState state, Rotation r) {
         return state.setValue(FACING, r.rotate(state.getValue(FACING)));
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror m) {
+    public BlockState mirror(BlockState state, Mirror m) {
         return rotate(state, m.getRotation(state.getValue(FACING)));
     }
 
@@ -95,7 +98,7 @@ public final class EndFittingBlock extends Block implements EntityBlock, IWrench
     }
 
     @Override
-    protected VoxelShape getShape(
+    public VoxelShape getShape(
             BlockState state, BlockGetter world, BlockPos pos, CollisionContext c) {
         var direction = state.getValue(FACING);
         var shape = halfShape(direction);
@@ -113,7 +116,7 @@ public final class EndFittingBlock extends Block implements EntityBlock, IWrench
     }
 
     @Override
-    protected BlockState updateShape(
+    public BlockState updateShape(
             BlockState state,
             Direction side,
             BlockState neighbor,
@@ -125,7 +128,7 @@ public final class EndFittingBlock extends Block implements EntityBlock, IWrench
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         var facing = state.getValue(FACING);
         for (var side : new Direction[] {facing, facing.getOpposite()}) {
             if (!(level.getBlockEntity(pos) instanceof FittingEntity mount)) break;
@@ -153,12 +156,13 @@ public final class EndFittingBlock extends Block implements EntityBlock, IWrench
     }
 
     @Override
-    protected InteractionResult use(BlockState s,
+    public InteractionResult use(BlockState s,
             Level l,
             BlockPos p,
             Player player,
             InteractionHand hand,
             BlockHitResult hit) {
+        var stack = player.getItemInHand(hand);
         if (hand == InteractionHand.MAIN_HAND
                 && !line.mechanical()
                 && stack.is(EndFittings.CABLE.get())) {
@@ -172,8 +176,7 @@ public final class EndFittingBlock extends Block implements EntityBlock, IWrench
                 : InteractionResult.SUCCESS;
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(
+        public InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (line.mechanical() || !player.mayBuild()) return InteractionResult.PASS;
         if (!level.isClientSide)
@@ -247,7 +250,7 @@ public final class EndFittingBlock extends Block implements EntityBlock, IWrench
     }
 
     @Override
-    protected void onRemove(
+    public void onRemove(
             BlockState s, Level level, BlockPos pos, BlockState next, boolean moving) {
         if (!s.is(next.getBlock())
                 && !level.isClientSide

@@ -38,7 +38,7 @@ public class TrainPanelProxyOpenableBlock extends TrainPanelProxyBlock {
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder.add(OPEN));
     }
 
@@ -48,8 +48,7 @@ public class TrainPanelProxyOpenableBlock extends TrainPanelProxyBlock {
         return state == null ? null : state.setValue(OPEN, false);
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(
+        public InteractionResult useWithoutItem(
             BlockState state,
             Level level,
             BlockPos pos,
@@ -60,13 +59,15 @@ public class TrainPanelProxyOpenableBlock extends TrainPanelProxyBlock {
     }
 
     @Override
-    protected InteractionResult use(BlockState state,
+    public InteractionResult use(BlockState state,
             Level level,
             BlockPos pos,
             Player player,
             InteractionHand hand,
             BlockHitResult hitResult
     ) {
+        var stack = player.getItemInHand(hand);
+        var item = player.getItemInHand(hand);
         // Holding any panel item keeps the normal placement path; only a bare/other click toggles.
         if (stack.getItem() instanceof BlockItem blockItem
                 && blockItem.getBlock() instanceof TrainPanelBlock) {

@@ -37,7 +37,7 @@ final class KynEditorial {
             String result = request.getNow("");
             if (!result.isBlank()) {
                 editions.put(pending, result);
-                if (editions.size() > 48) editions.pollFirstEntry();
+                if (editions.size() > 48) { var __it = editions.keySet().iterator(); if (__it.hasNext()) { __it.next(); __it.remove(); } }
             } else retryAt = System.currentTimeMillis() + 60_000;
             request = null;
         }
@@ -117,7 +117,7 @@ final class KynEditorial {
             message.addProperty("content", prompt(kind) + (kind == KynFeed.Kind.ODDITY ? "虚构素材：" + article.story() : ""));
             messages.add(message);
             payload.add("messages", messages);
-            try (var client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(6)).build()) {
+            var client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(6)).build();
                 var call = HttpRequest.newBuilder(endpoint).timeout(Duration.ofSeconds(12))
                         .header("Content-Type", "application/json").header("Authorization", "Bearer " + config.apiKey())
                         .POST(HttpRequest.BodyPublishers.ofString(payload.toString())).build();
@@ -128,7 +128,6 @@ final class KynEditorial {
                     return KynFeed.clean(json.getAsJsonArray("choices").get(0).getAsJsonObject()
                             .getAsJsonObject("message").get("content").getAsString(), oddity ? 155 : 110);
                 }
-            }
         } catch (InterruptedException interrupted) {
             Thread.currentThread().interrupt();
             return "";

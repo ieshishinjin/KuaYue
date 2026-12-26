@@ -54,7 +54,7 @@ final class TemplateMap extends GraphView {
                 });
     }
 
-    void center() {
+    public void center() {
         fit(-12, -8, Math.max(432, width + 12), Math.max(264, height + 12), 0.1f);
     }
 

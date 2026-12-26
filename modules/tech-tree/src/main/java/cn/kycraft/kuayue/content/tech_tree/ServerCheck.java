@@ -82,7 +82,7 @@ public final class ServerCheck {
     private static int count(ServerPlayer player, ItemStack sample) {
         int total = 0;
         for (ItemStack stack : player.getInventory().items) {
-            if (ItemStack.isSameItemSameComponents(stack, sample)) total += stack.getCount();
+            if (ItemStack.isSameItemSameTags(stack, sample)) total += stack.getCount();
         }
         return total;
     }

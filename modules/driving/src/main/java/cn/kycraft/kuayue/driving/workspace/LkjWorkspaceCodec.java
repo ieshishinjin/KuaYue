@@ -112,7 +112,7 @@ public final class LkjWorkspaceCodec {
         tag.putString("directory", view.directory());
         tag.put("disk", writeFiles(view.disk()));
         tag.put("files", writeFiles(view.files()));
-        tag.put("status", Component.Serializer.toJson(view.status()));
+        tag.putString("status", Component.Serializer.toJson(view.status()));
         tag.putInt("completed", view.completed());
         tag.putInt("total", view.total());
         tag.putString("current", view.current());

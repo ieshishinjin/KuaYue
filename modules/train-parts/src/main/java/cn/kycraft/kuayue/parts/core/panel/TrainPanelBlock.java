@@ -151,7 +151,7 @@ public class TrainPanelBlock extends Block implements IWrenchable, EntityBlock, 
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
         super.createBlockStateDefinition(pBuilder);
         pBuilder.add(FACING, EDIT_TYPE);
     }
@@ -173,13 +173,14 @@ public class TrainPanelBlock extends Block implements IWrenchable, EntityBlock, 
     }
 
     @Override
-    protected InteractionResult use(BlockState pState,
+    public InteractionResult use(BlockState pState,
             Level pLevel,
             BlockPos pPos,
             Player pPlayer,
             InteractionHand pHand,
             BlockHitResult pHit
     ) {
+        var item = pPlayer.getItemInHand(pHand);
         Optional<SignageHost> host = resolve(pLevel, pPos, pState);
         if (host.isPresent()) {
             InteractionResult result = SignageSpi.handleUse(

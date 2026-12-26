@@ -113,8 +113,7 @@ public final class CbiPlanCodec {
         }
         try {
             var root =
-                    NbtIo.readCompressed(
-                            new ByteArrayInputStream(bytes), NbtAccounter.create(64L << 20));
+                    NbtIo.readCompressed(new ByteArrayInputStream(bytes));
             return decodeTag(root);
         } catch (IOException e) {
             throw new IllegalArgumentException("无法读取 CBI 计划二进制 NBT: " + e.getMessage(), e);

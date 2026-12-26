@@ -145,7 +145,7 @@ public final class ServerUnlock {
     private static int count(ServerPlayer player, ItemStack sample) {
         int total = 0;
         for (ItemStack stack : player.getInventory().items) {
-            if (ItemStack.isSameItemSameComponents(stack, sample)) total += stack.getCount();
+            if (ItemStack.isSameItemSameTags(stack, sample)) total += stack.getCount();
         }
         return total;
     }
@@ -155,7 +155,7 @@ public final class ServerUnlock {
             int remaining = amount;
             for (ItemStack stack : player.getInventory().items) {
                 if (remaining <= 0) break;
-                if (!ItemStack.isSameItemSameComponents(stack, sample)) continue;
+                if (!ItemStack.isSameItemSameTags(stack, sample)) continue;
                 int taken = Math.min(remaining, stack.getCount());
                 stack.shrink(taken);
                 remaining -= taken;

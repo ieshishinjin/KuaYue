@@ -122,8 +122,8 @@ public class TrainPanelSignageBlockEntity extends SmartBlockEntity implements Cl
     }
 
     @Override
-    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.write(tag, registries, clientPacket);
+    public void write(CompoundTag tag, boolean clientPacket) {
+        super.write(tag, clientPacket);
         ResourceLocation activeType = getSignageType();
         if (activeType != null) {
             tag.putString(TAG_SIGNAGE_TYPE, activeType.toString());
@@ -135,8 +135,8 @@ public class TrainPanelSignageBlockEntity extends SmartBlockEntity implements Cl
     }
 
     @Override
-    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.read(tag, registries, clientPacket);
+    public void read(CompoundTag tag, boolean clientPacket) {
+        super.read(tag, clientPacket);
         if (tag.contains(TAG_SIGNAGE_TYPE, CompoundTag.TAG_STRING)) {
             this.signageType = ResourceLocation.tryParse(tag.getString(TAG_SIGNAGE_TYPE));
         } else if (tag.contains(TAG_EDIT_TYPE, CompoundTag.TAG_STRING)) {
@@ -160,7 +160,7 @@ public class TrainPanelSignageBlockEntity extends SmartBlockEntity implements Cl
     }
 
     @Override
-    public boolean writeToClipboard(HolderLookup.Provider registries, CompoundTag tag, Direction side) {
+    public boolean writeToClipboard(CompoundTag tag, Direction side) {
         ResourceLocation activeType = getSignageType();
         if (activeType == null) {
             return false;
@@ -171,7 +171,7 @@ public class TrainPanelSignageBlockEntity extends SmartBlockEntity implements Cl
     }
 
     @Override
-    public boolean readFromClipboard(HolderLookup.Provider registries, CompoundTag tag, Player player, Direction side, boolean simulate) {
+    public boolean readFromClipboard(CompoundTag tag, Player player, Direction side, boolean simulate) {
         if (!tag.contains(TAG_SIGNAGE_TYPE, CompoundTag.TAG_STRING) || !tag.contains(TAG_DATA, CompoundTag.TAG_COMPOUND)) {
             return false;
         }

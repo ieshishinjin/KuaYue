@@ -84,7 +84,7 @@ public final class LkjSpeedHistory {
                 // Bound even rapidly alternating samples while retaining the entire window.
                 // Carry sub-interval travel into the next run, never round each tick to pixels.
                 if (!next.isEmpty() && start - last.start < window / (MAX_RUNS - 1))
-                    start = next.removeLast().start;
+                    start = Compat.removeLast(next).start;
                 if (next.size() >= MAX_RUNS) next.remove(0);
                 next.add(new Run(start, actual, control, platform));
             }

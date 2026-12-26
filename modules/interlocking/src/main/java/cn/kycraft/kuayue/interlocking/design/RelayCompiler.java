@@ -249,7 +249,7 @@ final class RelayCompiler {
                             ? Expr.OPEN
                             : build(p.combinations.scope(k), g, i, false, memo));
         if (coil) coils.put(k, new Winding(k, Output.copy(out, kind), List.copyOf(lines)));
-        else if (m.type() == Op.RESULT) expressions.put(k, lines.getFirst());
+        else if (m.type() == Op.RESULT) expressions.put(k, Compat.first(lines));
         else if (m.device()) outputs.put(k, new Winding(k, Output.copy(out, kind), List.copyOf(lines)));
         visiting.remove(k);
     }
@@ -265,7 +265,7 @@ final class RelayCompiler {
                 switch (n.op) {
                     case TRUE -> Expr.LIVE;
                     case FALSE -> Expr.OPEN;
-                    case NOT -> in.getFirst().inverse();
+                    case NOT -> Compat.first(in).inverse();
                     case XOR -> exclusive(in);
                     case AND, OR -> Expr.join(n.op, in);
                     case READ -> {
@@ -313,7 +313,7 @@ final class RelayCompiler {
                         }
                         yield Expr.join(all ? Op.AND : Op.OR, members);
                     }
-                    default -> in.isEmpty() ? Expr.UNKNOWN : in.getFirst();
+                    default -> in.isEmpty() ? Expr.UNKNOWN : Compat.first(in);
                 };
         memo.put(id, expr);
         return expr;
@@ -323,7 +323,7 @@ final class RelayCompiler {
     // prefix.
     private static Expr exclusive(List<Expr> values) {
         if (values.isEmpty()) return Expr.UNKNOWN;
-        if (values.size() == 1) return values.getFirst();
+        if (values.size() == 1) return Compat.first(values);
         int mid = values.size() / 2;
         var a = exclusive(values.subList(0, mid));
         var b = exclusive(values.subList(mid, values.size()));
@@ -395,7 +395,7 @@ final class RelayCompiler {
         var seq = e.parts().stream().map(this::expand).toList();
         return switch (e.op()) {
             case AND, OR -> Expr.join(e.op(), seq);
-            case NOT -> seq.getFirst().inverse();
+            case NOT -> Compat.first(seq).inverse();
             default -> new Expr(e.op(), seq);
         };
     }

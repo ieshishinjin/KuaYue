@@ -264,7 +264,7 @@ public final class Td5Renderer {
             for (var arc : j.arcs()) {
                 var a = Compat.first(arc);
                 var m = arc.get(1);
-                var b = arc.getLast();
+                var b = Compat.last(arc);
                 var prev = a;
                 for (int i = 1; i <= 8; i++) {
                     double t = i / 8d, u = 1 - t;

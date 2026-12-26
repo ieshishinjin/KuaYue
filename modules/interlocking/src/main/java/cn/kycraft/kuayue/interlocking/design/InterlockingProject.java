@@ -710,7 +710,7 @@ public final class InterlockingProject {
 
     public boolean inverted(String drive) {
         return plan.machineSlots.containsKey(drive)
-                && !plan.arms.get(drive).getFirst().equals(normal(drive));
+                && !Compat.first(plan.arms.get(drive)).equals(normal(drive));
     }
 
     public int provedExit(String site, java.util.function.BiPredicate<String, String> on) {
@@ -735,7 +735,7 @@ public final class InterlockingProject {
     public String bladeName(String drive, String arm) {
         var fork = plan.measured.get(plan.sites.get(drive));
         int slot = plan.machineSlots.get(drive);
-        boolean right = (slot < fork.normal()) == arm.equals(plan.arms.get(drive).getFirst());
+        boolean right = (slot < fork.normal()) == arm.equals(Compat.first(plan.arms.get(drive)));
         return "通向" + fork.outlet(right ? slot + 1 : slot);
     }
 

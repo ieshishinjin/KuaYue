@@ -23,10 +23,10 @@ public final class ServerRacks extends SavedData {
 
     public static ServerRacks get(ServerLevel level) {
         var data =
-                level.getDataStorage()
-                        .computeIfAbsent(
-                                new SavedDataFactory<>(ServerRacks::new, ServerRacks::load),
-                                "kuayue_server_racks");
+                cn.kycraft.kuayue.compat.SavedDataCompat.computeIfAbsent(
+                        level,
+                        new SavedDataFactory<>(ServerRacks::new, ServerRacks::load),
+                        "kuayue_server_racks");
         data.level = level;
         return data;
     }

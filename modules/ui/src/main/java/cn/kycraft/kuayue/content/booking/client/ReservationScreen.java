@@ -124,7 +124,7 @@ final class ReservationScreen extends ModularUIScreen implements KuaYueOsSession
     private final class Canvas extends ColorRectTexture {
         Canvas() { super(0); }
         @Override public ColorRectTexture copy() { return new Canvas(); }
-        @Override protected void drawInternal(GuiGraphics g, float mouseX, float mouseY, float x, float y,
+        @Override public void drawInternal(GuiGraphics g, float mouseX, float mouseY, float x, float y,
                                               float width, float height, float partialTick) {
             KuaYueDesktop.paintBehindWindow(g, font, ReservationScreen.this.width,
                     ReservationScreen.this.height, os, PROGRAM);
@@ -242,9 +242,9 @@ final class ReservationScreen extends ModularUIScreen implements KuaYueOsSession
 
     private List<Reservation> matches() {
         String query = value(Field.QUERY);
-        return ledger.reservations().reversed().stream()
+        return Compat.reversed(ledger.reservations()).stream()
                 .filter(order -> order.number().contains(query) || order.contract().contains(query)
-                        || order.legs().getFirst().date().equals(query)).toList();
+                        || Compat.first(order.legs()).date().equals(query)).toList();
     }
 
     private void paintOrders(GuiGraphics g) {
@@ -254,12 +254,12 @@ final class ReservationScreen extends ModularUIScreen implements KuaYueOsSession
         var orders = matches();
         for (int index = scroll; index < Math.min(orders.size(), scroll + ROWS); index++) {
             var order = orders.get(index);
-            var train = order.legs().getFirst().train();
+            var train = Compat.first(order.legs()).train();
             int y = 81 + (index - scroll) * 17;
             if (index == row) TrsSkin.rect(g, 8, y, 464, 17, TrsSkin.NAVY);
             int color = index == row ? TrsSkin.WHITE : TrsSkin.BLACK;
-            String[] text = {order.number(), order.contract(), order.legs().getFirst().date(),
-                    train.number(), order.legs().getLast().train().to(), Integer.toString(order.quantity()), order.status()};
+            String[] text = {order.number(), order.contract(), Compat.first(order.legs()).date(),
+                    train.number(), Compat.last(order.legs()).train().to(), Integer.toString(order.quantity()), order.status()};
             int[] columns = {12, 105, 166, 236, 285, 350, 394, 469};
             for (int column = 0; column < text.length; column++) {
                 TrsSkin.textIn(g, font, font.plainSubstrByWidth(text[column], columns[column + 1] - columns[column] - 3),
@@ -467,7 +467,7 @@ final class ReservationScreen extends ModularUIScreen implements KuaYueOsSession
             legs.add(onward);
         }
         double total = legs.stream().mapToDouble(leg -> leg.seats().isEmpty()
-                ? count * fare.price(leg.train(), TicketOfficeModel.seats(leg.train(), seatClass, 1).getFirst())
+                ? count * fare.price(leg.train(), Compat.first(TicketOfficeModel.seats(leg.train(), seatClass, 1)))
                 : leg.seats().stream().mapToDouble(seat -> fare.price(leg.train(), seat)).sum()).sum();
         draft = new Draft(legs, fare, count, total, appointment);
         return true;

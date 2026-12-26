@@ -98,10 +98,10 @@ public final class SheetTexture implements IGuiTexture {
         float x1 = x + width;
         float y1 = y + height;
 
-        vertex.addVertex(pose, x, y, 0).setColor(1f, 1f, 1f, 1f).setUv(su0, sv0);
-        vertex.addVertex(pose, x, y1, 0).setColor(1f, 1f, 1f, 1f).setUv(su0, sv1);
-        vertex.addVertex(pose, x1, y1, 0).setColor(1f, 1f, 1f, 1f).setUv(su1, sv1);
-        vertex.addVertex(pose, x1, y, 0).setColor(1f, 1f, 1f, 1f).setUv(su1, sv0);
+        vertex.vertex(pose, x, y, 0).color(1f, 1f, 1f, 1f).uv(su0, sv0).endVertex();
+        vertex.vertex(pose, x, y1, 0).color(1f, 1f, 1f, 1f).uv(su0, sv1).endVertex();
+        vertex.vertex(pose, x1, y1, 0).color(1f, 1f, 1f, 1f).uv(su1, sv1).endVertex();
+        vertex.vertex(pose, x1, y, 0).color(1f, 1f, 1f, 1f).uv(su1, sv0).endVertex();
 
         buffers.endBatch(type);
         RenderSystem.setShaderColor(previousColor[0], previousColor[1], previousColor[2], previousColor[3]);

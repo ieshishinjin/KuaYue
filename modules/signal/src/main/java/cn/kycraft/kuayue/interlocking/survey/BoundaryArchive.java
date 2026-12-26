@@ -15,10 +15,10 @@ final class BoundaryArchive extends SavedData {
     final BoundaryLinks links = new BoundaryLinks(this::setDirty);
 
     static BoundaryArchive get(ServerLevel level) {
-        return level.getDataStorage()
-                .computeIfAbsent(
-                        new SavedDataFactory<>(BoundaryArchive::new, BoundaryArchive::load),
-                        "kuayue_signal_boundaries");
+        return cn.kycraft.kuayue.compat.SavedDataCompat.computeIfAbsent(
+                level,
+                new SavedDataFactory<>(BoundaryArchive::new, BoundaryArchive::load),
+                "kuayue_signal_boundaries");
     }
 
     @Override

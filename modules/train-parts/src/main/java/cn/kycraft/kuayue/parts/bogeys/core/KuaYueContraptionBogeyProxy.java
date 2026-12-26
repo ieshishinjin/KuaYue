@@ -10,7 +10,7 @@ import java.util.List;
 /** Train-mounted twin of {@link KuaYueBogeyProxyComposition}. */
 public final class KuaYueContraptionBogeyProxy extends ContraptionBogeyProxy {
     @Override
-    protected List<ModelPart> partsFor(
+    public List<ModelPart> partsFor(
             ContraptionBogey element,
             BogeyModels.Placement placement
     ) {

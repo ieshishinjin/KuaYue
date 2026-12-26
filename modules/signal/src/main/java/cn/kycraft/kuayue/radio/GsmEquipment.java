@@ -10,6 +10,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -105,14 +106,14 @@ public final class GsmEquipment {
         }
 
         @Override
-        protected void onPlace(
+        public void onPlace(
                 BlockState state, Level l, BlockPos p, BlockState old, boolean moving) {
             super.onPlace(state, l, p, old, moving);
             if (l instanceof ServerLevel server) GsmNetwork.get(server).exchange(site(l, p), true);
         }
 
         @Override
-        protected void onRemove(
+        public void onRemove(
                 BlockState state, Level l, BlockPos p, BlockState next, boolean moving) {
             if (!next.is(this) && l instanceof ServerLevel server)
                 GsmNetwork.get(server).exchange(site(l, p), false);
@@ -120,8 +121,8 @@ public final class GsmEquipment {
         }
 
         @Override
-        protected InteractionResult useWithoutItem(
-                BlockState state, Level l, BlockPos p, Player player, BlockHitResult hit) {
+        public InteractionResult use(
+                BlockState state, Level l, BlockPos p, Player player, InteractionHand hand, BlockHitResult hit) {
             if (player instanceof ServerPlayer server) GsmPanel.open(server, p);
             return InteractionResult.sidedSuccess(l.isClientSide);
         }
@@ -138,7 +139,7 @@ public final class GsmEquipment {
         }
 
         @Override
-        protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+        public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
             var drops = super.getDrops(state, params);
             if (params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof Terminal t) {
                 for (var stack : drops) {
@@ -162,7 +163,7 @@ public final class GsmEquipment {
         }
 
         @Override
-        protected void onRemove(
+        public void onRemove(
                 BlockState state, Level l, BlockPos p, BlockState next, boolean moving) {
             if (!next.is(this) && l.getBlockEntity(p) instanceof Terminal t)
                 DeviceLinks.unlinkAll(l, p, t.links);
@@ -170,8 +171,8 @@ public final class GsmEquipment {
         }
 
         @Override
-        protected InteractionResult useWithoutItem(
-                BlockState s, Level l, BlockPos p, Player player, BlockHitResult hit) {
+        public InteractionResult use(
+                BlockState s, Level l, BlockPos p, Player player, InteractionHand hand, BlockHitResult hit) {
             if (player instanceof ServerPlayer server) GsmPanel.open(server, p);
             return InteractionResult.sidedSuccess(l.isClientSide);
         }
@@ -304,7 +305,7 @@ public final class GsmEquipment {
         }
 
         @Override
-        protected void saveAdditional(CompoundTag t) {
+        public void saveAdditional(CompoundTag t) {
             super.saveAdditional(t);
             writeIdentity(t);
             t.putLongArray("Links", links.stream().mapToLong(BlockPos::asLong).toArray());

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving;
 
+
+import net.minecraftforge.network.NetworkHooks;
 import cn.kycraft.lattice.rendering.compat.Compat;
 
 import cn.kycraft.kuayue.driving.data.LkjData;
@@ -74,14 +76,12 @@ public final class CabMenu implements PlayerUIMenuType.PlayerUIHolder {
         holder.pos = pos.immutable();
         holder.entity = entity;
         if (!holder.isStillValid(player)) return;
-        player.openMenu(
-                new SimpleMenuProvider(
+        NetworkHooks.openScreen(player, new SimpleMenuProvider(
                         (id, inventory, p) ->
                                 new ModularUIContainerMenu(
                                         LDMenuTypes.PLAYER_UI.get(), id, inventory, holder),
                         Component.translatable(
-                                "block.kuayue.internal_combustion_drive_controller")),
-                b -> b.writeResourceLocation(ID));
+                                "block.kuayue.internal_combustion_drive_controller")), b -> b.writeResourceLocation(ID));
     }
 
     /** Explicit observer entry; never creates a driver or submits traction. */
@@ -110,13 +110,11 @@ public final class CabMenu implements PlayerUIMenuType.PlayerUIHolder {
         holder.observer = observer;
         holder.maintenanceOnly = maintenanceOnly;
         if (!holder.isStillValid(player)) return;
-        player.openMenu(
-                new SimpleMenuProvider(
+        NetworkHooks.openScreen(player, new SimpleMenuProvider(
                         (id, inventory, p) ->
                                 new ModularUIContainerMenu(
                                         LDMenuTypes.PLAYER_UI.get(), id, inventory, holder),
-                        Component.literal(title)),
-                b -> b.writeResourceLocation(ID));
+                        Component.literal(title)), b -> b.writeResourceLocation(ID));
     }
 
     private List<DeviceInventory.Entry> installed() {
@@ -458,7 +456,7 @@ public final class CabMenu implements PlayerUIMenuType.PlayerUIHolder {
 
     public static void tick(PlayerTickEvent event) {
         if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
-        if (!(event.getEntity() instanceof ServerPlayer p)) return;
+        if (!(event.player instanceof ServerPlayer p)) return;
         if (p.containerMenu == p.inventoryMenu && p.isAlive()) {
             var seat = DriverSeatAccess.current(p);
             if (seat != null) {

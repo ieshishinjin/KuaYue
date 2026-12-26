@@ -59,7 +59,7 @@ final class CbiTrackDiagram {
     }
 
     boolean reverse(String drive, String arm) {
-        return !legacyNormal.getOrDefault(drive, plan.arms.get(drive).getFirst()).equals(arm);
+        return !legacyNormal.getOrDefault(drive, Compat.first(plan.arms.get(drive))).equals(arm);
     }
 
     static String number(String name) {
@@ -113,7 +113,7 @@ final class CbiTrackDiagram {
                     seen.add(span.id());
                     var edge = plan.ends.get(span.id());
                     boolean forward = edge.a().equals(node);
-                    for (var v : forward ? span.line() : span.line().reversed()) {
+                    for (var v : forward ? span.line() : Compat.reversed(span.line())) {
                         var pt = project.apply(v);
                         if (path.isEmpty() || !pt.equals(Compat.last(path))) path.add(pt);
                     }

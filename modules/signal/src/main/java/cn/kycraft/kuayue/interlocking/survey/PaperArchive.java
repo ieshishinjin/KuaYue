@@ -97,7 +97,7 @@ public final class PaperArchive extends ScopedNbtSavedData<PaperArchive.Document
 
     static void send(ServerPlayer player, int menu, UUID id, Document document, FieldTarget field) {
         CompoundTag view =
-                document == null ? null : document.save(new CompoundTag(), player.registryAccess());
+                document == null ? null : document.save(new CompoundTag());
         if (view != null && field != null) {
             var sheet = new StationSheet(document.sheet);
             sheet.selectVisitAt(field.point());

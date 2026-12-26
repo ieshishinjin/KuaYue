@@ -43,8 +43,8 @@ public final class TrainCouplingPayloads {
                 new Type<>(new ResourceLocation(KuaYue.MODID, "train_merge"));
         public static final StreamCodec<FriendlyByteBuf, TrainMergePayload> STREAM_CODEC =
                 StreamCodec.composite(
-                        UUIDUtil.STREAM_CODEC, TrainMergePayload::locoId,
-                        UUIDUtil.STREAM_CODEC, TrainMergePayload::carriagesId,
+                        ByteBufCodecs.UUID, TrainMergePayload::locoId,
+                        ByteBufCodecs.UUID, TrainMergePayload::carriagesId,
                         ByteBufCodecs.BOOL, TrainMergePayload::shouldReverseCarriages,
                         ByteBufCodecs.BOOL, TrainMergePayload::isLocoHead,
                         ByteBufCodecs.FLOAT, TrainMergePayload::spacing,
@@ -66,8 +66,8 @@ public final class TrainCouplingPayloads {
                 new Type<>(new ResourceLocation(KuaYue.MODID, "train_divide"));
         public static final StreamCodec<FriendlyByteBuf, TrainDividePayload> STREAM_CODEC =
                 StreamCodec.composite(
-                        UUIDUtil.STREAM_CODEC, TrainDividePayload::trainId,
-                        UUIDUtil.STREAM_CODEC, TrainDividePayload::newTrainId,
+                        ByteBufCodecs.UUID, TrainDividePayload::trainId,
+                        ByteBufCodecs.UUID, TrainDividePayload::newTrainId,
                         ByteBufCodecs.VAR_INT, TrainDividePayload::carriageIndex,
                         TrainDividePayload::new
                 );
@@ -83,7 +83,7 @@ public final class TrainCouplingPayloads {
                 new Type<>(new ResourceLocation(KuaYue.MODID, "train_crash_sync"));
         public static final StreamCodec<FriendlyByteBuf, TrainCrashSyncPayload> STREAM_CODEC =
                 StreamCodec.composite(
-                        UUIDUtil.STREAM_CODEC, TrainCrashSyncPayload::trainId,
+                        ByteBufCodecs.UUID, TrainCrashSyncPayload::trainId,
                         ByteBufCodecs.FLOAT, TrainCrashSyncPayload::newSpeed,
                         TrainCrashSyncPayload::new
                 );
@@ -99,7 +99,7 @@ public final class TrainCouplingPayloads {
                 new Type<>(new ResourceLocation(KuaYue.MODID, "train_divide_request"));
         public static final StreamCodec<FriendlyByteBuf, TrainDivideRequestPayload> STREAM_CODEC =
                 StreamCodec.composite(
-                        UUIDUtil.STREAM_CODEC, TrainDivideRequestPayload::trainId,
+                        ByteBufCodecs.UUID, TrainDivideRequestPayload::trainId,
                         ByteBufCodecs.VAR_INT, TrainDivideRequestPayload::splitIndex,
                         TrainDivideRequestPayload::new
                 );
@@ -119,7 +119,7 @@ public final class TrainCouplingPayloads {
                 new Type<>(new ResourceLocation(KuaYue.MODID, "carriage_height_update"));
         public static final StreamCodec<FriendlyByteBuf, CarriageHeightUpdatePayload> STREAM_CODEC =
                 StreamCodec.composite(
-                        UUIDUtil.STREAM_CODEC, CarriageHeightUpdatePayload::trainId,
+                        ByteBufCodecs.UUID, CarriageHeightUpdatePayload::trainId,
                         ByteBufCodecs.VAR_INT, CarriageHeightUpdatePayload::carriageIndex,
                         ByteBufCodecs.FLOAT, CarriageHeightUpdatePayload::heightOffset,
                         CarriageHeightUpdatePayload::new
@@ -149,11 +149,11 @@ public final class TrainCouplingPayloads {
 
         registrar.playToClient(LinkMotion.TYPE,
                 StreamCodec.composite(ByteBufCodecs.VAR_INT, LinkMotion::owner, ByteBufCodecs.VAR_INT, LinkMotion::vehicle,
-                        net.minecraft.core.BlockPos.STREAM_CODEC, LinkMotion::pos, UUIDUtil.STREAM_CODEC, LinkMotion::port,
+                        ByteBufCodecs.BLOCK_POS, LinkMotion::pos, ByteBufCodecs.UUID, LinkMotion::port,
                         ByteBufCodecs.BYTE, LinkMotion::action, LinkMotion::new),
                 (motion, ctx) -> ctx.enqueueWork(() -> cn.kycraft.kuayue.coupling.client.LinkPreview.receive(motion)));
         registrar.playToServer(SocketRequest.TYPE,
-                UUIDUtil.STREAM_CODEC.map(SocketRequest::new, SocketRequest::id),
+                ByteBufCodecs.UUID.map(SocketRequest::new, SocketRequest::id),
                 (request, ctx) -> ctx.enqueueWork(() -> SocketHit.use(ctx.player(), request.id())));
         registrar.playToClient(
                 TrainMergePayload.TYPE,

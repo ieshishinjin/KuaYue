@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.tech_tree.block;
 
+
+import net.minecraft.world.InteractionHand;
 import cn.kycraft.kuayue.content.tech_tree.screen.TechTreeTableSurface;
 
 import net.minecraft.core.BlockPos;
@@ -37,8 +39,6 @@ import java.util.Map;
  * world-space blueprint scene is oriented with it.</p>
  */
 public class BlueprintTableBlock extends HorizontalDirectionalBlock implements EntityBlock, TechTreeMenuHost {
-
-    public static final MapCodec<BlueprintTableBlock> CODEC = simpleCodec(BlueprintTableBlock::new);
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
     /** Model-fitted voxel shapes per horizontal facing (table base + wide tabletop). */
@@ -65,18 +65,13 @@ public class BlueprintTableBlock extends HorizontalDirectionalBlock implements E
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPES.getOrDefault(state.getValue(FACING), SHAPES.get(Direction.NORTH));
     }
 
     @Override
-    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return getShape(state, level, pos, context);
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     public BlueprintTableBlock(Properties properties) {
@@ -85,7 +80,7 @@ public class BlueprintTableBlock extends HorizontalDirectionalBlock implements E
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, LIT);
     }
 
@@ -144,9 +139,7 @@ public class BlueprintTableBlock extends HorizontalDirectionalBlock implements E
     }
 
     /** Right click focuses the board on this table. */
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
-                                               BlockHitResult hit) {
+        public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (player.isShiftKeyDown()) return InteractionResult.PASS;
         if (level.isClientSide) {
             if (level.getBlockEntity(pos) instanceof BlueprintTableBlockEntity table) {
@@ -160,7 +153,7 @@ public class BlueprintTableBlock extends HorizontalDirectionalBlock implements E
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         super.onRemove(state, level, pos, newState, movedByPiston);
         if (newState.is(this)) return;
         if (!level.isClientSide) BlueprintTableRegistry.dropSlots(pos);

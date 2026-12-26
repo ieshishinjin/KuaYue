@@ -176,12 +176,12 @@ public class BogeyWeightDeviceSystem extends TrainDeviceSystem {
     }
 
     @Override
-    protected void writeData(CompoundTag data) {
+    public void writeData(CompoundTag data) {
         writeEntries(data);
     }
 
     @Override
-    protected void readData(CompoundTag data, int version) {
+    public void readData(CompoundTag data, int version) {
         readEntries(data);
     }
 

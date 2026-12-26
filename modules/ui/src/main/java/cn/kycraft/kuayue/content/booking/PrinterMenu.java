@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking;
 
+
+import net.minecraftforge.network.NetworkHooks;
 import cn.kycraft.kuayue.storage.Workstation;
 import com.lowdragmc.lowdraglib2.gui.factory.*;
 import com.lowdragmc.lowdraglib2.gui.holder.ModularUIContainerMenu;
@@ -29,7 +31,7 @@ final class PrinterMenu implements PlayerUIMenuType.PlayerUIHolder {
 
     static void open(ServerPlayer p, OfficeDevice device) {
         var holder = new PrinterMenu(device);
-        p.openMenu(new SimpleMenuProvider((id, inv, player) ->
+        NetworkHooks.openScreen(p, new SimpleMenuProvider((id, inv, player) ->
                 new ModularUIContainerMenu(LDMenuTypes.PLAYER_UI.get(), id, inv, holder),
                 Component.literal("图纸扫描打印机")), buf -> buf.writeResourceLocation(ID));
         if (device.linkedHost() == null) p.sendSystemMessage(Component.literal("请用信号线将打印机连接至电脑"));

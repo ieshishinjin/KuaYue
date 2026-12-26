@@ -729,7 +729,7 @@ final class StationDesk {
                                                 + (b.signed == 0 ? "未签收" : b.signer))
                         .toList();
         messages(15, foot + 10, pane, "与调度台的信息", received);
-        messages(29 + pane * 2, foot + 10, pane, "与邻站的信息", v().messages.reversed());
+        messages(29 + pane * 2, foot + 10, pane, "与邻站的信息", Compat.reversed(v().messages));
         int x0 = 22 + pane;
         p.group("键盘输入区 · 历史 " + (v().journalPage + 1) + "/" + v().journalPages,
                 x0, foot + 10, pane, 135);

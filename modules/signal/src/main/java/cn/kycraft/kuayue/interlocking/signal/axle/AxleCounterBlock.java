@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.signal.axle;
 
+
+import net.minecraft.world.InteractionHand;
 import cn.kycraft.kuayue.interlocking.signal.SignalModule;
 import com.simibubi.create.foundation.block.IBE;
 import net.minecraft.core.BlockPos;
@@ -21,7 +23,7 @@ public final class AxleCounterBlock extends Block implements IBE<AxleCounterBloc
     public AxleCounterBlock(Properties properties) { super(properties.noOcclusion()); }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE;
     }
 
@@ -33,8 +35,7 @@ public final class AxleCounterBlock extends Block implements IBE<AxleCounterBloc
         return SignalModule.AXLE_COUNTER.getBlockEntity().getEntry();
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof AxleCounterBlockEntity be) {
             var counter = be.counter();
             if (counter != null && player.isShiftKeyDown() && level.mayInteract(player, pos)) {
@@ -52,7 +53,7 @@ public final class AxleCounterBlock extends Block implements IBE<AxleCounterBloc
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
         IBE.onRemove(state, level, pos, next);
     }
 }

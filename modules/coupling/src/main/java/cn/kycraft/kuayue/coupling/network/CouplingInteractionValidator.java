@@ -49,7 +49,7 @@ public final class CouplingInteractionValidator {
                     player.hasPermissions(2),
                     AllItems.WRENCH.isIn(player.getMainHandItem()),
                     player.level().dimension(),
-                    player.blockInteractionRange() + 1.0
+                    player.getBlockReach() + 1.0
             );
         }
     }
@@ -112,7 +112,7 @@ public final class CouplingInteractionValidator {
         if (player == null || !player.isAlive() || player.isSpectator()) {
             return null;
         }
-        double reach = player.blockInteractionRange() + 1.0;
+        double reach = player.getBlockReach() + 1.0;
         Vec3 origin = player.getEyePosition();
         Vec3 target = origin.add(player.getLookAngle().scale(reach));
         AABB searchBox = new AABB(origin, target).inflate(3.0);

@@ -56,7 +56,7 @@ final class KynMailScreen extends Screen implements KuaYueOsSession.Window {
         program = os.program(KuaYueOsSession.MAIL.id());
     }
 
-    @Override protected void init() {
+    @Override public void init() {
         var next = KuaYueDesktop.viewport(width, height);
         if (!next.equals(viewport)) {
             viewport = next;
@@ -445,9 +445,9 @@ final class KynMailScreen extends Screen implements KuaYueOsSession.Window {
         return os.releaseShortcut(viewport, mx, my, button);
     }
 
-    @Override public boolean mouseScrolled(double mx, double my, double horizontal, double vertical) {
+    @Override public boolean mouseScrolled(double mx, double my, double vertical) {
         if (starting() || !containsWindowPoint(mx, my) || vertical == 0) return false;
-        if (composing) return body.mouseScrolled(x(mx), y(my), horizontal, vertical);
+        if (composing) return body.mouseScrolled(x(mx), y(my), vertical);
         int step = vertical > 0 ? -1 : 1;
         if (y(my) < 175) rowOffset = Compat.clamp(rowOffset + step, 0, Math.max(0, folder().size() - LIST_ROWS));
         else if (selected() != null) previewOffset = Compat.clamp(previewOffset + step, 0, Math.max(0, preview(selected()).size() - previewRows()));

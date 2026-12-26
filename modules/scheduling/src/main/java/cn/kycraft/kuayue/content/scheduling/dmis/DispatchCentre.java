@@ -295,7 +295,7 @@ public final class DispatchCentre implements ServerRacks.Database {
                 if (line.available(true))
                     d.routes.paths.add(
                             new DeskRoutes.Route(
-                                    n, line.name() + " 上行 " + n, path.reversed(), true));
+                                    n, line.name() + " 上行 " + n, Compat.reversed(path), true));
             }
         }
         d.times = new int[d.sites.size()];
@@ -514,7 +514,7 @@ public final class DispatchCentre implements ServerRacks.Database {
         }
 
         public Batch lastPlan() {
-            for (var item : mail.reversed()) if (item.category.equals("阶段计划")) return item;
+            for (var item : Compat.reversed(mail)) if (item.category.equals("阶段计划")) return item;
             return null;
         }
 
@@ -529,7 +529,7 @@ public final class DispatchCentre implements ServerRacks.Database {
                 // Signing a previous batch with identical times cannot acknowledge its replacement.
                 var release = releases.get(v.key);
                 if (release == null
-                        || mail.reversed().stream()
+                        || Compat.reversed(mail).stream()
                                 .noneMatch(
                                         b ->
                                                 b.id.equals(release)
@@ -548,7 +548,7 @@ public final class DispatchCentre implements ServerRacks.Database {
         void replace(String key, Batch next) {
             var prior = releases.put(key, next.id);
             if (prior != null)
-                for (var item : mail.reversed())
+                for (var item : Compat.reversed(mail))
                     if (item.id.equals(prior)) {
                         item.superseded.add(key);
                         break;

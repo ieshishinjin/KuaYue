@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.parts.core.panel;
 
+
+import net.minecraft.world.InteractionHand;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -22,7 +24,7 @@ public class SingleArmPantographBlock extends FullShapeDirectionalBlock {
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         builder.add(OPEN);
     }
@@ -34,8 +36,7 @@ public class SingleArmPantographBlock extends FullShapeDirectionalBlock {
         return state == null ? null : state.setValue(OPEN, false);
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (!level.isClientSide()) {
             level.setBlock(pos, state.cycle(OPEN), 3);
         }

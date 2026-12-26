@@ -131,9 +131,8 @@ public class CommonBogeyBlock extends AbstractBogeyBlock<CommonBogeyBlockEntity>
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockState state, net.minecraft.world.phys.HitResult target,
-                                       net.minecraft.world.level.LevelReader level, BlockPos pos,
-                                       net.minecraft.world.entity.player.Player player) {
+    public ItemStack getCloneItemStack(net.minecraft.world.level.BlockGetter level, BlockPos pos,
+                                       BlockState state) {
         return AllBlocks.RAILWAY_CASING.asStack();
     }
 

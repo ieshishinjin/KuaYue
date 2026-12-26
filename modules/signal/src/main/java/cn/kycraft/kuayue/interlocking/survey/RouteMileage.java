@@ -447,7 +447,7 @@ public final class RouteMileage {
                             .flatMap(p -> offsets(path, p).stream())
                             .anyMatch(at -> at > EPS && at < len - EPS)) continue;
                     var directedPath = fromEnd ? path : SurveyRails.reverse(path);
-                    boolean nextPos = path.getLast().to() > path.getLast().from();
+                    boolean nextPos = Compat.last(path).to() > Compat.last(path).from();
                     // Check unoriented BOTH routes on this interval sheet or touching the far boundary.
                     for (var targetDoc : docs) {
                         if (!targetDoc.dimension.equals(originDoc.dimension)) continue;

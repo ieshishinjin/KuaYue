@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.card;
 
+
+import net.minecraft.resources.ResourceLocation;
 import cn.kycraft.lattice.rendering.compat.Compat;
 
 import cn.kycraft.kuayue.time.RailwayClock;
@@ -30,7 +32,7 @@ import java.util.function.Consumer;
 /** S70 main/screen-card windows and S71 notice editor. No cross-depot software is mixed in. */
 final class IckglLayout {
     private static final net.minecraft.resources.ResourceLocation BACKDROP =
-            net.minecraft.resources.new ResourceLocation(
+            new ResourceLocation(
                     "kuayue", "textures/gui/office/railway.png");
 
     enum Page {
@@ -98,7 +100,7 @@ final class IckglLayout {
                 root,
                 List.of(),
                 size -> {
-                    var screen = ComputerSkin.Monitor.fit(size.width, size.height, width, height, false);
+                    var screen = ComputerSkin.Monitor.fit((int) size.width, (int) size.height, width, height, false);
                     scale = screen.scale();
                     offsetX = screen.x();
                     offsetY = screen.y();

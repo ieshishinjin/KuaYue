@@ -95,16 +95,16 @@ public final class CabBlockEntity extends BlockEntity implements DeviceContainer
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
+    public void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         tag.putUUID("DeviceId", deviceId);
-        tag.put("Cab", CabPersistence.write(state, registries));
+        tag.put("Cab", CabPersistence.write(state));
     }
 
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
         if (tag.hasUUID("DeviceId")) deviceId = tag.getUUID("DeviceId");
-        readState(tag.getCompound("Cab"), registries);
+        state = CabPersistence.read(tag.getCompound("Cab"));
     }
 }

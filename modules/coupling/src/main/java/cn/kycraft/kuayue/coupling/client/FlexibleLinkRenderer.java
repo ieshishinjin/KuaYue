@@ -194,11 +194,11 @@ enum FlexibleLinkRenderer {
 
     private static void point(
             PoseStack.Pose pose, VertexConsumer out, Vec3 p, Vec3 n, int light, float u, float v) {
-        out.addVertex(pose, (float) p.x, (float) p.y, (float) p.z)
-                .setColor(0xff0a0b10)
-                .setUv(u, v)
-                .setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(light)
-                .setNormal(pose, (float) n.x, (float) n.y, (float) n.z);
+        out.vertex(pose.pose(), (float) p.x, (float) p.y, (float) p.z)
+                .color(0xff0a0b10)
+                .uv(u, v)
+                .overlayCoords(OverlayTexture.NO_OVERLAY)
+                .uv2(light)
+                .normal(pose.normal(), (float) n.x, (float) n.y, (float) n.z).endVertex();
     }
 }

@@ -100,9 +100,7 @@ public final class TemplateLibrary {
             if (!file.name().endsWith(".nbt")) continue;
             try {
                 var tag =
-                        NbtIo.readCompressed(
-                                new ByteArrayInputStream(file.bytes()),
-                                NbtAccounter.create(32L << 20));
+                        NbtIo.readCompressed(new ByteArrayInputStream(file.bytes()));
                 var pack = decode(tag.getByteArray("Combination"), Pack.class).checked();
                 result.put(pack.root(), pack);
             } catch (RuntimeException | IOException ex) {

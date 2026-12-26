@@ -74,7 +74,7 @@ final class KynArticleView {
         if (moderation == null) {
             lines.add(Component.literal(KynObituary.closing(notice)).withStyle(ChatFormatting.BOLD).getVisualOrderText());
         } else {
-            lines.removeLast();
+            Compat.removeLast(lines);
         }
         body = List.copyOf(lines);
         move(0);

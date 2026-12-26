@@ -251,7 +251,7 @@ final class StationMap extends UIElement {
 
     private String hit(double x, double y) {
         hitSpan = "";
-        for (var h : hits.reversed())
+        for (var h : Compat.reversed(hits))
             if (x >= h.left && x <= h.right && y >= h.top && y <= h.bottom) {
                 return h.id;
             }
@@ -589,7 +589,7 @@ final class StationMap extends UIElement {
                 if (fork != null) {
                     int exit = p.provedExit(site, this::on);
                     direction = "";
-                    if (exit >= 0 && id.equals(p.plan.drives(site).getFirst())) {
+                    if (exit >= 0 && id.equals(Compat.first(p.plan.drives(site)))) {
                         String rail = fork.exits().get(exit);
                         for (var leg : legs.values())
                             if (!fork.exits().contains(leg.rail())) {

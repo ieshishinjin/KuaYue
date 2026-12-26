@@ -28,7 +28,7 @@ final class DrawingScreen extends Screen {
     private Button button(String title, int x, int y, int width, boolean row, Runnable action) {
         return addRenderableWidget(new Button(left + x, top + y, width, 18,
                 Component.literal(title), b -> action.run(), narration -> narration.get()) {
-            @Override protected void renderWidget(GuiGraphics g, int mx, int my, float tick) {
+            @Override public void renderWidget(GuiGraphics g, int mx, int my, float tick) {
                 if (row) {
                     boolean selected = getMessage().getString().equals(selectedName());
                     if (selected || isHoveredOrFocused())
@@ -67,7 +67,7 @@ final class DrawingScreen extends Screen {
         else pc.request("scan", value);
     }
 
-    @Override protected void init() {
+    @Override public void init() {
         left = (width - 300) / 2;
         top = (height - 212) / 2;
         drawings = scans();
@@ -92,7 +92,7 @@ final class DrawingScreen extends Screen {
     }
 
     @Override public void render(GuiGraphics g, int x, int y, float t) {
-        renderBackground(g, x, y, t);
+        renderBackground(g);
         int rim = Compat.clamp(Math.min(left, 2 * top / 3), 0, 8);
         if (rim >= 5) new ComputerSkin.Monitor(left, top, 300, 212, 1, rim).draw(g);
         TrsSkin.windowChrome(g, left, top, 300, 212);

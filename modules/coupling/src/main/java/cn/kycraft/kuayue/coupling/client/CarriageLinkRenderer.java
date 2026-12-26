@@ -32,7 +32,7 @@ public final class CarriageLinkRenderer {
         if (mc.level == null) return;
         var eye = event.getCamera().getPosition();
         var buffers = mc.renderBuffers().bufferSource();
-        var partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
+        var partial = event.getPartialTick();
         boolean drewLinks = LinkPreview.cables(event.getPoseStack(), buffers, eye, partial);
         boolean drewHoses = drewLinks;
         for (var entity :

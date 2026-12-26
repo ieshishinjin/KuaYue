@@ -21,7 +21,7 @@ public class WarmEffect extends MobEffect {
     }
 
     @Override
-    public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
+    public void applyEffectTick(LivingEntity livingEntity, int amplifier) {
         if (livingEntity instanceof Player player) {
             FoodData foodData = player.getFoodData();
             float saturationLevel = foodData.getSaturationLevel();
@@ -29,11 +29,10 @@ public class WarmEffect extends MobEffect {
                 foodData.setSaturation(saturationLevel + 1);
             }
         }
-        return true;
     }
 
     @Override
-    public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
+    public boolean isDurationEffectTick(int duration, int amplifier) {
         return true;
     }
 }

@@ -33,7 +33,7 @@ public final class NightlyNoticeNetwork {
     }
 
     public static void sendStatus(ServerPlayer player, boolean serverIsNightly) {
-        if (!player.connection.hasChannel(NightlyStatusPayload.TYPE)) return;
+        if (!cn.kycraft.lattice.compat.network.NetworkRegistry.hasChannel(player.connection, NightlyStatusPayload.TYPE.id())) return;
         PacketDistributor.sendToPlayer(player, new NightlyStatusPayload(serverIsNightly));
     }
 }

@@ -121,8 +121,8 @@ public final class DiagramView {
     private Axis overview() {
         int from = Integer.MAX_VALUE, to = 0;
         for (var series : data.trains()) {
-            from = Math.min(from, series.calls().getFirst().arrival());
-            to = Math.max(to, series.calls().getLast().departure());
+            from = Math.min(from, Compat.first(series.calls()).arrival());
+            to = Math.max(to, Compat.last(series.calls()).departure());
         }
         for (var window : data.closures()) {
             from = Math.min(from, window.start());
@@ -215,7 +215,7 @@ public final class DiagramView {
         int middle = (LEFT + width) / 2;
         if (selected < 0 || selected >= data.trains().size()) return middle;
         var calls = selection().calls();
-        int a = axis.x(calls.getFirst().departure()), b = axis.x(calls.getLast().arrival());
+        int a = axis.x(Compat.first(calls).departure()), b = axis.x(Compat.last(calls).arrival());
         if (a >= width || b < LEFT) return middle;
         return (Math.max(LEFT, a) + Math.min(width, b)) / 2;
     }
@@ -269,8 +269,8 @@ public final class DiagramView {
         followSelection = index >= 0;
         if (axis == null || index < 0 || index >= data.trains().size()) return;
         var calls = data.trains().get(index).calls();
-        int start = calls.getFirst().arrival();
-        if (axis.x(start) >= width || axis.x(calls.getLast().departure()) < LEFT) {
+        int start = Compat.first(calls).arrival();
+        if (axis.x(start) >= width || axis.x(Compat.last(calls).departure()) < LEFT) {
             pan(axis.x(start) - LEFT - 45);
         }
     }
@@ -483,7 +483,7 @@ public final class DiagramView {
         }
         if (followSelection && selected >= 0 && selected < data.trains().size()) {
             var calls = data.trains().get(selected).calls();
-            int a = at(calls.getFirst()), b = at(calls.getLast());
+            int a = at(Compat.first(calls)), b = at(Compat.last(calls));
             if (Math.min(a, b) >= height + scroll || Math.max(a, b) < TOP + scroll)
                 scroll = Math.min(a, b) - TOP - StationAxis.MARGIN;
         }
@@ -573,8 +573,8 @@ public final class DiagramView {
     private void plot(Series train, boolean active) {
         var calls = train.calls();
         if (axis.x(Compat.last(calls).departure()) < LEFT - 100
-                || axis.x(calls.getFirst().arrival()) > width + 100) return;
-        int dir = calls.getFirst().row() < calls.getLast().row() ? 1 : -1;
+                || axis.x(Compat.first(calls).arrival()) > width + 100) return;
+        int dir = Compat.first(calls).row() < Compat.last(calls).row() ? 1 : -1;
         Point prev = null;
         for (int i = 0; i < calls.size(); i++) {
             var c = calls.get(i);

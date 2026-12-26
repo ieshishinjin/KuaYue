@@ -27,16 +27,11 @@ public record CheckResult(boolean unlockable,
                           float groupProgress) {
 
     private static final StreamCodec<FriendlyByteBuf, ItemStack> ITEM_STACK_STREAM_CODEC =
-            ItemStack.STREAM_CODEC.cast();
+            StreamCodec.of((buf, stack) -> buf.writeItem(stack), buf -> buf.readItem());
 
     public static final StreamCodec<FriendlyByteBuf, CheckResult> CODEC = StreamCodec.of(
-            (buf, result) -> write(requireRegistry(buf), result),
-            buf -> read(requireRegistry(buf)));
-
-    private static FriendlyByteBuf requireRegistry(FriendlyByteBuf buf) {
-        if (buf instanceof FriendlyByteBuf registry) return registry;
-        throw new IllegalArgumentException("Tech tree check result requires a registry buffer");
-    }
+            (buf, result) -> write(buf, result),
+            CheckResult::read);
 
     private static void write(FriendlyByteBuf buf, CheckResult result) {
         buf.writeBoolean(result.unlockable);

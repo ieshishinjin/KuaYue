@@ -28,8 +28,10 @@ public final class DeviceInventory extends cn.kycraft.lattice.content.equipment.
     public void read(CompoundTag root, HolderLookup.Provider registries) {
         var rows = root.getList(KEY, Tag.TAG_COMPOUND);
         var recovery = new ArrayList<ItemStack>();
-        for (var tag : root.getList("Unmounted", Tag.TAG_COMPOUND))
-            ItemStack.parse(registries, tag).ifPresent(recovery::add);
+        for (var tag : root.getList("Unmounted", Tag.TAG_COMPOUND)) {
+            var parsed = ItemStack.of((CompoundTag) tag);
+            if (!parsed.isEmpty()) recovery.add(parsed);
+        }
         if (layout().role() == DeviceReg.Role.EQUIPMENT
                 && rows.stream()
                         .anyMatch(
@@ -43,9 +45,9 @@ public final class DeviceInventory extends cn.kycraft.lattice.content.equipment.
             for (var raw : rows) {
                 var row = (CompoundTag) raw;
                 var tag = row.getCompound("Item");
-                var stack = ItemStack.parse(registries, tag).orElseThrow();
+                var stack = ItemStack.of(tag); if (stack.isEmpty()) throw new IllegalArgumentException("Invalid item stack");
                 var item = MonitorModule.boardReplacement(tag.getString("id"));
-                if (item != null) stack = stack.transmuteCopy(item, 1);
+                if (item != null) { var replacement = new ItemStack(item, 1); if (stack.getTag() != null) replacement.setTag(stack.getTag().copy()); stack = replacement; }
                 var type = ((DeviceReg.Carrier) stack.getItem()).type();
                 int slot = layout().fixed() == null ? row.getInt("Slot") : 0;
                 if (!converted.fits(slot, type)) {
@@ -69,7 +71,7 @@ public final class DeviceInventory extends cn.kycraft.lattice.content.equipment.
         if (loose.isEmpty()) root.remove("Unmounted");
         else {
             var list = new ListTag();
-            loose.forEach(stack -> list.add(stack.save(registries)));
+            loose.forEach(stack -> list.add(stack.save(new CompoundTag())));
             root.put("Unmounted", list);
         }
     }

@@ -180,13 +180,13 @@ final class BladeModel {
         }
 
         Section at(double along) {
-            if (along <= u(0)) return samples.getFirst();
+            if (along <= u(0)) return Compat.first(samples);
             for (int i = 1; i < samples.size(); i++) {
                 double to = u(i), from = u(i - 1);
                 if (to >= along)
                     return samples.get(i - 1).mix(samples.get(i), (along - from) / (to - from));
             }
-            return samples.getLast();
+            return Compat.last(samples);
         }
 
         void curveSamples() {
@@ -374,8 +374,8 @@ final class BladeModel {
         }
         double room =
                 Math.min(
-                        paths.getLast().left.closed(0).inside(),
-                        paths.getFirst().right.closed(0).inside());
+                        Compat.last(paths).left.closed(0).inside(),
+                        Compat.first(paths).right.closed(0).inside());
         movement = BladeJoints.fit(profile.half(), profile.width(), room, heel);
         if (movement == null) return false;
         rails[0] = paths.get(selection.slot()).right;
@@ -637,15 +637,15 @@ final class BladeModel {
                     var vert = vertices[i + j];
                     var p = vert.pos;
                     var delta = vert.motion;
-                    buffer.addVertex(
+                    buffer.vertex(
                                     pose.pose(),
                                     (float) (p.x + open * delta.x),
                                     (float) (p.y + open * delta.y),
                                     (float) (p.z + open * delta.z))
-                            .setColor(color)
-                            .setUv(vert.u, vert.v)
-                            .setLight(light)
-                            .setNormal(pose, nx, ny, nz);
+                            .color(color)
+                            .uv(vert.u, vert.v)
+                            .uv2(light)
+                            .normal(pose.normal(), nx, ny, nz).endVertex();
                 }
             }
         }

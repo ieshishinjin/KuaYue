@@ -192,7 +192,7 @@ public final class UpdateManager {
         }
         UnlockState target = PlayerProgress.of(player);
         techTreeUpgrader.mergeInto(legacy, target);
-        player.setData(PlayerProgress.type(), target);
+        PlayerProgress.set(player, target);
         TechTreePushes.send(player);
         history.markCompleted(recordKey, legacy.unlockedNodes().size());
         pendingLegacyTechTreePlayers.remove(player.getUUID());
@@ -222,7 +222,7 @@ public final class UpdateManager {
                 continue;
             }
             try {
-                CompoundTag fileTag = NbtIo.readCompressed(legacyFile, NbtAccounter.unlimitedHeap());
+                CompoundTag fileTag = NbtIo.readCompressed(legacyFile.toFile());
                 CompoundTag dataTag = fileTag.contains("data") ? fileTag.getCompound("data") : fileTag;
                 LegacyTechTreePlayerData parsed = LegacyTechTreePlayerData.fromTag(dataTag);
                 merged.putAll(parsed.players());
@@ -247,7 +247,7 @@ public final class UpdateManager {
             return 0;
         }
         try {
-            CompoundTag fileTag = NbtIo.readCompressed(legacyFile, NbtAccounter.unlimitedHeap());
+            CompoundTag fileTag = NbtIo.readCompressed(legacyFile.toFile());
             CompoundTag dataTag = fileTag.contains("data") ? fileTag.getCompound("data") : fileTag;
             LegacyTrainExtensionData legacyData = LegacyTrainExtensionData.fromTag(dataTag);
             int migrated = applyLegacyTrainExtensionData(legacyData, Create.RAILWAYS.trains);

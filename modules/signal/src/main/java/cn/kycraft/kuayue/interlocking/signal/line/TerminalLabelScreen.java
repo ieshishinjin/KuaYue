@@ -31,7 +31,7 @@ public final class TerminalLabelScreen extends Screen {
         this.view = view;
     }
 
-    @Override protected void init() {
+    @Override public void init() {
         int x = width / 2 - 120, y = height / 2;
         String text = name == null ? view.name() : name.getValue();
         name = new EditBox(font, x, y - 15, 240, 20, Component.literal("方向名称"));
@@ -62,8 +62,8 @@ public final class TerminalLabelScreen extends Screen {
 
     @Override public boolean isPauseScreen() { return false; }
 
-    @Override public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        super.renderBackground(g, mouseX, mouseY, partialTick);
+    @Override public void renderBackground(GuiGraphics g) {
+        super.renderBackground(g);
         int x = width / 2, y = height / 2;
         g.fill(x - 132, y - 62, x + 132, y + 60, 0xf020252b);
         g.drawCenteredString(font, title, x, y - 50, 0xffffff);

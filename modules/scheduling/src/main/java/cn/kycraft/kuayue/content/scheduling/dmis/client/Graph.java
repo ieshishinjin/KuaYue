@@ -719,7 +719,7 @@ final class Graph {
                 return;
             }
             draft.add(row, t, d.book.online());
-            if (d.book.online()) draft.end().track = d.book.tracks(row).getFirst();
+            if (d.book.online()) draft.end().track = Compat.first(d.book.tracks(row));
             return;
         }
         if (!tool.isEmpty()) {

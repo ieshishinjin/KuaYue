@@ -20,7 +20,7 @@ public class PanelBlockItem extends BlockItem {
     }
 
     @Override
-    protected boolean canPlace(BlockPlaceContext context, BlockState state) {
+    public boolean canPlace(BlockPlaceContext context, BlockState state) {
         TrainPanelBlock panel = (TrainPanelBlock) getBlock();
         BlockPos pos = getPlacePos(context, panel.beginPos, panel.endPos, .5f);
         Direction direction = context.getHorizontalDirection();
@@ -38,7 +38,7 @@ public class PanelBlockItem extends BlockItem {
     }
 
     @Override
-    protected boolean placeBlock(BlockPlaceContext pContext, BlockState pState) {
+    public boolean placeBlock(BlockPlaceContext pContext, BlockState pState) {
         TrainPanelBlock panel = (TrainPanelBlock) getBlock();
         BlockPos pos = getPlacePos(pContext, panel.beginPos, panel.endPos, .5f);
         return panel.canPlaceMultiCell(pContext.getLevel(), pos, pState)

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.parts.locomotives.dfh;
 
+
+import net.minecraft.world.InteractionHand;
 import cn.kycraft.kuayue.parts.core.multiblock.MultiCellFootprint;
 import cn.kycraft.kuayue.parts.core.panel.door.OpenableTrainDoor;
 import cn.kycraft.kuayue.parts.core.panel.proxy.TrainPanelProxyBlock;
@@ -57,7 +59,7 @@ public final class DFH3CabRearWallBlock extends TrainPanelProxyBlock implements 
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder.add(OPEN, RIGHT_OPEN));
     }
 
@@ -73,14 +75,7 @@ public final class DFH3CabRearWallBlock extends TrainPanelProxyBlock implements 
         return DFH3CabRearWallProxy.create(element, OPEN, RIGHT_OPEN);
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(
-            BlockState state,
-            Level level,
-            BlockPos pos,
-            Player player,
-            BlockHitResult hitResult
-    ) {
+        public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         BooleanProperty target = selectDoorProperty(state, pos, hitResult.getLocation());
         if (target == null) {
             return InteractionResult.PASS;

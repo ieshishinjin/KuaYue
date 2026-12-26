@@ -103,13 +103,14 @@ public final class Blueprint2DPreview {
             RenderSystem.disableCull();
             RenderSystem.disableDepthTest();
             RenderSystem.depthMask(false);
-            var buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+            var buffer = Tesselator.getInstance().getBuilder();
+            buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
             var pose = graphics.pose().last().pose();
-            buffer.addVertex(pose, x, y, 0).setUv(0, 1).setColor(1f, 1f, 1f, 1f);
-            buffer.addVertex(pose, x, y + height, 0).setUv(0, 0).setColor(1f, 1f, 1f, 1f);
-            buffer.addVertex(pose, x + width, y + height, 0).setUv(1, 0).setColor(1f, 1f, 1f, 1f);
-            buffer.addVertex(pose, x + width, y, 0).setUv(1, 1).setColor(1f, 1f, 1f, 1f);
-            BufferUploader.drawWithShader(buffer.buildOrThrow());
+            buffer.vertex(pose, x, y, 0).uv(0, 1).color(1f, 1f, 1f, 1f).endVertex();
+            buffer.vertex(pose, x, y + height, 0).uv(0, 0).color(1f, 1f, 1f, 1f).endVertex();
+            buffer.vertex(pose, x + width, y + height, 0).uv(1, 0).color(1f, 1f, 1f, 1f).endVertex();
+            buffer.vertex(pose, x + width, y, 0).uv(1, 1).color(1f, 1f, 1f, 1f).endVertex();
+            BufferUploader.drawWithShader(buffer.end());
         }
     }
 

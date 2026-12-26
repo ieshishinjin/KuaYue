@@ -127,7 +127,7 @@ final class BookingLedger {
     }
 
     record OnlineOrder(String number, ReservedLeg leg, long expiresAtNanos) {
-        Seat seat() { return leg.seats().getFirst(); }
+        Seat seat() { return Compat.first(leg.seats()); }
     }
 
     private final Map<String, OnlineOrder> onlineOrders = new LinkedHashMap<>();
@@ -390,7 +390,7 @@ final class BookingLedger {
 
     private void reservationEvent(EventKind kind, Reservation order) {
         events.add(new Event(RailwayClock.now(), kind, order.number(), "郑州", order.operator(),
-                order.legs().getFirst().train().number(), order.fareKind(), order.quantity(), Math.round(order.total() * 100), 0));
+                Compat.first(order.legs()).train().number(), order.fareKind(), order.quantity(), Math.round(order.total() * 100), 0));
     }
 
     List<Seat> availableSeats(Train train, String date, String seatClass, int limit) {

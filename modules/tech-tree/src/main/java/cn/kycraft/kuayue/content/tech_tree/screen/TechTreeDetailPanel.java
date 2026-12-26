@@ -339,7 +339,7 @@ public final class TechTreeDetailPanel {
     /** The server listed this stack as missing, so the stack is painted red instead of green. */
     private static boolean missingItem(CheckResult check, ItemStack required) {
         if (check == null || required.isEmpty()) return false;
-        return check.missingItems().stream().anyMatch(stack -> ItemStack.isSameItemSameComponents(stack, required));
+        return check.missingItems().stream().anyMatch(stack -> ItemStack.isSameItemSameTags(stack, required));
     }
 
     /**

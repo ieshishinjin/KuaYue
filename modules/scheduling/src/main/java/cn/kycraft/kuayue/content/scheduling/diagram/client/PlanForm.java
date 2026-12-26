@@ -174,7 +174,7 @@ final class PlanForm {
                                         + "    "
                                         + Compat.first(line.stations()).name()
                                         + " — "
-                                        + line.stations().getLast().name());
+                                        + Compat.last(line.stations()).name());
                     }
                     list(
                             Math.max(345, width),
@@ -189,7 +189,7 @@ final class PlanForm {
     static PlanForm departures(
             TimetableDesk desk, Result result, int selected, IntConsumer choose) {
         var f = new PlanForm(desk, "按乘车站和日期查图定客车", 455);
-        var initial = result.runs().get(selected).calls().getFirst();
+        var initial = Compat.first(result.runs().get(selected).calls());
         var stationsById = new LinkedHashMap<UUID, Station>();
         for (var route : result.routes())
             for (var station : route.line().stations())
@@ -431,7 +431,7 @@ final class PlanForm {
                                 BLACK);
                         String date =
                                 LocalDate.parse(desk.job.date())
-                                        .plusDays(w.calendarBase() + w.days().getFirst())
+                                        .plusDays(w.calendarBase() + Compat.first(w.days()))
                                         .toString();
                         String cycle =
                                 w.fixed() == null
@@ -679,7 +679,7 @@ final class PlanForm {
                         int index = i, y = 35 + (i - f.first) * 28;
                         var plan = plans.get(i);
                         var first =
-                                LocalDate.parse(desk.job.date()).plusDays(plan.days().getFirst());
+                                LocalDate.parse(desk.job.date()).plusDays(Compat.first(plan.days()));
                         var fixed = plan.fixed();
                         String cycle =
                                 fixed == null
@@ -751,7 +751,7 @@ final class PlanForm {
         f.route = old == null ? desk.activeRoute() : old.route();
         f.path = new TrainPath(desk.routes, f.route, old);
         f.passenger =
-                old == null ? trains.isEmpty() || trains.getLast().passenger() : old.passenger();
+                old == null ? trains.isEmpty() || Compat.last(trains).passenger() : old.passenger();
         f.origin = old == null || old.origin();
         f.terminal = old == null || old.terminal();
         f.values.put("车次", old == null ? "" : old.number());
@@ -1068,11 +1068,11 @@ final class PlanForm {
 
     static NormalizedDeparture normalizeDeparture(int t, List<Integer> dates) {
         if (t >= DAY) {
-            if (dates.size() > 1 || dates.getFirst() != 0)
+            if (dates.size() > 1 || Compat.first(dates) != 0)
                 throw new IllegalArgumentException("已指定日期，开车请填 00:00 至 23:59:59");
             dates = List.of(t / DAY);
         }
-        return new NormalizedDeparture(dates.getFirst() * DAY + t % DAY, dates);
+        return new NormalizedDeparture(Compat.first(dates) * DAY + t % DAY, dates);
     }
 
     private void commit() {

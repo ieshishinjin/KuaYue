@@ -20,7 +20,7 @@ public final class DrivingModule {
 
     @PostConstruct
     public void init() {
-        modContainer.registerConfig(ModConfig.Type.SERVER, LkjConfig.SPEC, "kuayue-lkj-server.toml");
+        net.minecraftforge.fml.ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, LkjConfig.SPEC, "kuayue-lkj-server.toml");
         CabModule.register(modEventBus);
         forgeEventBus.addListener(this::insulatedPassage);
     }

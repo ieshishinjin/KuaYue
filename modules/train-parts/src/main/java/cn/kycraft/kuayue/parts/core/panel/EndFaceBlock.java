@@ -54,7 +54,7 @@ public class EndFaceBlock extends TrainPanelBlock implements OpenableTrainDoor {
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
         super.createBlockStateDefinition(pBuilder.add(OPEN));
     }
 
@@ -103,8 +103,7 @@ public class EndFaceBlock extends TrainPanelBlock implements OpenableTrainDoor {
                 .setValue(BlockStateProperties.DOOR_HINGE, hingeSide);
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (player.getItemInHand(InteractionHand.MAIN_HAND).getItem() instanceof PanelBlockItem) {
             return InteractionResult.PASS;
         }
@@ -112,7 +111,8 @@ public class EndFaceBlock extends TrainPanelBlock implements OpenableTrainDoor {
     }
 
     @Override
-    protected InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        var stack = player.getItemInHand(hand);
         if (stack.getItem() instanceof PanelBlockItem) {
             return InteractionResult.PASS;
         }

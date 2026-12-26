@@ -90,7 +90,7 @@ public class TrainPanelProxyMirrorDoorBlock extends TrainPanelProxyBlock {
      * opposite edges, so they need their own boxes.
      */
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder.add(OPEN, DOOR, BlockStateProperties.DOOR_HINGE));
     }
 
@@ -108,15 +108,14 @@ public class TrainPanelProxyMirrorDoorBlock extends TrainPanelProxyBlock {
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         BlockState mirrored = super.mirror(state, mirror);
         return mirror == Mirror.NONE
                 ? mirrored
                 : mirrored.setValue(DOOR, mirrored.getValue(DOOR).flipped());
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(
+        public InteractionResult useWithoutItem(
             BlockState state,
             Level level,
             BlockPos pos,
@@ -127,13 +126,14 @@ public class TrainPanelProxyMirrorDoorBlock extends TrainPanelProxyBlock {
     }
 
     @Override
-    protected InteractionResult use(BlockState state,
+    public InteractionResult use(BlockState state,
             Level level,
             BlockPos pos,
             Player player,
             InteractionHand hand,
             BlockHitResult hitResult
     ) {
+        var stack = player.getItemInHand(hand);
         if (stack.getItem() instanceof BlockItem blockItem
                 && blockItem.getBlock() instanceof TrainPanelBlock) {
             return InteractionResult.PASS;

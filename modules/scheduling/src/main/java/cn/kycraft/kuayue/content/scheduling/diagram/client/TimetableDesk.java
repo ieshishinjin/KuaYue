@@ -327,7 +327,7 @@ public final class TimetableDesk {
             if (!problem.isEmpty()) status = problem;
 
         } else if (!disk.lines().isEmpty()) {
-            routes = List.of(disk.catalog().getFirst());
+            routes = List.of(Compat.first(disk.catalog()));
             job = new Job(RailwayClock.date().toString(), new Rules(120, 120, 120, 30), List.of());
             show(TrainPlanner.plan(routes, job));
             status = disk.source() + "    F2 增加车次";
@@ -798,7 +798,7 @@ public final class TimetableDesk {
             if (i < runCount()) {
                 var run = i == selected ? displayed() : result.runs().get(i);
                 var t = result.request(run);
-                var start = run.calls().getFirst();
+                var start = Compat.first(run.calls());
                 int c = i == selected ? WHITE : BLACK;
                 if (i == selected) p.fill(7, y, 300 + extra, 23, NAVY);
                 var numbers = t.numbers();
@@ -827,7 +827,7 @@ public final class TimetableDesk {
                             c);
                 }
                 cell(88 + extra, y, 110, dateTime(start.departure()), c);
-                cell(198 + extra, y, 110, dateTime(run.calls().getLast().arrival()), c);
+                cell(198 + extra, y, 110, dateTime(Compat.last(run.calls()).arrival()), c);
                 p.hit(7, y, 300 + extra, 23, () -> select(i));
             }
             int n = row + k;
@@ -885,7 +885,7 @@ public final class TimetableDesk {
             if (moving != null) continue;
             var items = byCall.get(new Conflict.Position(result.runs().get(selected).entry(), n));
             if (items != null) {
-                var c = items.getFirst();
+                var c = Compat.first(items);
                 String detail = c.kind().label;
                 if (c.second() != null) {
                     var other =

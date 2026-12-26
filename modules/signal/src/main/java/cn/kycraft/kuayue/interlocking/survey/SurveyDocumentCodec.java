@@ -34,7 +34,7 @@ public final class SurveyDocumentCodec {
     }
 
     static SurveyScan.Scan decodeScan(byte[] data) throws IOException {
-        var root = NbtIo.readCompressed(new ByteArrayInputStream(data), NbtAccounter.create(256L << 20));
+        var root = NbtIo.readCompressed(new ByteArrayInputStream(data));
         var list = root.getList("Sheets", Tag.TAG_COMPOUND);
         boolean atlas = root.contains("Atlas", Tag.TAG_COMPOUND);
         if (list.isEmpty() || list.size() > (atlas ? AtlasPages.SIZE * AtlasPages.LIMIT : 1))

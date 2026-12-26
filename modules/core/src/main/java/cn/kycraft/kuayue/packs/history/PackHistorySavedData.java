@@ -58,7 +58,6 @@ public final class PackHistorySavedData extends SavedData {
 
     public static PackHistorySavedData load(CompoundTag payload, HolderLookup.Provider registries) {
         Objects.requireNonNull(payload, "payload");
-        Objects.requireNonNull(registries, "registries");
         return parse(payload);
     }
 
@@ -111,7 +110,6 @@ public final class PackHistorySavedData extends SavedData {
     @Override
     public CompoundTag save(CompoundTag payload) {
         Objects.requireNonNull(payload, "payload");
-        Objects.requireNonNull(registries, "registries");
         if (!state.initialized()) {
             throw new IllegalStateException(
                     "An uninitialized pack history must not be persisted");

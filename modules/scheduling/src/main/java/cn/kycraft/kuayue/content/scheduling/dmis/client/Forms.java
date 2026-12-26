@@ -144,7 +144,7 @@ final class Forms {
         return v != null
                 && (v.selecting
                         || v.centres.size() > 1
-                        || v.centres.size() == 1 && !v.centres.getFirst().id().equals(v.selected));
+                        || v.centres.size() == 1 && !Compat.first(v.centres).id().equals(v.selected));
     }
 
     private void initCentre(DeskDialog f) {
@@ -411,7 +411,7 @@ final class Forms {
                     d.checkpoint();
                     d.book.trains.addAll(queued);
                     g.direction = g.kind = 2;
-                    g.locate(queued.getLast());
+                    g.locate(Compat.last(queued));
                     f.done();
                 };
         f.paint =
@@ -435,7 +435,7 @@ final class Forms {
                     p.text("18.00代表18:00", 100, 178);
                     p.text("径路：", 228, 53);
                     var paths = new ArrayList<>(d.book.routes.names());
-                    paths.addFirst("自动选径路");
+                    Compat.addFirst(paths, "自动选径路");
                     f.combo("route", 274, 47, 179, paths);
                     p.group("", 274, 74, 168, 24);
                     f.radio("type", "报到点", 283, 79, 76);

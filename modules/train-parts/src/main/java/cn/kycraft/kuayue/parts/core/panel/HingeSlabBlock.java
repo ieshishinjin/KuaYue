@@ -75,7 +75,7 @@ public class HingeSlabBlock extends SlabBlock implements IWrenchable {
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
         super.createBlockStateDefinition(pBuilder.add(BlockStateProperties.DOOR_HINGE));
     }
 

@@ -410,7 +410,7 @@ final class OfficeDevice extends BlockEntity
     void pack(ItemStack stack) { CustomData.update(DataComponents.CUSTOM_DATA, stack, this::writeDisk); }
     void unpack(ItemStack stack) { readDisk(CustomData.of(cn.kycraft.kuayue.compat.ItemComponents.copyTag(stack)).copyTag()); }
 
-    @Override protected void saveAdditional(CompoundTag tag) {
+    @Override public void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         if (computer()) {
             writeDisk(tag);
@@ -420,7 +420,7 @@ final class OfficeDevice extends BlockEntity
         }
         var items = NonNullList.withSize(slots.getContainerSize(), ItemStack.EMPTY);
         for (int i = 0; i < items.size(); i++) items.set(i, slots.getItem(i));
-        ContainerHelper.saveAllItems(tag, items, registries);
+        ContainerHelper.saveAllItems(tag, items);
     }
 
     @Override public void load(CompoundTag tag) {
@@ -435,7 +435,7 @@ final class OfficeDevice extends BlockEntity
             linkedHost = tag.contains(HOST_KEY) ? BlockPos.of(tag.getLong(HOST_KEY)) : null;
         }
         var items = NonNullList.withSize(slots.getContainerSize(), ItemStack.EMPTY);
-        ContainerHelper.loadAllItems(tag, items, registries);
+        ContainerHelper.loadAllItems(tag, items);
         for (int i = 0; i < items.size(); i++) slots.setItem(i, items.get(i));
     }
 }

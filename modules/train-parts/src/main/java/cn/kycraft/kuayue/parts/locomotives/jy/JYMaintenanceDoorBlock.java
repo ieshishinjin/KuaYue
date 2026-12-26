@@ -55,7 +55,7 @@ public final class JYMaintenanceDoorBlock extends TrainPanelProxyBlock
     }
 
     @Override
-    protected void createBlockStateDefinition(
+    public void createBlockStateDefinition(
             StateDefinition.Builder<Block, BlockState> builder
     ) {
         super.createBlockStateDefinition(builder.add(HINGE, OPEN));
@@ -78,14 +78,7 @@ public final class JYMaintenanceDoorBlock extends TrainPanelProxyBlock
         );
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(
-            BlockState state,
-            Level level,
-            BlockPos pos,
-            Player player,
-            BlockHitResult hitResult
-    ) {
+        public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         return TrainDoorBlock.doorUse(
                 state,
                 level,

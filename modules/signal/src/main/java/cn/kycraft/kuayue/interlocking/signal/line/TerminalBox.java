@@ -40,7 +40,7 @@ public final class TerminalBox extends Block {
         if (s.isEmpty() || s.getItem() instanceof Module
                 || s.is(Items.REDSTONE_TORCH)
                 || com.simibubi.create.AllItems.WRENCH.isIn(s))
-            event.setUseBlock(net.neoforged.neoforge.common.util.TriState.TRUE);
+            event.setUseBlock(net.minecraftforge.eventbus.api.Event.Result.ALLOW);
     }
 
     public TerminalBox(Properties p) {
@@ -298,12 +298,13 @@ public final class TerminalBox extends Block {
     }
 
     @Override
-    protected InteractionResult use(BlockState state,
+    public InteractionResult use(BlockState state,
             Level l,
             BlockPos pos,
             Player p,
             InteractionHand hand,
             BlockHitResult hit) {
+        var stack = p.getItemInHand(hand);
         if (hand != InteractionHand.MAIN_HAND)
             return InteractionResult.PASS;
         if (l instanceof ServerLevel server) action(server, pos, p, stack);
@@ -311,7 +312,7 @@ public final class TerminalBox extends Block {
     }
 
     @Override
-    protected void onRemove(
+    public void onRemove(
             BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
         if (level instanceof ServerLevel server && !next.is(this)) {
             var db = TerminalLines.get(server);

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import cn.kycraft.kuayue.interlocking.signal.passing.PassingSignalBlockEntity;
 
 import com.simibubi.create.AllItems;
@@ -74,14 +76,14 @@ public final class BoundaryEditor {
                         (b, m) -> {
                             b.writeEnum(m.op);
                             b.writeBlockPos(m.pos);
-                            b.writeNullable(m.curve, BezierTrackPointLocation.STREAM_CODEC);
+                            b.writeNullable(m.curve, (buf2, loc) -> cn.kycraft.kuayue.compat.StreamCodecs.BEZIER_TRACK_POINT.encode(buf2, loc));
                             b.writeNullable(m.token, (buf, id) -> buf.writeUUID(id));
                         },
                         b ->
                                 new Request(
                                         b.readEnum(Op.class),
                                         b.readBlockPos(),
-                                        b.readNullable(BezierTrackPointLocation.STREAM_CODEC),
+                                        b.readNullable(cn.kycraft.kuayue.compat.StreamCodecs.BEZIER_TRACK_POINT::decode),
                                         b.readNullable(FriendlyByteBuf::readUUID)));
         StreamCodec<FriendlyByteBuf, View> view =
                 StreamCodec.of(
@@ -92,7 +94,7 @@ public final class BoundaryEditor {
                                     m.rows,
                                     (buf, row) -> {
                                         buf.writeUUID(row.id);
-                                        buf.writeVec3(row.at);
+                                        cn.kycraft.kuayue.compat.BufCompat.writeVec3(buf, row.at);
                                         buf.writeUtf(row.name);
                                         buf.writeBoolean(row.missing);
                                     });
@@ -108,7 +110,7 @@ public final class BoundaryEditor {
                                                 buf ->
                                                         new Row(
                                                                 buf.readUUID(),
-                                                                buf.readVec3(),
+                                                                cn.kycraft.kuayue.compat.BufCompat.readVec3(buf),
                                                                 buf.readUtf(),
                                                                 buf.readBoolean())),
                                         b.readUtf(),
@@ -154,7 +156,7 @@ public final class BoundaryEditor {
             if (sign == null) return stack.getItem() instanceof BoundarySignItem;
             return level.mayInteract(p, sign)
                     && (mode == Mode.LIST
-                            ? stack.isEmpty() && p.canInteractWithBlock(sign, 1)
+                            ? stack.isEmpty() && Compat.canInteract(p, sign, 1)
                             : AllItems.WRENCH.isIn(stack));
         }
     }
@@ -166,7 +168,7 @@ public final class BoundaryEditor {
     }
 
     static void open(ServerPlayer p, BlockPos pos, boolean list) {
-        if (!p.canInteractWithBlock(pos, 0)) return;
+        if (!Compat.canInteract(p, pos, 0)) return;
         var prior = sessions.get(p);
         if (prior != null && prior.valid(p) && pos.equals(prior.sign)) {
             close(p);
@@ -220,7 +222,7 @@ public final class BoundaryEditor {
     @SubscribeEvent
     public static void tick(PlayerTickEvent e) {
         if (e.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
-        if (e.getEntity() instanceof ServerPlayer p) {
+        if (e.player instanceof ServerPlayer p) {
             var s = sessions.get(p);
             if (s != null && !s.valid(p)) close(p);
         }
@@ -251,9 +253,9 @@ public final class BoundaryEditor {
                             level, pos, Direction.AxisDirection.POSITIVE, curve);
             if (loc == null) return null;
             var at = CreateSurveyRails.point(loc).xyz();
-            if (p.getEyePosition().distanceTo(at) > p.blockInteractionRange()
+            if (p.getEyePosition().distanceTo(at) > p.getBlockReach()
                     || !level.mayInteract(p, BlockPos.containing(at))) return null;
-        } else if (!p.canInteractWithBlock(pos, 0)) return null;
+        } else if (!Compat.canInteract(p, pos, 0)) return null;
         else if (be instanceof PassingSignalBlockEntity device) {
             if (!device.target().hasValidTrack() || device.signal() == null) return null;
             loc = device.target().determineGraphLocation();

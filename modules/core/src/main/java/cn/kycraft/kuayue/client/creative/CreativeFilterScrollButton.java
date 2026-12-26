@@ -43,7 +43,7 @@ final class CreativeFilterScrollButton extends AbstractWidget {
     }
 
     @Override
-    protected void renderWidget(
+    public void renderWidget(
             GuiGraphics graphics,
             int mouseX,
             int mouseY,
@@ -76,7 +76,7 @@ final class CreativeFilterScrollButton extends AbstractWidget {
     }
 
     @Override
-    protected void updateWidgetNarration(NarrationElementOutput output) {
+    public void updateWidgetNarration(NarrationElementOutput output) {
         output.add(NarratedElementType.TITLE, getMessage());
     }
 }

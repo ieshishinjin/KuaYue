@@ -35,7 +35,7 @@ public final class KuaYueBlockReg<T extends Block> extends BlockReg<T> {
     }
 
     @Override
-    protected T createObject(ResourceLocation id) {
+    public T createObject(ResourceLocation id) {
         BlockBehaviour.Properties properties =
                 transform(BlockRegModifiers.TYPE_BLOCK_PROPERTIES, BlockBehaviour.Properties.of());
         properties = applyProperties(BlockBehaviour.Properties.class, properties);

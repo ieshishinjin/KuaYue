@@ -135,8 +135,8 @@ public final class CarModelUi implements net.minecraft.client.gui.layouts.Layout
         return ui.getWidget().mouseDragged(mouseX, mouseY, button, dragX, dragY);
     }
 
-    @Override public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        return ui.getWidget().mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+    @Override public boolean mouseScrolled(double mouseX, double mouseY, double scrollY) {
+        return ui.getWidget().mouseScrolled(mouseX, mouseY, 0.0, scrollY);
     }
 
     public UIElement root() {

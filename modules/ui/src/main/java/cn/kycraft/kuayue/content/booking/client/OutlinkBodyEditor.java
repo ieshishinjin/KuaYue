@@ -43,12 +43,12 @@ final class OutlinkBodyEditor extends AbstractScrollWidget {
     String getValue() { return text.value(); }
     void setValue(String value) { text.setValue(value); }
 
-    @Override protected void renderBackground(GuiGraphics g) {
+    @Override public void renderBackground(GuiGraphics g) {
         TrsSkin.rect(g, getX(), getY(), getWidth(), getHeight(), background);
         TrsSkin.sunken(g, getX(), getY(), getWidth(), getHeight());
     }
 
-    @Override protected void renderContents(GuiGraphics g, int mouseX, int mouseY, float delta) {
+    @Override public void renderContents(GuiGraphics g, int mouseX, int mouseY, float delta) {
         int x = getX() + innerPadding();
         int y = getY() + innerPadding();
         String value = text.value();
@@ -78,7 +78,7 @@ final class OutlinkBodyEditor extends AbstractScrollWidget {
         }
     }
 
-    @Override protected void renderDecorations(GuiGraphics g) {
+    @Override public void renderDecorations(GuiGraphics g) {
         super.renderDecorations(g);
         if (showCount) TrsSkin.textInRight(g, font, getValue().length() + "/" + limit, getX() + getWidth(),
                 getY() + getHeight(), 14, TrsSkin.SILVER_DARK);
@@ -115,15 +115,15 @@ final class OutlinkBodyEditor extends AbstractScrollWidget {
     @Override public boolean keyPressed(int key, int scan, int modifiers) { return text.keyPressed(key); }
 
     @Override public boolean charTyped(char c, int modifiers) {
-        if (!isFocused() || !StringUtil.isAllowedChatCharacter(c)) return false;
+        if (!isFocused() || !net.minecraft.SharedConstants.isAllowedChatCharacter(c)) return false;
         text.insertText(Character.toString(c));
         return true;
     }
 
-    @Override protected int getInnerHeight() { return text.getLineCount() * LINE_HEIGHT; }
-    @Override protected double scrollRate() { return LINE_HEIGHT; }
+    @Override public int getInnerHeight() { return text.getLineCount() * LINE_HEIGHT; }
+    @Override public double scrollRate() { return LINE_HEIGHT; }
 
-    @Override protected void updateWidgetNarration(NarrationElementOutput narration) {
+    @Override public void updateWidgetNarration(NarrationElementOutput narration) {
         narration.add(NarratedElementType.TITLE, getMessage());
     }
     private record Span(int beginIndex, int endIndex) {}

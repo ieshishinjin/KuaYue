@@ -35,15 +35,15 @@ public class CustomRenderedEndFaceEntity extends SmartBlockEntity implements ICo
     }
 
     @Override
-    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.write(tag, registries, clientPacket);
+    public void write(CompoundTag tag, boolean clientPacket) {
+        super.write(tag, clientPacket);
         tag.putBoolean("open", isOpen());
         tag.putString("type", getDoorType().getSerializedName());
     }
 
     @Override
-    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        super.read(tag, registries, clientPacket);
+    public void read(CompoundTag tag, boolean clientPacket) {
+        super.read(tag, clientPacket);
         open = tag.getBoolean("open");
         type = TrainPanelProperties.DoorType.fromString(tag.getString("type"));
     }
@@ -108,7 +108,7 @@ public class CustomRenderedEndFaceEntity extends SmartBlockEntity implements ICo
     }
 
     @Override
-    protected AABB createRenderBoundingBox() {
+    public AABB createRenderBoundingBox() {
         return AABB.ofSize(Vec3.atCenterOf(this.getBlockPos()), 5, 5, 5);
     }
 }

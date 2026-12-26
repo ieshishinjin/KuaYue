@@ -53,7 +53,7 @@ public final class SignalInstallationRenderer<T extends SmartBlockEntity>
             model =
                     new SemaphoreModel(
                             current,
-                            be.getBlockPos().getBottomCenter(),
+                            net.minecraft.world.phys.Vec3.atBottomCenterOf(be.getBlockPos()),
                             SignalInstallationDisplay.create(value, yaw, signNumber).levels(levels),
                             boxes,
                             scene);
@@ -153,8 +153,7 @@ public final class SignalInstallationRenderer<T extends SmartBlockEntity>
         mounted.refresh(be, value, signNumber);
     }
 
-    @Override
-    public AABB getRenderBoundingBox(T be) {
+        public AABB getRenderBoundingBox(T be) {
         return new AABB(be.getBlockPos()).inflate(1, 16, 1);
     }
 }

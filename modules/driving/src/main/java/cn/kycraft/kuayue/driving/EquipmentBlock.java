@@ -42,7 +42,7 @@ public abstract class EquipmentBlock extends Block
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING);
     }
 
@@ -52,12 +52,12 @@ public abstract class EquipmentBlock extends Block
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
+    public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         return rotate(state, mirror.getRotation(state.getValue(FACING)));
     }
 
@@ -96,12 +96,13 @@ public abstract class EquipmentBlock extends Block
     }
 
     @Override
-    protected InteractionResult use(BlockState state,
+    public InteractionResult use(BlockState state,
             Level level,
             BlockPos pos,
             Player player,
             InteractionHand hand,
             BlockHitResult hit) {
+        var held = player.getItemInHand(hand);
         if (!(held.getItem() instanceof DeviceReg.Carrier carrier))
             return held.isEmpty()
                     ? InteractionResult.PASS
@@ -121,7 +122,7 @@ public abstract class EquipmentBlock extends Block
             }
             try {
                 host.devices().insert(row(pos, hit), held.copyWithCount(1));
-                held.consume(1, player);
+                held.shrink(1);
                 host.devicesChanged();
             } catch (IllegalArgumentException ex) {
                 player.displayClientMessage(Component.literal(ex.getMessage()), true);
@@ -130,8 +131,7 @@ public abstract class EquipmentBlock extends Block
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(
+        public InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player instanceof ServerPlayer server) {
             if (player.mayBuild()
@@ -220,7 +220,7 @@ public abstract class EquipmentBlock extends Block
     }
 
     @Override
-    protected void onRemove(
+    public void onRemove(
             BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
         if (!state.is(next.getBlock())
                 && !moving

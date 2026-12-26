@@ -98,7 +98,7 @@ final class DesktopGameScreen extends Screen implements KuaYueOsSession.Window {
         }
     }
 
-    @Override protected void init() {
+    @Override public void init() {
         dragging = false;
         press = null;
         var viewport = viewport();

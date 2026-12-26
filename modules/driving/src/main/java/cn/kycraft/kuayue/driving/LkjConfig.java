@@ -36,7 +36,7 @@ public final class LkjConfig {
     private LkjConfig() {}
 
     private static double value(ForgeConfigSpec.DoubleValue value) {
-        return SPEC.isLoaded() ? value.getAsDouble() : value.getDefault();
+        return SPEC.isLoaded() ? value.get() : value.getDefault();
     }
     public static double previewDistanceMeters() { return value(PREVIEW); }
     public static double automaticWindowMeters() { return value(AUTOMATIC_WINDOW); }

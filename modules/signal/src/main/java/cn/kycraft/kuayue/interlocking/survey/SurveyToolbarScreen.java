@@ -12,7 +12,7 @@ final class SurveyToolbarScreen extends Screen {
     @Override public void render(GuiGraphics graphics,int mouseX,int mouseY,float partialTick) {
         SurveyClient.drawToolbar(graphics,true);
     }
-    @Override public boolean mouseScrolled(double x,double y,double horizontal,double vertical) {
+    @Override public boolean mouseScrolled(double x,double y,double vertical) {
         if (vertical != 0) SurveyClient.choose(SurveyInput.Op.CYCLE, vertical > 0 ? 1 : -1);
         return true;
     }

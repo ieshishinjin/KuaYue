@@ -385,7 +385,7 @@ final class PaperLayout {
 
     private void locate(List<UUID> matches) {
         if (matches.size() != 1) return;
-        UUID id = matches.getFirst();
+        UUID id = Compat.first(matches);
         var index = diagram.slots.get(id);
         if (index == null) return;
         located = id;

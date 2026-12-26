@@ -53,7 +53,7 @@ public class TrainPanelProxyClipBlock extends TrainPanelProxyBlock implements Op
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder.add(OPEN));
     }
 
@@ -69,14 +69,7 @@ public class TrainPanelProxyClipBlock extends TrainPanelProxyBlock implements Op
         return PanelBooleanClipProxy.create(element, OPEN, clipName, clipIdPrefix);
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(
-            BlockState state,
-            Level level,
-            BlockPos pos,
-            Player player,
-            BlockHitResult hitResult
-    ) {
+        public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         return TrainDoorBlock.doorUse(
                 state,
                 level,
@@ -104,7 +97,7 @@ public class TrainPanelProxyClipBlock extends TrainPanelProxyBlock implements Op
         }
 
         @Override
-        protected void createBlockStateDefinition(
+        public void createBlockStateDefinition(
                 StateDefinition.Builder<Block, BlockState> builder
         ) {
             super.createBlockStateDefinition(builder.add(BlockStateProperties.DOOR_HINGE));

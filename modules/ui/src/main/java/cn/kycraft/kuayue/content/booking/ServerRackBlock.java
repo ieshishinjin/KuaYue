@@ -50,12 +50,7 @@ final class ServerRackBlock extends HorizontalDirectionalBlock implements Entity
     }
 
     @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(ServerRackBlock::new);
-    }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
         b.add(FACING, HALF, LIGHTS);
     }
 
@@ -64,12 +59,12 @@ final class ServerRackBlock extends HorizontalDirectionalBlock implements Entity
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
+    public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         return rotate(state, mirror.getRotation(state.getValue(FACING)));
     }
 
@@ -140,7 +135,7 @@ final class ServerRackBlock extends HorizontalDirectionalBlock implements Entity
     }
 
     @Override
-    public BlockState playerWillDestroy(Level l, BlockPos pos, BlockState s, Player player) {
+    public void playerWillDestroy(Level l, BlockPos pos, BlockState s, Player player) {
         if (l instanceof ServerLevel world && player.isCreative()) {
             var book = ServerRacks.get(world);
             var r = book.at(pos);
@@ -152,11 +147,11 @@ final class ServerRackBlock extends HorizontalDirectionalBlock implements Entity
                 if (l.getBlockState(other).is(this)) l.removeBlock(other, false);
             }
         }
-        return super.playerWillDestroy(l, pos, s, player);
+        super.playerWillDestroy(l, pos, s, player);
     }
 
     @Override
-    protected void onRemove(BlockState s, Level l, BlockPos p, BlockState next, boolean moving) {
+    public void onRemove(BlockState s, Level l, BlockPos p, BlockState next, boolean moving) {
         if (!s.is(next.getBlock()) && l instanceof ServerLevel world) {
             var book = ServerRacks.get(world);
             var r = book.at(p);
@@ -173,12 +168,13 @@ final class ServerRackBlock extends HorizontalDirectionalBlock implements Entity
     }
 
     @Override
-    protected InteractionResult use(BlockState s,
+    public InteractionResult use(BlockState s,
             Level l,
             BlockPos p,
             Player player,
             InteractionHand hand,
             BlockHitResult hit) {
+        var stack = player.getItemInHand(hand);
         if (!stack.is(ComputerHardware.SERVER_DISC.get()))
             return InteractionResult.PASS;
         if (l instanceof ServerLevel world && l.getBlockEntity(origin(s, p)) instanceof Tile tile) {
@@ -212,8 +208,7 @@ final class ServerRackBlock extends HorizontalDirectionalBlock implements Entity
         return InteractionResult.sidedSuccess(l.isClientSide);
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(
+        public InteractionResult useWithoutItem(
             BlockState s, Level l, BlockPos p, Player player, BlockHitResult hit) {
         if (l instanceof ServerLevel world) {
             var r = ServerRacks.get(world).at(p);

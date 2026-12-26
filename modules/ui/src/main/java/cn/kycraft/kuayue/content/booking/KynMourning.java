@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -29,7 +31,7 @@ final class KynMourning {
         var current = new Case(follow ? previous.id() : UUID.randomUUID().toString(), KynFeed.clean(name, 32),
                 follow ? previous.deaths() + 1 : 1, now, true, KynFeed.clean(incident, 60));
         cases.put(player, current);
-        if (cases.size() > 64) cases.pollFirstEntry();
+        if (cases.size() > 64) { var __it = cases.keySet().iterator(); if (__it.hasNext()) { __it.next(); __it.remove(); } }
         return current.entry(player, KynFeed.Kind.OBITUARY);
     }
 
@@ -42,7 +44,7 @@ final class KynMourning {
     }
 
     List<KynFeed.Entry> active(long now) {
-        return cases.reversed().entrySet().stream()
+        return Compat.reversed(cases).entrySet().stream()
                 .filter(e -> e.getValue().pending() && now - e.getValue().updated() < WINDOW)
                 .limit(KynFeed.LIMIT)
                 .map(e -> e.getValue().entry(e.getKey(), KynFeed.Kind.OBITUARY)).toList();

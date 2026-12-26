@@ -24,7 +24,7 @@ public final class DFH2LampPanelBlock extends TrainPanelProxyBlock {
     private static final Map<ResourceLocation, DFH2LampDirection> CONTRAPTION_DIRECTIONS =
             new LinkedHashMap<>(64, 0.75f, true) {
                 @Override
-                protected boolean removeEldestEntry(
+                public boolean removeEldestEntry(
                         Map.Entry<ResourceLocation, DFH2LampDirection> eldest
                 ) {
                     return size() > MAX_CACHED_DIRECTIONS;

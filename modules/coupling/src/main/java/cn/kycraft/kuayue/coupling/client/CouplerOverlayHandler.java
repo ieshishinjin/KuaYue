@@ -73,7 +73,7 @@ public final class CouplerOverlayHandler {
         }
 
         if (SocketHit.pick(player, partialTick) != null) return null;
-        double reach = player.blockInteractionRange() + 1.0;
+        double reach = player.getBlockReach() + 1.0;
         Vec3 origin = player.getEyePosition(partialTick);
         Vec3 target = origin.add(player.getViewVector(partialTick).scale(reach));
         AABB searchBox = new AABB(origin, target).inflate(3.0);

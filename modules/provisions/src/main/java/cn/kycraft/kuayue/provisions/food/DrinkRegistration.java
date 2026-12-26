@@ -20,16 +20,16 @@ public final class DrinkRegistration {
     /** 可乐：营养 1 / 饱和 0.5 / 可随时食用 / 迅捷 I 3 分钟。 */
     public static final FoodProperties KUA_COLA_FOOD = new FoodProperties.Builder()
             .nutrition(1)
-            .saturationModifier(0.5F)
-            .alwaysEdible()
+            .saturationMod(0.5F)
+            .alwaysEat()
             .effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 3600, 1), 1.0F)
             .build();
 
     /** 蓝牛：营养 1 / 饱和 0.5 / 可随时食用 / 跳跃提升 I 6 分钟。 */
     public static final FoodProperties BLUE_BULL_FOOD = new FoodProperties.Builder()
             .nutrition(1)
-            .saturationModifier(0.5F)
-            .alwaysEdible()
+            .saturationMod(0.5F)
+            .alwaysEat()
             .effect(new MobEffectInstance(MobEffects.JUMP, 7200, 1), 1.0F)
             .build();
 

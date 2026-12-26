@@ -56,7 +56,7 @@ public final class SurveyLines {
             for (var up : paths) {
                 if (!up.up()
                         || !down.line().equals(up.line())
-                        || !down.ids().equals(up.ids().reversed())) continue;
+                        || !down.ids().equals(Compat.reversed(up.ids()))) continue;
                 lines.add(combine(down, up));
                 paired.add(up);
             }
@@ -116,7 +116,7 @@ public final class SurveyLines {
 
     private static Line combine(Path down, Path up) {
         var ref = down != null ? down : up;
-        var ordered = down != null ? down.stations : up.stations.reversed();
+        var ordered = down != null ? down.stations : Compat.reversed(up.stations);
         var stations = new ArrayList<Station>();
         var sections = new ArrayList<Section>();
         int n = ordered.size();

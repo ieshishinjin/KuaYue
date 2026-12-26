@@ -41,11 +41,6 @@ public final class MultiCellCompanionBlock extends BaseEntityBlock implements Co
     }
 
     @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(MultiCellCompanionBlock::new);
-    }
-
-    @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new MultiCellCompanionBlockEntity(pos, state);
     }
@@ -73,7 +68,7 @@ public final class MultiCellCompanionBlock extends BaseEntityBlock implements Co
     }
 
     @Override
-    protected boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
+    public boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
         return !isActivelyOwned(context.getLevel(), context.getClickedPos());
     }
 
@@ -144,8 +139,7 @@ public final class MultiCellCompanionBlock extends BaseEntityBlock implements Co
         return getShape(state, level, pos, context);
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(
+        public InteractionResult useWithoutItem(
             BlockState state,
             Level level,
             BlockPos pos,
@@ -160,11 +154,11 @@ public final class MultiCellCompanionBlock extends BaseEntityBlock implements Co
             return InteractionResult.PASS;
         }
         BlockState parentState = level.getBlockState(parentPos);
-        return parentState.useWithoutItem(level, player, parentHit(parentPos, hitResult));
+        return cn.kycraft.kuayue.compat.BlockCompat.useWithoutItem(parentState, level, player, parentHit(parentPos, hitResult));
     }
 
     @Override
-    protected InteractionResult use(BlockState state,
+    public InteractionResult use(BlockState state,
             Level level,
             BlockPos pos,
             Player player,
@@ -183,7 +177,7 @@ public final class MultiCellCompanionBlock extends BaseEntityBlock implements Co
     }
 
     @Override
-    protected float getDestroyProgress(
+    public float getDestroyProgress(
             BlockState state,
             Player player,
             BlockGetter level,
@@ -217,11 +211,9 @@ public final class MultiCellCompanionBlock extends BaseEntityBlock implements Co
 
     @Override
     public ItemStack getCloneItemStack(
-            BlockState state,
-            HitResult target,
-            LevelReader level,
+            BlockGetter level,
             BlockPos pos,
-            Player player
+            BlockState state
     ) {
         BlockPos parentPos = parentPos(level, pos);
         if (parentPos == null) {
@@ -230,30 +222,26 @@ public final class MultiCellCompanionBlock extends BaseEntityBlock implements Co
         BlockState parentState = level.getBlockState(parentPos);
         return parentState.isAir()
                 ? ItemStack.EMPTY
-                : parentState.getCloneItemStack(target, level, parentPos, player);
+                : parentState.getBlock().getCloneItemStack(level, parentPos, parentState);
     }
 
     @Override
-    public BlockState playerWillDestroy(
+    public void playerWillDestroy(
             Level level,
             BlockPos pos,
             BlockState state,
             Player player
     ) {
         if (!isValidParentCell(level, pos)) {
-            return state;
+            return;
         }
         BlockPos parentPos = parentPos(level, pos);
         if (parentPos != null) {
             BlockState parentState = level.getBlockState(parentPos);
             if (!parentState.isAir()) {
                 Block parentBlock = parentState.getBlock();
-                BlockState afterWillDestroy = parentBlock.playerWillDestroy(
-                        level,
-                        parentPos,
-                        parentState,
-                        player
-                );
+                parentBlock.playerWillDestroy(level, parentPos, parentState, player);
+                BlockState afterWillDestroy = parentState;
                 if (!level.isClientSide) {
                     BlockEntity parentEntity = level.getBlockEntity(parentPos);
                     if (level.removeBlock(parentPos, false)) {
@@ -273,7 +261,6 @@ public final class MultiCellCompanionBlock extends BaseEntityBlock implements Co
                 }
             }
         }
-        return state;
     }
 
     @Override

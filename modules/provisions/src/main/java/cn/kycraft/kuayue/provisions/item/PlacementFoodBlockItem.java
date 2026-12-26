@@ -30,7 +30,7 @@ public class PlacementFoodBlockItem extends BlockItem {
     }
 
     @Override
-    protected boolean canPlace(BlockPlaceContext context, BlockState state) {
+    public boolean canPlace(BlockPlaceContext context, BlockState state) {
         if (context.getClickedFace() != Direction.UP) {
             return false;
         }

@@ -197,7 +197,7 @@ final class WirePackets {
                         level.getGameTime(),
                         SignalTool.holding(player),
                         player.isSpectator(),
-                        player.canInteractWithBlock(request.hit, 0),
+                        Compat.canInteract(player, request.hit, 0),
                         request,
                         () -> {
                             var source = SignalWiring.at(level, request.hit);
@@ -219,7 +219,7 @@ final class WirePackets {
                 || selected.dimension != level.dimension()
                 || selected.expires < level.getGameTime()
                 || !selected.source.equals(source.id())
-                || !player.canInteractWithBlock(hit, 0)) return "请对准设备，选定要剪断的信号线";
+                || !Compat.canInteract(player, hit, 0)) return "请对准设备，选定要剪断的信号线";
         var wiring = new SignalWiring(level, source);
         for (var peer : wiring.connections()) {
             if (!selected.target.equals(peer.id())) continue;
@@ -230,7 +230,7 @@ final class WirePackets {
             var target = SignalWiring.loadForEdit(level, peer.pos());
             if (source.tile().isRemoved()
                     || player.serverLevel() != level
-                    || !player.canInteractWithBlock(hit, 0)) {
+                    || !Compat.canInteract(player, hit, 0)) {
                 return "连接已变化，请重新选择";
             }
             boolean positional = !peer.loaded() && peer.id().equals(new UUID(0, peer.pos().asLong()));

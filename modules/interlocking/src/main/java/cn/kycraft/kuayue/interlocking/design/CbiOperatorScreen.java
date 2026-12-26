@@ -640,12 +640,12 @@ final class CbiOperatorScreen {
         zones.sort(
                 Comparator.comparingDouble(
                         group -> {
-                            var z = (ZonePort) group.getFirst().port();
+                            var z = (ZonePort) Compat.first(group).port();
                             return page.points().stream()
                                     .filter(pt -> z.forkIds().contains(pt.forkId()))
                                     .mapToDouble(PointWidget::x)
                                     .average()
-                                    .orElse(group.getFirst().x());
+                                    .orElse(Compat.first(group).x());
                         }));
         if (zones.size() > 2) {
             p.button(
@@ -660,7 +660,7 @@ final class CbiOperatorScreen {
             var group = zones.get((zoneOffset + i) % zones.size());
             int left = i == 0 ? 14 : w / 2 + 53;
             int width = w / 2 - 67;
-            var first = group.getFirst();
+            var first = Compat.first(group);
             String name = first.label().replace(" " + first.port().role().name(), "");
             p.text(name, left, 80, CYAN, width);
             int col = 0, cell = width / 7;
@@ -880,8 +880,8 @@ final class CbiOperatorScreen {
                                 .filter(s -> s.area().equals(sec.area()))
                                 .orElse(null);
                 var line = sec.polyline();
-                var a = line.getFirst();
-                var b = line.getLast();
+                var a = Compat.first(line);
+                var b = Compat.last(line);
                 boolean start =
                         sec.start() == null
                                 ? !legacyPoints.contains(a)

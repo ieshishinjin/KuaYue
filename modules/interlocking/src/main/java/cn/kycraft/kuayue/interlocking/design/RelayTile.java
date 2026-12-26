@@ -125,11 +125,11 @@ final class RelayTile extends BlockEntity {
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         boolean sendFull = fullDeskSync;
         fullDeskSync = false;
-        return ClientboundBlockEntityDataPacket.create(this, (be, reg) -> buildUpdateTag(sendFull));
+        return ClientboundBlockEntityDataPacket.create(this, be -> buildUpdateTag(sendFull));
     }
 
     @Override
-    public void handleUpdateTag(CompoundTag t, HolderLookup.Provider registry) {
+    public void handleUpdateTag(CompoundTag t) {
         rackId = t.hasUUID("Rack") ? t.getUUID("Rack") : null;
         if (rackId != null) {
             var labels = t.getList("Labels", Tag.TAG_STRING);
@@ -204,9 +204,8 @@ final class RelayTile extends BlockEntity {
     @Override
     public void onDataPacket(
             net.minecraft.network.Connection c,
-            ClientboundBlockEntityDataPacket packet,
-            HolderLookup.Provider registry) {
-        handleUpdateTag(packet.getTag(), registry);
+            ClientboundBlockEntityDataPacket packet) {
+        handleUpdateTag(packet.getTag());
     }
 
     // The server keeps the same cache for later chunk watchers. Labels never travel in a delta.

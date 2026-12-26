@@ -135,14 +135,14 @@ public final class SimpleSignRenderer {
         // Top-left 1/8 x 1/8 sprite of carriage_no_sign_texture.png is the framed white square plate
         float u0 = 0.0f, v0 = 0.0f, u1 = 0.125f, v1 = 0.125f;
 
-        consumer.addVertex(matrix, x, y2, z).setColor(255, 255, 255, 255).setUv(u0, v0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packedLight).setNormal(0.0f, 0.0f, 1.0f);
-        consumer.addVertex(matrix, x2, y2, z).setColor(255, 255, 255, 255).setUv(u1, v0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packedLight).setNormal(0.0f, 0.0f, 1.0f);
-        consumer.addVertex(matrix, x2, y, z).setColor(255, 255, 255, 255).setUv(u1, v1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packedLight).setNormal(0.0f, 0.0f, 1.0f);
-        consumer.addVertex(matrix, x, y, z).setColor(255, 255, 255, 255).setUv(u0, v1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packedLight).setNormal(0.0f, 0.0f, 1.0f);
+        consumer.vertex(matrix, x, y2, z).color(255, 255, 255, 255).uv(u0, v0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight).normal(0.0f, 0.0f, 1.0f).endVertex();
+        consumer.vertex(matrix, x2, y2, z).color(255, 255, 255, 255).uv(u1, v0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight).normal(0.0f, 0.0f, 1.0f).endVertex();
+        consumer.vertex(matrix, x2, y, z).color(255, 255, 255, 255).uv(u1, v1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight).normal(0.0f, 0.0f, 1.0f).endVertex();
+        consumer.vertex(matrix, x, y, z).color(255, 255, 255, 255).uv(u0, v1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight).normal(0.0f, 0.0f, 1.0f).endVertex();
 
-        consumer.addVertex(matrix, x, y, z).setColor(255, 255, 255, 255).setUv(u0, v1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packedLight).setNormal(0.0f, 0.0f, -1.0f);
-        consumer.addVertex(matrix, x2, y, z).setColor(255, 255, 255, 255).setUv(u1, v1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packedLight).setNormal(0.0f, 0.0f, -1.0f);
-        consumer.addVertex(matrix, x2, y2, z).setColor(255, 255, 255, 255).setUv(u1, v0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packedLight).setNormal(0.0f, 0.0f, -1.0f);
-        consumer.addVertex(matrix, x, y2, z).setColor(255, 255, 255, 255).setUv(u0, v0).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packedLight).setNormal(0.0f, 0.0f, -1.0f);
+        consumer.vertex(matrix, x, y, z).color(255, 255, 255, 255).uv(u0, v1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight).normal(0.0f, 0.0f, -1.0f).endVertex();
+        consumer.vertex(matrix, x2, y, z).color(255, 255, 255, 255).uv(u1, v1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight).normal(0.0f, 0.0f, -1.0f).endVertex();
+        consumer.vertex(matrix, x2, y2, z).color(255, 255, 255, 255).uv(u1, v0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight).normal(0.0f, 0.0f, -1.0f).endVertex();
+        consumer.vertex(matrix, x, y2, z).color(255, 255, 255, 255).uv(u0, v0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight).normal(0.0f, 0.0f, -1.0f).endVertex();
     }
 }

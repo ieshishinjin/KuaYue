@@ -24,8 +24,8 @@ public abstract class WorldOpenPackHistoryMixin {
     private static final Set<String> KUAYUE_CONFIRMED =
             ConcurrentHashMap.newKeySet();
 
-    @Inject(method = "openWorld", at = @At("HEAD"), cancellable = true)
-    private void kuayue$confirmPackRecord(String worldName, Runnable onFail, CallbackInfo callback) {
+    @Inject(method = "loadLevel", at = @At("HEAD"), cancellable = true)
+    private void kuayue$confirmPackRecord(Screen parentScreen, String worldName, CallbackInfo callback) {
         if (KUAYUE_CONFIRMED.remove(worldName)) return;
         Minecraft minecraft = Minecraft.getInstance();
         Screen parent = minecraft.screen;
@@ -52,15 +52,9 @@ public abstract class WorldOpenPackHistoryMixin {
                     PackHistoryGuard.confirmWorld(worldRoot);
                     KUAYUE_CONFIRMED.add(worldName);
                     try {
-                        ((WorldOpenFlows) (Object) this).openWorld(worldName, () -> {
-                            KUAYUE_CONFIRMED.remove(worldName);
-                            PackHistoryGuard.cancelConfirmation(worldRoot);
-                            onFail.run();
-                        });
-                    } catch (RuntimeException failure) {
+                        ((WorldOpenFlows) (Object) this).loadLevel(parentScreen, worldName);
+                    } finally {
                         KUAYUE_CONFIRMED.remove(worldName);
-                        PackHistoryGuard.cancelConfirmation(worldRoot);
-                        throw failure;
                     }
                 },
                 Component.translatable("kuayue.packs.world_record.warning.title"),

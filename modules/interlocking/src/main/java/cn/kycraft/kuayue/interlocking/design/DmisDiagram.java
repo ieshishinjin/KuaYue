@@ -131,8 +131,7 @@ public record DmisDiagram(String area, List<Window> windows, List<Path> paths, U
                                                     && (in
                                                             || !w.tracks()
                                                                     .contains(
-                                                                            way.tracks()
-                                                                                    .getFirst())))
+                                                                            Compat.first(way.tracks()))))
                             .toList();
             if (candidates.size() != 1) continue;
             var stock = Compat.first(candidates);

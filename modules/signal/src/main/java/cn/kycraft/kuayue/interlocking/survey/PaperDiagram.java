@@ -222,7 +222,7 @@ public final class PaperDiagram {
                 var p = mark.point;
                 var offsets = offsets(path, p);
                 if (mark instanceof SurveyDocument.MileageMark && offsets.isEmpty()) continue;
-                var reading = offsets.isEmpty() ? null : miles.at(offsets.getFirst());
+                var reading = offsets.isEmpty() ? null : miles.at(Compat.first(offsets));
                 String value = reading == null ? "待核对" : reading.display();
                 String prefix =
                         !(mark instanceof SurveyDocument.MileageMark) ? mark.name + " " : "";

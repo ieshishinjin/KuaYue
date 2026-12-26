@@ -33,15 +33,15 @@ public final class AxleCounter extends SingleBlockEntityEdgePoint implements Axl
     }
 
     @Override
-    public void write(CompoundTag tag, HolderLookup.Provider registries, DimensionPalette dimensions) {
-        super.write(tag, registries, dimensions);
+    public void write(CompoundTag tag, DimensionPalette dimensions) {
+        super.write(tag, dimensions);
         tag.putLong("Forward", forward);
         tag.putLong("Reverse", reverse);
     }
 
     @Override
-    public void read(CompoundTag tag, HolderLookup.Provider registries, boolean migration, DimensionPalette dimensions) {
-        super.read(tag, registries, migration, dimensions);
+    public void read(CompoundTag tag, boolean migration, DimensionPalette dimensions) {
+        super.read(tag, migration, dimensions);
         forward = tag.getLong("Forward");
         reverse = tag.getLong("Reverse");
     }

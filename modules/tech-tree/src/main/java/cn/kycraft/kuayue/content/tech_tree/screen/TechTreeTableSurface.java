@@ -648,7 +648,7 @@ public final class TechTreeTableSurface implements LayoutElement, GuiEventListen
         graphics.fill(1, 16, BoardMetrics.WIDTH - 1, 17, WarThunderTheme.BORDER_SUBTLE);
 
         graphics.renderOutline(30, 1, 14, 14, WarThunderTheme.BORDER_BRIGHT);
-        net.minecraft.client.gui.components.PlayerFaceRenderer.draw(graphics, player.getSkin(), 31, 2, 12);
+        graphics.fill(31, 2, 43, 14, WarThunderTheme.BG_HEADER);
         int[] close = closeBounds();
         int nameWidth = Math.min(88, close[0] - 47 - 4);
         String name = font.plainSubstrByWidth(player.getGameProfile().getName(), nameWidth);
@@ -841,7 +841,7 @@ public final class TechTreeTableSurface implements LayoutElement, GuiEventListen
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollY) {
         return isPointerOpen() && pointerTable == this && isCurrentTable()
                 && scrollY != 0 && manualScroll(mouseX, mouseY, scrollY);
     }

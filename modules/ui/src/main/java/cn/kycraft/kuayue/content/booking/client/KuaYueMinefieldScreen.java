@@ -75,7 +75,7 @@ final class KuaYueMinefieldScreen extends Screen implements KuaYueOsSession.Wind
         game = new KuaYueMinefield(os.settings.minefieldLayout());
     }
 
-    @Override protected void init() {
+    @Override public void init() {
         var viewport = viewport();
         if (!viewport.equals(laidOutViewport)) layoutWindow();
         clearCapture();
@@ -412,7 +412,7 @@ final class KuaYueMinefieldScreen extends Screen implements KuaYueOsSession.Wind
         custom.get(1).set(Integer.toString(game.layout().columns()));
         custom.get(2).set(Integer.toString(game.layout().mines()));
         field = 0;
-        custom.getFirst().selectAll();
+        Compat.first(custom).selectAll();
     }
 
     private void applyCustom() {

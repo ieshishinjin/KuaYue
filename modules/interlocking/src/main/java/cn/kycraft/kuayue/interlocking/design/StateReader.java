@@ -104,7 +104,7 @@ public enum StateReader {
         var choices = sources(p, owner);
         if (choices.isEmpty()) throw new IllegalArgumentException("本图中没有" + label);
         var source = Compat.first(choices);
-        var n = graph.add(Op.READ, source.target(), ports(p, owner, source).getFirst(), x, y);
+        var n = graph.add(Op.READ, source.target(), Compat.first(ports(p, owner, source)), x, y);
         n.reader = this;
         n.range = source.range();
         if (p.grouped(n)) n.combine = n.port.equals("空闲") ? "全部" : "任一";

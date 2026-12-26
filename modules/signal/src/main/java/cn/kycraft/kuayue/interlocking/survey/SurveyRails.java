@@ -484,7 +484,7 @@ public final class SurveyRails {
             List<Leg> path,
             List<List<Leg>> found) {
         if (here.equals(end) && !path.isEmpty()) {
-            if (last.test(path.getLast())) found.add(List.copyOf(path));
+            if (last.test(Compat.last(path))) found.add(List.copyOf(path));
             if (found.size() > 256) throw new IllegalArgumentException("已测路径过多，请明确经过股道");
             return;
         }
@@ -493,7 +493,7 @@ public final class SurveyRails {
             if (!permits(prior, step) || prior == null && !first.test(step.leg())) continue;
             path.add(step.leg());
             enumerate(adjacency, step.to(), end, step, first, last, visited, path, found);
-            path.removeLast();
+            Compat.removeLast(path);
         }
         visited.remove(here);
     }
@@ -574,7 +574,7 @@ public final class SurveyRails {
         var queue = new PriorityQueue<Visit>(Comparator.comparingDouble(Visit::cost));
         var previous = new HashMap<State, State>();
         var best = new HashMap<State, Double>();
-        for (var v : vertices.getFirst()) {
+        for (var v : Compat.first(vertices)) {
             var first = new State(v, null, 1);
             queue.add(new Visit(first, 0));
             best.put(first, 0d);
@@ -653,9 +653,9 @@ public final class SurveyRails {
         var result = new ArrayList<Leg>();
         for (var leg : path) {
             if (!result.isEmpty()
-                    && sameDirection(result.getLast(), leg)
-                    && Math.abs(result.getLast().to - leg.from) < EPS) {
-                var previous = result.removeLast();
+                    && sameDirection(Compat.last(result), leg)
+                    && Math.abs(Compat.last(result).to - leg.from) < EPS) {
+                var previous = Compat.removeLast(result);
                 result.add(new Leg(leg.edge, previous.from, leg.to));
             } else result.add(leg);
         }
@@ -667,7 +667,7 @@ public final class SurveyRails {
     }
 
     public static List<Leg> reverse(List<Leg> path) {
-        return path.reversed().stream().map(l -> new Leg(l.edge, l.to, l.from)).toList();
+        return Compat.reversed(path).stream().map(l -> new Leg(l.edge, l.to, l.from)).toList();
     }
 
     record Branch(boolean backwards, Point turnout, List<Leg> tail) {
@@ -682,7 +682,7 @@ public final class SurveyRails {
         if (path.isEmpty()) return List.of();
         var choices = new ArrayList<Branch>();
         for (boolean backwards : oneWay ? List.of(false) : List.of(false, true)) {
-            var last = (backwards ? reverse(path) : path).getLast();
+            var last = Compat.last((backwards ? reverse(path) : path));
             var tip = pointAt(last.edge, last.to);
             if (tip == null || atExit(tip.edge, tip.at)) continue;
             var adj = split(List.of(tip));
@@ -698,7 +698,7 @@ public final class SurveyRails {
 
     static Optional<Branch> pickBranch(List<Branch> choices, Point target) {
         var matches = choices.stream().filter(b -> !offsets(b.tail, target).isEmpty()).toList();
-        return matches.size() == 1 ? Optional.of(matches.getFirst()) : Optional.empty();
+        return matches.size() == 1 ? Optional.of(Compat.first(matches)) : Optional.empty();
     }
 
     List<Leg> extend(List<Leg> old, Point target, boolean oneWay) {
@@ -712,7 +712,7 @@ public final class SurveyRails {
     List<Leg> extendUnique(List<Leg> path) {
         if (path.isEmpty()) return path;
         var result = new ArrayList<>(path);
-        var last = result.getLast();
+        var last = Compat.last(result);
         var tip = pointAt(last.edge, last.to);
         if (tip == null) return path;
         var adjacency = split(List.of(tip));
@@ -749,7 +749,7 @@ public final class SurveyRails {
                                                                                     > EPS))
                             .toList();
             if (choices.size() != 1) break;
-            last = choices.getFirst().leg;
+            last = Compat.first(choices).leg;
             result.add(last);
             tip = pointAt(last.edge, last.to);
             if (tip == null) break;
@@ -778,7 +778,7 @@ public final class SurveyRails {
                 if (!old.address.isEmpty() && !p.key().equals(old.key())) continue;
                 if (candidates.stream().noneMatch(x -> x.key().equals(p.key()))) candidates.add(p);
             }
-        return candidates.size() == 1 ? candidates.getFirst() : null;
+        return candidates.size() == 1 ? Compat.first(candidates) : null;
     }
 
     public Vec3 tangent(Point p) {
@@ -812,7 +812,7 @@ public final class SurveyRails {
             var incoming = step;
             var choices = adj.get(step.to).stream().filter(s -> permits(incoming, s)).toList();
             if (choices.size() != 1) break;
-            step = choices.getFirst();
+            step = Compat.first(choices);
         }
         return part;
     }
@@ -840,7 +840,7 @@ public final class SurveyRails {
         for (var l : route) {
             if (l.contains(p)) {
                 double value = d + Math.abs(l.from - p.at);
-                if (out.isEmpty() || Math.abs(value - out.getLast()) > EPS) out.add(value);
+                if (out.isEmpty() || Math.abs(value - Compat.last(out)) > EPS) out.add(value);
             }
             d += l.length();
         }

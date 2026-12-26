@@ -55,18 +55,14 @@ public final class InterstationTerminal extends TrackEdgePoint {
     public void blockEntityRemoved(BlockPos pos, boolean front) {}
 
     @Override
-    public void write(CompoundTag tag, HolderLookup.Provider p, DimensionPalette dimensions) {
-        super.write(tag, p, dimensions);
+    public void write(CompoundTag tag, DimensionPalette dimensions) {
+        super.write(tag, dimensions);
         if (wiring != null) tag.put("Wiring", SurveyDocumentCodec.terminal(wiring));
     }
 
     @Override
-    public void read(
-            CompoundTag tag,
-            HolderLookup.Provider p,
-            boolean migrating,
-            DimensionPalette dimensions) {
-        super.read(tag, p, migrating, dimensions);
+    public void read(CompoundTag tag, boolean migrating, DimensionPalette dimensions) {
+        super.read(tag, migrating, dimensions);
         wiring = SurveyDocumentCodec.terminal(tag.getCompound("Wiring"));
     }
 }

@@ -221,16 +221,16 @@ public final class LaqueredBoardRenderer {
         float y2 = y + height;
 
         // Front face (facing -Z exterior)
-        consumer.addVertex(matrix, x, y2, z).setColor(r, g, b, a).setUv(0.0f, 0.0f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packedLight).setNormal(0.0f, 0.0f, -1.0f);
-        consumer.addVertex(matrix, x2, y2, z).setColor(r, g, b, a).setUv(1.0f, 0.0f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packedLight).setNormal(0.0f, 0.0f, -1.0f);
-        consumer.addVertex(matrix, x2, y, z).setColor(r, g, b, a).setUv(1.0f, 1.0f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packedLight).setNormal(0.0f, 0.0f, -1.0f);
-        consumer.addVertex(matrix, x, y, z).setColor(r, g, b, a).setUv(0.0f, 1.0f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packedLight).setNormal(0.0f, 0.0f, -1.0f);
+        consumer.vertex(matrix, x, y2, z).color(r, g, b, a).uv(0.0f, 0.0f).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight).normal(0.0f, 0.0f, -1.0f).endVertex();
+        consumer.vertex(matrix, x2, y2, z).color(r, g, b, a).uv(1.0f, 0.0f).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight).normal(0.0f, 0.0f, -1.0f).endVertex();
+        consumer.vertex(matrix, x2, y, z).color(r, g, b, a).uv(1.0f, 1.0f).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight).normal(0.0f, 0.0f, -1.0f).endVertex();
+        consumer.vertex(matrix, x, y, z).color(r, g, b, a).uv(0.0f, 1.0f).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight).normal(0.0f, 0.0f, -1.0f).endVertex();
 
         // Back face (double-sided safety)
-        consumer.addVertex(matrix, x, y, z).setColor(r, g, b, a).setUv(0.0f, 1.0f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packedLight).setNormal(0.0f, 0.0f, 1.0f);
-        consumer.addVertex(matrix, x2, y, z).setColor(r, g, b, a).setUv(1.0f, 1.0f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packedLight).setNormal(0.0f, 0.0f, 1.0f);
-        consumer.addVertex(matrix, x2, y2, z).setColor(r, g, b, a).setUv(1.0f, 0.0f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packedLight).setNormal(0.0f, 0.0f, 1.0f);
-        consumer.addVertex(matrix, x, y2, z).setColor(r, g, b, a).setUv(0.0f, 0.0f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packedLight).setNormal(0.0f, 0.0f, 1.0f);
+        consumer.vertex(matrix, x, y, z).color(r, g, b, a).uv(0.0f, 1.0f).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight).normal(0.0f, 0.0f, 1.0f).endVertex();
+        consumer.vertex(matrix, x2, y, z).color(r, g, b, a).uv(1.0f, 1.0f).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight).normal(0.0f, 0.0f, 1.0f).endVertex();
+        consumer.vertex(matrix, x2, y2, z).color(r, g, b, a).uv(1.0f, 0.0f).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight).normal(0.0f, 0.0f, 1.0f).endVertex();
+        consumer.vertex(matrix, x, y2, z).color(r, g, b, a).uv(0.0f, 0.0f).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight).normal(0.0f, 0.0f, 1.0f).endVertex();
     }
 
     private static String safe(String value) {

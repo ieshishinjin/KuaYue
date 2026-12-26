@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+
+import net.minecraftforge.network.NetworkHooks;
 import cn.kycraft.kuayue.interlocking.design.DesignApplication.Operation;
 import cn.kycraft.kuayue.interlocking.design.DesignApplication.Snapshot;
 import cn.kycraft.kuayue.interlocking.survey.*;
@@ -60,11 +62,10 @@ public final class DesignMenu implements PlayerUIMenuType.PlayerUIHolder {
 
     public static void open(ServerPlayer player, Workstation computer) {
         var holder = new DesignMenu(player, computer);
-        player.openMenu(new net.minecraft.world.SimpleMenuProvider(
+        NetworkHooks.openScreen(player, new net.minecraft.world.SimpleMenuProvider(
                 (id, inventory, p) -> new ModularUIContainerMenu(
                         com.lowdragmc.lowdraglib2.gui.factory.LDMenuTypes.PLAYER_UI.get(), id, inventory, holder),
-                net.minecraft.network.chat.Component.literal("6502 联锁设计台")),
-                buf -> buf.writeResourceLocation(ID));
+                net.minecraft.network.chat.Component.literal("6502 联锁设计台")), buf -> buf.writeResourceLocation(ID));
     }
 
     public static void commands(RegisterCommandsEvent event) {

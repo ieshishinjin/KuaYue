@@ -21,7 +21,7 @@ public final class JYMaintenanceHeadBlock extends ProxyModelBlock {
     }
 
     @Override
-    protected void createBlockStateDefinition(
+    public void createBlockStateDefinition(
             StateDefinition.Builder<Block, BlockState> builder
     ) {
         super.createBlockStateDefinition(builder.add(FACING));

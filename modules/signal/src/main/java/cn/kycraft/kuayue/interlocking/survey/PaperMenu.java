@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+
+import net.minecraftforge.network.NetworkHooks;
 import cn.kycraft.lattice.rendering.compat.Compat;
 
 import static cn.kycraft.kuayue.interlocking.survey.StationSheet.*;
@@ -53,8 +55,7 @@ public final class PaperMenu implements PlayerUIMenuType.PlayerUIHolder {
     static void openField(ServerPlayer player, FieldTarget target) {
         var field = new PaperMenu(player, Kind.FIELD);
         field.target = target;
-        player.openMenu(
-                new net.minecraft.world.SimpleMenuProvider(
+        NetworkHooks.openScreen(player, new net.minecraft.world.SimpleMenuProvider(
                         (id, inventory, p) ->
                                 new ModularUIContainerMenu(
                                         com.lowdragmc.lowdraglib2.gui.factory.LDMenuTypes.PLAYER_UI
@@ -62,8 +63,7 @@ public final class PaperMenu implements PlayerUIMenuType.PlayerUIHolder {
                                         id,
                                         inventory,
                                         field),
-                        Component.translatable(FIELD.toLanguageKey())),
-                buf -> buf.writeResourceLocation(FIELD));
+                        Component.translatable(FIELD.toLanguageKey())), buf -> buf.writeResourceLocation(FIELD));
     }
 
     private final int selected;
@@ -142,7 +142,7 @@ public final class PaperMenu implements PlayerUIMenuType.PlayerUIHolder {
     }
 
     public static void sync(net.minecraftforge.event.TickEvent.PlayerTickEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        if (!(event.player instanceof ServerPlayer player)) return;
         StockSurvey.sync(player);
         if (!(player.containerMenu instanceof ModularUIContainerMenu ui)
                 || !(ui.uiHolder instanceof PaperMenu menu)
@@ -365,7 +365,7 @@ public final class PaperMenu implements PlayerUIMenuType.PlayerUIHolder {
         if (target.mast() != null) {
             var pos = target.mast();
             var level = player.serverLevel();
-            if (!player.canInteractWithBlock(pos, 0)
+            if (!Compat.canInteract(player, pos, 0)
                     || !level.hasChunkAt(pos)
                     || !level.mayInteract(player, pos)) return "机柱已经离开操作范围";
             if (!(level.getBlockEntity(pos)
@@ -382,7 +382,7 @@ public final class PaperMenu implements PlayerUIMenuType.PlayerUIHolder {
             if (device == null || !device.getType().getId().toString().equals(target.kind()))
                 return "机柱已变动，请重新点选";
         } else {
-            if (point.xyz().distanceTo(player.getEyePosition()) > player.blockInteractionRange())
+            if (point.xyz().distanceTo(player.getEyePosition()) > player.getBlockReach())
                 return "测点已经离开操作范围";
             var ref = target.reference();
             loc =

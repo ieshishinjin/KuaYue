@@ -155,7 +155,7 @@ public final class DeskConnection {
 
     static void tick(LevelTickEvent e) {
         if (e.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
-        if (e.getLevel() instanceof ServerLevel world && world.getGameTime() % 10 == 0)
+        if (e.level instanceof ServerLevel world && world.getGameTime() % 10 == 0)
             WiredStations.get(world).tick(world);
     }
 
@@ -193,7 +193,7 @@ public final class DeskConnection {
         requireArgs(args, 1);
         int shift;
         try {
-            shift = Integer.parseInt(args.getFirst());
+            shift = Integer.parseInt(Compat.first(args));
         } catch (NumberFormatException ex) {
             throw new IllegalArgumentException("请核对班别");
         }
@@ -355,7 +355,7 @@ public final class DeskConnection {
             if (v.running && station.sync(db())) stations.setDirty();
             var office = station.received;
             var recentMail =
-                    office.mail.reversed().stream()
+                    Compat.reversed(office.mail).stream()
                             .filter(x -> x.received != 0 && !x.obsolete())
                             .toList();
             var mailWindow = new ArrayList<Batch>();
@@ -531,7 +531,7 @@ public final class DeskConnection {
                 && pc.connected()) {
             requireArgs(args, 1);
             try {
-                int page = Integer.parseInt(args.getFirst());
+                int page = Integer.parseInt(Compat.first(args));
                 if (page < 0 || page > 100000)
                     throw new IllegalArgumentException("请核对历史页码");
                 journalPage = page;
@@ -571,7 +571,7 @@ public final class DeskConnection {
                     } catch (DateTimeException ex) {
                         throw new IllegalArgumentException("启用日期格式应为 yyyy-MM-dd");
                     }
-                    db.enable(args.getFirst(), from, user, now);
+                    db.enable(Compat.first(args), from, user, now);
                 }
                 case "power" -> {
                     requireArgs(args, 0);
@@ -587,13 +587,13 @@ public final class DeskConnection {
                 }
                 case "rename" -> {
                     requireArgs(args, 1);
-                    rack.rename(args.getFirst());
+                    rack.rename(Compat.first(args));
                 }
                 case "remove_terminal" -> {
                     requireArgs(args, 1);
                     UUID disk;
                     try {
-                        disk = UUID.fromString(args.getFirst());
+                        disk = UUID.fromString(Compat.first(args));
                     } catch (IllegalArgumentException ex) {
                         throw new IllegalArgumentException("请核对终端标识");
                     }
@@ -602,13 +602,13 @@ public final class DeskConnection {
                 }
                 case "grant", "revoke" -> {
                     requireArgs(args, 2);
-                    var target = level.getServer().getPlayerList().getPlayerByName(args.getFirst());
+                    var target = level.getServer().getPlayerList().getPlayerByName(Compat.first(args));
                     if (target == null
                             || !Set.of("admin", "publish", "station", "dispatch", "view")
                                     .contains(args.get(1)))
                         throw new IllegalArgumentException("请核对岗位及用户");
                     rack.grant(target.getUUID(), args.get(1), op.equals("grant"));
-                    db.log(now, user + " " + op + " " + args.getFirst() + " " + args.get(1));
+                    db.log(now, user + " " + op + " " + Compat.first(args) + " " + args.get(1));
                 }
                 default -> throw new IllegalArgumentException("本席无此功能");
             }
@@ -638,7 +638,7 @@ public final class DeskConnection {
                 requireArgs(args, 1);
                 UUID id;
                 try {
-                    id = UUID.fromString(args.getFirst());
+                    id = UUID.fromString(Compat.first(args));
                 } catch (IllegalArgumentException ex) {
                     throw new IllegalArgumentException("请核对签收批次");
                 }
@@ -683,7 +683,7 @@ public final class DeskConnection {
             requireArgs(args, 3);
             for (var t : plan.trains)
                 for (var c : t.calls)
-                    if (c.key.equals(args.getFirst())) {
+                    if (c.key.equals(Compat.first(args))) {
                         var site = plan.sites.get(c.row).id();
                         var v = visit(plan, t, t.calls.indexOf(c));
                         var e = new Event();
@@ -723,7 +723,7 @@ public final class DeskConnection {
             requireArgs(args, 1);
             var order =
                     plan.orders.stream()
-                            .filter(o -> o.revision().toString().equals(args.getFirst()))
+                            .filter(o -> o.revision().toString().equals(Compat.first(args)))
                             .findFirst()
                             .orElseThrow(() -> new IllegalArgumentException("未找到该调度命令"));
             if (order.receivers().isEmpty() || !names.containsAll(order.receivers()))
@@ -742,7 +742,7 @@ public final class DeskConnection {
         }
         if (op.equals("memo")) {
             requireArgs(args, 2);
-            int row = names.indexOf(args.getFirst());
+            int row = names.indexOf(Compat.first(args));
             if (row < 0) throw new IllegalArgumentException("请选择车站");
             db.message(plan.sites.get(row).id(), "阶段记事", plan.section, user, args.get(1), now);
             return "阶段记事已下达";

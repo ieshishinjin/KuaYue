@@ -84,7 +84,7 @@ public final class EndFittingItem extends Item {
                         plan.outward().getOpposite(),
                         new EndPort(block.line),
                         block.line.mechanical());
-            context.getItemInHand().consume(1, player);
+            context.getItemInHand().shrink(1);
             level.playSound(
                     null,
                     pos,

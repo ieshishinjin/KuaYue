@@ -108,7 +108,7 @@ public final class SignalInstallationDisplay extends LowerSemaphoreDisplayModel 
     }
 
     SignalConfiguration.Lamp lens(int index, boolean negativeX) {
-        return column(negativeX).lamps().reversed().get(index);
+        return Compat.reversed(column(negativeX).lamps()).get(index);
     }
 
     int groupLift(int index, boolean negativeX) {

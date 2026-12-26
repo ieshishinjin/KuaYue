@@ -53,6 +53,15 @@ public final class PlayerProgress {
         CACHE.put(replacement.getUUID(), existing);
     }
 
+    /** Replaces the live cached progress for a player and persists it. */
+    public static void set(ServerPlayer player, UnlockState state) {
+        if (state == null) CACHE.remove(player.getUUID());
+        else {
+            CACHE.put(player.getUUID(), state);
+            save(player);
+        }
+    }
+
     /** Drops cached state when the player disconnects. */
     public static void unload(UUID playerId) {
         CACHE.remove(playerId);

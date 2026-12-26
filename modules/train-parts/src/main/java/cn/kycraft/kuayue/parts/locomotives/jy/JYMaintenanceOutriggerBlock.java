@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.parts.locomotives.jy;
 
+
+import net.minecraft.world.InteractionHand;
 import cn.kycraft.kuayue.parts.core.multiblock.MultiCellFootprint;
 import cn.kycraft.kuayue.parts.core.panel.proxy.TrainPanelProxyBlock;
 import cn.kycraft.kuayue.parts.core.panel.proxy.TrainPanelProxyBlockEntity;
@@ -39,7 +41,7 @@ public final class JYMaintenanceOutriggerBlock extends TrainPanelProxyBlock {
     }
 
     @Override
-    protected void createBlockStateDefinition(
+    public void createBlockStateDefinition(
             StateDefinition.Builder<Block, BlockState> builder
     ) {
         super.createBlockStateDefinition(builder.add(HINGE, EXTENDED));
@@ -61,14 +63,7 @@ public final class JYMaintenanceOutriggerBlock extends TrainPanelProxyBlock {
         return true;
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(
-            BlockState state,
-            Level level,
-            BlockPos pos,
-            Player player,
-            BlockHitResult hitResult
-    ) {
+        public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (!level.isClientSide) {
             level.setBlock(pos, state.cycle(EXTENDED), Block.UPDATE_ALL);
         }

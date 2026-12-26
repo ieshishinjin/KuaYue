@@ -145,7 +145,7 @@ public final class SavedIntervalRoutes {
     static Resolution resolve(List<SurveyDocument> documents) {
         var builder = new SavedIntervalRoutes(documents);
         for (var station : builder.stations) {
-            var last = station.source().path().getLast();
+            var last = Compat.last(station.source().path());
             builder.follow(station,new Port(station.source().endPoint(),last.to()>last.from()),new HashSet<>(),new ArrayList<>());
         }
         var result = new ArrayList<>(builder.stations);
@@ -161,7 +161,7 @@ public final class SavedIntervalRoutes {
             var arrivals = stations.stream().filter(s -> !s.document().stationId().equals(origin.document().stationId())
                     && s.document().dimension().equals(origin.document().dimension())
                     && compatible(origin,s) && PaperNetwork.matches(s.source().startPoint(),from.point())
-                    && (s.source().path().getFirst().to()>s.source().path().getFirst().from()) == from.positive()).toList();
+                    && (Compat.first(s.source().path()).to()>Compat.first(s.source().path()).from()) == from.positive()).toList();
             if (!arrivals.isEmpty()) {
                 if (!chain.isEmpty() && ++alternatives > 1024) throw new IllegalArgumentException("已保存路线候选过多");
                 UUID last = origin.source().id();
@@ -201,7 +201,7 @@ public final class SavedIntervalRoutes {
                     var paths = manual.isEmpty() ? map.paths(start,end,
                             l -> l.edge().equals(start.edge()) && (l.to()>l.from())==from.positive(), l -> true)
                             : manual.stream().filter(r -> PaperNetwork.matches(r.endPoint(),end) && !r.path().isEmpty()
-                                    && (r.path().getFirst().to()>r.path().getFirst().from())==from.positive()).map(Route::path).toList();
+                                    && (Compat.first(r.path()).to()>Compat.first(r.path()).from())==from.positive()).map(Route::path).toList();
                     for (var path:paths) {
                         if (rejected.stream()
                                 .anyMatch(
@@ -215,11 +215,11 @@ public final class SavedIntervalRoutes {
                         double length=StationSheet.length(path);
                         if (map.boundaries().stream().flatMap(p -> offsets(path,p).stream())
                                 .anyMatch(at -> at>EPS && at<length-EPS)) continue;
-                        var last=path.getLast();
+                        var last=Compat.last(path);
                         var existing=manual.stream().filter(r -> SurveyRails.samePath(map,r.path(),map,path)).findFirst().orElse(null);
                         chain.add(new Section(document,path,existing));
                         follow(origin,new Port(end,last.to()>last.from()),visited,chain);
-                        chain.removeLast();
+                        Compat.removeLast(chain);
                     }
                 }
             }
@@ -251,7 +251,7 @@ public final class SavedIntervalRoutes {
 
     private static Point pointAt(SurveyRails map, List<Leg> path, boolean start) {
         if (map == null || path.isEmpty()) return null;
-        var leg = start ? path.getFirst() : path.getLast();
+        var leg = start ? Compat.first(path) : Compat.last(path);
         return map.pointAt(leg.edge(), start ? leg.from() : leg.to());
     }
 
@@ -325,7 +325,7 @@ public final class SavedIntervalRoutes {
         String physical=SurveyRails.continuousLegs(path).stream().map(l -> map.pointAt(l.edge(),l.from()).key()+">"+map.pointAt(l.edge(),l.to()).key())
                 .collect(java.util.stream.Collectors.joining("/"));
         String key=origin.source().service()+"/"+physical;
-        var first=path.getFirst();var last=path.getLast();
+        var first=Compat.first(path);var last=Compat.last(path);
         var start=map.pointAt(first.edge(),first.from());var end=map.pointAt(last.edge(),last.to());
         var copy=section.document().copy();
         Route route;

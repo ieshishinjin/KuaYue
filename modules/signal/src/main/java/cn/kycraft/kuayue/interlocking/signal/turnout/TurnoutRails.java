@@ -130,9 +130,7 @@ public final class TurnoutRails {
 
     @SubscribeEvent
     public static void unload(LevelEvent.Unload event) {
-        if (event.getLevel() instanceof net.minecraft.world.level.BlockAndTintGetter getter) {
-            tiles.remove(getter);
-        }
+        tiles.remove(event.getLevel());
         if (event.getLevel() == world) clear();
     }
 

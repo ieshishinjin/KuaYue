@@ -53,7 +53,7 @@ public final class UpdateHistorySavedData extends SavedData {
     }
 
     @Override
-    public @NotNull CompoundTag save(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
+    public @NotNull CompoundTag save(@NotNull CompoundTag tag) {
         tag.putInt(TAG_SCHEMA_VERSION, SCHEMA_VERSION);
         CompoundTag completedTag = new CompoundTag();
         for (UpgradeRecord record : completed.values()) {

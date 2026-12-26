@@ -176,7 +176,10 @@ public final class KuaYueSettingsScreens {
     }
 
     private static void drawIconSprite(GuiGraphics graphics, ResourceLocation sprite, float x, float y) {
-        graphics.blitSprite(sprite, Math.round(x), Math.round(y), 36, 36);
+        // 1.20.1 has no GUI sprite atlas; draw a simple framed fallback icon.
+        int ix = Math.round(x), iy = Math.round(y);
+        graphics.fill(ix, iy, ix + 36, iy + 36, 0x40FFFFFF);
+        graphics.renderOutline(ix, iy, 36, 36, 0xFFFFFFFF);
     }
 
     private static boolean isInside(

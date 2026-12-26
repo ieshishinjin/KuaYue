@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.signal;
 
+
+import net.minecraftforge.network.NetworkHooks;
 import cn.kycraft.kuayue.spi.ui.ClientUiHooks;
 
 import com.lowdragmc.lowdraglib2.gui.factory.*;
@@ -48,13 +50,11 @@ public final class SignalConfigurationMenu implements PlayerUIMenuType.PlayerUIH
         holder.dimension = player.level().dimension();
         holder.pos = pos.immutable();
         if (!holder.isStillValid(player)) return;
-        player.openMenu(
-                new SimpleMenuProvider(
+        NetworkHooks.openScreen(player, new SimpleMenuProvider(
                         (id, inv, p) ->
                                 new ModularUIContainerMenu(
                                         LDMenuTypes.PLAYER_UI.get(), id, inv, holder),
-                        Component.literal("信号机灯柱与灯位配置")),
-                b -> b.writeResourceLocation(ID));
+                        Component.literal("信号机灯柱与灯位配置")), b -> b.writeResourceLocation(ID));
     }
 
     private SignalConfigurationBehaviour equipment() {
@@ -96,7 +96,7 @@ public final class SignalConfigurationMenu implements PlayerUIMenuType.PlayerUIH
 
     public static void tick(PlayerTickEvent e) {
         if (e.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
-        if (!(e.getEntity() instanceof ServerPlayer p)
+        if (!(e.player instanceof ServerPlayer p)
                 || !(p.containerMenu instanceof ModularUIContainerMenu m)
                 || !(m.uiHolder instanceof SignalConfigurationMenu h)) return;
         if (!h.isStillValid(p)) {

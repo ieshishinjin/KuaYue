@@ -62,7 +62,7 @@ public final class CirInbox {
         if (contains(doc.id())) return true;
         if (history.size() >= LIMIT) {
             var replace =
-                    history.reversed().stream()
+                    Compat.reversed(history).stream()
                             .filter(
                                     e ->
                                             !e.document.id().equals(selected)
@@ -72,7 +72,7 @@ public final class CirInbox {
             if (replace == null) return false;
             history.remove(replace);
         }
-        history.addFirst(new Entry(doc));
+        Compat.addFirst(history, new Entry(doc));
         return true;
     }
 

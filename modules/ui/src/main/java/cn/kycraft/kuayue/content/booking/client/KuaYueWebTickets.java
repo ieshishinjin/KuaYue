@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -238,7 +240,7 @@ final class KuaYueWebTickets {
     }
 
     private List<Issued> orders() {
-        return os.ledger.tickets().reversed().stream().filter(ticket -> ticket.number().startsWith("W")
+        return Compat.reversed(os.ledger.tickets()).stream().filter(ticket -> ticket.number().startsWith("W")
                 && ticket.passengerName().equals(os.user)).toList();
     }
 

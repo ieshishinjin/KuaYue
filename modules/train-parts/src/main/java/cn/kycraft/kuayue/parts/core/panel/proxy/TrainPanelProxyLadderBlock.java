@@ -24,7 +24,7 @@ public class TrainPanelProxyLadderBlock extends TrainPanelProxyBlock {
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder.add(BlockStateProperties.DOOR_HINGE));
     }
 

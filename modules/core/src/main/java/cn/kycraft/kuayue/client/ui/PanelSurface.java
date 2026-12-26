@@ -43,7 +43,7 @@ public final class PanelSurface implements AutoCloseable {
     private static long tick;
     private final String label;
     private WorldUiFramebuffer target;
-    private ByteBufferBuilder storage;
+    private BufferBuilder storage;
     private MultiBufferSource.BufferSource buffers;
     private long lastUse;
     private boolean failed, rendering, announced, closeRequested;
@@ -150,7 +150,7 @@ public final class PanelSurface implements AutoCloseable {
                                             savedViewport[2],
                                             savedViewport[3]);
                                 });
-                storage = new ByteBufferBuilder(256 * 1024);
+                storage = new BufferBuilder(256 * 1024);
                 buffers = MultiBufferSource.immediate(storage);
                 LIVE.add(this);
             }
@@ -174,9 +174,8 @@ public final class PanelSurface implements AutoCloseable {
                                                         21001),
                                         VertexSorting.ORTHOGRAPHIC_Z);
                                 var modelView = RenderSystem.getModelViewStack();
-                                modelView
-                                        .pushMatrix()
-                                        .translation(0, 0, WorldUiFramebuffer.GUI_VIEW_Z);
+                                modelView.pushPose();
+                                modelView.translate(0, 0, WorldUiFramebuffer.GUI_VIEW_Z);
                                 RenderSystem.applyModelViewMatrix();
                                 RenderSystem.setShaderColor(1, 1, 1, 1);
                                 RenderSystem.disableScissor();
@@ -198,7 +197,7 @@ public final class PanelSurface implements AutoCloseable {
                                                 guiHeight,
                                                 pixelsWide,
                                                 pixelsHigh);
-                                graphics.pose().mulPose(pose);
+                                graphics.pose().mulPoseMatrix(pose);
                                 var context =
                                         GUIContext.of(
                                                 parent.modularUI,
@@ -266,7 +265,7 @@ public final class PanelSurface implements AutoCloseable {
                                         graphics.flush();
                                         buffers.endBatch();
                                     } finally {
-                                        modelView.popMatrix();
+                                        modelView.popPose();
                                         RenderSystem.applyModelViewMatrix();
                                         if (stencil) GL11.glEnable(GL11.GL_STENCIL_TEST);
                                         else GL11.glDisable(GL11.GL_STENCIL_TEST);
@@ -302,14 +301,13 @@ public final class PanelSurface implements AutoCloseable {
             RenderSystem.enableDepthTest();
             RenderSystem.depthFunc(GL11.GL_LEQUAL);
             RenderSystem.depthMask(false);
-            var vertices =
-                    Tesselator.getInstance()
-                            .begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-            vertices.addVertex(pose, x, y, 0).setUv(0, 1).setColor(-1);
-            vertices.addVertex(pose, x, y + height, 0).setUv(0, 0).setColor(-1);
-            vertices.addVertex(pose, x + width, y + height, 0).setUv(1, 0).setColor(-1);
-            vertices.addVertex(pose, x + width, y, 0).setUv(1, 1).setColor(-1);
-            BufferUploader.drawWithShader(vertices.buildOrThrow());
+            var vertices = Tesselator.getInstance().getBuilder();
+            vertices.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+            vertices.vertex(pose, x, y, 0).uv(0, 1).color(-1).endVertex();
+            vertices.vertex(pose, x, y + height, 0).uv(0, 0).color(-1).endVertex();
+            vertices.vertex(pose, x + width, y + height, 0).uv(1, 0).color(-1).endVertex();
+            vertices.vertex(pose, x + width, y, 0).uv(1, 1).color(-1).endVertex();
+            BufferUploader.drawWithShader(vertices.end());
         } finally {
             GL33.glBindSampler(0, previousSampler);
             restoreScissor(expectedScissor, expectedScissorBox);
@@ -363,7 +361,6 @@ public final class PanelSurface implements AutoCloseable {
             target = null;
         }
         if (storage != null) {
-            storage.close();
             storage = null;
             buffers = null;
         }
@@ -426,7 +423,6 @@ public final class PanelSurface implements AutoCloseable {
             applyScissor();
         }
 
-        @Override
         public boolean containsPointInScissor(int x, int y) {
             if (scissors.isEmpty()) return true;
             var r = scissors.peek();

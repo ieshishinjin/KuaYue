@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.coupling.diagnostics;
 
+
+import net.minecraftforge.network.NetworkHooks;
 import cn.kycraft.kuayue.coupling.air.CarriageAir;
 import cn.kycraft.kuayue.coupling.attachment.*;
 import cn.kycraft.kuayue.coupling.diagnostics.VehiclePackets.*;
@@ -74,7 +76,7 @@ public final class VehicleMonitor implements PlayerUIMenuType.PlayerUIHolder {
     public static Target pick(Player player) {
         var socket = SocketHit.pick(player, 1);
         if (socket != null) return new Target(socket.entity().getId(), socket.fitting().pos());
-        double reach = player.blockInteractionRange() + 3;
+        double reach = player.getBlockReach() + 3;
         var hit =
                 CarriagePartPicker.<BlockPos>pick(
                         player,
@@ -123,14 +125,14 @@ public final class VehicleMonitor implements PlayerUIMenuType.PlayerUIHolder {
     /** Sable translates native block clicks to the moving plot, including ordinary hull blocks. */
     private static void useBlock(PlayerInteractEvent.RightClickBlock event) {
         if (event.getHand() != InteractionHand.MAIN_HAND || !holding(event.getEntity())) return;
-        event.setUseBlock(net.neoforged.neoforge.common.util.TriState.FALSE);
+        event.setUseBlock(net.minecraftforge.eventbus.api.Event.Result.DENY);
         if (!(event.getEntity() instanceof ServerPlayer player)
                 || player.containerMenu != player.inventoryMenu) return;
         var pos = event.getPos();
         var hit = ExternalTrainCarriers.inspect(player.serverLevel(), pos);
         if (hit == null
                 || player.getEyePosition().distanceTo(hit.worldPosition())
-                        > player.blockInteractionRange() + 1
+                        > player.getBlockReach() + 1
                 || player.level().getBlockState(pos).isAir()) return;
         var menu = new VehicleMonitor(player);
         menu.anchor = pos.immutable();
@@ -143,13 +145,11 @@ public final class VehicleMonitor implements PlayerUIMenuType.PlayerUIHolder {
 
     private void open(ServerPlayer player) {
         if (!isStillValid(player)) return;
-        player.openMenu(
-                new SimpleMenuProvider(
+        NetworkHooks.openScreen(player, new SimpleMenuProvider(
                         (id, inv, p) ->
                                 new ModularUIContainerMenu(
                                         LDMenuTypes.PLAYER_UI.get(), id, inv, this),
-                        Component.translatable("item.kuayue.vehicle_tester")),
-                buf -> buf.writeResourceLocation(ID));
+                        Component.translatable("item.kuayue.vehicle_tester")), buf -> buf.writeResourceLocation(ID));
         if (car != null
                 && player.containerMenu instanceof ModularUIContainerMenu m
                 && m.uiHolder == this) {
@@ -231,7 +231,7 @@ public final class VehicleMonitor implements PlayerUIMenuType.PlayerUIHolder {
 
     private static void tick(PlayerTickEvent event) {
         if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
-        if (event.getEntity() instanceof ServerPlayer p
+        if (event.player instanceof ServerPlayer p
                 && p.containerMenu instanceof ModularUIContainerMenu m
                 && m.uiHolder instanceof VehicleMonitor vm) {
             if (!vm.isStillValid(p)) {

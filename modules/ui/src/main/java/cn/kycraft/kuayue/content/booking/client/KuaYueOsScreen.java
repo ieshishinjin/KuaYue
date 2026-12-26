@@ -293,7 +293,7 @@ final class KuaYueOsScreen extends ModularUIScreen {
         public ColorRectTexture copy() { return new DesktopCanvas(); }
 
         @Override
-        protected void drawInternal(GuiGraphics graphics, float mouseX, float mouseY, float x, float y,
+        public void drawInternal(GuiGraphics graphics, float mouseX, float mouseY, float x, float y,
                                     float width, float height, float partialTick) {
             pointerX = (mouseX - originX) / scale;
             pointerY = (mouseY - originY) / scale;
@@ -710,7 +710,7 @@ final class KuaYueOsScreen extends ModularUIScreen {
     private void prepareLogon() {
         List<String> names = session.users();
         page = names.isEmpty() && session.accountError.isEmpty() ? Page.CREATE : Page.LOGIN;
-        username = names.isEmpty() ? "" : names.getFirst();
+        username = names.isEmpty() ? "" : Compat.first(names);
         clearPasswords();
         field = username.isEmpty() ? 0 : 1;
     }

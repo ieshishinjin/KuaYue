@@ -76,6 +76,11 @@ public final class ItemContainerContents {
         return items.stream();
     }
 
+    /** Returns all stored (non-empty) stacks in order. */
+    public List<ItemStack> nonEmptyItems() {
+        return items;
+    }
+
     private static ItemContainerContents fromCompoundTags(List<CompoundTag> tags) {
         List<ItemStack> stacks = new ArrayList<>();
         for (CompoundTag tag : tags) {

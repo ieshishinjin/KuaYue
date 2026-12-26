@@ -111,15 +111,15 @@ public final class RailwayTimeSync {
     public static void start(ServerStartedEvent event) {
         var level = event.getServer().overworld();
         anchor =
-                level.getDataStorage()
-                        .computeIfAbsent(
-                                new SavedDataFactory<>(
-                                        () -> Anchor.initial(level),
-                                        (tag, registries) ->
-                                                tag.contains("mcDayOffset")
-                                                        ? new Anchor(tag.getLong("mcDayOffset"))
-                                                        : Anchor.initial(level)),
-                                "kuayue_railway_clock");
+                cn.kycraft.kuayue.compat.SavedDataCompat.computeIfAbsent(
+                        level,
+                        new SavedDataFactory<>(
+                                () -> Anchor.initial(level),
+                                (tag, registries) ->
+                                        tag.contains("mcDayOffset")
+                                                ? new Anchor(tag.getLong("mcDayOffset"))
+                                                : Anchor.initial(level)),
+                        "kuayue_railway_clock");
         remoteOffset = null;
         RailwayClock.publish(RailwayClock.at(anchor.offset, level.getGameTime()));
     }

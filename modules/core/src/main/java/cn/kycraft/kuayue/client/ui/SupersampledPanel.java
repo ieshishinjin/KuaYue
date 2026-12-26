@@ -35,7 +35,7 @@ public final class SupersampledPanel extends UIElement {
     }
 
     @Override
-    protected void onRemoved() {
+    public void onRemoved() {
         surface.close();
         super.onRemoved();
     }

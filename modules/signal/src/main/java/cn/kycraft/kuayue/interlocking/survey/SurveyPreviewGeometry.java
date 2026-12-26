@@ -144,7 +144,7 @@ final class SurveyPreviewGeometry {
                 if (samples.get(mid).distance() < distance) low = mid + 1;
                 else high = mid;
             }
-            if (low == 0) return samples.getFirst();
+            if (low == 0) return Compat.first(samples);
             var a = samples.get(low - 1);
             var b = samples.get(low);
             if (!a.edge().equals(b.edge()) || b.distance() - a.distance() < EPS) return b;

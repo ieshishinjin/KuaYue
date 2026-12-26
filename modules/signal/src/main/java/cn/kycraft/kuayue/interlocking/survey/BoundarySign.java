@@ -27,7 +27,7 @@ public final class BoundarySign extends Block {
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
         b.add(BlockStateProperties.HORIZONTAL_FACING);
     }
 
@@ -44,7 +44,7 @@ public final class BoundarySign extends Block {
     private static final VoxelShape NS = Shapes.or(POST, box(1, 7, 6, 15, 16, 10));
 
     @Override
-    protected VoxelShape getShape(
+    public VoxelShape getShape(
             BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
         return state.getValue(BlockStateProperties.HORIZONTAL_FACING).getAxis() == Direction.Axis.X
                 ? EW
@@ -52,29 +52,26 @@ public final class BoundarySign extends Block {
     }
 
     @Override
-    protected InteractionResult use(BlockState state,
+    public InteractionResult use(BlockState state,
             Level level,
             BlockPos pos,
             Player player,
             InteractionHand hand,
             BlockHitResult hit) {
-        if (AllItems.WRENCH.isIn(stack) && hand == InteractionHand.MAIN_HAND) {
+        var stack = player.getItemInHand(hand);
+        if (hand == InteractionHand.MAIN_HAND && AllItems.WRENCH.isIn(stack)) {
             if (player instanceof ServerPlayer p) BoundaryEditor.open(p, pos, false);
             return InteractionResult.SUCCESS;
         }
-        return super.use(state, level, pos, player, hand, hit);
+        if (hand == InteractionHand.MAIN_HAND && stack.isEmpty()) {
+            if (player instanceof ServerPlayer p) BoundaryEditor.open(p, pos, true);
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.PASS;
     }
 
     @Override
-    protected InteractionResult useWithoutItem(
-            BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
-        if (player instanceof ServerPlayer p) BoundaryEditor.open(p, pos, true);
-        return InteractionResult.SUCCESS;
-    }
-
-    @Override
-    protected void onRemove(
+    public void onRemove(
             BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
         if (level instanceof ServerLevel server && !next.is(this)) {
             var links = BoundaryLinks.get(server);

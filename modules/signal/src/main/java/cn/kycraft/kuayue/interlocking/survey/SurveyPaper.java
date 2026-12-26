@@ -94,14 +94,14 @@ public final class SurveyPaper extends cn.kycraft.lattice.core.saved.ExternalSav
                     stack,
                     pos != null
                             && level.hasChunkAt(pos)
-                            && player.canInteractWithBlock(pos, 0)
+                            && Compat.canInteract(player, pos, 0)
                             && level.getBlockState(pos).is(Blocks.CARTOGRAPHY_TABLE));
             return;
         }
         if (pos == null
                 || !level.hasChunkAt(pos)
                 || !level.mayInteract(player, pos)
-                || curve == null && !player.canInteractWithBlock(pos, 0)) return;
+                || curve == null && !Compat.canInteract(player, pos, 0)) return;
         var state = level.getBlockState(pos);
         var be = level.getBlockEntity(pos);
         var target =
@@ -117,7 +117,7 @@ public final class SurveyPaper extends cn.kycraft.lattice.core.saved.ExternalSav
                                 level, pos, Direction.AxisDirection.POSITIVE, curve);
             if (loc == null) return;
             var p = CreateSurveyRails.point(loc).xyz();
-            if (player.getEyePosition().distanceTo(p) > player.blockInteractionRange()
+            if (player.getEyePosition().distanceTo(p) > player.getBlockReach()
                     || !level.hasChunkAt(BlockPos.containing(p))
                     || !level.mayInteract(player, BlockPos.containing(p))) return;
         } else if (target != null

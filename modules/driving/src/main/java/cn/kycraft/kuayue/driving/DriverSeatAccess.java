@@ -70,7 +70,8 @@ public final class DriverSeatAccess {
                 || AllItems.WRENCH.isIn(player.getItemInHand(hand))
                 || player.isPassenger()) return false;
         if (entity.level().isClientSide) return true;
-        if (!entity.canInteractWithBlock(player, pos, 1)) return false;
+        if (entity.toGlobalVector(Vec3.atCenterOf(pos), 1.0f).distanceToSqr(player.getEyePosition())
+                > java.lang.Math.pow(player.getBlockReach() + 1.0, 2)) return false;
         var c = entity.getContraption();
         var state = c.getBlocks().get(pos).state();
         int first = c.getSeats().indexOf(pos);

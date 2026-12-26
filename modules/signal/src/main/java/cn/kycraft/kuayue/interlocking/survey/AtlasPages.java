@@ -30,7 +30,7 @@ public final class AtlasPages {
         var pages = new ArrayList<>(read(atlas));
         while (pages.size() <= index) pages.add(ItemContainerContents.EMPTY);
         pages.set(index, ItemContainerContents.fromItems(slots));
-        while (!pages.isEmpty() && pages.getLast().getSlots() == 0) pages.removeLast();
+        while (!pages.isEmpty() && Compat.last(pages).getSlots() == 0) Compat.removeLast(pages);
         var doc = PaperArchive.edit(atlas);
         doc.pages = List.copyOf(pages);
         doc.changed();

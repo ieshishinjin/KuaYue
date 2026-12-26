@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+
+import net.minecraft.world.InteractionHand;
 import cn.kycraft.lattice.rendering.compat.Compat;
 
 import static cn.kycraft.kuayue.interlocking.design.RelayPlant.*;
@@ -106,8 +108,6 @@ public final class RelayEquipment {
                                 registry.register(id("console_blueprint"), desk = new Paper());
                                 registry.register(id("signal_wire"), wire = new SignalTool(false));
                                 registry.register(id("electrician_pliers"), pliers = new SignalTool(true));
-                                e.getRegistry().addAlias(id("relay_harness"), id("signal_wire"));
-                                e.getRegistry().addAlias(id("device_cable"), id("signal_wire"));
                                 for (var type : RelayPlan.Type.values()) {
                                     var item = new HandTool();
                                     relays.put(type, item);
@@ -361,7 +361,7 @@ public final class RelayEquipment {
         }
 
         @Override
-        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+        public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
             b.add(BlockStateProperties.HORIZONTAL_FACING);
         }
 
@@ -379,7 +379,7 @@ public final class RelayEquipment {
         }
 
         @Override
-        protected VoxelShape getShape(
+        public VoxelShape getShape(
                 BlockState state, BlockGetter level, BlockPos pos, CollisionContext c) {
             if (kind != Kind.DESK) return Shapes.block();
             return switch (state.getValue(BlockStateProperties.HORIZONTAL_FACING)) {
@@ -391,9 +391,7 @@ public final class RelayEquipment {
             };
         }
 
-        @Override
-        protected InteractionResult useWithoutItem(
-                BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+                public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
             // Placing the next panel/cabinet tile should not require sneaking.
             if (player.getMainHandItem().getItem() instanceof BlockItem)
                 return InteractionResult.PASS;
@@ -406,7 +404,7 @@ public final class RelayEquipment {
         }
 
         @Override
-        protected void onRemove(
+        public void onRemove(
                 BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
             if (!state.is(next.getBlock()) && level instanceof ServerLevel server)
                 RelayWorld.get(server).breakAt(server, pos);

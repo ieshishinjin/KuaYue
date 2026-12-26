@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.signal.turnout;
 
+
+import net.minecraft.world.InteractionHand;
 import cn.kycraft.kuayue.interlocking.signal.SignalModule;
 
 import com.simibubi.create.foundation.block.IBE;
@@ -47,14 +49,12 @@ public class LogicalTurnoutBlock extends Block implements IBE<LogicalTurnoutBloc
     }
 
     @Override
-    protected VoxelShape getShape(
+    public VoxelShape getShape(
             BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
         return box(0, 0, 0, 16, 7, 16);
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(
-            BlockState state, Level level, BlockPos pos, Player p, BlockHitResult hit) {
+        public InteractionResult use(BlockState state, Level level, BlockPos pos, Player p, InteractionHand hand, BlockHitResult hit) {
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (!(level.getBlockEntity(pos) instanceof LogicalTurnoutBlockEntity be))
             return InteractionResult.PASS;

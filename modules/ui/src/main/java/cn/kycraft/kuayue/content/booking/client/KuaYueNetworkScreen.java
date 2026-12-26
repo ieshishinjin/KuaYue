@@ -96,7 +96,7 @@ final class KuaYueNetworkScreen extends Screen implements KuaYueOsSession.Window
         print("");
     }
 
-    @Override protected void init() {
+    @Override public void init() {
         var current = KuaYueDesktop.viewport(width, height);
         if (!current.equals(viewport)) {
             viewport = current;
@@ -453,9 +453,9 @@ final class KuaYueNetworkScreen extends Screen implements KuaYueOsSession.Window
         return os.releaseShortcut(viewport, x, y, button);
     }
 
-    @Override public boolean mouseScrolled(double x, double y, double horizontal, double vertical) {
+    @Override public boolean mouseScrolled(double x, double y, double vertical) {
         if (!containsWindowPoint(x, y) || vertical == 0) return false;
-        if (textEditor != null) return textEditor.mouseScrolled(localX(x), localY(y), horizontal, vertical);
+        if (textEditor != null) return textEditor.mouseScrolled(localX(x), localY(y), vertical);
         int delta = vertical > 0 ? 3 : -3;
         if (messenger && !chatting && !addingContact && !showHelp) {
             contactOffset = Compat.clamp(contactOffset - delta, 0, Math.max(0, roster().size() - CONTACT_ROWS));
@@ -571,7 +571,7 @@ final class KuaYueNetworkScreen extends Screen implements KuaYueOsSession.Window
             }
             return;
         }
-        if (history.size() == 50) history.removeFirst();
+        if (history.size() == 50) Compat.removeFirst(history);
         history.add(line);
         historyIndex = history.size();
         print(prompt() + line);
@@ -638,7 +638,7 @@ final class KuaYueNetworkScreen extends Screen implements KuaYueOsSession.Window
             if (pair ? count != 2 : optional ? count > 1 : count != 1) {
                 throw new IllegalArgumentException("参数数量有误，输入 help 查看用法。");
             }
-            String path = paths.isEmpty() ? "." : paths.getFirst();
+            String path = paths.isEmpty() ? "." : Compat.first(paths);
             var target = files.resolveAddress(path, folder);
             if (target != null && files.inRecycle(target.id())) throw new IllegalArgumentException("请先从回收站还原。");
             switch (command) {
@@ -727,7 +727,7 @@ final class KuaYueNetworkScreen extends Screen implements KuaYueOsSession.Window
             boolean directory = entry.kind() == KuaYueFiles.Kind.DIRECTORY;
             print("  ".repeat(Math.min(12, row.depth())) + (directory ? "<DIR>  " : "       ") + entry.name());
             if (recursive && directory) {
-                for (var child : os.files.children(entry.id()).reversed()) pending.addFirst(new Row(child, row.depth() + 1));
+                for (var child : Compat.reversed(os.files.children(entry.id()))) pending.addFirst(new Row(child, row.depth() + 1));
             }
         }
         if (!pending.isEmpty()) print("目录输出过长，请指定更具体的路径。");

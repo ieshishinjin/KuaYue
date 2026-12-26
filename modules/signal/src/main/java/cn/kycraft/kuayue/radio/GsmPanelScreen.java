@@ -62,7 +62,7 @@ public final class GsmPanelScreen extends Screen {
     }
 
     @Override
-    protected void init() {
+    public void init() {
         int x = width / 2 - 139, y = height / 2 - 109;
         page = Compat.clamp(page, 0, Math.max(0, (view.channels().size() - 1) / ROWS));
         for (int i = 0; i < ROWS && page * ROWS + i < view.channels().size(); i++) {
@@ -114,8 +114,8 @@ public final class GsmPanelScreen extends Screen {
     }
 
     @Override
-    public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partial) {
-        super.renderBackground(g, mouseX, mouseY, partial);
+    public void renderBackground(GuiGraphics g) {
+        super.renderBackground(g);
         int x = width / 2 - 139, y = height / 2 - 109;
         g.fill(x - 3, y - 3, x + 281, y + 220, 0xff132133);
         g.fill(x - 3, y - 3, x + 281, y + 20, 0xff215077);

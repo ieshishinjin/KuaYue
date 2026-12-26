@@ -52,7 +52,7 @@ final class DesignWorkspace extends Editor {
             view =
                     new View("模板") {
                         @Override
-                        protected void onClose() {
+                        public void onClose() {
                             Runnable close =
                                     () -> {
                                         if (current == Document.this) openDocument(home);
@@ -128,7 +128,7 @@ final class DesignWorkspace extends Editor {
         }
 
         @Override
-        protected void onClose() {
+        public void onClose() {
             doc.drawings.remove(key);
             removeSelf();
             if (drawing == this) activateDrawing(null);
@@ -224,7 +224,7 @@ final class DesignWorkspace extends Editor {
         }
 
         @Override
-        protected void onClose() {
+        public void onClose() {
             if (design.flow == flow) flow.sync();
             document.sheets.remove(page);
             removeSelf();
@@ -353,12 +353,12 @@ final class DesignWorkspace extends Editor {
         menuContainer.addChild(
                 new MenuTab(this) {
                     @Override
-                    protected Component getComponent() {
+                    public Component getComponent() {
                         return Component.literal(name);
                     }
 
                     @Override
-                    protected TreeBuilder.Menu createDefaultMenu() {
+                    public TreeBuilder.Menu createDefaultMenu() {
                         var menu = TreeBuilder.Menu.start();
                         body.accept(menu);
                         return menu;
@@ -448,22 +448,22 @@ final class DesignWorkspace extends Editor {
     // A server menu must keep the player's Minecraft GUI scale. The stock appearance
     // setting otherwise resizes the entire client as soon as an Editor is constructed.
     @Override
-    protected void initEditorSettings() {}
+    public void initEditorSettings() {}
 
     @Override
-    protected void initMenus() {}
+    public void initMenus() {}
 
     @Override
-    protected void onPrepareInspectorView() {}
+    public void onPrepareInspectorView() {}
 
     @Override
-    protected void onPrepareHistoryView() {}
+    public void onPrepareHistoryView() {}
 
     @Override
-    protected void onPrepareResourceView() {}
+    public void onPrepareResourceView() {}
 
     @Override
-    protected Editor createNewEditorInstance() {
+    public Editor createNewEditorInstance() {
         return new DesignWorkspace(design);
     }
 

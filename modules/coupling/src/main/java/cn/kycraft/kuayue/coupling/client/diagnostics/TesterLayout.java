@@ -115,7 +115,7 @@ public final class TesterLayout {
         border(g, 0, 0, WIDTH, HEIGHT, 0xff191a19, 0xff191a19);
         border(g, 1, 1, WIDTH - 2, HEIGHT - 2, LIGHT, SHADE);
         border(g, 2, 2, WIDTH - 4, HEIGHT - 4, 0xffe6e5de, 0xff92928a);
-        g.renderItem(EndFittings.TESTER.toStack(), 6, 4);
+        g.renderItem(new net.minecraft.world.item.ItemStack(EndFittings.TESTER.get()), 6, 4);
         text(g, "车辆调试仪", 26, 9, TEXT);
         var h = menu.header();
         if (h != null) {

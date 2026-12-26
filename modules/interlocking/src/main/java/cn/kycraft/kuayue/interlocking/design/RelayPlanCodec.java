@@ -66,7 +66,7 @@ final class RelayPlanCodec {
 
     static CompoundTag readDefinitionTag(byte[] bytes) {
         try (var in = new DataInputStream(new ByteArrayInputStream(bytes))) {
-            return NbtIo.read(in, NbtAccounter.create(64L << 20));
+            return NbtIo.read(in, new NbtAccounter(64L << 20));
         } catch (IOException e) {
             throw new IllegalArgumentException("Invalid compiled relay definition NBT", e);
         }

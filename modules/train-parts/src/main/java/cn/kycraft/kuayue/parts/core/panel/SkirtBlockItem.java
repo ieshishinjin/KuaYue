@@ -19,12 +19,12 @@ public class SkirtBlockItem extends BlockItem {
     }
 
     @Override
-    protected boolean canPlace(BlockPlaceContext context, BlockState state) {
+    public boolean canPlace(BlockPlaceContext context, BlockState state) {
         return super.canPlace(context, state);
     }
 
     @Override
-    protected boolean placeBlock(BlockPlaceContext context, BlockState state) {
+    public boolean placeBlock(BlockPlaceContext context, BlockState state) {
         PlacePosContext placePosContext = getPlacePos(context);
         if (placePosContext.success != 0) {
             if (placePosContext.success == 1) {

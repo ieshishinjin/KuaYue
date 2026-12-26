@@ -499,7 +499,7 @@ final class Td5Elements {
                 boolean rev = leg.from() > leg.to();
                 var edges = p.edges.getOrDefault(leg.edge(), List.of());
                 double at = leg.from();
-                for (var r : rev ? edges.reversed() : edges) {
+                for (var r : rev ? Compat.reversed(edges) : edges) {
                     double a = Math.max(Math.min(leg.from(), leg.to()), r.lo()),
                             b = Math.min(Math.max(leg.from(), leg.to()), r.hi());
                     if (b - a < EPS) continue;

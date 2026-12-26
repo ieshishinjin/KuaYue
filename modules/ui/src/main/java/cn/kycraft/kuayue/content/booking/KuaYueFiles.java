@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking;
 
+
+import cn.kycraft.lattice.rendering.compat.Compat;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
@@ -190,11 +192,11 @@ public final class KuaYueFiles {
         var parts = new ArrayList<String>();
         for (var entry = entries.get(id); entry != null; entry = entries.get(entry.parent())) {
             if (SYSTEM_DISK.equals(entry.id()) || FLOPPY_DRIVE.equals(entry.id()) || USB_DRIVE.equals(entry.id())) {
-                return entry.name() + "\\" + String.join("\\", parts.reversed());
+                return entry.name() + "\\" + String.join("\\", Compat.reversed(parts));
             }
             parts.add(entry.name());
         }
-        return String.join(" / ", parts.reversed());
+        return String.join(" / ", Compat.reversed(parts));
     }
 
     public Entry resolveAddress(String address, String currentFolder) {

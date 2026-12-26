@@ -24,7 +24,7 @@ public final class TrainPanelClipDoorBlock extends TrainDoorBlock implements Tra
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return renderShape;
     }
 

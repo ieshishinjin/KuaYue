@@ -79,6 +79,6 @@ public class FluidRegistration {
 
     /** 液面方块沿用水的属性（无碰撞、可替换、不会被方块实体阻挡）。 */
     private static BlockBehaviour.Properties waterLike(BlockBehaviour.Properties properties) {
-        return BlockBehaviour.Properties.ofFullCopy(Blocks.WATER);
+        return BlockBehaviour.Properties.copy(Blocks.WATER);
     }
 }

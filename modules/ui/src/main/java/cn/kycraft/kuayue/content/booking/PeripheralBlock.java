@@ -29,17 +29,13 @@ final class PeripheralBlock extends HorizontalDirectionalBlock implements Entity
         this.reader = reader;
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(INSERTED, false));
     }
-
-    @Override protected com.mojang.serialization.MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(p -> new PeripheralBlock(reader));
-    }
-    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b) { b.add(FACING, INSERTED); }
+    @Override public void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b) { b.add(FACING, INSERTED); }
     @Override public BlockState getStateForPlacement(BlockPlaceContext c) {
         if (TicketOfficeComputer.occupiedByTower(c.getLevel(), c.getClickedPos())) return null;
         return defaultBlockState().setValue(FACING, c.getHorizontalDirection().getOpposite());
     }
     @Override public OfficeDevice newBlockEntity(BlockPos pos, BlockState state) { return new OfficeDevice(pos, state); }
-    @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         if (!reader) return box(1,0,1,15,10,15);
         if (!state.getValue(INSERTED)) return READER;
         return switch (state.getValue(FACING)) {
@@ -50,8 +46,9 @@ final class PeripheralBlock extends HorizontalDirectionalBlock implements Entity
         };
     }
 
-    @Override protected InteractionResult use(BlockState state, Level level,
+    @Override public InteractionResult use(BlockState state, Level level,
             BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        var item = player.getItemInHand(hand);
         if (reader && item.getItem() instanceof Workstation.Card card) {
             if (level.getBlockEntity(pos) instanceof OfficeDevice machine && machine.card().isEmpty()
                     && !level.isClientSide) {
@@ -64,7 +61,7 @@ final class PeripheralBlock extends HorizontalDirectionalBlock implements Entity
         return InteractionResult.PASS;
     }
 
-    @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
+    public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
             Player player, BlockHitResult hit) {
         if (player instanceof ServerPlayer p && level.getBlockEntity(pos) instanceof OfficeDevice device) {
             if (!reader) PrinterMenu.open(p, device);
@@ -81,7 +78,7 @@ final class PeripheralBlock extends HorizontalDirectionalBlock implements Entity
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    @Override protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
+    @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
         if (!next.is(this) && level.getBlockEntity(pos) instanceof OfficeDevice device && !level.isClientSide) {
             Containers.dropContents(level, pos, device.slots);
             device.unlinkAll();

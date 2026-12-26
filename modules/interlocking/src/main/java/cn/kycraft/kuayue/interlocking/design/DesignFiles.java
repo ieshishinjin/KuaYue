@@ -84,7 +84,6 @@ public final class DesignFiles {
     public InterlockingProject open(String name) throws IOException {
         var bytes = volume.read(path(name));
         return decode(
-                NbtIo.readCompressed(
-                        new ByteArrayInputStream(bytes), NbtAccounter.create(256L << 20)));
+                NbtIo.readCompressed(new ByteArrayInputStream(bytes)));
     }
 }

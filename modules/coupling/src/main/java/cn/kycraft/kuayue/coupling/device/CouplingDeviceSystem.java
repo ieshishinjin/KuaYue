@@ -194,7 +194,7 @@ public class CouplingDeviceSystem extends TrainDeviceSystem implements TrainDevi
     }
 
     @Override
-    protected void writeData(CompoundTag data) {
+    public void writeData(CompoundTag data) {
         writeCarriages(data);
         if (manager == null || manager.getTrain() == null) return;
         var cars = manager.carriages();
@@ -206,7 +206,7 @@ public class CouplingDeviceSystem extends TrainDeviceSystem implements TrainDevi
     }
 
     @Override
-    protected void readData(CompoundTag data, int version) {
+    public void readData(CompoundTag data, int version) {
         readCarriages(data, Create.RAILWAYS);
         attachPorts(false);
         for (var car : carriages) {

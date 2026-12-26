@@ -155,7 +155,7 @@ final class Td5Planner {
         axis = direction.normalize();
         origin =
                 stocks.isEmpty()
-                        ? Compat.first(map.rails.getFirst().shape())
+                        ? Compat.first(Compat.first(map.rails).shape())
                         : Compat.first(stocks).point().xyz();
         var anchors = new ArrayList<>(vertices.values());
         map.gates.forEach(g -> anchors.add(g.point().xyz()));

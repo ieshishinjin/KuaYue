@@ -81,7 +81,7 @@ public final class SectionEdit {
         if (absorb && stopping && minimum >= available && dwell() == 0)
             return new Change(train, original);
         check(minimum <= Interval.MAX, section.label() + " 起停附加后区间用时超出范围");
-        int seconds = Compat.clamp(wanted, minimum, Interval.MAX);
+        int seconds = (int) Compat.clamp((long) wanted, (long) minimum, (long) Interval.MAX);
         if (seconds == duration()) return new Change(train, original);
         return adjust(seconds - extra, absorb ? Math.max(0, available - seconds) : dwell());
     }
@@ -131,13 +131,13 @@ public final class SectionEdit {
 
     private Request revised(List<Stop> stops, int shift) {
         int departure = train.departure() + shift;
-        int days = Math.floorDiv(departure, DAY) - train.days().getFirst();
+        int days = Math.floorDiv(departure, DAY) - Compat.first(train.days());
         var dates = train.days();
         var fixed = train.fixed();
         var suspended = train.suspendedDays();
         if (days != 0) {
             check(
-                    dates.getFirst() + days >= 0 && dates.getLast() + days < CALENDAR_DAYS,
+                    Compat.first(dates) + days >= 0 && Compat.last(dates) + days < CALENDAR_DAYS,
                     "始发日超出本图日期范围");
             dates = dates.stream().map(d -> d + days).toList();
             if (!suspended.isEmpty()) {

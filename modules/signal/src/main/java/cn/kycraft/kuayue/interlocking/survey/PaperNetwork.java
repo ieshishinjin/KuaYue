@@ -206,7 +206,7 @@ public final class PaperNetwork {
             var first = new HashMap<LinePart, Visit>();
             for (var member : visitsBySheet.getOrDefault(sheet.id(), List.of())) {
                 if (!paths.containsKey(member)) continue;
-                var leg = paths.get(member).getFirst();
+                var leg = Compat.first(paths.get(member));
                 var midpoint = map.pointAt(leg.edge(), (leg.from() + leg.to()) / 2);
                 if (midpoint == null) continue;
                 var part =
@@ -510,7 +510,7 @@ public final class PaperNetwork {
             if (incoming.size() != 1) break;
             var prior = incoming.iterator().next();
             if (!seen.add(prior)) break;
-            parts.addFirst(prior);
+            Compat.addFirst(parts, prior);
         }
         var marks = new ArrayList<PaperMileage.Calibration>();
         double d = 0, origin = 0;

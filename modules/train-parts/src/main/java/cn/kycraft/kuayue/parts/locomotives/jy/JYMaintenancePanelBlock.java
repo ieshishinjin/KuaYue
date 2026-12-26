@@ -25,7 +25,7 @@ public final class JYMaintenancePanelBlock extends TrainPanelProxyBlock {
     }
 
     @Override
-    protected void createBlockStateDefinition(
+    public void createBlockStateDefinition(
             StateDefinition.Builder<Block, BlockState> builder
     ) {
         super.createBlockStateDefinition(builder.add(HINGE));

@@ -28,13 +28,13 @@ public final class DriverSeatEntity extends SeatEntity {
     }
 
     @Override
-    protected void defineSynchedData() {
+    public void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(INDEX, 0);
     }
 
     @Override
-    protected void positionRider(Entity passenger, MoveFunction move) {
+    public void positionRider(Entity passenger, MoveFunction move) {
         var state = level().getBlockState(blockPosition());
         if (!(state.getBlock() instanceof DriverSeatBlock)) return;
         var offset = DriverSeatBlock.offset(state, index());
@@ -51,13 +51,13 @@ public final class DriverSeatEntity extends SeatEntity {
     }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag tag) {
+    public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putInt("DriverSeatIndex", index());
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag tag) {
+    public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         setIndex(tag.getInt("DriverSeatIndex"));
     }

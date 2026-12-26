@@ -146,7 +146,7 @@ public final class DeskRoutes {
             }
             t.add(v.row, time, plan.online());
             Call c = t.end();
-            c.track = plan.online() ? plan.tracks(c.row).getFirst() : path.up() ? "Ⅱ" : "Ⅰ";
+            c.track = plan.online() ? Compat.first(plan.tracks(c.row)) : path.up() ? "Ⅱ" : "Ⅰ";
             c.entrance = v.entrance;
             c.exit = v.exit;
         }

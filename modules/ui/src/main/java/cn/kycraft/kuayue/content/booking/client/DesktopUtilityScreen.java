@@ -171,7 +171,7 @@ final class DesktopUtilityScreen extends ModularUIScreen implements KuaYueOsSess
     private final class Canvas extends ColorRectTexture {
         Canvas() { super(0); }
         @Override public ColorRectTexture copy() { return new Canvas(); }
-        @Override protected void drawInternal(GuiGraphics g, float mouseX, float mouseY, float x, float y,
+        @Override public void drawInternal(GuiGraphics g, float mouseX, float mouseY, float x, float y,
                                               float width, float height, float tick) {
             KuaYueDesktop.paintBehindWindow(g, font, DesktopUtilityScreen.this.width, DesktopUtilityScreen.this.height, os, program);
             pointerX = localX(mouseX);
@@ -584,7 +584,7 @@ final class DesktopUtilityScreen extends ModularUIScreen implements KuaYueOsSess
 
     private List<KuaYueFiles.Entry> contents() { return files.children(folder); }
     private KuaYueFiles.Entry selected() {
-        return selectedEntries.isEmpty() ? null : files.entry(selectedEntries.getFirst());
+        return selectedEntries.isEmpty() ? null : files.entry(Compat.first(selectedEntries));
     }
 
     private void selectRow(KuaYueFiles.Entry row) {

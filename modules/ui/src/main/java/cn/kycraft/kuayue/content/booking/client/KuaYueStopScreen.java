@@ -60,7 +60,7 @@ final class KuaYueStopScreen extends Screen {
     }
 
     @Override
-    public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float tick) {
+    public void renderBackground(GuiGraphics g) {
         // The text screen covers the canvas by itself; nothing of the world may shine through.
         g.fill(0, 0, width, height, TrsSkin.BLACK);
     }
@@ -124,7 +124,7 @@ final class KuaYueStopScreen extends Screen {
         return true;
     }
 
-    @Override public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+    @Override public boolean mouseScrolled(double mouseX, double mouseY, double scrollY) {
         return true;
     }
 

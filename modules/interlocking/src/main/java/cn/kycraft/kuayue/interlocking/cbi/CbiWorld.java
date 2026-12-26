@@ -20,8 +20,8 @@ public final class CbiWorld extends SavedData {
     private final Map<BlockPos, CbiPlant> machines = new LinkedHashMap<>();
 
     public static CbiWorld get(ServerLevel level) {
-        return level.getDataStorage()
-                .computeIfAbsent(new SavedDataFactory<>(CbiWorld::new, CbiWorld::load), DATA_NAME);
+        return cn.kycraft.kuayue.compat.SavedDataCompat.computeIfAbsent(
+                level, new SavedDataFactory<>(CbiWorld::new, CbiWorld::load), DATA_NAME);
     }
 
     public static CbiWorld load(CompoundTag tag, HolderLookup.Provider registry) {

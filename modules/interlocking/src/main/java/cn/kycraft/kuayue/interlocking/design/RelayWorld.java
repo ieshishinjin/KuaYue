@@ -72,9 +72,9 @@ final class RelayWorld extends SavedData {
     }
 
     static RelayWorld get(ServerLevel level) {
-        return level.getDataStorage()
-                .computeIfAbsent(
-                        new SavedDataFactory<>(RelayWorld::new, RelayWorld::load), "kuayue_relay_plants");
+        return cn.kycraft.kuayue.compat.SavedDataCompat.computeIfAbsent(
+                level,
+                new SavedDataFactory<>(RelayWorld::new, RelayWorld::load), "kuayue_relay_plants");
     }
 
     static RelayWorld load(CompoundTag tag, HolderLookup.Provider registry) {

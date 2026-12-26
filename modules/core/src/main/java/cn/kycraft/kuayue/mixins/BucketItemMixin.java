@@ -22,6 +22,6 @@ public abstract class BucketItemMixin {
     @Inject(method = "getEmptySuccessItem", at = @At("HEAD"), cancellable = true)
     private static void kuayue$returnEmptyBucket(ItemStack bucketStack, Player player,
                                                  CallbackInfoReturnable<ItemStack> cir) {
-        cir.setReturnValue(player.hasInfiniteMaterials() ? bucketStack : new ItemStack(Items.BUCKET));
+        cir.setReturnValue(player.isCreative() ? bucketStack : new ItemStack(Items.BUCKET));
     }
 }
