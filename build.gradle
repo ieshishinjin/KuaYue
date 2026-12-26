@@ -29,6 +29,10 @@ minecraft {
         client {
             workingDirectory project.file('run')
             property 'forge.logging.console.level', 'debug'
+            def quickPlayWorld = providers.gradleProperty('quickPlayWorld').getOrNull()
+            if (quickPlayWorld) {
+                args '--quickPlaySingleplayer', quickPlayWorld
+            }
             mods {
                 "${mod_id}" {
                     source sourceSets.main

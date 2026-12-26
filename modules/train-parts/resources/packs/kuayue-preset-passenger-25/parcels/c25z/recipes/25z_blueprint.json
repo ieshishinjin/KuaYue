@@ -1,19 +1,17 @@
 {
-    "type": "kuayue:blueprint_deploy",
-    "node": "kuayue:[.*].[.*]",
-    "paste_node_to_result": true,
-    "ingredients": [
-        {
-            "item": "create:empty_schematic"
-        },
-        {
-            "item": "kuayue:carriage_25z_blueprint"
-        }
-    ],
-    "keepHeldItem": true,
-    "results": [
-        {
-            "item": "kuayue:carriage_25z_blueprint"
-        }
-    ]
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "create:empty_schematic"
+    },
+    {
+      "item": "kuayue:carriage_25z_blueprint"
+    }
+  ],
+  "keepHeldItem": true,
+  "results": [
+    {
+      "item": "kuayue:carriage_25z_blueprint"
+    }
+  ]
 }

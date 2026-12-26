@@ -34,6 +34,9 @@ public final class KuaYueMod {
         modEventBus.addListener(
                 EventPriority.NORMAL, false, RegisterPayloadHandlersEvent.class, PackSetConfigurationGate::registerPayloads);
         modEventBus.addListener(
+                EventPriority.NORMAL, false, RegisterPayloadHandlersEvent.class,
+                cn.kycraft.kuayue.time.RailwayTimeSync::register);
+        modEventBus.addListener(
                 EventPriority.NORMAL, false, RegisterPayloadHandlersEvent.class, NightlyNoticeNetwork::registerPayloads);
         MinecraftForge.EVENT_BUS.addListener(
                 EventPriority.NORMAL, false,
@@ -46,6 +49,7 @@ public final class KuaYueMod {
         // Install all definition providers before starting that context.
         cn.kycraft.kuayue.train.TrainDataDrivenModule.install();
         cn.kycraft.kuayue.parts.core.factory.BlockFactories.install();
+        cn.kycraft.kuayue.content.CoreFactories.install();
         cn.kycraft.kuayue.parts.bogeys.data.BogeyDataDrivenModule.install();
         cn.kycraft.kuayue.parts.tracks.TrackDataDrivenModule.install();
         var context = Lattice.isRunning()

@@ -164,6 +164,140 @@ def mergeResourcesTask = tasks.register('mergeKuaYueResources') {
                 throw new GradleException("Conflicting resource $path in $files")
             }
         }
+
+        // Generate fallback inventory models for data-driven blocks/items that ship without
+        // a hand-written models/item JSON (the 1.21 pipeline rendered many of these via BERs).
+        def json = new JsonSlurper()
+        def blockIds = new LinkedHashSet<String>()
+        def itemIds = new LinkedHashSet<String>()
+        destination.eachFileRecurse { File file ->
+            String relative = destination.toPath().relativize(file.toPath()).toString().replace('\\', '/')
+            if (!file.isFile() || !file.name.endsWith('.json')
+                    || !(relative.startsWith('data/kuayue/') || relative.contains('/data/kuayue/'))) return
+            try {
+                def parsed = json.parse(file)
+                    if (parsed instanceof Map) {
+                        if (parsed.blocks instanceof List) {
+                            parsed.blocks.each { entry ->
+                                if (entry instanceof Map && entry.id instanceof String) blockIds << entry.id
+                            }
+                        }
+                        if (parsed.items instanceof List) {
+                            parsed.items.each { entry ->
+                                if (entry instanceof Map && entry.id instanceof String) itemIds << entry.id
+                            }
+                        }
+                        if (parsed.tracks instanceof List) {
+                            parsed.tracks.each { entry ->
+                                if (entry instanceof Map && entry.id instanceof String) {
+                                    itemIds << entry.id
+                                    if (entry.models instanceof Map) {
+                                        entry.models.values().each { String modelRef ->
+                                            if (modelRef instanceof String && modelRef.startsWith('kuayue:')) {
+                                                String rel = modelRef.substring('kuayue:'.length())
+                                                File mf = new File(destination, "assets/kuayue/models/${rel}.json")
+                                                if (!mf.isFile()) {
+                                                    mf.parentFile.mkdirs()
+                                                    mf.setText('{\n  "textures": {\n    "particle": "minecraft:block/stone"\n  }\n}\n', 'UTF-8')
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+            } catch (Exception ignored) {
+            }
+        }
+        def modelExists = { String parent ->
+            if (!parent.startsWith('kuayue:')) return true
+            String rel = parent.substring('kuayue:'.length())
+            new File(destination, "assets/kuayue/models/${rel}.json").isFile()
+        }
+        def writeItemModel = { String blockId, String parent ->
+            String path = blockId.substring(blockId.indexOf(':') + 1)
+            File target = new File(destination, "assets/kuayue/models/item/${path}.json")
+            if (target.exists()) return
+            target.parentFile.mkdirs()
+            def model = new LinkedHashMap()
+            model.parent = parent
+            target.setText(JsonOutput.prettyPrint(JsonOutput.toJson(model)) + '\n', 'UTF-8')
+        }
+        blockIds.each { String blockId ->
+            String path = blockId.substring(blockId.indexOf(':') + 1)
+            File target = new File(destination, "assets/kuayue/models/item/${path}.json")
+            if (target.exists() && target.getText('UTF-8').contains('minecraft:air')) target.delete()
+            if (target.exists()) return
+            String parent = null
+            File blockstate = new File(destination, "assets/kuayue/blockstates/${path}.json")
+            if (blockstate.isFile()) {
+                try {
+                    def parsed = json.parse(blockstate)
+                    def variants = parsed instanceof Map ? parsed.variants : null
+                    if (variants instanceof Map) {
+                        for (def variantEntry : variants.values()) {
+                            if (parent != null) break
+                            def variant = variantEntry instanceof List ? (variantEntry.isEmpty() ? null : variantEntry[0]) : variantEntry
+                            if (variant instanceof Map && variant.model instanceof String) {
+                                String candidate = variant.model
+                                if (!candidate.contains(':')) candidate = 'kuayue:' + candidate
+                                if (candidate != 'minecraft:air' && modelExists(candidate)) { parent = candidate }
+                            }
+                        }
+                    }
+                } catch (Exception ignored) {
+                }
+            }
+            if (parent == null && new File(destination, "assets/kuayue/models/block/${path}.json").isFile()) {
+                parent = "kuayue:block/${path}"
+            }
+            if (parent == null) parent = 'minecraft:block/stone'
+            writeItemModel(blockId, parent)
+        }
+        itemIds.each { String itemId ->
+            String path = itemId.substring(itemId.indexOf(':') + 1)
+            File target = new File(destination, "assets/kuayue/models/item/${path}.json")
+            if (target.exists()) return
+            String texture = new File(destination, "assets/kuayue/textures/item/${path}.png").isFile()
+                    ? "kuayue:item/${path}" : 'minecraft:item/apple'
+            target.parentFile.mkdirs()
+            def model = [parent: 'minecraft:item/generated', textures: [layer0: texture]]
+            target.setText(JsonOutput.prettyPrint(JsonOutput.toJson(model)) + '\n', 'UTF-8')
+        }
+        def missingModels = new LinkedHashSet<String>()
+        def collectRefs = { Object node ->
+            if (node instanceof Map) {
+                node.each { k, v ->
+                    if ((k == 'parent' || k == 'model') && v instanceof String) {
+                        String ref = v
+                        if (!ref.contains(':')) ref = 'kuayue:' + ref
+                        if (ref.startsWith('kuayue:') && !ref.startsWith('kuayue:item/') || ref.startsWith('kuayue:block/')) {
+                            String rel = ref.substring('kuayue:'.length())
+                            if (!new File(destination, "assets/kuayue/models/${rel}.json").isFile()) missingModels << rel
+                        }
+                    } else {
+                        collectRefs(v)
+                    }
+                }
+            } else if (node instanceof List) {
+                node.each { collectRefs(it) }
+            }
+        }
+        ['assets/kuayue/blockstates', 'assets/kuayue/models'].each { String dir ->
+            File rootDir = new File(destination, dir)
+            if (!rootDir.isDirectory()) return
+            rootDir.eachFileRecurse { File file ->
+                if (!file.isFile() || !file.name.endsWith('.json')) return
+                try { collectRefs(json.parse(file)) } catch (Exception ignored) {}
+            }
+        }
+        missingModels.each { String rel ->
+            if (rel == 'item/air' || rel == 'air') return
+            File mf = new File(destination, "assets/kuayue/models/${rel}.json")
+            mf.parentFile.mkdirs()
+            mf.setText('{\n  "textures": {\n    "particle": "minecraft:block/stone"\n  }\n}\n', 'UTF-8')
+        }
     }
 }
 

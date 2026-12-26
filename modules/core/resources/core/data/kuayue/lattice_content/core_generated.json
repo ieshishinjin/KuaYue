@@ -1,0 +1,647 @@
+{
+  "registry_groups": [
+    {
+      "id": "kuayue:core_generated",
+      "properties": {
+        "strength": [
+          1.0,
+          1.0
+        ],
+        "no_occlusion": true,
+        "sound_type": "stone"
+      },
+      "item_properties": {
+        "tab": "kuayue:kuayue_main"
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "id": "kuayue:ac_outdoor_unit",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:auxiliary_reservoir",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:auxiliary_reservoir_longitudinal",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:boiling_water_place",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:carriage_battery",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:ceilin_shelf",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:ceilin_shelf_2",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:ceilin_shelf_3",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:clay_slab",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:clay_stairs",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:cr_logo",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:deepslate_salt_ore",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:exposed_weathering_steel_block",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:flourescent_light",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:fully_rusted_weathering_steel_block",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:overhead_line_end_weight",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:overhead_line_insulator_a",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:overhead_line_insulator_b",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:overhead_line_support_a1",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:overhead_line_support_a2",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:overhead_line_support_b",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:overhead_line_support_b2",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:overhead_line_support_c",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:overhead_line_support_c2",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:overhead_pillar_concrete",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:overhead_pillar_concrete_truss_a",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:overhead_pillar_concrete_truss_b",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:overhead_pillar_steel",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:overhead_square_pillar_concrete_punching",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:overhead_square_pillar_steel",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:overhead_triangle_truss_steel",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:overhead_triangle_truss_steel_ad",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:overhead_truss_concrete",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:overhead_truss_double",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:overhead_truss_double_ad",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:overhead_truss_single_a",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:overhead_truss_single_ad",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:overhead_truss_single_b",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:overhead_truss_single_c",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:platform_door",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:platform_wall",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:rusted_weathering_steel_block",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:salt_block",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:salt_ore",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:seat_rz",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:smooth_quartz_angle_22_up",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:smooth_quartz_panel_4",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:smooth_quartz_panel_half",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:stably_rusted_weathering_steel_block",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:truss_hanger_double",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:truss_hanger_single",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:weathering_resistant_steel_block_0",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:yellowing_weathering_steel_block",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:yz_seat_black",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:yz_seat_blue",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:yz_seat_cyan",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:yz_seat_gray",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:yz_seat_green",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:yz_seat_red",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:yz_seat_yellow",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:yz_table",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:carriage_brake_cylinder",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:end_face_25t_3",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:end_face_sliding_25t_1",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:end_face_sliding_25t_2",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:end_face_sliding_25t_3",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:head_cr200j",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:head_cr200j_mould",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:incomplete_ballastless_track",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:incomplete_guard_track",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:incomplete_tieless_track",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:luggage_rack_m1",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:seat_m1",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:window_oc_sealed_wide_blue_bsp25t",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:yz_seat_22",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:company_floor",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:company_carport",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:company_door_block",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:company_sliding_door",
+      "type": "core_block",
+      "registry_group": "kuayue:core_generated"
+    }
+  ],
+  "items": [
+    {
+      "id": "kuayue:brush",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:circuit_board",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:circuit_board_constructing",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:color_masterbatch",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:copper_dust",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:insulator",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:plastic_board",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:plastic_ingot",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:plastic_nugget",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:research_report_thinking",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:solidify_slime_ball",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:sticker_item",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:train_moulds",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:weathering_resistant_steel_board",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:weathering_resistant_steel_dust",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:weathering_resistant_steel_ingot",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:weathering_resistant_steel_nugget",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:weathering_resistant_steel_pole",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:head_df5_blueprint",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:head_df11_blueprint",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:head_df11g_blueprint",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:head_df21_blueprint",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:carriage_cr200j_blueprint",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:freight_c70_blueprint",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:freight_nx70_blueprint",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:head_hxd3d_blueprint",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:head_jy290_blueprint",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:carriage_m1_blueprint",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:carriage_22_blueprint",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:carriage_25b_blueprint",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:carriage_25g_blueprint",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:carriage_25k_blueprint",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:carriage_25t_blueprint",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:carriage_25z_blueprint",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:head_ss3_blueprint",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:head_ss8_blueprint",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:carriage_marshalled_blueprint",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:head_cr200j_mould_constructing",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:carbon_dust",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:zinc_dust",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:iron_dust",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:plastic_pole",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:circuit_motherboard",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:green_brush",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:head_cr200j_circuit",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    },
+    {
+      "id": "kuayue:incomplete_standard_track",
+      "type": "core_item",
+      "registry_group": "kuayue:core_generated"
+    }
+  ]
+}
