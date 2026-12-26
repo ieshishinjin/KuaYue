@@ -1,7 +1,7 @@
 package cn.kycraft.kuayue.coupling.event;
 
 import net.createmod.catnip.data.Pair;
-import net.neoforged.bus.api.Event;
+import net.minecraftforge.eventbus.api.Event;
 
 import java.util.UUID;
 

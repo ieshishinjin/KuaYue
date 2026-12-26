@@ -3,8 +3,8 @@ package cn.kycraft.kuayue.packs.network;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.network.ConfigurationTask;
 import net.neoforged.neoforge.network.configuration.ICustomConfigurationTask;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import cn.kycraft.lattice.compat.network.IPayloadContext;
+import cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent;
 
 import java.util.function.Consumer;
 

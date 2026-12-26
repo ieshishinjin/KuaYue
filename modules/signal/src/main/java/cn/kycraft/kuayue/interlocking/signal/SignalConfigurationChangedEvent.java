@@ -1,7 +1,7 @@
 package cn.kycraft.kuayue.interlocking.signal;
 
 import net.minecraft.server.level.ServerLevel;
-import net.neoforged.bus.api.Event;
+import net.minecraftforge.eventbus.api.Event;
 
 import java.util.Objects;
 

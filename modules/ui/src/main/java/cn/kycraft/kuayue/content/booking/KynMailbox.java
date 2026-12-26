@@ -9,8 +9,8 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.storage.LevelResource;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 
 import java.nio.file.Files;
 import java.util.UUID;
@@ -23,7 +23,7 @@ final class KynMailbox extends SavedData {
     private final CompoundTag mailboxes = new CompoundTag();
 
     static void register() {
-        NeoForge.EVENT_BUS.addListener(KynMailbox::login);
+        MinecraftForge.EVENT_BUS.addListener(KynMailbox::login);
     }
 
     private static void login(PlayerEvent.PlayerLoggedInEvent event) {

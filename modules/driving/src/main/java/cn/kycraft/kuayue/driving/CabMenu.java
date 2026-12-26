@@ -19,9 +19,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.minecraftforge.event.entity.player.PlayerContainerEvent;
+import net.minecraftforge.event.TickEvent.PlayerTickEvent;
+import cn.kycraft.lattice.compat.network.PacketDistributor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -454,7 +454,8 @@ public final class CabMenu implements PlayerUIMenuType.PlayerUIHolder {
                 && Objects.equals(menu.seat, DriverSeatAccess.current(p))) p.stopRiding();
     }
 
-    public static void tick(PlayerTickEvent.Post event) {
+    public static void tick(PlayerTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
         if (!(event.getEntity() instanceof ServerPlayer p)) return;
         if (p.containerMenu == p.inventoryMenu && p.isAlive()) {
             var seat = DriverSeatAccess.current(p);

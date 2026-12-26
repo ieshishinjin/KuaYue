@@ -22,12 +22,12 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.*;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.player.*;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.player.*;
+import net.minecraftforge.event.TickEvent.PlayerTickEvent;
+import cn.kycraft.lattice.compat.network.PacketDistributor;
 
 import java.util.*;
 
@@ -58,9 +58,9 @@ public final class VehicleMonitor implements PlayerUIMenuType.PlayerUIHolder {
                                     PlayerUIMenuType.register(ID, VehicleMonitor::new);
                                     VehicleBus.types();
                                 }));
-        NeoForge.EVENT_BUS.addListener(VehicleMonitor::tick);
-        NeoForge.EVENT_BUS.addListener(VehicleMonitor::closed);
-        NeoForge.EVENT_BUS.addListener(VehicleMonitor::useBlock);
+        MinecraftForge.EVENT_BUS.addListener(VehicleMonitor::tick);
+        MinecraftForge.EVENT_BUS.addListener(VehicleMonitor::closed);
+        MinecraftForge.EVENT_BUS.addListener(VehicleMonitor::useBlock);
     }
 
     private static boolean holding(Player player) {
@@ -229,7 +229,8 @@ public final class VehicleMonitor implements PlayerUIMenuType.PlayerUIHolder {
         }
     }
 
-    private static void tick(PlayerTickEvent.Post event) {
+    private static void tick(PlayerTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
         if (event.getEntity() instanceof ServerPlayer p
                 && p.containerMenu instanceof ModularUIContainerMenu m
                 && m.uiHolder instanceof VehicleMonitor vm) {

@@ -10,7 +10,7 @@ import jakarta.inject.Inject;
 
 import cn.kycraft.lattice.inject.class_loader.BeanOnlyIn;
 
-import net.neoforged.fml.ModContainer;
+import net.minecraftforge.fml.ModContainer;
 
 @Context()
 @BeanOnlyIn.Client()

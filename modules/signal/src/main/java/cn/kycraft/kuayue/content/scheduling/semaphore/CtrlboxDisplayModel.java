@@ -2,8 +2,8 @@ package cn.kycraft.kuayue.content.scheduling.semaphore;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import cn.kycraft.lattice.compat.network.ByteBufCodecs;
+import cn.kycraft.lattice.compat.network.StreamCodec;
 import net.minecraft.world.phys.Vec3;
 
 /**

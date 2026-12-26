@@ -34,13 +34,13 @@ import cn.kycraft.lattice.core.resource.source.ResourceSource;
 import cn.kycraft.lattice.core.resource.source.ResourceSourceDescriptor;
 import cn.kycraft.lattice.core.resource.source.ResourceSources;
 import net.minecraft.SharedConstants;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.level.LevelEvent;
-import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
-import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModContainer;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.level.LevelEvent;
+import net.minecraftforge.event.server.ServerAboutToStartEvent;
+import net.minecraftforge.event.server.ServerStoppedEvent;
 import org.apache.maven.artifact.versioning.ComparableVersion;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -280,13 +280,13 @@ public final class KuaYuePackBootstrap {
         PackRuntimeState.install(snapshot.config());
         KuaYueTrainCatalog.clear();
         SNAPSHOT.set(snapshot);
-        NeoForge.EVENT_BUS.addListener(
+        MinecraftForge.EVENT_BUS.addListener(
                 ServerAboutToStartEvent.class,
                 PackHistoryGuard::onServerAboutToStart
         );
-        NeoForge.EVENT_BUS.addListener(LevelEvent.Load.class, PackHistoryGuard::onLevelLoad);
-        NeoForge.EVENT_BUS.addListener(LevelEvent.Save.class, PackHistoryGuard::onLevelSave);
-        NeoForge.EVENT_BUS.addListener(
+        MinecraftForge.EVENT_BUS.addListener(LevelEvent.Load.class, PackHistoryGuard::onLevelLoad);
+        MinecraftForge.EVENT_BUS.addListener(LevelEvent.Save.class, PackHistoryGuard::onLevelSave);
+        MinecraftForge.EVENT_BUS.addListener(
                 ServerStoppedEvent.class,
                 PackHistoryGuard::onServerStopped
         );

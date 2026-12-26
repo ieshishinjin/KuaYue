@@ -1,7 +1,7 @@
 package cn.kycraft.kuayue.client.settings;
 
 import cn.kycraft.kuayue.client.creative.CreativeFilterClientEvents;
-import net.neoforged.fml.ModContainer;
+import net.minecraftforge.fml.ModContainer;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
 /** Client-only registration points for KuaYue settings screens. */

@@ -9,7 +9,7 @@ import cn.kycraft.lattice.Lattice;
 import cn.kycraft.lattice.create.content.train.event.PhysicalRailContactsEvent;
 import cn.kycraft.lattice.create.content.train.signal.CustomSegmentUtil;
 import cn.kycraft.lattice.create.content.train.graph.RailwayManager;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.minecraftforge.event.TickEvent.ServerTickEvent;
 
 import java.util.HashSet;
 import java.util.Map;
@@ -27,7 +27,8 @@ public final class TrainSignalCollector {
         });
     }
 
-    public static void publishChanges(ServerTickEvent.Post event) {
+    public static void publishChanges(ServerTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
         var data = Lattice.getBean(RailwayManager.class).getData();
         if (data == null) return;
         for (var segment : data.getSegments(SignalModule.INSULATOR_SEGMENT_ID)) {

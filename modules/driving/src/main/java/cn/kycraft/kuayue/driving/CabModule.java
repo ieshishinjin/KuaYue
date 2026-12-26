@@ -12,11 +12,11 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.registries.*;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.registries.*;
 
 import java.util.List;
 
@@ -106,13 +106,13 @@ public final class CabModule {
                                     EquipmentMenu.register();
                                     cn.kycraft.kuayue.driving.workspace.LkjWorkspaceMenu.register();
                                 }));
-        NeoForge.EVENT_BUS.addListener(CommissioningCommands::register);
-        NeoForge.EVENT_BUS.addListener(EquipmentMenu::tick);
-        NeoForge.EVENT_BUS.addListener(LkjMaintenance::tickAll);
-        NeoForge.EVENT_BUS.addListener(LkjMaintenance::stopped);
-        NeoForge.EVENT_BUS.addListener(cn.kycraft.kuayue.driving.workspace.LkjWorkspaceMenu::tick);
-        NeoForge.EVENT_BUS.addListener(cn.kycraft.kuayue.driving.workspace.LkjWorkspaceMenu::stopped);
-        NeoForge.EVENT_BUS.addListener(CabMenu::tick);
-        NeoForge.EVENT_BUS.addListener(CabMenu::closed);
+        MinecraftForge.EVENT_BUS.addListener(CommissioningCommands::register);
+        MinecraftForge.EVENT_BUS.addListener(EquipmentMenu::tick);
+        MinecraftForge.EVENT_BUS.addListener(LkjMaintenance::tickAll);
+        MinecraftForge.EVENT_BUS.addListener(LkjMaintenance::stopped);
+        MinecraftForge.EVENT_BUS.addListener(cn.kycraft.kuayue.driving.workspace.LkjWorkspaceMenu::tick);
+        MinecraftForge.EVENT_BUS.addListener(cn.kycraft.kuayue.driving.workspace.LkjWorkspaceMenu::stopped);
+        MinecraftForge.EVENT_BUS.addListener(CabMenu::tick);
+        MinecraftForge.EVENT_BUS.addListener(CabMenu::closed);
     }
 }

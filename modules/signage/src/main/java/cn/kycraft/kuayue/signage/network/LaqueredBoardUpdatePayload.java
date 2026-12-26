@@ -8,13 +8,13 @@ import cn.kycraft.kuayue.spi.signage.SignageSpi;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import cn.kycraft.lattice.compat.network.ByteBufCodecs;
+import cn.kycraft.lattice.compat.network.StreamCodec;
+import cn.kycraft.lattice.compat.network.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import cn.kycraft.lattice.compat.network.IPayloadContext;
 
 /**
  * Client-to-server payload committing an edited {@link SignageDocument} onto any resolved

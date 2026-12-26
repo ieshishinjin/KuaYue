@@ -6,12 +6,12 @@ import cn.kycraft.kuayue.content.tech_tree.screen.TechTreeTableSurface;
 import cn.kycraft.kuayue.content.tech_tree.screen.WarThunderTheme;
 
 import net.minecraft.client.Minecraft;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.RenderHandEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.client.event.RenderHandEvent;
+import net.minecraftforge.event.TickEvent.PlayerTickEvent;
 import cn.kycraft.kuayue.content.tech_tree.net.TechTreeRpc;
 
 /**
@@ -172,7 +172,8 @@ public final class TechTreeClientEvents {
         onClientLogout(event);
     }
 
-    private static void onScratchTick(PlayerTickEvent.Post event) {
+    private static void onScratchTick(PlayerTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
         onPlayerTick(event);
     }
 
@@ -208,7 +209,8 @@ public final class TechTreeClientEvents {
      * already held: an unchanged tree does not repaint, so a player standing at a table costs one small
      * request every {@value #REFRESH_TICKS} ticks and no drawing at all.</p>
      */
-    public static void onPlayerTick(PlayerTickEvent.Post event) {
+    public static void onPlayerTick(PlayerTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
         if (!ENABLED) return;
         if (!event.getEntity().level().isClientSide()) return;
         if (event.getEntity() != Minecraft.getInstance().player) return;

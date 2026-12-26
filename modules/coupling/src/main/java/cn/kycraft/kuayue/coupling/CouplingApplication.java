@@ -18,10 +18,10 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import net.createmod.catnip.data.Pair;
 import net.minecraft.nbt.CompoundTag;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.loading.FMLEnvironment;
+import net.minecraftforge.common.MinecraftForge;
+import cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent;
 import org.slf4j.Logger;
 
 @Context
@@ -42,7 +42,7 @@ public class CouplingApplication {
         CouplingSounds.register(modEventBus);
         DefaultConductorProvider.registerBuiltinTags();
         modEventBus.addListener(RegisterPayloadHandlersEvent.class, TrainCouplingPayloads::register);
-        NeoForge.EVENT_BUS.register(new CouplingServerEvents());
+        MinecraftForge.EVENT_BUS.register(new CouplingServerEvents());
         if (FMLEnvironment.dist.isClient()) {
             CouplingClientSetup.register(modEventBus);
         }
@@ -70,7 +70,7 @@ public class CouplingApplication {
                 }
                 ConductorHelper.gentlyCrash(train, speedAfterCrash.getFirst());
                 ConductorHelper.gentlyCrash(other, speedAfterCrash.getSecond());
-                NeoForge.EVENT_BUS.post(new TrainCrashEvent(
+                MinecraftForge.EVENT_BUS.post(new TrainCrashEvent(
                         train.id,
                         other.id,
                         deltaSpeed,

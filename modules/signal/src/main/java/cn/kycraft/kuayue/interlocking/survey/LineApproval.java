@@ -15,7 +15,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.WritableBookContent;
 import net.minecraft.world.item.component.WrittenBookContent;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.event.AnvilUpdateEvent;
+import net.minecraftforge.event.AnvilUpdateEvent;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;

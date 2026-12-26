@@ -19,7 +19,7 @@ import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.common.util.FakePlayer;
+import net.minecraftforge.common.util.FakePlayer;
 
 /** Two original driver positions; occupancy belongs to passengers, never to shared block NBT. */
 public final class DriverSeatBlock extends SeatBlock implements EntityBlock, IWrenchable {

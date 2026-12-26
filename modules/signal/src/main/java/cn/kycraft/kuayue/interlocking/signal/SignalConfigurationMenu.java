@@ -16,8 +16,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.minecraftforge.event.TickEvent.PlayerTickEvent;
+import cn.kycraft.lattice.compat.network.PacketDistributor;
 
 import java.util.List;
 import java.util.Objects;
@@ -94,7 +94,8 @@ public final class SignalConfigurationMenu implements PlayerUIMenuType.PlayerUIH
         changed = true;
     }
 
-    public static void tick(PlayerTickEvent.Post e) {
+    public static void tick(PlayerTickEvent e) {
+        if (e.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
         if (!(e.getEntity() instanceof ServerPlayer p)
                 || !(p.containerMenu instanceof ModularUIContainerMenu m)
                 || !(m.uiHolder instanceof SignalConfigurationMenu h)) return;

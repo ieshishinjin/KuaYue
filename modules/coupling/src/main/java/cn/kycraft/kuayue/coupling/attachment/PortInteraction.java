@@ -17,7 +17,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
-import net.neoforged.neoforge.network.PacketDistributor;
+import cn.kycraft.lattice.compat.network.PacketDistributor;
 
 import org.joml.Vector3f;
 

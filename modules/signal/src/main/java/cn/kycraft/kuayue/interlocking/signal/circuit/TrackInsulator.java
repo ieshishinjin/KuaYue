@@ -5,7 +5,7 @@ import cn.kycraft.kuayue.interlocking.signal.SignalModule;
 import cn.kycraft.lattice.create.content.train.device.*;
 import cn.kycraft.lattice.create.content.train.signal.CustomBoundary;
 
-import net.neoforged.neoforge.common.NeoForge;
+import net.minecraftforge.common.MinecraftForge;
 
 /** Physical insulation passage; no signal aspect or location is inferred from occupancy. */
 public class TrackInsulator extends CustomBoundary implements AxlePassageSensor {
@@ -31,7 +31,7 @@ public class TrackInsulator extends CustomBoundary implements AxlePassageSensor 
             TrainDeviceManager train, boolean towardsPrimary, AxleReference reference) {
         recordSweptSegments(train);
         if (reference == null) return;
-        NeoForge.EVENT_BUS.post(new InsulatorPassageEvent(train, reference, getId()));
+        MinecraftForge.EVENT_BUS.post(new InsulatorPassageEvent(train, reference, getId()));
     }
 
     private void recordSweptSegments(TrainDeviceManager train) {

@@ -10,7 +10,7 @@ import io.micronaut.context.annotation.Context;
 import jakarta.annotation.PostConstruct;
 import jakarta.inject.Inject;
 
-import net.neoforged.fml.ModContainer;
+import net.minecraftforge.fml.ModContainer;
 
 import org.slf4j.Logger;
 

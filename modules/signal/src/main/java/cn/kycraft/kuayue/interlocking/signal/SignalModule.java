@@ -30,13 +30,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.CreativeModeTabs;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.event.server.ServerStoppedEvent;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
-import net.neoforged.neoforge.registries.RegisterEvent;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.event.server.ServerStoppedEvent;
+import net.minecraftforge.event.TickEvent.ServerTickEvent;
+import net.minecraftforge.registries.RegisterEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent;
 
 
 @Context()
@@ -160,7 +160,7 @@ public class SignalModule {
         forgeEventBus.addListener(LineApproval::updateAnvil);
         forgeEventBus.addListener(TrainSignalCollector::collectPhysicalContacts);
         forgeEventBus.addListener(TrainSignalCollector::publishChanges);
-        forgeEventBus.addListener((ServerTickEvent.Post e) -> LogicalTurnout.finishTravel());
+        forgeEventBus.addListener((ServerTickEvent e) -> { if (e.phase != net.minecraftforge.event.TickEvent.Phase.END) return; LogicalTurnout.finishTravel(); });
         forgeEventBus.addListener((ServerStoppedEvent e) -> LogicalTurnout.clearPendingDerails());
     }
 

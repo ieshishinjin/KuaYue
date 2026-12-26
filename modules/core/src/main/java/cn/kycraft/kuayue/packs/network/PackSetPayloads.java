@@ -1,7 +1,7 @@
 package cn.kycraft.kuayue.packs.network;
 
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import cn.kycraft.lattice.compat.network.StreamCodec;
+import cn.kycraft.lattice.compat.network.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 
 /** Configuration-phase payload types for the pack-set gate. */

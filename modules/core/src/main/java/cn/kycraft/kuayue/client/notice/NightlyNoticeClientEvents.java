@@ -6,9 +6,9 @@ import cn.kycraft.kuayue.notice.NightlyNoticeNetwork;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.common.NeoForge;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.event.TickEvent.ClientTickEvent;
+import net.minecraftforge.common.MinecraftForge;
 
 /** Shows the client nightly warning unless a dedicated server already handles it. */
 public final class NightlyNoticeClientEvents {
@@ -24,9 +24,9 @@ public final class NightlyNoticeClientEvents {
         if (installed) return;
         installed = true;
         NightlyNoticeNetwork.setClientStatusHandler(NightlyNoticeClientEvents::onServerStatus);
-        NeoForge.EVENT_BUS.addListener(NightlyNoticeClientEvents::onLoggingIn);
-        NeoForge.EVENT_BUS.addListener(NightlyNoticeClientEvents::onLoggingOut);
-        NeoForge.EVENT_BUS.addListener(NightlyNoticeClientEvents::onClientTick);
+        MinecraftForge.EVENT_BUS.addListener(NightlyNoticeClientEvents::onLoggingIn);
+        MinecraftForge.EVENT_BUS.addListener(NightlyNoticeClientEvents::onLoggingOut);
+        MinecraftForge.EVENT_BUS.addListener(NightlyNoticeClientEvents::onClientTick);
     }
 
     private static void onLoggingIn(ClientPlayerNetworkEvent.LoggingIn event) {
@@ -51,7 +51,8 @@ public final class NightlyNoticeClientEvents {
         if (player != null) showClientWarning(player);
     }
 
-    private static void onClientTick(ClientTickEvent.Post event) {
+    private static void onClientTick(ClientTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
         if (!pendingServerStatus) return;
         ticksWaiting++;
         if (ticksWaiting < SERVER_STATUS_TIMEOUT_TICKS) return;

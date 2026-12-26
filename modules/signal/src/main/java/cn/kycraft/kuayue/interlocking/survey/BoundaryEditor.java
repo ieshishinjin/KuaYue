@@ -7,19 +7,19 @@ import com.simibubi.create.content.trains.graph.*;
 import com.simibubi.create.content.trains.track.*;
 
 import net.minecraft.core.*;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import cn.kycraft.lattice.compat.network.StreamCodec;
+import cn.kycraft.lattice.compat.network.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.*;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.TickEvent.PlayerTickEvent;
+import cn.kycraft.lattice.compat.network.PacketDistributor;
+import cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent;
 
 import java.util.*;
 import java.util.function.Consumer;
@@ -69,7 +69,7 @@ public final class BoundaryEditor {
 
     public static void register(RegisterPayloadHandlersEvent event) {
         var registrar = event.registrar("1");
-        StreamCodec<RegistryFriendlyByteBuf, Request> request =
+        StreamCodec<FriendlyByteBuf, Request> request =
                 StreamCodec.of(
                         (b, m) -> {
                             b.writeEnum(m.op);
@@ -82,8 +82,8 @@ public final class BoundaryEditor {
                                         b.readEnum(Op.class),
                                         b.readBlockPos(),
                                         b.readNullable(BezierTrackPointLocation.STREAM_CODEC),
-                                        b.readNullable(RegistryFriendlyByteBuf::readUUID)));
-        StreamCodec<RegistryFriendlyByteBuf, View> view =
+                                        b.readNullable(FriendlyByteBuf::readUUID)));
+        StreamCodec<FriendlyByteBuf, View> view =
                 StreamCodec.of(
                         (b, m) -> {
                             b.writeEnum(m.mode);
@@ -113,7 +113,7 @@ public final class BoundaryEditor {
                                                                 buf.readBoolean())),
                                         b.readUtf(),
                                         b.readInt(),
-                                        b.readNullable(RegistryFriendlyByteBuf::readUUID)));
+                                        b.readNullable(FriendlyByteBuf::readUUID)));
         registrar.playToClient(View.TYPE, view, (m, c) -> receive.accept(m));
         registrar.playToServer(
                 Request.TYPE,
@@ -218,7 +218,8 @@ public final class BoundaryEditor {
     }
 
     @SubscribeEvent
-    public static void tick(PlayerTickEvent.Post e) {
+    public static void tick(PlayerTickEvent e) {
+        if (e.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
         if (e.getEntity() instanceof ServerPlayer p) {
             var s = sessions.get(p);
             if (s != null && !s.valid(p)) close(p);

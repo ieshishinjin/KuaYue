@@ -7,9 +7,9 @@ import cn.kycraft.kuayue.content.tech_tree.ServerCheck;
 import cn.kycraft.kuayue.content.tech_tree.ServerUnlock;
 import cn.kycraft.lattice.core.networking.rpc.RpcApi;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.minecraft.network.FriendlyByteBuf;
+import cn.kycraft.lattice.compat.network.StreamCodec;
+import cn.kycraft.lattice.compat.network.IPayloadContext;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -69,8 +69,8 @@ public final class TechTreeRpc {
 
     public record SnapshotPayload(TreeSnapshot snapshot) {
         public static final StreamCodec<FriendlyByteBuf, SnapshotPayload> CODEC = StreamCodec.of(
-                (buf, value) -> TreeSnapshot.CODEC.encode((RegistryFriendlyByteBuf) buf, value.snapshot()),
-                buf -> new SnapshotPayload(TreeSnapshot.CODEC.decode((RegistryFriendlyByteBuf) buf)));
+                (buf, value) -> TreeSnapshot.CODEC.encode((FriendlyByteBuf) buf, value.snapshot()),
+                buf -> new SnapshotPayload(TreeSnapshot.CODEC.decode((FriendlyByteBuf) buf)));
     }
 
     /** Fire-and-forget payload carrying a fresh snapshot. */

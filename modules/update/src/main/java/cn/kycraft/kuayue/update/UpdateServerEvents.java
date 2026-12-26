@@ -1,12 +1,12 @@
 package cn.kycraft.kuayue.update;
 
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.event.AddReloadListenerEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.server.ServerStartedEvent;
-import net.neoforged.neoforge.event.server.ServerStoppedEvent;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.event.AddReloadListenerEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.server.ServerStartedEvent;
+import net.minecraftforge.event.server.ServerStoppedEvent;
+import net.minecraftforge.event.TickEvent.ServerTickEvent;
 
 /**
  * Triggers KuaYue 1.0 -> 2.0 data model upgrades on server, reload, tick, and player lifecycle hooks.
@@ -29,7 +29,8 @@ public final class UpdateServerEvents {
     }
 
     @SubscribeEvent
-    public void onServerTickPost(ServerTickEvent.Post event) {
+    public void onServerTickPost(ServerTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
         UpdateManager.getInstance().onServerTick(event.getServer());
     }
 

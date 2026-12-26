@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.minecraftforge.event.TickEvent.ServerTickEvent;
 
 import java.util.*;
 
@@ -109,7 +109,8 @@ final class RelayWorld extends SavedData {
         return tag;
     }
 
-    static void tick(ServerTickEvent.Post event) {
+    static void tick(ServerTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
         for (var level : event.getServer().getAllLevels()) {
             var world = get(level);
             long now = level.getGameTime();

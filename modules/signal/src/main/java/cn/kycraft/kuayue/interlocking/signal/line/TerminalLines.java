@@ -16,7 +16,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.neoforged.neoforge.common.NeoForge;
+import net.minecraftforge.common.MinecraftForge;
 
 import java.util.*;
 
@@ -386,7 +386,7 @@ public final class TerminalLines extends SavedData {
         row.terminal = p.wiring = snapshot;
         Create.RAILWAYS.markTracksDirty();
         changed(row);
-        NeoForge.EVENT_BUS.post(new TerminalLinesChangedEvent(level));
+        MinecraftForge.EVENT_BUS.post(new TerminalLinesChangedEvent(level));
         return row;
     }
 
@@ -409,7 +409,7 @@ public final class TerminalLines extends SavedData {
             if (graph.getPoint(type, r.id()) != null) graph.removePoint(type, r.id());
         Create.RAILWAYS.markTracksDirty();
         changed(r);
-        if (level != null) NeoForge.EVENT_BUS.post(new TerminalLinesChangedEvent(level));
+        if (level != null) MinecraftForge.EVENT_BUS.post(new TerminalLinesChangedEvent(level));
     }
 
     private List<Long> clearCounts(Row r) {

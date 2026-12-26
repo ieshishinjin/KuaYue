@@ -13,14 +13,14 @@ import cn.kycraft.lattice.core.saved.ExternalNbtView;
 
 import net.minecraft.commands.Commands;
 import net.minecraft.nbt.*;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import cn.kycraft.lattice.compat.network.StreamCodec;
+import cn.kycraft.lattice.compat.network.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.minecraftforge.event.RegisterCommandsEvent;
+import cn.kycraft.lattice.compat.network.PacketDistributor;
+import cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent;
 
 import java.io.*;
 import java.util.*;

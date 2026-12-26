@@ -1,8 +1,8 @@
 package cn.kycraft.kuayue.content.tech_tree;
 
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.FriendlyByteBuf;
+import cn.kycraft.lattice.compat.network.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -26,19 +26,19 @@ public record CheckResult(boolean unlockable,
                           List<ItemStack> rewards,
                           float groupProgress) {
 
-    private static final StreamCodec<RegistryFriendlyByteBuf, ItemStack> ITEM_STACK_STREAM_CODEC =
+    private static final StreamCodec<FriendlyByteBuf, ItemStack> ITEM_STACK_STREAM_CODEC =
             ItemStack.STREAM_CODEC.cast();
 
     public static final StreamCodec<FriendlyByteBuf, CheckResult> CODEC = StreamCodec.of(
             (buf, result) -> write(requireRegistry(buf), result),
             buf -> read(requireRegistry(buf)));
 
-    private static RegistryFriendlyByteBuf requireRegistry(FriendlyByteBuf buf) {
-        if (buf instanceof RegistryFriendlyByteBuf registry) return registry;
+    private static FriendlyByteBuf requireRegistry(FriendlyByteBuf buf) {
+        if (buf instanceof FriendlyByteBuf registry) return registry;
         throw new IllegalArgumentException("Tech tree check result requires a registry buffer");
     }
 
-    private static void write(RegistryFriendlyByteBuf buf, CheckResult result) {
+    private static void write(FriendlyByteBuf buf, CheckResult result) {
         buf.writeBoolean(result.unlockable);
         buf.writeBoolean(result.seen);
         buf.writeBoolean(result.groupUnlocked);
@@ -50,7 +50,7 @@ public record CheckResult(boolean unlockable,
         buf.writeFloat(result.groupProgress);
     }
 
-    private static CheckResult read(RegistryFriendlyByteBuf buf) {
+    private static CheckResult read(FriendlyByteBuf buf) {
         boolean unlockable = buf.readBoolean();
         boolean seen = buf.readBoolean();
         boolean groupUnlocked = buf.readBoolean();
@@ -66,7 +66,7 @@ public record CheckResult(boolean unlockable,
     }
 
     /** Vanilla ItemStack codec rejects EMPTY, so empty entries are dropped before encoding. */
-    private static void writeStacks(RegistryFriendlyByteBuf buf, List<ItemStack> stacks) {
+    private static void writeStacks(FriendlyByteBuf buf, List<ItemStack> stacks) {
         List<ItemStack> present = new ArrayList<>(stacks.size());
         for (ItemStack stack : stacks) {
             if (stack != null && !stack.isEmpty()) present.add(stack);
@@ -75,7 +75,7 @@ public record CheckResult(boolean unlockable,
         present.forEach(stack -> ITEM_STACK_STREAM_CODEC.encode(buf, stack));
     }
 
-    private static List<ItemStack> readStacks(RegistryFriendlyByteBuf buf) {
+    private static List<ItemStack> readStacks(FriendlyByteBuf buf) {
         int size = buf.readVarInt();
         List<ItemStack> stacks = new ArrayList<>(size);
         for (int i = 0; i < size; i++) stacks.add(ITEM_STACK_STREAM_CODEC.decode(buf));

@@ -3,9 +3,9 @@ package cn.kycraft.kuayue.content.booking.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.commands.Commands;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
-import net.neoforged.neoforge.common.NeoForge;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.client.event.RegisterClientCommandsEvent;
+import net.minecraftforge.common.MinecraftForge;
 
 public final class BookingClient {
 
@@ -20,12 +20,12 @@ public final class BookingClient {
     public static void register(IEventBus modEventBus) {
         preview = System.getenv("KUAYUE_BOOKING_PREVIEW") != null;
         modEventBus.addListener(BookingClient::registerIconReload);
-        if (preview) NeoForge.EVENT_BUS.addListener(BookingClient::registerCommand);
-        TicketOfficeComputerView.register(NeoForge.EVENT_BUS);
-        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post event) ->
+        if (preview) MinecraftForge.EVENT_BUS.addListener(BookingClient::registerCommand);
+        TicketOfficeComputerView.register(MinecraftForge.EVENT_BUS);
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ClientTickEvent event) ->
                 TicketOfficeComputerPanel.updatePlacement());
         if (preview) {
-            NeoForge.EVENT_BUS.addListener(BookingClient::tickPreview);
+            MinecraftForge.EVENT_BUS.addListener(BookingClient::tickPreview);
         }
     }
 
@@ -34,7 +34,7 @@ public final class BookingClient {
                 KuaYueDesktop::reloadIconOffsets);
     }
 
-    private static void tickPreview(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
+    private static void tickPreview(net.minecraftforge.event.TickEvent.ClientTickEvent event) {
         var minecraft = Minecraft.getInstance();
         if (minecraft.screen instanceof net.minecraft.client.gui.screens.TitleScreen && ++previewTicks == 30) {
             launch(null, minecraft.screen);

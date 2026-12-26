@@ -1,11 +1,12 @@
 package cn.kycraft.kuayue.coupling.event;
 
-import net.neoforged.bus.api.Event;
-import net.neoforged.bus.api.ICancellableEvent;
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.eventbus.api.Cancelable;
 
 import java.util.UUID;
 
-public final class TrainCouplerPreMergeEvent extends Event implements ICancellableEvent {
+@Cancelable
+public final class TrainCouplerPreMergeEvent extends Event {
 
     private final UUID locoId;
     private final UUID carriageId;

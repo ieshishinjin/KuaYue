@@ -20,7 +20,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.*;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.minecraftforge.event.TickEvent.ClientTickEvent;
 
 import org.joml.Vector3f;
 
@@ -120,7 +120,8 @@ public final class LinkPreview {
                 .append(Component.translatable("gui.kuayue.end_fitting." + key));
     }
 
-    static void tick(ClientTickEvent.Post event) {
+    static void tick(ClientTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
         var mc = Minecraft.getInstance();
         enter(mc.level);
         if (!mc.options.keyUse.isDown()) pressed = false;

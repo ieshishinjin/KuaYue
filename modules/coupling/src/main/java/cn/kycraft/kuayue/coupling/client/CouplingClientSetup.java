@@ -9,11 +9,11 @@ import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.client.event.InputEvent;
+import net.minecraftforge.common.MinecraftForge;
+import cn.kycraft.lattice.compat.network.PacketDistributor;
 
 public final class CouplingClientSetup {
 
@@ -28,8 +28,8 @@ public final class CouplingClientSetup {
         LinkPreview.register();
         cn.kycraft.kuayue.coupling.client.diagnostics.TesterLayout.register();
         modEventBus.addListener(FittingRenderer::register);
-        NeoForge.EVENT_BUS.addListener(VehicleEndRenderer::addStaticParts);
-        NeoForge.EVENT_BUS.addListener(
+        MinecraftForge.EVENT_BUS.addListener(VehicleEndRenderer::addStaticParts);
+        MinecraftForge.EVENT_BUS.addListener(
                 EventPriority.HIGHEST, CouplingClientSetup::onInteractionKey);
     }
 

@@ -15,8 +15,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 
-import net.neoforged.neoforge.event.server.ServerStoppedEvent;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.minecraftforge.event.server.ServerStoppedEvent;
+import net.minecraftforge.event.TickEvent.ServerTickEvent;
 import java.util.HashMap;
 import java.util.UUID;
 import java.util.Map;
@@ -44,7 +44,8 @@ public final class LkjWorkspaceMenu implements PlayerUIMenuType.PlayerUIHolder {
     private static final Map<UUID, LkjWorkspaceMenu> transfers =
             new HashMap<>();
 
-    public static void tick(ServerTickEvent.Post event) {
+    public static void tick(ServerTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
         transfers.values().removeIf(menu -> {
             if (menu.owner.getServer() != event.getServer()) return false;
             menu.workspace.step();

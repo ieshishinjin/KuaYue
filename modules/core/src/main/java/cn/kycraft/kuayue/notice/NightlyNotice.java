@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MutableComponent;
 
-import net.neoforged.fml.ModList;
+import net.minecraftforge.fml.ModList;
 
 /** Builds the nightly-build warnings and detects nightly mod versions. */
 public final class NightlyNotice {

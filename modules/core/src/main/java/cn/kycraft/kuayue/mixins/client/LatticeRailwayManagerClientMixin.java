@@ -2,7 +2,7 @@ package cn.kycraft.kuayue.mixins.client;
 
 import cn.kycraft.lattice.create.content.train.graph.RailwayData;
 import cn.kycraft.lattice.create.content.train.graph.RailwayManager;
-import net.neoforged.neoforge.server.ServerLifecycleHooks;
+import net.minecraftforge.server.ServerLifecycleHooks;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;

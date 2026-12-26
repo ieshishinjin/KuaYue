@@ -27,7 +27,7 @@ import cn.kycraft.kuayue.storage.Workstation.Software;
 import java.io.*;
 import java.util.*;
 import net.minecraft.nbt.*;
-import net.neoforged.neoforge.network.PacketDistributor;
+import cn.kycraft.lattice.compat.network.PacketDistributor;
 
 
 /** Presents the regular OS session on a CRT while KasugaLib owns the world pointer. */

@@ -23,17 +23,17 @@ import jakarta.annotation.PostConstruct;
 import jakarta.inject.*;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import cn.kycraft.lattice.compat.network.StreamCodec;
+import cn.kycraft.lattice.compat.network.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.TickEvent.PlayerTickEvent;
+import cn.kycraft.lattice.compat.network.PacketDistributor;
+import cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent;
 
 import java.io.*;
 import java.util.*;
@@ -88,7 +88,8 @@ public final class DmisMenu implements PlayerUIMenuType.PlayerUIHolder, StationM
         }
     }
 
-    private static void refresh(PlayerTickEvent.Post tick) {
+    private static void refresh(PlayerTickEvent tick) {
+        if (tick.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
         if (tick.getEntity() instanceof ServerPlayer player && player.tickCount % 20 == 0) {
             var menu = current(player, player.containerMenu.containerId);
             if (menu != null) {
@@ -166,13 +167,14 @@ public final class DmisMenu implements PlayerUIMenuType.PlayerUIHolder, StationM
         @PostConstruct
         public void install() {
             bus.addListener(RegisterPayloadHandlersEvent.class, DmisMenu::register);
-            NeoForge.EVENT_BUS.addListener(PlayerTickEvent.Post.class, DmisMenu::refresh);
+            MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, PlayerTickEvent.class, DmisMenu::refresh);
             PlayerUIMenuType.register(ID, p -> new DmisMenu(null, null, null));
             for (var app : List.of(DMIS, STPC, DMIS_MAINT))
                 Workstation.Programs.register(app, (p, pc) -> open(p, pc, app));
             Workstation.Programs.publisher(DmisMenu::publish);
-            NeoForge.EVENT_BUS.addListener(
-                    net.neoforged.neoforge.event.tick.LevelTickEvent.Post.class,
+            MinecraftForge.EVENT_BUS.addListener(
+                    net.minecraftforge.eventbus.api.EventPriority.NORMAL, false,
+                    net.minecraftforge.event.TickEvent.LevelTickEvent.class,
                     DeskConnection::tick);
             ServerRacks.onPurge(
                     (level, rackId) -> {

@@ -9,8 +9,8 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.minecraftforge.common.MinecraftForge;
+import cn.kycraft.lattice.compat.network.PacketDistributor;
 
 /** The placed block owns the configuration; the TEP keeps its survey snapshot when unloaded. */
 public final class SignalConfigurationBehaviour extends BlockEntityBehaviour {
@@ -79,7 +79,7 @@ public final class SignalConfigurationBehaviour extends BlockEntityBehaviour {
             signal.number(number);
             if (Create.RAILWAYS != null) Create.RAILWAYS.markTracksDirty();
             if (layoutChanged && getWorld() instanceof ServerLevel serverLevel) {
-                NeoForge.EVENT_BUS.post(
+                MinecraftForge.EVENT_BUS.post(
                         new SignalConfigurationChangedEvent(
                                 serverLevel, signal, previous, configuration));
             }
@@ -111,7 +111,7 @@ public final class SignalConfigurationBehaviour extends BlockEntityBehaviour {
                 signal.configuration(configuration);
                 dirty = true;
                 if (world instanceof ServerLevel serverLevel) {
-                    NeoForge.EVENT_BUS.post(
+                    MinecraftForge.EVENT_BUS.post(
                             new SignalConfigurationChangedEvent(
                                     serverLevel, signal, previous, configuration));
                 }

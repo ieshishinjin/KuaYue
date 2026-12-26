@@ -3,12 +3,12 @@ package cn.kycraft.kuayue.driving;
 import com.lowdragmc.lowdraglib2.gui.holder.ModularUIContainerMenu;
 
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.network.FriendlyByteBuf;
+import cn.kycraft.lattice.compat.network.StreamCodec;
+import cn.kycraft.lattice.compat.network.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent;
 
 import java.util.*;
 
@@ -112,7 +112,7 @@ public final class CabPackets {
                 });
     }
 
-    static void write(RegistryFriendlyByteBuf b, Snapshot p) {
+    static void write(FriendlyByteBuf b, Snapshot p) {
         b.writeVarInt(p.menu);
         var v = p.view;
         var c = v.controls;
@@ -135,7 +135,7 @@ public final class CabPackets {
         }
     }
 
-    static Snapshot read(RegistryFriendlyByteBuf b) {
+    static Snapshot read(FriendlyByteBuf b) {
         int menu = b.readVarInt();
         var controls = new Controls(b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt());
         var circuit = CircuitPanelState.read(b);

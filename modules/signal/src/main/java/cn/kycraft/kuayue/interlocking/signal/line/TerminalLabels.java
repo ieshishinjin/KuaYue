@@ -2,14 +2,14 @@ package cn.kycraft.kuayue.interlocking.signal.line;
 
 import cn.kycraft.kuayue.interlocking.survey.SurveyRails.Terminal;
 
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import cn.kycraft.lattice.compat.network.StreamCodec;
+import cn.kycraft.lattice.compat.network.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import cn.kycraft.lattice.compat.network.PacketDistributor;
+import cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent;
 
 import java.util.*;
 import java.util.function.Consumer;
@@ -34,12 +34,12 @@ public final class TerminalLabels {
 
     public static void register(RegisterPayloadHandlersEvent event) {
         var registrar = event.registrar("1");
-        StreamCodec<RegistryFriendlyByteBuf, View> view = StreamCodec.of((b, m) -> {
+        StreamCodec<FriendlyByteBuf, View> view = StreamCodec.of((b, m) -> {
             b.writeUUID(m.token);
             b.writeUtf(m.location);
             b.writeUtf(m.name, Terminal.NAME_LIMIT);
         }, b -> new View(b.readUUID(), b.readUtf(), b.readUtf(Terminal.NAME_LIMIT)));
-        StreamCodec<RegistryFriendlyByteBuf, Save> save = StreamCodec.of((b, m) -> {
+        StreamCodec<FriendlyByteBuf, Save> save = StreamCodec.of((b, m) -> {
             b.writeUUID(m.token);
             b.writeUtf(m.name, Terminal.NAME_LIMIT);
         }, b -> new Save(b.readUUID(), b.readUtf(Terminal.NAME_LIMIT)));

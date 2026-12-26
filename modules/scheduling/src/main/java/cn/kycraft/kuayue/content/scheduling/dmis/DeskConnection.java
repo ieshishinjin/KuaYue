@@ -10,7 +10,7 @@ import cn.kycraft.kuayue.storage.*;
 import cn.kycraft.kuayue.time.RailwayClock;
 
 import net.minecraft.server.level.*;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.minecraftforge.event.TickEvent.LevelTickEvent;
 
 import java.io.IOException;
 import java.time.*;
@@ -151,7 +151,8 @@ public final class DeskConnection {
             throw new IllegalArgumentException("请联系机柜管理员授予对应岗位");
     }
 
-    static void tick(LevelTickEvent.Post e) {
+    static void tick(LevelTickEvent e) {
+        if (e.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
         if (e.getLevel() instanceof ServerLevel world && world.getGameTime() % 10 == 0)
             WiredStations.get(world).tick(world);
     }

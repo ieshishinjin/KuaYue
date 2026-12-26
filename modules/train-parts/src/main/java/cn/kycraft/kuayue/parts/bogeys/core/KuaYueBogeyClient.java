@@ -12,8 +12,8 @@ import cn.kycraft.lattice.create.client.rendering.BogeyModelRenderer;
 import cn.kycraft.lattice.create.client.rendering.ProxyBogeyVisual;
 import cn.kycraft.lattice.inject.class_loader.BeanOnlyIn;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.client.event.EntityRenderersEvent;
 
 /** Registers KuaYue's shared proxy visualizer with Create on the client. */
 @Context

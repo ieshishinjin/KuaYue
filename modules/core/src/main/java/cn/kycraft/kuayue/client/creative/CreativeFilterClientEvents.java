@@ -1,10 +1,10 @@
 package cn.kycraft.kuayue.client.creative;
 
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.ScreenEvent;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.TagsUpdatedEvent;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.TagsUpdatedEvent;
 
 /** Registers the creative vehicle selector on client-only event paths. */
 public final class CreativeFilterClientEvents {
@@ -16,10 +16,10 @@ public final class CreativeFilterClientEvents {
     public static synchronized void install() {
         if (installed) return;
         installed = true;
-        NeoForge.EVENT_BUS.addListener(CreativeFilterClientEvents::onScreenInit);
-        NeoForge.EVENT_BUS.addListener(CreativeFilterClientEvents::onScreenClosing);
-        NeoForge.EVENT_BUS.addListener(CreativeFilterClientEvents::onTagsUpdated);
-        NeoForge.EVENT_BUS.addListener(CreativeFilterClientEvents::onLoggingOut);
+        MinecraftForge.EVENT_BUS.addListener(CreativeFilterClientEvents::onScreenInit);
+        MinecraftForge.EVENT_BUS.addListener(CreativeFilterClientEvents::onScreenClosing);
+        MinecraftForge.EVENT_BUS.addListener(CreativeFilterClientEvents::onTagsUpdated);
+        MinecraftForge.EVENT_BUS.addListener(CreativeFilterClientEvents::onLoggingOut);
     }
 
     private static void onScreenInit(ScreenEvent.Init.Post event) {

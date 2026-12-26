@@ -4,7 +4,7 @@ import com.simibubi.create.content.trains.entity.Train;
 import cn.kycraft.lattice.create.content.train.signal.CustomTrackSegment;
 import cn.kycraft.lattice.create.content.train.event.RailContactOwner;
 import net.minecraft.server.MinecraftServer;
-import net.neoforged.neoforge.common.NeoForge;
+import net.minecraftforge.common.MinecraftForge;
 
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -32,14 +32,14 @@ public class TrackCircuitSegment extends CustomTrackSegment {
     @Override
     public void onRemoved() {
         removed = true;
-        NeoForge.EVENT_BUS.post(new TrackCircuitRemovedEvent(segmentId));
+        MinecraftForge.EVENT_BUS.post(new TrackCircuitRemovedEvent(segmentId));
     }
 
     void publishChange(MinecraftServer server) {
         if (removed || lastPublished.equals(owners)) return;
         var previous = lastPublished;
         lastPublished = Set.copyOf(owners);
-        NeoForge.EVENT_BUS.post(new TrackCircuitOccupancyChangedEvent(server, segmentId, previous, lastPublished));
+        MinecraftForge.EVENT_BUS.post(new TrackCircuitOccupancyChangedEvent(server, segmentId, previous, lastPublished));
     }
 
     public TrackCircuitSegment(UUID segmentId) {

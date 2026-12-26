@@ -22,7 +22,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemContainerContents;
-import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent;
+import net.minecraftforge.event.entity.player.PlayerContainerEvent;
 
 
 
@@ -139,7 +139,7 @@ public final class PaperMenu implements PlayerUIMenuType.PlayerUIHolder {
                 kind == Kind.FIELD && item == owner ? target : null);
     }
 
-    public static void sync(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+    public static void sync(net.minecraftforge.event.TickEvent.PlayerTickEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         StockSurvey.sync(player);
         if (!(player.containerMenu instanceof ModularUIContainerMenu ui)

@@ -2,8 +2,8 @@ package cn.kycraft.kuayue.notice;
 
 import net.minecraft.server.level.ServerPlayer;
 
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import cn.kycraft.lattice.compat.network.PacketDistributor;
+import cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent;
 
 import java.util.function.Consumer;
 

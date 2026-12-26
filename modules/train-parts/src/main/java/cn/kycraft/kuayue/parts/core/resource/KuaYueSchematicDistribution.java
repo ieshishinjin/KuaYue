@@ -13,8 +13,8 @@ import cn.kycraft.lattice.core.resource.Resources;
 import cn.kycraft.lattice.inject.class_loader.BeanOnlyIn;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import org.slf4j.Logger;
 
 import java.io.IOException;

@@ -2,12 +2,12 @@ package cn.kycraft.kuayue.interlocking.survey;
 
 import com.lowdragmc.lowdraglib2.gui.holder.ModularUIContainerMenu;
 
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.network.FriendlyByteBuf;
+import cn.kycraft.lattice.compat.network.StreamCodec;
+import cn.kycraft.lattice.compat.network.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent;
 
 public record PaperPacket(int menu, String action, String argument) implements CustomPacketPayload {
     private static final Type<PaperPacket> TYPE =
@@ -19,7 +19,7 @@ public record PaperPacket(int menu, String action, String argument) implements C
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        StreamCodec<RegistryFriendlyByteBuf, PaperPacket> codec =
+        StreamCodec<FriendlyByteBuf, PaperPacket> codec =
                 StreamCodec.of(
                         (b, p) -> {
                             b.writeVarInt(p.menu);

@@ -13,8 +13,8 @@ import jakarta.inject.Named;
 
 import cn.kycraft.lattice.registration.Registry;
 import cn.kycraft.lattice.registration.data_driven.reload.ReloadHandlerRegistry;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.NeoForge;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.common.MinecraftForge;
 
 /**
  * Tech tree bootstrap.
@@ -43,7 +43,7 @@ public class TechTreeModule {
         TechTreeRpc.register(TechTreeSystem.REGISTRY);
         BlueprintTableRegistry.init();
         ReloadHandlerRegistry.register(new TechTreeReloadHandler(TechTreeManager.get()));
-        NeoForge.EVENT_BUS.register(AdvancementProgressListener.class);
+        MinecraftForge.EVENT_BUS.register(AdvancementProgressListener.class);
         if (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT) {
             TechTreeKeyMappings.register(modEventBus);
             TechTreeClientEvents.register();

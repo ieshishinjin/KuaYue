@@ -5,7 +5,7 @@ import cn.kycraft.kuayue.update.alias.LegacyIdMappings.RegistryKind;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
-import net.neoforged.neoforge.registries.RegisterEvent;
+import net.minecraftforge.registries.RegisterEvent;
 import org.slf4j.Logger;
 
 import java.util.List;

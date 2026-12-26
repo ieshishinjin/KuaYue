@@ -14,7 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.minecraftforge.event.TickEvent.PlayerTickEvent;
 
 import java.util.*;
 
@@ -260,7 +260,8 @@ public final class EquipmentMenu implements PlayerUIMenuType.PlayerUIHolder {
         };
     }
 
-    public static void tick(PlayerTickEvent.Post event) {
+    public static void tick(PlayerTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
         if (event.getEntity() instanceof ServerPlayer p
                 && p.containerMenu instanceof ModularUIContainerMenu m
                 && m.uiHolder instanceof EquipmentMenu menu) {

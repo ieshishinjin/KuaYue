@@ -12,7 +12,7 @@ import cn.kycraft.lattice.registration.minecraft.block_entity.BlockEntityReg;
 import cn.kycraft.lattice.registration.minecraft.block_entity.BlockEntityRendererReg;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.bus.api.IEventBus;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 
 /**

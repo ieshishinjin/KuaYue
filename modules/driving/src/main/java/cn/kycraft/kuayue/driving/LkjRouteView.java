@@ -1,6 +1,6 @@
 package cn.kycraft.kuayue.driving;
 
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 
 import java.util.*;
 
@@ -177,7 +177,7 @@ public record LkjRouteView(
                 List.of());
     }
 
-    public void write(RegistryFriendlyByteBuf b) {
+    public void write(FriendlyByteBuf b) {
         b.writeBoolean(bound);
         b.writeBoolean(authority);
         b.writeBoolean(shunting);
@@ -208,7 +208,7 @@ public record LkjRouteView(
         }
     }
 
-    public static LkjRouteView read(RegistryFriendlyByteBuf b) {
+    public static LkjRouteView read(FriendlyByteBuf b) {
         boolean bound = b.readBoolean(),
                 authority = b.readBoolean(),
                 shunting = b.readBoolean(),

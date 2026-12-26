@@ -22,11 +22,11 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.UserBanListEntry;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.TickEvent.ServerTickEvent;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -46,16 +46,17 @@ public final class KynServer {
     private KynServer() {}
 
     static void register() {
-        NeoForge.EVENT_BUS.addListener(KynServer::tick);
-        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, KynServer::death);
-        NeoForge.EVENT_BUS.addListener(KynServer::respawn);
+        MinecraftForge.EVENT_BUS.addListener(KynServer::tick);
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, KynServer::death);
+        MinecraftForge.EVENT_BUS.addListener(KynServer::respawn);
     }
 
     private static Archive archive(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(FACTORY, "kuayue_kyn");
     }
 
-    private static void tick(ServerTickEvent.Post event) {
+    private static void tick(ServerTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
         var server = event.getServer();
         if (server.getTickCount() % 100 != 0 || server.getPlayerList().getPlayerCount() == 0) return;
         var archive = archive(server);

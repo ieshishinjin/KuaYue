@@ -1,13 +1,13 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
 import java.util.*;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.network.FriendlyByteBuf;
+import cn.kycraft.lattice.compat.network.StreamCodec;
+import cn.kycraft.lattice.compat.network.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import cn.kycraft.lattice.compat.network.PacketDistributor;
+import cn.kycraft.lattice.compat.network.PayloadRegistrar;
 
 /** Server-owned tool selection; it is independent of the saved geometry preview. */
 record SurveyToolState(UUID document, Tool tool, Action action, boolean editing,
@@ -34,7 +34,7 @@ record SurveyToolState(UUID document, Tool tool, Action action, boolean editing,
     static final Type<SurveyToolState> TYPE = new Type<>(ResourceLocation.parse("kuayue:survey_tools"));
     public Type<SurveyToolState> type() { return TYPE; }
     static void register(PayloadRegistrar registrar) {
-        StreamCodec<RegistryFriendlyByteBuf, SurveyToolState> codec = StreamCodec.of((b,m) -> {
+        StreamCodec<FriendlyByteBuf, SurveyToolState> codec = StreamCodec.of((b,m) -> {
             b.writeUUID(m.document); b.writeEnum(m.tool); b.writeEnum(m.action); b.writeBoolean(m.editing);
             b.writeUtf(m.title); b.writeUtf(m.message); b.writeLong(m.dialogId); b.writeUtf(m.dialog); b.writeUtf(m.value);
             b.writeCollection(m.lines, (buf,l) -> {

@@ -4,7 +4,7 @@ import cn.kycraft.lattice.create.content.train.device.TrainDeviceManager;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.neoforged.neoforge.network.PacketDistributor;
+import cn.kycraft.lattice.compat.network.PacketDistributor;
 
 import java.util.*;
 import java.util.function.Function;

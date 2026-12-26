@@ -11,7 +11,7 @@ import dev.vfyjxf.taffy.style.TaffyPosition;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.network.PacketDistributor;
+import cn.kycraft.lattice.compat.network.PacketDistributor;
 
 import java.util.*;
 

@@ -12,16 +12,16 @@ import com.simibubi.create.CreateClient;
 import com.simibubi.create.content.trains.entity.Train;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import cn.kycraft.lattice.compat.network.ByteBufCodecs;
+import cn.kycraft.lattice.compat.network.StreamCodec;
+import cn.kycraft.lattice.compat.network.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
-import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import net.minecraftforge.common.MinecraftForge;
+import cn.kycraft.lattice.compat.network.PacketDistributor;
+import cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent;
+import cn.kycraft.lattice.compat.network.IPayloadContext;
+import cn.kycraft.lattice.compat.network.PayloadRegistrar;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -235,7 +235,7 @@ public final class TrainCouplingPayloads {
             int splitIndex = validated.splitIndex();
             UUID newTrainId = UUID.randomUUID();
             TrainCouplerPreDivideEvent preEvent = new TrainCouplerPreDivideEvent(trainId, newTrainId, splitIndex);
-            if (NeoForge.EVENT_BUS.post(preEvent).isCanceled()) {
+            if (MinecraftForge.EVENT_BUS.post(preEvent).isCanceled()) {
                 return;
             }
 
@@ -248,7 +248,7 @@ public final class TrainCouplingPayloads {
 
             ConductorHelper.playCouplerEffects(original, splitIndex, false);
             PacketDistributor.sendToAllPlayers(new TrainDividePayload(trainId, newTrainId, splitIndex));
-            NeoForge.EVENT_BUS.post(new TrainCouplerPostDivideEvent(trainId, newTrainId, splitIndex));
+            MinecraftForge.EVENT_BUS.post(new TrainCouplerPostDivideEvent(trainId, newTrainId, splitIndex));
         });
     }
 

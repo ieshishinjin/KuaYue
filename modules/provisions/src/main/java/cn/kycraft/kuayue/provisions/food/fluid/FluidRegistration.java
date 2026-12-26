@@ -8,7 +8,7 @@ import cn.kycraft.lattice.registration.minecraft.fluid.FluidReg;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.neoforged.neoforge.fluids.BaseFlowingFluid;
+import net.minecraftforge.fluids.ForgeFlowingFluid;
 
 /**
  * 可乐 / 蓝牛流体、流体类型、放置方块与桶。
@@ -29,10 +29,10 @@ public class FluidRegistration {
 
     // ------------------------------------------------------------------ 可乐
 
-    public static final FluidReg<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> COLA =
+    public static final FluidReg<ForgeFlowingFluid.Source, ForgeFlowingFluid.Flowing> COLA =
             new FluidReg<>(
                     "cola_fluid", "cola_still_fluid", "cola_flowing_fluid")
-                    .instances(BaseFlowingFluid.Source::new, BaseFlowingFluid.Flowing::new)
+                    .instances(ForgeFlowingFluid.Source::new, ForgeFlowingFluid.Flowing::new)
                     .slopeFindDistance(2)
                     .levelDecreasePerBlock(2)
                     .type(t -> t.tint(0xFFD2691E)
@@ -54,10 +54,10 @@ public class FluidRegistration {
 
     // ------------------------------------------------------------------ 蓝牛
 
-    public static final FluidReg<BaseFlowingFluid.Source, BaseFlowingFluid.Flowing> BLUE_BULL =
+    public static final FluidReg<ForgeFlowingFluid.Source, ForgeFlowingFluid.Flowing> BLUE_BULL =
             new FluidReg<>(
                     "blue_bull_fluid", "blue_bull_still_fluid", "blue_bull_flowing_fluid")
-                    .instances(BaseFlowingFluid.Source::new, BaseFlowingFluid.Flowing::new)
+                    .instances(ForgeFlowingFluid.Source::new, ForgeFlowingFluid.Flowing::new)
                     .slopeFindDistance(2)
                     .levelDecreasePerBlock(2)
                     .type(t -> t.tint(0xFFEEDD82)

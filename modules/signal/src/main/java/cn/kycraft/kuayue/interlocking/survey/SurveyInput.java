@@ -3,12 +3,12 @@ package cn.kycraft.kuayue.interlocking.survey;
 import com.simibubi.create.content.trains.track.BezierTrackPointLocation;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.network.FriendlyByteBuf;
+import cn.kycraft.lattice.compat.network.StreamCodec;
+import cn.kycraft.lattice.compat.network.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent;
 
 public record SurveyInput(Op op, UUID document, BlockPos pos, BezierTrackPointLocation curve,
         int step, String value, long token) implements CustomPacketPayload {
@@ -16,13 +16,13 @@ public record SurveyInput(Op op, UUID document, BlockPos pos, BezierTrackPointLo
     private static final Type<SurveyInput> TYPE = new Type<>(ResourceLocation.parse("kuayue:survey_input"));
     @Override public Type<SurveyInput> type() { return TYPE; }
     public static void register(RegisterPayloadHandlersEvent event) {
-        StreamCodec<RegistryFriendlyByteBuf, SurveyInput> codec = StreamCodec.of((b,m) -> {
+        StreamCodec<FriendlyByteBuf, SurveyInput> codec = StreamCodec.of((b,m) -> {
             b.writeEnum(m.op); b.writeNullable(m.document, (buf,id) -> buf.writeUUID(id));
             b.writeNullable(m.pos, (buf,p) -> buf.writeBlockPos(p));
             b.writeNullable(m.curve, BezierTrackPointLocation.STREAM_CODEC);
             b.writeByte(m.step); b.writeUtf(m.value, 256); b.writeLong(m.token);
-        }, b -> new SurveyInput(b.readEnum(Op.class), b.readNullable(RegistryFriendlyByteBuf::readUUID),
-                b.readNullable(RegistryFriendlyByteBuf::readBlockPos), b.readNullable(BezierTrackPointLocation.STREAM_CODEC),
+        }, b -> new SurveyInput(b.readEnum(Op.class), b.readNullable(FriendlyByteBuf::readUUID),
+                b.readNullable(FriendlyByteBuf::readBlockPos), b.readNullable(BezierTrackPointLocation.STREAM_CODEC),
                 b.readByte(), b.readUtf(256), b.readLong()));
         var registrar = event.registrar("2");
         SurveyToolState.register(registrar);

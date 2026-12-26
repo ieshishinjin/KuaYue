@@ -3,8 +3,8 @@ package cn.kycraft.kuayue.content.tech_tree;
 import cn.kycraft.kuayue.content.tech_tree.net.TechTreePushes;
 
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.event.entity.player.AdvancementEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.event.entity.player.AdvancementEvent;
 
 /**
  * When an advancement is earned, re-evaluate the achievement-gated tech tree views and push the

@@ -6,7 +6,7 @@ import com.simibubi.create.content.contraptions.render.ContraptionMatrices;
 import com.simibubi.create.foundation.virtualWorld.VirtualRenderWorld;
 
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.neoforged.api.distmarker.*;
+import net.minecraftforge.api.distmarker.*;
 
 final class EquipmentMovement implements MovementBehaviour {
     @Override

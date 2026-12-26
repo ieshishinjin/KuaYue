@@ -2,11 +2,11 @@ package cn.kycraft.kuayue.content.tech_tree;
 
 import cn.kycraft.lattice.registration.Reg;
 import cn.kycraft.lattice.registration.RegistryGroup;
-import net.neoforged.bus.api.IEventBus;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /** Registers the per-player progress attachment. */
 public final class TechTreeAttachments {

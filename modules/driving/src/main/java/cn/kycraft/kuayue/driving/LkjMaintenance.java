@@ -4,7 +4,7 @@ import cn.kycraft.kuayue.driving.card.*;
 import cn.kycraft.kuayue.storage.WorkFiles;
 import cn.kycraft.kuayue.storage.Workstation;
 
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -42,7 +42,7 @@ public final class LkjMaintenance {
                     false, "", false);
         }
 
-        public void write(RegistryFriendlyByteBuf b) {
+        public void write(FriendlyByteBuf b) {
             b.writeBoolean(active);
             b.writeBoolean(download);
             b.writeVarInt(rows.size());
@@ -69,7 +69,7 @@ public final class LkjMaintenance {
             b.writeBoolean(currentFileComplete);
         }
 
-        public static View read(RegistryFriendlyByteBuf b) {
+        public static View read(FriendlyByteBuf b) {
             boolean active = b.readBoolean(), download = b.readBoolean();
             int count = b.readVarInt();
             if (count < 0 || count > 256) throw new IllegalArgumentException();
@@ -137,7 +137,7 @@ public final class LkjMaintenance {
     private WorkFiles device;
     private Runnable changed;
 
-    public static void tickAll(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
+    public static void tickAll(net.minecraftforge.event.TickEvent.ServerTickEvent event) {
         for (var session : List.copyOf(ACTIVE)) {
             if (session.server != event.getServer()) continue;
             session.tick(

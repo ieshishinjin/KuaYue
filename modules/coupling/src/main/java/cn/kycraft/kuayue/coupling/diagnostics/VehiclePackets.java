@@ -5,12 +5,12 @@ import cn.kycraft.kuayue.coupling.diagnostics.VehicleBus.*;
 
 import com.lowdragmc.lowdraglib2.gui.holder.ModularUIContainerMenu;
 
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.network.FriendlyByteBuf;
+import cn.kycraft.lattice.compat.network.StreamCodec;
+import cn.kycraft.lattice.compat.network.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent;
 
 import java.util.*;
 
@@ -78,7 +78,7 @@ public final class VehiclePackets {
         buf.writeUtf(s.substring(0, Math.min(128, s.length())), 128);
     }
 
-    public static void write(RegistryFriendlyByteBuf b, Update p) {
+    public static void write(FriendlyByteBuf b, Update p) {
         b.writeVarInt(p.menu);
         b.writeUUID(p.carriage);
         b.writeVarInt(p.index);
@@ -132,7 +132,7 @@ public final class VehiclePackets {
                 });
     }
 
-    public static Update read(RegistryFriendlyByteBuf b) {
+    public static Update read(FriendlyByteBuf b) {
         return new Update(
                 b.readVarInt(),
                 b.readUUID(),

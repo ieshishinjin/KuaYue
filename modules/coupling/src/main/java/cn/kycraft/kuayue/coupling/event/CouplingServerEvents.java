@@ -14,11 +14,11 @@ import cn.kycraft.lattice.create.content.train.event.ModifyCarriagePostureEvent;
 import net.createmod.catnip.data.Couple;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.server.ServerStoppedEvent;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.server.ServerStoppedEvent;
+import net.minecraftforge.event.TickEvent.ServerTickEvent;
+import cn.kycraft.lattice.compat.network.PacketDistributor;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -66,7 +66,8 @@ public final class CouplingServerEvents {
     }
 
     @SubscribeEvent
-    public void onServerTickPre(ServerTickEvent.Pre event) {
+    public void onServerTickPre(ServerTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.START) return;
         cn.kycraft.kuayue.coupling.attachment.PortInteraction.tick();
         TrainExtensionSystem system = TrainExtensionSystem.getInstance();
 
@@ -236,7 +237,7 @@ public final class CouplingServerEvents {
                     req.shouldReverseCarriages(),
                     req.spacing()
             );
-            if (NeoForge.EVENT_BUS.post(preEvent).isCanceled()) {
+            if (MinecraftForge.EVENT_BUS.post(preEvent).isCanceled()) {
                 continue;
             }
 
@@ -260,7 +261,7 @@ public final class CouplingServerEvents {
                     req.spacing()
             ));
 
-            NeoForge.EVENT_BUS.post(new TrainCouplerPostMergeEvent(
+            MinecraftForge.EVENT_BUS.post(new TrainCouplerPostMergeEvent(
                     req.loco().id,
                     req.carriages().id,
                     req.isLocoHead(),

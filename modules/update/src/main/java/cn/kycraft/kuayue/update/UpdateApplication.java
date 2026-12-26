@@ -7,8 +7,8 @@ import io.micronaut.context.annotation.Context;
 import jakarta.annotation.PostConstruct;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.NeoForge;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.common.MinecraftForge;
 import org.slf4j.Logger;
 
 /**
@@ -28,7 +28,7 @@ public class UpdateApplication {
     public void init() {
         modEventBus.addListener(LegacyAliasRegistrar::onRegister);
         BogeyWeightDeviceSystem.register();
-        NeoForge.EVENT_BUS.register(new UpdateServerEvents());
+        MinecraftForge.EVENT_BUS.register(new UpdateServerEvents());
         LOGGER.info("KuaYue update module initialized.");
     }
 }

@@ -3,8 +3,8 @@ package cn.kycraft.kuayue.interlocking.signal.turnout;
 import com.simibubi.create.content.trains.track.TrackBlockEntity;
 
 import net.minecraft.core.BlockPos;
-import net.neoforged.bus.api.Event;
-import net.neoforged.neoforge.common.NeoForge;
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.common.MinecraftForge;
 
 /** Client request for the track host at the toe. No block-state or graph mutation. */
 public final class TurnoutTrackEvent extends Event {
@@ -32,6 +32,6 @@ public final class TurnoutTrackEvent extends Event {
                                 && level.getBlockEntity(pos) instanceof TrackBlockEntity be
                         ? be
                         : null;
-        NeoForge.EVENT_BUS.post(new TurnoutTrackEvent(machine, target, hide && target != null));
+        MinecraftForge.EVENT_BUS.post(new TurnoutTrackEvent(machine, target, hide && target != null));
     }
 }

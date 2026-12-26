@@ -1,6 +1,6 @@
 package cn.kycraft.kuayue.driving;
 
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 
 import java.util.List;
 import java.util.UUID;
@@ -43,7 +43,7 @@ public record CircuitPanelState(
         return new CircuitPanelState(false, true, false, false, false, false, "", "未装车", List.of());
     }
 
-    public void write(RegistryFriendlyByteBuf buffer) {
+    public void write(FriendlyByteBuf buffer) {
         buffer.writeBoolean(connected);
         buffer.writeBoolean(latticeTraction);
         buffer.writeBoolean(master);
@@ -64,7 +64,7 @@ public record CircuitPanelState(
         }
     }
 
-    public static CircuitPanelState read(RegistryFriendlyByteBuf buffer) {
+    public static CircuitPanelState read(FriendlyByteBuf buffer) {
         boolean connected = buffer.readBoolean(), lattice = buffer.readBoolean();
         boolean master = buffer.readBoolean(), emergency = buffer.readBoolean();
         boolean hasSignalBand = buffer.readBoolean(), signalBandUp = buffer.readBoolean();

@@ -29,10 +29,10 @@ import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.registries.RegisterEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.registries.RegisterEvent;
 
 import java.util.*;
 
@@ -150,29 +150,29 @@ public final class RelayEquipment {
                     }
                 });
         PlayerUIMenuType.register(RelayMenu.ID, RelayMenu::new);
-        NeoForge.EVENT_BUS.addListener(RelayWorld::tick);
-        NeoForge.EVENT_BUS.addListener(
+        MinecraftForge.EVENT_BUS.addListener(RelayWorld::tick);
+        MinecraftForge.EVENT_BUS.addListener(
                 (net.neoforged.neoforge.event.level.BlockEvent.EntityPlaceEvent ev) -> {
                     if (ev.getLevel() instanceof ServerLevel server
                             && isFieldRelevant(ev.getPlacedBlock()))
                         RelayWorld.markRescan(server);
                 });
-        NeoForge.EVENT_BUS.addListener(
+        MinecraftForge.EVENT_BUS.addListener(
                 (net.neoforged.neoforge.event.level.BlockEvent.BreakEvent ev) -> {
                     if (ev.getLevel() instanceof ServerLevel server
                             && isFieldRelevant(ev.getState()))
                         RelayWorld.markRescan(server);
                 });
-        NeoForge.EVENT_BUS.addListener(
+        MinecraftForge.EVENT_BUS.addListener(
                 (SignalConfigurationChangedEvent ev) -> RelayWorld.markRescan(ev.level));
-        NeoForge.EVENT_BUS.addListener(
+        MinecraftForge.EVENT_BUS.addListener(
                 (cn.kycraft.kuayue.interlocking.signal.line.TerminalLinesChangedEvent ev) ->
                         RelayWorld.markRescan(ev.level));
-        NeoForge.EVENT_BUS.addListener(
+        MinecraftForge.EVENT_BUS.addListener(
                 (net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent ev) -> {
                     if (ev.getEntity() instanceof ServerPlayer sp) WirePackets.clear(sp);
                 });
-        NeoForge.EVENT_BUS.addListener(
+        MinecraftForge.EVENT_BUS.addListener(
                 (net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerChangedDimensionEvent
                                 ev) -> {
                     if (ev.getEntity() instanceof ServerPlayer sp) WirePackets.clear(sp);

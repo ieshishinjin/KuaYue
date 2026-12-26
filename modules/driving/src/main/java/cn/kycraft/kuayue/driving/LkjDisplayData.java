@@ -1,6 +1,6 @@
 package cn.kycraft.kuayue.driving;
 
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 
 import java.util.*;
 
@@ -158,7 +158,7 @@ public final class LkjDisplayData {
         }
     }
 
-    public static void write(RegistryFriendlyByteBuf b, Snapshot packet) {
+    public static void write(FriendlyByteBuf b, Snapshot packet) {
         b.writeVarInt(packet.menu);
         b.writeVarLong(packet.epoch);
         var v = packet.dashboard;
@@ -185,13 +185,13 @@ public final class LkjDisplayData {
         packet.history.write(b);
     }
 
-    private static void writeValues(RegistryFriendlyByteBuf b, List<String> values) {
+    private static void writeValues(FriendlyByteBuf b, List<String> values) {
         if (values.size() > 16) throw new IllegalArgumentException("device fields");
         b.writeVarInt(values.size());
         values.forEach(s -> b.writeUtf(s, 32));
     }
 
-    private static List<String> readValues(RegistryFriendlyByteBuf b) {
+    private static List<String> readValues(FriendlyByteBuf b) {
         int count = b.readVarInt();
         if (count < 0 || count > 16) throw new IllegalArgumentException("device fields");
         var values = new ArrayList<String>();
@@ -199,7 +199,7 @@ public final class LkjDisplayData {
         return List.copyOf(values);
     }
 
-    public static Snapshot read(RegistryFriendlyByteBuf b) {
+    public static Snapshot read(FriendlyByteBuf b) {
         int menu = b.readVarInt();
         long epoch = b.readVarLong();
         boolean connected = b.readBoolean();

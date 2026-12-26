@@ -3,9 +3,9 @@ package cn.kycraft.kuayue.driving.editor;
 import cn.kycraft.kuayue.driving.workspace.LkjWorkspaceMenu;
 
 import net.minecraft.commands.Commands;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.minecraftforge.event.RegisterCommandsEvent;
 
 @EventBusSubscriber(modid = "kuayue")
 public final class CompilerCommands {

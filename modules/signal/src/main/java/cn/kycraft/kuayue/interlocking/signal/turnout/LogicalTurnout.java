@@ -15,7 +15,7 @@ import net.createmod.catnip.data.Couple;
 import net.minecraft.core.*;
 import net.minecraft.nbt.*;
 import net.minecraft.world.level.LevelAccessor;
-import net.neoforged.neoforge.server.ServerLifecycleHooks;
+import net.minecraftforge.server.ServerLifecycleHooks;
 
 import org.slf4j.Logger;
 

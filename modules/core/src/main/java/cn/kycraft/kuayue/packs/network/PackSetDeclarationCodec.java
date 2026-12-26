@@ -3,7 +3,7 @@ package cn.kycraft.kuayue.packs.network;
 import cn.kycraft.kuayue.packs.PackManifest;
 import cn.kycraft.kuayue.packs.SemanticVersion;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+import cn.kycraft.lattice.compat.network.StreamCodec;
 
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;

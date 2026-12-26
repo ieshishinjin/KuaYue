@@ -9,8 +9,8 @@ import cn.kycraft.kuayue.content.tech_tree.UnlockState;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.FriendlyByteBuf;
+import cn.kycraft.lattice.compat.network.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -28,7 +28,7 @@ import java.util.Map;
  */
 public final class TreeSnapshot {
 
-    private static final StreamCodec<RegistryFriendlyByteBuf, ItemStack> ITEM_STACK_STREAM_CODEC =
+    private static final StreamCodec<FriendlyByteBuf, ItemStack> ITEM_STACK_STREAM_CODEC =
             ItemStack.STREAM_CODEC.cast();
 
 
@@ -51,13 +51,13 @@ public final class TreeSnapshot {
 
     public static final StreamCodec<FriendlyByteBuf, TreeSnapshot> CODEC = StreamCodec.of(
             (buf, snapshot) -> {
-                if (!(buf instanceof RegistryFriendlyByteBuf registry)) {
+                if (!(buf instanceof FriendlyByteBuf registry)) {
                     throw new IllegalArgumentException("Tech tree snapshot requires a registry buffer");
                 }
                 snapshot.write(registry);
             },
             buf -> {
-                if (!(buf instanceof RegistryFriendlyByteBuf registry)) {
+                if (!(buf instanceof FriendlyByteBuf registry)) {
                     throw new IllegalArgumentException("Tech tree snapshot requires a registry buffer");
                 }
                 return read(registry);
@@ -142,7 +142,7 @@ public final class TreeSnapshot {
         return snapshot;
     }
 
-    private void write(RegistryFriendlyByteBuf buf) {
+    private void write(FriendlyByteBuf buf) {
         buf.writeVarLong(generation);
         buf.writeVarInt(groups.size());
         groups.forEach((id, group) -> {
@@ -193,7 +193,7 @@ public final class TreeSnapshot {
         progress.writeNetwork(buf);
     }
 
-    private static TreeSnapshot read(RegistryFriendlyByteBuf buf) {
+    private static TreeSnapshot read(FriendlyByteBuf buf) {
         TreeSnapshot snapshot = new TreeSnapshot();
         snapshot.generation = buf.readVarLong();
         int groupCount = buf.readVarInt();
@@ -250,7 +250,7 @@ public final class TreeSnapshot {
     }
 
     /** Writes a possibly-empty stack: the vanilla ItemStack codec rejects EMPTY outright. */
-    private static void writeStack(RegistryFriendlyByteBuf buf, ItemStack stack) {
+    private static void writeStack(FriendlyByteBuf buf, ItemStack stack) {
         boolean present = stack != null && !stack.isEmpty();
         buf.writeBoolean(present);
         if (present) {
@@ -258,11 +258,11 @@ public final class TreeSnapshot {
         }
     }
 
-    private static ItemStack readStack(RegistryFriendlyByteBuf buf) {
+    private static ItemStack readStack(FriendlyByteBuf buf) {
         return buf.readBoolean() ? ITEM_STACK_STREAM_CODEC.decode(buf) : ItemStack.EMPTY;
     }
 
-    private static void writeStacks(RegistryFriendlyByteBuf buf, List<ItemStack> stacks) {
+    private static void writeStacks(FriendlyByteBuf buf, List<ItemStack> stacks) {
         List<ItemStack> present = new ArrayList<>(stacks.size());
         for (ItemStack stack : stacks) {
             if (stack != null && !stack.isEmpty()) present.add(stack);
@@ -271,7 +271,7 @@ public final class TreeSnapshot {
         present.forEach(stack -> ITEM_STACK_STREAM_CODEC.encode(buf, stack));
     }
 
-    private static List<ItemStack> readStacks(RegistryFriendlyByteBuf buf) {
+    private static List<ItemStack> readStacks(FriendlyByteBuf buf) {
         int size = buf.readVarInt();
         List<ItemStack> stacks = new ArrayList<>(size);
         for (int i = 0; i < size; i++) stacks.add(ITEM_STACK_STREAM_CODEC.decode(buf));

@@ -8,7 +8,7 @@ import jakarta.annotation.PostConstruct;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import cn.kycraft.lattice.registration.RegistryGroup;
-import net.neoforged.bus.api.IEventBus;
+import net.minecraftforge.eventbus.api.IEventBus;
 
 /**
  * 餐食模块：盒饭、饮料、泡面与食材。
