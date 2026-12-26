@@ -31,7 +31,8 @@ public class UIElement {
     private boolean focusable;
     private boolean focused;
     private boolean elementActive = true;
-    public UIElement buttonIcon = new UIElement();
+    private static final ThreadLocal<Boolean> BUTTON_ICON_INIT = ThreadLocal.withInitial(() -> false);
+    public UIElement buttonIcon;
     private String id = "";
     private float positionX, positionY, sizeWidth, sizeHeight;
     private boolean visible = true;
@@ -44,7 +45,16 @@ public class UIElement {
     protected final SelectorStyle selectorStyle = new SelectorStyle();
     protected final ToggleStyle toggleStyle = new ToggleStyle();
 
-    public UIElement() {}
+    public UIElement() {
+        if (!BUTTON_ICON_INIT.get()) {
+            BUTTON_ICON_INIT.set(true);
+            try {
+                buttonIcon = new UIElement();
+            } finally {
+                BUTTON_ICON_INIT.set(false);
+            }
+        }
+    }
 
     private final Layout elementLayout = new Layout(this);
 

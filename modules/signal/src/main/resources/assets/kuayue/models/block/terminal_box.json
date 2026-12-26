@@ -3,6 +3,6 @@
   "textures": {
     "top": "minecraft:block/smooth_stone",
     "bottom": "minecraft:block/deepslate_tiles",
-    "side": "minecraft:block/crafter_north"
+    "side": "minecraft:block/iron_block"
   }
 }
