@@ -3,17 +3,17 @@ package cn.kycraft.kuayue.interlocking.survey;
 import cn.kycraft.kuayue.interlocking.signal.SignalModule;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.component.DataComponents;
+import cn.kycraft.kuayue.compat.mc.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.network.Filterable;
+import cn.kycraft.kuayue.compat.mc.Filterable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.WritableBookContent;
-import net.minecraft.world.item.component.WrittenBookContent;
+import cn.kycraft.kuayue.compat.mc.component.WritableBookContent;
+import cn.kycraft.kuayue.compat.mc.component.WrittenBookContent;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.AnvilUpdateEvent;
 

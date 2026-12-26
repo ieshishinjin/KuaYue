@@ -1,7 +1,7 @@
-package net.minecraft.world.item.component;
+package cn.kycraft.kuayue.compat.mc.component;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.network.Filterable;
+import cn.kycraft.kuayue.compat.mc.Filterable;
 
 import java.util.List;
 

@@ -16,7 +16,7 @@ import com.lowdragmc.lowdraglib2.gui.factory.PlayerUIMenuType;
 import com.simibubi.create.content.trains.track.ITrackBlock;
 
 import net.minecraft.core.*;
-import net.minecraft.core.component.DataComponents;
+import cn.kycraft.kuayue.compat.mc.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -24,7 +24,7 @@ import net.minecraft.server.level.*;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.CustomData;
+import cn.kycraft.kuayue.compat.mc.component.CustomData;
 import net.minecraft.world.item.context.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;

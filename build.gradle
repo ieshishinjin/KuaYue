@@ -51,7 +51,7 @@ minecraft {
 sourceSets {
     main {
         java {
-            setSrcDirs(portedModules.collect { "modules/${it}/src/main/java" })
+            setSrcDirs(portedModules.collect { "modules/${it}/src/main/java" } + ['distribution/src/main/java'])
         }
         resources {
             setSrcDirs(portedModules.collect { "modules/${it}/src/main/resources" })
@@ -76,6 +76,13 @@ repositories {
 
 dependencies {
     minecraft "net.minecraftforge:forge:${mcVersion}-${forgeVersion}"
+
+    // Non-mod runtime libraries must be visible to the Forge module layer.
+    minecraftLibrary 'io.micronaut:micronaut-inject:4.9.10'
+    minecraftLibrary 'io.micronaut:micronaut-aop:4.9.10'
+    minecraftLibrary 'org.jgrapht:jgrapht-core:1.5.2'
+    minecraftLibrary 'com.google.zxing:core:3.5.3'
+    minecraftLibrary files('../Lattice/modules/render-core/libs/caliko-1.3.8.jar')
 
     // Lattice 1.20.1 port (built from the sibling checkout).
     implementation files(latticeJar)
@@ -122,4 +129,44 @@ tasks.withType(JavaCompile).configureEach {
 
 tasks.named('processResources', ProcessResources).configure {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    var replaceProperties = [
+            forge_version          : forgeVersion,
+            forge_version_range    : providers.gradleProperty('forge_version_range').getOrElse('[47.1.3,)'),
+            minecraft_version      : mcVersion,
+            minecraft_version_range: providers.gradleProperty('minecraft_version_range_1201').getOrElse('[1.20.1]'),
+            loader_version_range   : providers.gradleProperty('loader_version_range').getOrElse('[47,)'),
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description,
+            create_version_range   : providers.gradleProperty('create_version_range_1201').getOrElse('[6.0.6,)')
+    ]
+    inputs.properties replaceProperties
+    from('forge') {
+        include 'META-INF/mods.toml'
+        expand replaceProperties
+        into ''
+    }
+}
+
+
+// ForgeGradle dev runs pass --mixin.config for configs that live in the mod resources directory.
+// Those resources are not visible to the launch-time Mixin service until FML builds mod modules,
+// so let FML load the configs from the mod manifest/mod metadata instead.
+afterEvaluate {
+    ['runServer', 'runClient'].each { taskName ->
+        tasks.findByName(taskName)?.with { task ->
+            if (task instanceof JavaExec) {
+                def args = []
+                def list = new ArrayList(task.args)
+                for (int i = 0; i < list.size(); i++) {
+                    if (list.get(i) == '--mixin.config') { i++; continue }
+                    args.add(list.get(i))
+                }
+                task.args = args
+            }
+        }
+    }
 }

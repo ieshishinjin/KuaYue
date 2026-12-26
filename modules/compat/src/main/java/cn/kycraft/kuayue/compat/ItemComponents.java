@@ -5,10 +5,10 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.network.Filterable;
+import cn.kycraft.kuayue.compat.mc.Filterable;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.WritableBookContent;
-import net.minecraft.world.item.component.WrittenBookContent;
+import cn.kycraft.kuayue.compat.mc.component.WritableBookContent;
+import cn.kycraft.kuayue.compat.mc.component.WrittenBookContent;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,4 +1,4 @@
-package net.neoforged.neoforge.client.extensions.common;
+package cn.kycraft.kuayue.compat.neoforge;
 
 import net.minecraft.world.item.Item;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;

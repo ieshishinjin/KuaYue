@@ -4,7 +4,7 @@ import cn.kycraft.kuayue.KuaYue;
 import cn.kycraft.kuayue.storage.*;
 
 import net.minecraft.core.*;
-import net.minecraft.core.component.DataComponents;
+import cn.kycraft.kuayue.compat.mc.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -15,7 +15,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.CustomData;
+import cn.kycraft.kuayue.compat.mc.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.*;

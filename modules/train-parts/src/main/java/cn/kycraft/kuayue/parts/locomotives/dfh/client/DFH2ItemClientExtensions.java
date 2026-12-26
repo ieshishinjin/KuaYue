@@ -9,7 +9,7 @@ import net.minecraft.world.item.Items;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import cn.kycraft.kuayue.compat.neoforge.RegisterClientExtensionsEvent;
 
 import java.util.Map;
 

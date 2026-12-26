@@ -95,7 +95,6 @@ public abstract class TrainMixin implements ScheduleTracker {
     @Inject(method = "write", at = @At("RETURN"), remap = false)
     private void kuayue$afterWrite(
             DimensionPalette dimensions,
-            HolderLookup.Provider registries,
             CallbackInfoReturnable<CompoundTag> cir
     ) {
         CompoundTag tag = cir.getReturnValue();
@@ -107,7 +106,6 @@ public abstract class TrainMixin implements ScheduleTracker {
     @Inject(method = "read", at = @At("RETURN"), remap = false)
     private static void kuayue$afterRead(
             CompoundTag tag,
-            HolderLookup.Provider registries,
             Map<UUID, TrackGraph> trackNetworks,
             DimensionPalette dimensions,
             CallbackInfoReturnable<Train> cir

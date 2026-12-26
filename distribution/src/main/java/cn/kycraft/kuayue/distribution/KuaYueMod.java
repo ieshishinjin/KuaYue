@@ -8,28 +8,35 @@ import cn.kycraft.kuayue.packs.bootstrap.KuaYuePackBootstrap;
 import cn.kycraft.kuayue.packs.network.PackSetConfigurationGate;
 
 import cn.kycraft.lattice.Lattice;
+import cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent;
 import cn.kycraft.lattice.core.resource.ResourceSystem;
 import cn.kycraft.lattice.inject.ModApplicationContext;
 import cn.kycraft.lattice.registration.data_driven.DataDrivenRegistrationProviders;
 
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.fml.loading.FMLPaths;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.AddPackFindersEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.AddPackFindersEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModContainer;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.loading.FMLEnvironment;
+import net.minecraftforge.fml.loading.FMLPaths;
 
 @Mod(KuaYue.MODID)
 public final class KuaYueMod {
-    public KuaYueMod(IEventBus modEventBus, ModContainer modContainer) {
+    public KuaYueMod() {
+        var loading = net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get();
+        IEventBus modEventBus = loading.getModEventBus();
+        ModContainer modContainer = loading.getContainer();
         modEventBus.addListener(
-                RegisterPayloadHandlersEvent.class, PackSetConfigurationGate::registerPayloads);
+                EventPriority.NORMAL, false, RegisterPayloadHandlersEvent.class, PackSetConfigurationGate::registerPayloads);
         modEventBus.addListener(
-                RegisterPayloadHandlersEvent.class, NightlyNoticeNetwork::registerPayloads);
-        NeoForge.EVENT_BUS.addListener(
+                EventPriority.NORMAL, false, RegisterPayloadHandlersEvent.class, NightlyNoticeNetwork::registerPayloads);
+        MinecraftForge.EVENT_BUS.addListener(
+                EventPriority.NORMAL, false,
                 PlayerEvent.PlayerLoggedInEvent.class,
                 NightlyNoticeServerEvents::onPlayerLoggedIn);
         KuaYuePackBootstrap.initialize(FMLPaths.GAMEDIR.get(), modContainer, modEventBus);
@@ -41,20 +48,23 @@ public final class KuaYueMod {
         cn.kycraft.kuayue.parts.core.factory.BlockFactories.install();
         cn.kycraft.kuayue.parts.bogeys.data.BogeyDataDrivenModule.install();
         cn.kycraft.kuayue.parts.tracks.TrackDataDrivenModule.install();
-        var context = ModApplicationContext.create(KuaYue.class);
+        var context = Lattice.isRunning()
+                ? Lattice.context
+                : ModApplicationContext.create(KuaYue.class, "cn.kycraft.kuayue");
+        if (!Lattice.isRunning()) ModApplicationContext.init(context, modEventBus, modContainer);
         KuaYue.setContext(context);
-        ModApplicationContext.init(context, modEventBus, modContainer);
         KuaYue.REGISTRY.register(modEventBus);
-        if (net.neoforged.fml.loading.FMLEnvironment.dist
-                == net.neoforged.api.distmarker.Dist.CLIENT)
+        if (FMLEnvironment.dist == Dist.CLIENT)
             KuaYue.REGISTRY.registerClient(modEventBus);
         modEventBus.addListener(
+                EventPriority.NORMAL, false,
                 AddPackFindersEvent.class,
                 event ->
                         KuaYuePackBootstrap.installResources(
                                 Lattice.getBean(ResourceSystem.class)));
         // Keep the setup hook for launch paths that do not build a PackRepository.
         modEventBus.addListener(
+                EventPriority.NORMAL, false,
                 FMLCommonSetupEvent.class,
                 event ->
                         event.enqueueWork(

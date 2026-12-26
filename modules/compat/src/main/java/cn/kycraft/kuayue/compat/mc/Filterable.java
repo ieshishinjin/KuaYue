@@ -1,4 +1,4 @@
-package net.minecraft.server.network;
+package cn.kycraft.kuayue.compat.mc;
 
 import java.util.function.Function;
 

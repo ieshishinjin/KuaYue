@@ -1,9 +1,9 @@
 package cn.kycraft.kuayue.mixins;
 
 import cn.kycraft.kuayue.packs.network.PackSetConfigurationGate;
-import net.minecraft.network.protocol.configuration.ServerConfigurationPacketListener;
-import net.minecraft.server.network.ConfigurationTask;
-import net.neoforged.neoforge.network.ConfigurationInitialization;
+import cn.kycraft.kuayue.compat.mc.ServerConfigurationPacketListener;
+import cn.kycraft.kuayue.compat.mc.ConfigurationTask;
+import cn.kycraft.kuayue.compat.neoforge.ConfigurationInitialization;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;

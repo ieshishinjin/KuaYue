@@ -1,7 +1,7 @@
-package net.neoforged.neoforge.network.configuration;
+package cn.kycraft.kuayue.compat.neoforge;
 
 import cn.kycraft.lattice.compat.network.CustomPacketPayload;
-import net.minecraft.server.network.ConfigurationTask;
+import cn.kycraft.kuayue.compat.mc.ConfigurationTask;
 
 import java.util.function.Consumer;
 

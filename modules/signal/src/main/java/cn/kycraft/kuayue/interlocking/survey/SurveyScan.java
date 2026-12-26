@@ -6,7 +6,7 @@ import cn.kycraft.kuayue.interlocking.signal.SignalModule;
 import cn.kycraft.kuayue.storage.Workstation;
 import static cn.kycraft.kuayue.interlocking.survey.PaperArchive.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.ItemContainerContents;
+import cn.kycraft.kuayue.compat.mc.component.ItemContainerContents;
 
 import java.io.*;
 import java.util.*;

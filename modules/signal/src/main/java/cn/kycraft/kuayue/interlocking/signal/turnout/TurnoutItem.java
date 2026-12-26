@@ -7,7 +7,7 @@ import com.simibubi.create.content.trains.graph.*;
 import com.simibubi.create.content.trains.track.ITrackBlock;
 
 import net.minecraft.core.*;
-import net.minecraft.core.component.DataComponents;
+import cn.kycraft.kuayue.compat.mc.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import cn.kycraft.lattice.compat.network.ByteBufCodecs;
@@ -16,7 +16,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.CustomData;
+import cn.kycraft.kuayue.compat.mc.component.CustomData;
 import net.minecraft.world.item.context.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;

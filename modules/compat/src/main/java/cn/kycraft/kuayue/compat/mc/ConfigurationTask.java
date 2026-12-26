@@ -1,4 +1,4 @@
-package net.minecraft.server.network;
+package cn.kycraft.kuayue.compat.mc;
 
 import cn.kycraft.lattice.compat.network.CustomPacketPayload;
 

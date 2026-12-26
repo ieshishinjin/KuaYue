@@ -5,14 +5,14 @@ import cn.kycraft.kuayue.storage.*;
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.*;
-import net.minecraft.core.component.DataComponents;
+import cn.kycraft.kuayue.compat.mc.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.*;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
+import cn.kycraft.kuayue.compat.mc.component.CustomData;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;

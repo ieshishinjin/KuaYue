@@ -496,7 +496,11 @@ public final class KuaYuePackBootstrap {
     private static PackRuntimeEnvironment runtimeEnvironment() {
         Map<String, String> versions = new LinkedHashMap<>();
         versions.put("minecraft", SharedConstants.getCurrentVersion().getName());
-        for (String modId : List.of("neoforge", "kuayue", "lattice", "create")) {
+        versions.put("neoforge", ModList.get().getModContainerById("forge")
+                .map(container -> container.getModInfo().getVersion().toString())
+                .orElseThrow(() -> new IllegalStateException("Required runtime mod is not loaded: forge")));
+        versions.put("forge", versions.get("neoforge"));
+        for (String modId : List.of("kuayue", "lattice", "create")) {
             versions.put(modId, ModList.get().getModContainerById(modId)
                     .map(container -> container.getModInfo().getVersion().toString())
                     .orElseThrow(() -> new IllegalStateException(

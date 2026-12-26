@@ -1,4 +1,4 @@
-package net.minecraft.world.item.component;
+package cn.kycraft.kuayue.compat.mc.component;
 
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;

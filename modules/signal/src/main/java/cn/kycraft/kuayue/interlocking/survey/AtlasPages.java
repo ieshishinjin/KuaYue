@@ -3,7 +3,7 @@ package cn.kycraft.kuayue.interlocking.survey;
 import cn.kycraft.lattice.rendering.compat.Compat;
 
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ItemContainerContents;
+import cn.kycraft.kuayue.compat.mc.component.ItemContainerContents;
 
 import java.util.ArrayList;
 import java.util.List;

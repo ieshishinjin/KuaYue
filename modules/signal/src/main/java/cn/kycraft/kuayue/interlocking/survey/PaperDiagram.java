@@ -78,7 +78,7 @@ public final class PaperDiagram {
         return diagram;
     }
 
-    void index(List<net.minecraft.world.item.component.ItemContainerContents> pages) {
+    void index(List<cn.kycraft.kuayue.compat.mc.component.ItemContainerContents> pages) {
         for (int p = 0; p < pages.size(); p++) {
             var page = pages.get(p);
             for (int i = 0; i < page.getSlots(); i++) {

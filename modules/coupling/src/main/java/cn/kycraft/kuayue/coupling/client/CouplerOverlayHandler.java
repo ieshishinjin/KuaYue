@@ -19,7 +19,7 @@ import cn.kycraft.lattice.create.interaction.ContraptionInteractionShapes;
 import net.createmod.catnip.gui.element.GuiGameElement;
 import net.createmod.catnip.theme.Color;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.DeltaTracker;
+import cn.kycraft.lattice.compat.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;

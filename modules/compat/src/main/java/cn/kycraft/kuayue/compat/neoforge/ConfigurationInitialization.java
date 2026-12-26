@@ -1,7 +1,7 @@
-package net.neoforged.neoforge.network;
+package cn.kycraft.kuayue.compat.neoforge;
 
-import net.minecraft.network.protocol.configuration.ServerConfigurationPacketListener;
-import net.minecraft.server.network.ConfigurationTask;
+import cn.kycraft.kuayue.compat.mc.ServerConfigurationPacketListener;
+import cn.kycraft.kuayue.compat.mc.ConfigurationTask;
 
 import java.util.function.Consumer;
 

@@ -1,4 +1,4 @@
-package net.minecraft.world.item.component;
+package cn.kycraft.kuayue.compat.mc.component;
 
 import cn.kycraft.lattice.compat.component.DataComponentType;
 import net.minecraft.nbt.CompoundTag;

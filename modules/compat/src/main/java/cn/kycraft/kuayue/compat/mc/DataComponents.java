@@ -1,4 +1,4 @@
-package net.minecraft.core.component;
+package cn.kycraft.kuayue.compat.mc;
 
 import cn.kycraft.lattice.compat.component.DataComponentType;
 

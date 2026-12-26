@@ -25,7 +25,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.ItemContainerContents;
+import cn.kycraft.kuayue.compat.mc.component.ItemContainerContents;
 import net.minecraftforge.event.entity.player.PlayerContainerEvent;
 
 

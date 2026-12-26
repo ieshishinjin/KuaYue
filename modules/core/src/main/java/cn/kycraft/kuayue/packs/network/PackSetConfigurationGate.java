@@ -1,8 +1,8 @@
 package cn.kycraft.kuayue.packs.network;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.network.ConfigurationTask;
-import net.neoforged.neoforge.network.configuration.ICustomConfigurationTask;
+import cn.kycraft.kuayue.compat.mc.ConfigurationTask;
+import cn.kycraft.kuayue.compat.neoforge.ICustomConfigurationTask;
 import cn.kycraft.lattice.compat.network.IPayloadContext;
 import cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent;
 

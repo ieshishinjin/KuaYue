@@ -25,6 +25,11 @@ public final class KuaYue {
     public static ApplicationContext getContext() {
         ApplicationContext current = context;
         if (current != null) return current;
+        if (cn.kycraft.lattice.Lattice.isRunning()) {
+            current = cn.kycraft.lattice.Lattice.context;
+            context = current;
+            return current;
+        }
         synchronized (KuaYue.class) {
             if (context == null) context = ModApplicationContext.create(KuaYue.class);
             return context;

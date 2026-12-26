@@ -307,7 +307,7 @@ final class PaperLayout {
             var items =
                     pages.stream()
                             .flatMap(
-                                    net.minecraft.world.item.component.ItemContainerContents
+                                    cn.kycraft.kuayue.compat.mc.component.ItemContainerContents
                                             ::nonEmptyStream)
                             .toList();
             for (var item : items) {
@@ -398,7 +398,7 @@ final class PaperLayout {
     }
 
     private void updateSlots(
-            PaperNetwork net, net.minecraft.world.item.component.ItemContainerContents page) {
+            PaperNetwork net, cn.kycraft.kuayue.compat.mc.component.ItemContainerContents page) {
         for (int i = 0; i < paperSlots.size(); i++) {
             var id =
                     page == null || i >= page.getSlots()

@@ -5,7 +5,7 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import cn.kycraft.kuayue.compat.neoforge.RegisterClientExtensionsEvent;
 
 /** Fires the 1.21-style item client-extension event during Forge client setup. */
 @Mod.EventBusSubscriber(modid = "kuayue", bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
