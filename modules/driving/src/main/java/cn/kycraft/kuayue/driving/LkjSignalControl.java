@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.create.content.train.drive.TrainGradeModel;
 
 import java.util.ArrayList;
@@ -105,7 +107,7 @@ final class LkjSignalControl {
         int steps = atTurnout ? 0 : code == LkjCabSignal.LU ? 2 : 1;
         int end = Math.min(index + steps, signals.size());
         boolean hasDestination = end < signals.size();
-        double to = hasDestination ? signals.get(end).at() : runtime.pieces().getLast().end();
+        double to = hasDestination ? signals.get(end).at() : Compat.last(runtime.pieces()).end();
         double speed = 0;
         if ((atTurnout || preannounce) && hasDestination) {
             boolean flashing = code == LkjCabSignal.UUS || code == LkjCabSignal.U2S;

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.survey.SurveyDocument.*;
 import static cn.kycraft.kuayue.interlocking.survey.SurveyRails.*;
 
@@ -241,7 +243,7 @@ public final class StationSheet {
         if (s.line == null) return null;
         var candidates = document.routes.stream().filter(this::selectedService).toList();
         if (s.route != null) for (var r : candidates) if (r.id.equals(s.route)) return r;
-        if (candidates.size() == 1) return candidates.getFirst();
+        if (candidates.size() == 1) return Compat.first(candidates);
         if (candidates.size() > 1 || !create) return null;
         var r = new Route(new RouteService(s.line, s.direction, s.pass));
         document.routes.add(r);
@@ -285,7 +287,7 @@ public final class StationSheet {
                                             .orElse(false);
                                 })
                         .toList();
-        document.selection.route = hits.size() == 1 ? hits.getFirst().id : null;
+        document.selection.route = hits.size() == 1 ? Compat.first(hits).id : null;
     }
 
     boolean canRestoreAutomatic() {
@@ -340,7 +342,7 @@ public final class StationSheet {
                                                                                     m.id))))
                             .toList();
             if (matches.size() != 1) return "请填写待重绑选点的名称或编号";
-            var mark = matches.getFirst();
+            var mark = Compat.first(matches);
             boolean endpoint =
                     document.routes.stream().anyMatch(r -> mark == r.start() || mark == r.end());
             if (endpoint && (!validBoundary(snap, point, device)))
@@ -426,7 +428,7 @@ public final class StationSheet {
         }
         var work = working(route);
         if (action == Mark.VIA || action == Mark.TURNBACK) {
-            if (!work.via.isEmpty() && samePoint(work.via.getLast(), point)) return "此必经点已登记";
+            if (!work.via.isEmpty() && samePoint(Compat.last(work.via), point)) return "此必经点已登记";
             var pin = new Waypoint();
             locate(pin, point, snap);
             pin.reverse = action == Mark.TURNBACK;
@@ -479,7 +481,7 @@ public final class StationSheet {
                                                 : name.equals(t.name))
                         .toList();
         if (matches.size() != 1) return "请填写要删除的股道号";
-        var stock = matches.getFirst();
+        var stock = Compat.first(matches);
         StockEdits.remove(this, stock);
         return "已删除股道 " + stock.name + "，引用它的正线须重新预览";
     }
@@ -489,9 +491,9 @@ public final class StationSheet {
         var here = document.stocks.stream().filter(t -> !offsets(t.path, point).isEmpty()).toList();
         if (here.size() != 1
                 || document.stocks.stream()
-                        .anyMatch(t -> t != here.getFirst() && name.equals(t.name)))
+                        .anyMatch(t -> t != Compat.first(here) && name.equals(t.name)))
             return "股道号或所点钢轨有歧义";
-        StockEdits.rename(this, here.getFirst(), name);
+        StockEdits.rename(this, Compat.first(here), name);
         return name;
     }
 
@@ -537,9 +539,9 @@ public final class StationSheet {
                 if (midpoint == null) return List.of();
                 along.add(midpoint);
             }
-            var first = waypoints.getLast();
-            var front = snap.path(List.of(first, along.getFirst()));
-            var back = snap.path(List.of(first, along.getLast()));
+            var first = Compat.last(waypoints);
+            var front = snap.path(List.of(first, Compat.first(along)));
+            var back = snap.path(List.of(first, Compat.last(along)));
             if (!back.isEmpty() && (front.isEmpty() || length(back) < length(front)))
                 Collections.reverse(along);
             waypoints.addAll(along);
@@ -552,7 +554,7 @@ public final class StationSheet {
         var reversalIndices = new HashSet<Integer>();
         for (int i = 0; i < waypoints.size(); i++) {
             var p = waypoints.get(i);
-            if (ordered.isEmpty() || !p.equals(ordered.getLast())) {
+            if (ordered.isEmpty() || !p.equals(Compat.last(ordered))) {
                 ordered.add(p);
                 directions.add(headings.get(i));
             } else if (headings.get(i) != null)
@@ -564,7 +566,7 @@ public final class StationSheet {
         for (int i = 1; i < ordered.size(); i++) {
             boolean reversal = reversalIndices.contains(i);
             if (!reversal && i < ordered.size() - 1) continue;
-            Leg prior = result.isEmpty() ? null : result.getLast();
+            Leg prior = result.isEmpty() ? null : Compat.last(result);
             boolean finalLeg = i == ordered.size() - 1;
             var section =
                     snap.path(
@@ -621,7 +623,7 @@ public final class StationSheet {
             var to = offsets(pathOf(route), m.point);
             if (from.size() == 1 && to.size() == 1)
                 miles.reference(
-                        to.getFirst(), src.visit, from.getFirst(), sourceScale.apply(other.get()));
+                        Compat.first(to), src.visit, Compat.first(from), sourceScale.apply(other.get()));
         }
     }
 

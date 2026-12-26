@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.driving.card.IckglNotice;
 
 import net.minecraft.network.FriendlyByteBuf;
@@ -210,7 +212,7 @@ public final class LkjNoticePanel {
     // interval on both observers, and never advance to the receipt before the ACK.
     void tick(long tick) {
         if (mode != Mode.SENDING) return;
-        progress = Math.clamp(tick - started, 0, 12);
+        progress = Compat.clamp(tick - started, 0, 12);
         if (received >= 0 && progress == 12) {
             owner.open(LkjPanels.Page.NONE);
             progress = 0;
@@ -316,13 +318,13 @@ public final class LkjNoticePanel {
             return true;
         }
         if (key.equals("left") || key.equals("right")) {
-            button = Math.clamp(button + (key.equals("left") ? 1 : -1), 0, 6);
+            button = Compat.clamp(button + (key.equals("left") ? 1 : -1), 0, 6);
             return true;
         }
         if (key.equals("up") || key.equals("down")) {
             if (!list.isEmpty()) {
                 cursor =
-                        Math.clamp(
+                        Compat.clamp(
                                 cursor < 0 ? offset : cursor + (key.equals("up") ? -1 : 1),
                                 0,
                                 list.size() - 1);
@@ -358,7 +360,7 @@ public final class LkjNoticePanel {
             }
             case "5", "6" -> {
                 offset =
-                        Math.clamp(
+                        Compat.clamp(
                                 offset + (key.equals("6") ? PAGE_SIZE : -PAGE_SIZE),
                                 0,
                                 Math.max(0, (list.size() - 1) / PAGE_SIZE * PAGE_SIZE));

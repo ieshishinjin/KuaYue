@@ -31,7 +31,7 @@ record SurveyToolState(UUID document, Tool tool, Action action, boolean editing,
     static void setClientReceiver(java.util.function.Consumer<SurveyToolState> receiver) {
         clientReceiver = receiver == null ? m -> {} : receiver;
     }
-    static final Type<SurveyToolState> TYPE = new Type<>(ResourceLocation.parse("kuayue:survey_tools"));
+    static final Type<SurveyToolState> TYPE = new Type<>(new ResourceLocation("kuayue:survey_tools"));
     public Type<SurveyToolState> type() { return TYPE; }
     static void register(PayloadRegistrar registrar) {
         StreamCodec<FriendlyByteBuf, SurveyToolState> codec = StreamCodec.of((b,m) -> {

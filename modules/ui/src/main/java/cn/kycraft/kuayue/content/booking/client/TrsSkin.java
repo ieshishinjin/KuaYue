@@ -38,7 +38,7 @@ final class TrsSkin {
     static final int TICKET_PAPER = 0xFFFDF4E6;
     static final int TICKET_RED = 0xFFB3242A;
     static final ResourceLocation STATION_ART =
-            ResourceLocation.fromNamespaceAndPath("kuayue", "textures/gui/booking/login_background.png");
+            new ResourceLocation("kuayue", "textures/gui/booking/login_background.png");
 
     static void desktop(GuiGraphics graphics, int width, int height) {
         graphics.fill(0, 0, width, height, DESKTOP);

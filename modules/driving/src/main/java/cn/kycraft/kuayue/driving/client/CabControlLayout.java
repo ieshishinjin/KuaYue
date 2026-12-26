@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.driving.CabPackets;
 
 import com.lowdragmc.lowdraglib2.gui.texture.IGuiTexture;
@@ -172,7 +174,7 @@ public final class CabControlLayout extends UIElement {
         float travel = track.getSizeHeight() - knob.getSizeHeight();
         if (travel <= 0) return;
         int notch =
-                Math.clamp(
+                Compat.clamp(
                         Math.round(
                                 (mouseY - track.getPositionY() - grab * knob.getSizeHeight())
                                         / travel

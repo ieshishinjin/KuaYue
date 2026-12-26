@@ -61,7 +61,7 @@ public final class TechTreeClientEvents {
             return;
         }
         cn.kycraft.kuayue.client.ClientCameraPose.setProvider(TechTreeTableSurface::pointerCamera);
-        var bus = net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
+        var bus = net.minecraftforge.common.MinecraftForge.EVENT_BUS;
         bus.addListener(TechTreeClientEvents::onScratchTick);
         bus.addListener(TechTreeClientEvents::onScratchLogin);
         bus.addListener(TechTreeClientEvents::onScratchLogout);
@@ -75,7 +75,7 @@ public final class TechTreeClientEvents {
         TechTreeSystem.logInfo("Tech tree client hooks registered on the game bus");
     }
 
-    private static void onInspectBackdrop(net.neoforged.neoforge.client.event.ScreenEvent.Render.Pre event) {
+    private static void onInspectBackdrop(net.minecraftforge.client.event.ScreenEvent.Render.Pre event) {
         if (!TechTreeTableSurface.isPointerOpen()) return;
         float t = TechTreeTableSurface.inspectBlend();
         if (t <= 0.001f) return;
@@ -103,7 +103,7 @@ public final class TechTreeClientEvents {
         }
     }
 
-    private static void onPreviewPress(net.neoforged.neoforge.client.event.ScreenEvent.MouseButtonPressed.Pre event) {
+    private static void onPreviewPress(net.minecraftforge.client.event.ScreenEvent.MouseButtonPressed.Pre event) {
         if (event.getButton() == 0 && TechTreeTableSurface.tryToggleModelInspect(event.getMouseX(), event.getMouseY())) {
             event.setCanceled(true);
             return;
@@ -113,11 +113,11 @@ public final class TechTreeClientEvents {
         }
     }
 
-    private static void onPointerClosing(net.neoforged.neoforge.client.event.ScreenEvent.Closing event) {
+    private static void onPointerClosing(net.minecraftforge.client.event.ScreenEvent.Closing event) {
         TechTreeTableSurface.pointerClosing(event.getScreen());
     }
 
-    private static void onPointerKeyPressed(net.neoforged.neoforge.client.event.ScreenEvent.KeyPressed.Pre event) {
+    private static void onPointerKeyPressed(net.minecraftforge.client.event.ScreenEvent.KeyPressed.Pre event) {
         if (!TechTreeTableSurface.isPointerOpen()) return;
         int key = event.getKeyCode();
         if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE) {
@@ -142,7 +142,7 @@ public final class TechTreeClientEvents {
         if (TechTreeTableSurface.isPointerOpen()) event.setCanceled(true);
     }
 
-    private static void hidePointerCrosshair(net.neoforged.neoforge.client.event.RenderGuiLayerEvent.Pre event) {
+    private static void hidePointerCrosshair(net.minecraftforge.client.event.RenderGuiLayerEvent.Pre event) {
         if (TechTreeTableSurface.isPointerOpen()
                 && net.neoforged.neoforge.client.gui.VanillaGuiLayers.CROSSHAIR.equals(event.getName())) {
             event.setCanceled(true);
@@ -155,7 +155,7 @@ public final class TechTreeClientEvents {
      * <p>This is what replaced the 129^3 block scan: a table entering the client's view reports itself
      * once, and the throttled mount pass only has to drain that list.</p>
      */
-    private static void onChunkLoad(net.neoforged.neoforge.event.level.ChunkEvent.Load event) {
+    private static void onChunkLoad(net.minecraftforge.event.level.ChunkEvent.Load event) {
         if (!ENABLED) return;
         if (!(event.getLevel() instanceof net.minecraft.client.multiplayer.ClientLevel)) return;
         if (!(event.getChunk() instanceof net.minecraft.world.level.chunk.LevelChunk chunk)) return;

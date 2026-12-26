@@ -56,7 +56,7 @@ public final class CabPackets {
     public record Action(int menu, UUID device, String action, int value, long epoch, long request)
             implements CustomPacketPayload {
         public static final Type<Action> TYPE =
-                new Type<>(ResourceLocation.parse("kuayue:cab_action"));
+                new Type<>(new ResourceLocation("kuayue:cab_action"));
 
         public Type<Action> type() {
             return TYPE;
@@ -65,7 +65,7 @@ public final class CabPackets {
 
     public record Snapshot(int menu, View view) implements CustomPacketPayload {
         public static final Type<Snapshot> TYPE =
-                new Type<>(ResourceLocation.parse("kuayue:cab_view"));
+                new Type<>(new ResourceLocation("kuayue:cab_view"));
 
         public Type<Snapshot> type() {
             return TYPE;

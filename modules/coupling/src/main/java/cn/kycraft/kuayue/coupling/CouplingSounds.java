@@ -5,19 +5,19 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.RegistryObject;
 
 public final class CouplingSounds {
 
     private static final DeferredRegister<SoundEvent> SOUND_EVENTS =
             DeferredRegister.create(Registries.SOUND_EVENT, KuaYue.MODID);
 
-    public static final DeferredHolder<SoundEvent, SoundEvent> COUPLER =
+    public static final RegistryObject<SoundEvent> COUPLER =
             SOUND_EVENTS.register(
                     "coupler",
                     () -> SoundEvent.createVariableRangeEvent(
-                            ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "coupler")
+                            new ResourceLocation(KuaYue.MODID, "coupler")
                     )
             );
 

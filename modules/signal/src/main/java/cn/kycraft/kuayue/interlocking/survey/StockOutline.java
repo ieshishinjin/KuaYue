@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.survey.SurveyRails.*;
 
 import com.simibubi.create.content.trains.graph.TrackGraphHelper;
@@ -198,7 +200,7 @@ final class StockOutline {
                             .toList();
             var legs =
                     stocks.size() == 1
-                            ? stocks.getFirst().legs()
+                            ? Compat.first(stocks).legs()
                             : stocks.isEmpty() ? outline.view.map().track(target) : List.<Leg>of();
             if (!legs.isEmpty()) {
                 var hover = new SurveyPreviewGeometry.Path(outline.view.map(), legs).samples();

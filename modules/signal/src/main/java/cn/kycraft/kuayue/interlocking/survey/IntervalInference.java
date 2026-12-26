@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.survey.StationSheet.*;
 import static cn.kycraft.kuayue.interlocking.survey.SurveyDocument.*;
 import static cn.kycraft.kuayue.interlocking.survey.SurveyRails.*;
@@ -45,7 +47,7 @@ final class IntervalInference {
         paths.forEach(
                 (visit, path) -> {
                     if (visit.source().isStation()) {
-                        var start = endpoint(visit, true, path.getFirst());
+                        var start = endpoint(visit, true, Compat.first(path));
                         if (start != null)
                             arrivals.computeIfAbsent(start, k -> new ArrayList<>()).add(visit);
                     }

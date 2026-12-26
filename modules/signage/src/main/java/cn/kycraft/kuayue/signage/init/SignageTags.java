@@ -13,17 +13,17 @@ public final class SignageTags {
 
     public static final TagKey<Block> BOTTOM_PANEL = TagKey.create(
             Registries.BLOCK,
-            ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "panel/bottom_panel")
+            new ResourceLocation(KuaYue.MODID, "panel/bottom_panel")
     );
 
     public static final TagKey<Block> UPPER_PANEL = TagKey.create(
             Registries.BLOCK,
-            ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "panel/upper_panel")
+            new ResourceLocation(KuaYue.MODID, "panel/upper_panel")
     );
 
     public static final TagKey<Block> FLOOR = TagKey.create(
             Registries.BLOCK,
-            ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "panel/floor")
+            new ResourceLocation(KuaYue.MODID, "panel/floor")
     );
 
     private SignageTags() {

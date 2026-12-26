@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.content.booking.KynFeed;
 
 import net.minecraft.ChatFormatting;
@@ -80,7 +82,7 @@ final class KynArticleView {
 
     private int last() { return Math.max(0, body.size() - VISIBLE); }
 
-    private void move(int rows) { first = Math.clamp(first + rows, 0, last()); }
+    private void move(int rows) { first = Compat.clamp(first + rows, 0, last()); }
 
     void click(float x, float y, Runnable back) {
         if (x >= LEFT && x < 99 && y >= 131 && y < 149) back.run();

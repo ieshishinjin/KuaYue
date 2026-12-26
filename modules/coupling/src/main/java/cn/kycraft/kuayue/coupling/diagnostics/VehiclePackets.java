@@ -20,7 +20,7 @@ public final class VehiclePackets {
     /** No client-provided vehicle or carriage index. Server repeats the actual hit test. */
     public record Inspect() implements CustomPacketPayload {
         static final Type<Inspect> TYPE =
-                new Type<>(ResourceLocation.parse("kuayue:inspect_carriage"));
+                new Type<>(new ResourceLocation("kuayue:inspect_carriage"));
 
         public Type<Inspect> type() {
             return TYPE;
@@ -47,7 +47,7 @@ public final class VehiclePackets {
             List<Event> events)
             implements CustomPacketPayload {
         static final Type<Update> TYPE =
-                new Type<>(ResourceLocation.parse("kuayue:vehicle_diagnostics"));
+                new Type<>(new ResourceLocation("kuayue:vehicle_diagnostics"));
 
         public Type<Update> type() {
             return TYPE;

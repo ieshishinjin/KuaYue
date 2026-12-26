@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.dmis;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.storage.Workstation.Software.*;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
@@ -39,7 +41,7 @@ import java.io.*;
 import java.util.*;
 
 public final class DmisMenu implements PlayerUIMenuType.PlayerUIHolder, StationMonitor.Holder {
-    private static final ResourceLocation ID = ResourceLocation.parse("kuayue:dmis");
+    private static final ResourceLocation ID = new ResourceLocation("kuayue:dmis");
     private static final int PART = 24000;
     private final Workstation pc;
     private final DeskConnection remote;
@@ -243,7 +245,7 @@ public final class DmisMenu implements PlayerUIMenuType.PlayerUIHolder, StationM
         UUID requested;
         int shift;
         try {
-            requested = UUID.fromString(args.getFirst());
+            requested = UUID.fromString(Compat.first(args));
             shift = Integer.parseInt(args.get(1));
         } catch (IllegalArgumentException ex) {
             throw new IllegalArgumentException("请核对调度中心和班别");
@@ -606,7 +608,7 @@ public final class DmisMenu implements PlayerUIMenuType.PlayerUIHolder, StationM
                         var orders =
                                 plan.orders.stream().filter(o -> o.number() == cmd.issue).toList();
                         if (orders.size() != 1) throw new IllegalArgumentException("请核对命令号");
-                        var o = orders.getFirst();
+                        var o = Compat.first(orders);
                         var result =
                                 RadioDispatch.get(p.serverLevel())
                                         .issue(

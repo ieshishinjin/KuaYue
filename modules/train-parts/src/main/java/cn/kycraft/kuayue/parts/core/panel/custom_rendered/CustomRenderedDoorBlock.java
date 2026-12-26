@@ -103,7 +103,7 @@ public class CustomRenderedDoorBlock extends TrainDoorBlock implements IBE<Custo
     }
 
     private static PartialModel block(ResourceLocation model) {
-        return PartialModel.of(ResourceLocation.fromNamespaceAndPath(
+        return PartialModel.of(new ResourceLocation(
                 model.getNamespace(),
                 "block/" + model.getPath()
         ));

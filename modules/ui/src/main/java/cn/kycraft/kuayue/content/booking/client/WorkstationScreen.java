@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.time.RailwayClock;
 
 import cn.kycraft.kuayue.content.booking.client.BookingLedger.Reservation;
@@ -804,7 +806,7 @@ final class WorkstationScreen extends ModularUIScreen implements KuaYueOsSession
 
     private List<Row> orderRows() {
         var orders = os.ledger.reservations().stream()
-                .filter(order -> date.isBlank() || order.legs().getFirst().date().equals(date))
+                .filter(order -> date.isBlank() || Compat.first(order.legs()).date().equals(date))
                 .filter(order -> matches(order.number(), order.contract(), order.operator(), order.customer(), order.pickup(),
                         order.legs().getFirst().train().number(), order.status())).toList();
         if (view == View.WORKLOAD || view == View.CONTRACT_TOTALS) {
@@ -1026,9 +1028,9 @@ final class WorkstationScreen extends ModularUIScreen implements KuaYueOsSession
     }
 
     private void move(int delta) {
-        selection = Math.clamp(selection + delta, 0, Math.max(0, rows.size() - 1));
+        selection = Compat.clamp(selection + delta, 0, Math.max(0, rows.size() - 1));
         int visible = print ? 12 : VISIBLE;
-        scroll = Math.clamp(scroll, Math.max(0, selection - visible + 1), selection);
+        scroll = Compat.clamp(scroll, Math.max(0, selection - visible + 1), selection);
     }
 
     private void choose(View next) {

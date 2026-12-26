@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.diagram;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.content.scheduling.diagram.Timetable.*;
 
 import java.util.*;
@@ -69,7 +71,7 @@ public record Conflict(
                                     .orElseThrow()
                             + gap;
             int earliest = Math.max(0, base + Math.floorDiv(first, DAY) - CALENDAR_DAYS);
-            int until = base + Math.ceilDiv(last, DAY);
+            int until = base + Compat.ceilDiv(last, DAY);
             if (base > 0) {
                 for (var run : TrainPlanner.project(page.routes(), job, base, earliest, base)) {
                     int end = run.calls().getLast().arrival();

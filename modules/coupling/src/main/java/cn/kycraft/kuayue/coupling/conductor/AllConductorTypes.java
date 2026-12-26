@@ -16,7 +16,7 @@ public final class AllConductorTypes {
 
     private static ConductorType registerDefault(String path) {
         return ConductorType.register(new ConductorType(
-                ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, path),
+                new ResourceLocation(KuaYue.MODID, path),
                 Conductor::new,
                 Conductor::new
         ));

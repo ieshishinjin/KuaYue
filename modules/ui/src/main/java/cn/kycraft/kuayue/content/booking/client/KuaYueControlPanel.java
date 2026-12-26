@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import org.lwjgl.glfw.GLFW;
@@ -306,7 +308,7 @@ final class KuaYueControlPanel {
 
     void scroll(int delta) {
         if (page == Page.PROGRAMS && pendingUninstall == null) {
-            topRow = Math.clamp(topRow + delta, 0, Math.max(0, programs.size() - VISIBLE_ROWS));
+            topRow = Compat.clamp(topRow + delta, 0, Math.max(0, programs.size() - VISIBLE_ROWS));
         }
     }
 

@@ -19,9 +19,9 @@ import java.util.Locale;
 
 final class KuaYueWallpapers {
     private static final ResourceLocation CUSTOM_TEXTURE =
-            ResourceLocation.fromNamespaceAndPath("kuayue", "desktop_wallpaper");
+            new ResourceLocation("kuayue", "desktop_wallpaper");
     private static final ResourceLocation PREVIEW_TEXTURE =
-            ResourceLocation.fromNamespaceAndPath("kuayue", "desktop_wallpaper_preview");
+            new ResourceLocation("kuayue", "desktop_wallpaper_preview");
     private static final List<String> BUILTIN_NAMES = List.of("机车列阵", "机务段", "桥上列车", "东风机车",
             "夕阳客列", "红色列车", "桐枫客技所", "集装箱列车", "列阵俯瞰", "站场晨光");
     private static final Entry SOLID = solid("", "纯蓝桌面", TrsSkin.DESKTOP);
@@ -161,7 +161,7 @@ final class KuaYueWallpapers {
 
     private static Picture builtinPicture(Entry entry) {
         int index = entry.builtin();
-        return index == 0 ? null : new Picture(ResourceLocation.fromNamespaceAndPath(
+        return index == 0 ? null : new Picture(new ResourceLocation(
                 "kuayue", "textures/gui/booking/wallpapers/" + index + ".png"),
                 index == 2 ? 1280 : index == 4 ? 1850 : 1728, index == 2 ? 800 : 1080);
     }

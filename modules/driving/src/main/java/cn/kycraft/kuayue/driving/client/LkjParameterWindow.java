@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.driving.LkjSettings.Field.*;
 import static cn.kycraft.kuayue.driving.client.DevicePaint.*;
 
@@ -15,7 +17,7 @@ final class LkjParameterWindow {
 
     static void draw(GuiGraphics g, LkjSettings p, LkjPanels.View panels) {
         var v = panels.confirmation();
-        int width = Math.clamp((int) Math.ceil(textWidth(v.station(), SIZE)) + 10, 50, 134);
+        int width = Compat.clamp((int) Math.ceil(textWidth(v.station(), SIZE)) + 10, 50, 134);
         int x = 92 - width / 2;
         fill(g, x, 83, width, 29, BLUE);
         border(g, x, 83, width, 29, WHITE);

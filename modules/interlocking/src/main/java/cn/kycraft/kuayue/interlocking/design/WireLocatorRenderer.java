@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.design.WireClient.*;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -73,8 +75,8 @@ public final class WireLocatorRenderer {
         var peers = view.peers();
         int n = peers.size(), index = peers.indexOf(active);
         if (!pinned) {
-            int width = Math.clamp(w / 3, 136, 192);
-            int count = Math.min(n, 5), start = Math.clamp(index - 2, 0, n - count);
+            int width = Compat.clamp(w / 3, 136, 192);
+            int count = Math.min(n, 5), start = Compat.clamp(index - 2, 0, n - count);
             int x = 8, y = 10, bottom = y + 37 + count * 15;
             g.fill(x, y, x + width, bottom, DARK);
             g.fill(x, y, x + 2, y + 17, color);
@@ -124,8 +126,8 @@ public final class WireLocatorRenderer {
             int minX = half + 2, maxX = w - half - 2;
             int minY = 17, maxY = h - 44;
             if (minX <= maxX && minY <= maxY) {
-                x = Math.clamp(x, minX, maxX);
-                y = Math.clamp(y, minY, maxY);
+                x = Compat.clamp(x, minX, maxX);
+                y = Compat.clamp(y, minY, maxY);
                 g.fill(x - half, y - 15, x + half, y, DARK);
                 g.fill(x - half, y - 1, x + half, y, color);
                 g.drawCenteredString(font, label, x, y - 12, WHITE);

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -31,9 +33,9 @@ final class KuaYueMinefieldScreen extends Screen implements KuaYueOsSession.Wind
             0xFF800000, 0xFF008080, 0xFF000000, 0xFF808080};
     private static final int SILVER = 0xFFC0C0C0, LIGHT = 0xFFFFFFFF, DARK = 0xFF808080;
     private static final ResourceLocation WORDMARK =
-            ResourceLocation.fromNamespaceAndPath("kuayue", "textures/gui/booking/os_kuayue_wordmark_black.png");
+            new ResourceLocation("kuayue", "textures/gui/booking/os_kuayue_wordmark_black.png");
     private static final ResourceLocation BOOT_ART =
-            ResourceLocation.fromNamespaceAndPath("kuayue", "textures/gui/booking/os_boot_professional.png");
+            new ResourceLocation("kuayue", "textures/gui/booking/os_boot_professional.png");
     private static final int LEFT = 1 << GLFW.GLFW_MOUSE_BUTTON_LEFT;
     private static final int RIGHT = 1 << GLFW.GLFW_MOUSE_BUTTON_RIGHT;
     private static final int MIDDLE = 1 << GLFW.GLFW_MOUSE_BUTTON_MIDDLE;
@@ -83,7 +85,7 @@ final class KuaYueMinefieldScreen extends Screen implements KuaYueOsSession.Wind
     private int tile() {
         int byRows = (KuaYueDesktop.HEIGHT - KuaYueDesktop.TASKBAR_HEIGHT - BOARD_Y - 6) / game.layout().rows();
         int byColumns = (KuaYueDesktop.WIDTH - 40) / game.layout().columns();
-        return Math.clamp(Math.min(TILE, Math.min(byRows, byColumns)), 9, TILE);
+        return Compat.clamp(Math.min(TILE, Math.min(byRows, byColumns)), 9, TILE);
     }
     private int boardWidth() { return game.layout().columns() * tile(); }
     private int boardHeight() { return game.layout().rows() * tile(); }
@@ -189,7 +191,7 @@ final class KuaYueMinefieldScreen extends Screen implements KuaYueOsSession.Wind
         TrsSkin.rect(g, x + 1, y + 1, LED_W - 2, 1, 0xFF404040);
         TrsSkin.rect(g, x + 1, y + 1, 1, LED_H - 2, 0xFF404040);
         TrsSkin.rect(g, x + 2, y + 2, LED_W - 4, LED_H - 4, TrsSkin.BLACK);
-        int digits = Math.clamp(Math.abs(value), 0, 999);
+        int digits = Compat.clamp(Math.abs(value), 0, 999);
         int first = value < 0 ? 0x40 : SEGMENTS[digits / 100];
         paintDigit(g, x + 6, y + 3, first);
         paintDigit(g, x + 16, y + 3, SEGMENTS[digits / 10 % 10]);
@@ -743,9 +745,9 @@ final class KuaYueMinefieldScreen extends Screen implements KuaYueOsSession.Wind
         MineMenu(net.minecraft.client.gui.Font font, float x, float y, int bottom, List<Item> items) {
             this.items = List.copyOf(items);
             int widest = items.stream().mapToInt(entry -> font.width(entry.label()) + font.width(entry.shortcut())).max().orElse(0);
-            width = Math.clamp(widest + 34, 104, 260);
-            this.x = Math.clamp(Math.round(x), 0, KuaYueDesktop.WIDTH - width);
-            this.y = Math.clamp(Math.round(y), 0, bottom - height() - 2);
+            width = Compat.clamp(widest + 34, 104, 260);
+            this.x = Compat.clamp(Math.round(x), 0, KuaYueDesktop.WIDTH - width);
+            this.y = Compat.clamp(Math.round(y), 0, bottom - height() - 2);
         }
 
         private int height() {

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.dmis;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.content.scheduling.dmis.DispatchCentre.*;
 import static cn.kycraft.kuayue.storage.Workstation.Software.*;
 
@@ -385,7 +387,7 @@ public final class DeskConnection {
                     .toList();
             v.journalPages = Math.max(1,
                     (active.size() + historical.size() + VIEW_LIMIT - 1) / VIEW_LIMIT);
-            journalPage = Math.clamp(journalPage, 0, v.journalPages - 1);
+            journalPage = Compat.clamp(journalPage, 0, v.journalPages - 1);
             v.journalPage = journalPage;
             int first = journalPage * VIEW_LIMIT;
             var activePage = active.stream().skip(first).limit(VIEW_LIMIT).toList();

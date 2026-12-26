@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.editor;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.driving.data.LkjData;
 import cn.kycraft.kuayue.driving.data.LkjProjectEdits;
 import cn.kycraft.kuayue.driving.data.LkjProjectEdits.Kind;
@@ -60,8 +62,8 @@ final class CompilerRows {
             sections.get(owner + 1).add(row);
         }
         var result = new ArrayList<Row>();
-        sections.getFirst().sort(byPosition);
-        result.addAll(sections.getFirst());
+        Compat.first(sections).sort(byPosition);
+        result.addAll(Compat.first(sections));
         var withinSection = Comparator.comparingInt((Row row) -> switch (row.kind()) {
             case STATION -> 0;
             case TRACK -> 1;
@@ -123,7 +125,7 @@ final class CompilerRows {
     private static double branchPosition(LkjData.Route route, Row row) {
         UUID trackId;
         try {
-            trackId = UUID.fromString(row.values().getFirst());
+            trackId = UUID.fromString(Compat.first(row.values()));
         } catch (RuntimeException invalid) {
             return Double.NaN;
         }
@@ -150,6 +152,6 @@ final class CompilerRows {
                 net.minecraft.network.chat.Component.translatable(positions.isEmpty()
                         ? "screen.kuayue.compiler.kilometre_out_of_range"
                         : "screen.kuayue.compiler.kilometre_ambiguous").getString());
-        return positions.getFirst();
+        return Compat.first(positions);
     }
 }

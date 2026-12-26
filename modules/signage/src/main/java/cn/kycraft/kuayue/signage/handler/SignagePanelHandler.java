@@ -20,7 +20,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.item.Item;
@@ -37,7 +37,7 @@ import org.jetbrains.annotations.Nullable;
 public final class SignagePanelHandler implements SignageInteractionHandler {
 
     @Override
-    public ItemInteractionResult handleUse(SignageUseContext context) {
+    public InteractionResult handleUse(SignageUseContext context) {
         ItemStack stack = context.stack();
         HostDescription description = context.host().describe();
         HostSnapshot snapshot = context.host().read();
@@ -74,7 +74,7 @@ public final class SignagePanelHandler implements SignageInteractionHandler {
             return openEditor(context, snapshot, SignageTypes.CARRIAGE_NUMBER);
         }
 
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        return InteractionResult.PASS;
     }
 
     public static CompoundTag createDefaultData(ResourceLocation typeId, @Nullable BlockState state) {
@@ -116,16 +116,16 @@ public final class SignagePanelHandler implements SignageInteractionHandler {
         return false;
     }
 
-    private ItemInteractionResult openEditor(
+    private InteractionResult openEditor(
             SignageUseContext context,
             HostSnapshot snapshot,
             ResourceLocation targetType
     ) {
         if (context.level().isClientSide) {
-            return ItemInteractionResult.SUCCESS;
+            return InteractionResult.SUCCESS;
         }
         if (!(context.player() instanceof ServerPlayer serverPlayer)) {
-            return ItemInteractionResult.CONSUME;
+            return InteractionResult.CONSUME;
         }
 
         SignageDocument currentDoc = snapshot.document();
@@ -137,7 +137,7 @@ public final class SignagePanelHandler implements SignageInteractionHandler {
 
         MenuProvider provider = createMenuProvider(pos, targetType, revision, initialData);
         if (provider == null) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.PASS;
         }
 
         serverPlayer.openMenu(provider, buf -> {
@@ -148,7 +148,7 @@ public final class SignagePanelHandler implements SignageInteractionHandler {
             }
             buf.writeNbt(initialData);
         });
-        return ItemInteractionResult.CONSUME;
+        return InteractionResult.CONSUME;
     }
 
     @Nullable

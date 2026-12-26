@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.design.CbiScreenLayout.Point2D;
 import cn.kycraft.kuayue.interlocking.design.CbiScreenLayout.TrackEnd;
 import cn.kycraft.kuayue.interlocking.design.LogicGraph.Value;
@@ -69,7 +71,7 @@ final class CbiTrackDiagram {
         var edges = incident.get(node);
         return !joints.contains(node)
                 && edges.size() == 2
-                && edges.getFirst().track().equals(edges.getLast().track());
+                && Compat.first(edges).track().equals(Compat.last(edges).track());
     }
 
     private TrackEnd end(String node, Span span) {
@@ -113,12 +115,12 @@ final class CbiTrackDiagram {
                     boolean forward = edge.a().equals(node);
                     for (var v : forward ? span.line() : span.line().reversed()) {
                         var pt = project.apply(v);
-                        if (path.isEmpty() || !pt.equals(path.getLast())) path.add(pt);
+                        if (path.isEmpty() || !pt.equals(Compat.last(path))) path.add(pt);
                     }
                     node = forward ? edge.b() : edge.a();
                     if (!through(node)) break;
                     var pair = incident.get(node);
-                    var next = pair.getFirst() == span ? pair.getLast() : pair.getFirst();
+                    var next = Compat.first(pair) == span ? Compat.last(pair) : Compat.first(pair);
                     if (seen.contains(next.id())) break;
                     span = next;
                 }

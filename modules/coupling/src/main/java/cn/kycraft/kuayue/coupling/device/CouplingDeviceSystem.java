@@ -35,7 +35,7 @@ import java.util.Objects;
 public class CouplingDeviceSystem extends TrainDeviceSystem implements TrainDeviceManager.TrainLines {
 
     public static final ResourceLocation ID =
-            ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "coupling");
+            new ResourceLocation(KuaYue.MODID, "coupling");
 
     public static final TrainDeviceSystemType<CouplingDeviceSystem> TYPE =
             TrainDeviceSystemType.of(ID, CouplingDeviceSystem::new);

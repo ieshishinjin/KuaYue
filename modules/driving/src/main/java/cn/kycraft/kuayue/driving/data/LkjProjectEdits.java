@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.data;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.driving.data.LkjData.*;
 
 import java.util.*;
@@ -226,7 +228,7 @@ public final class LkjProjectEdits {
         if (target == null) return "";
         var candidates = LkjBranches.at(target, stationId, choice.entryAt());
         return LkjBranches.named(candidates, choice.name())
-                .or(() -> candidates.size() == 1 ? Optional.of(candidates.getFirst()) : Optional.empty())
+                .or(() -> candidates.size() == 1 ? Optional.of(Compat.first(candidates)) : Optional.empty())
                 .map(signal -> signal.id().toString())
                 .orElse("");
     }
@@ -514,7 +516,7 @@ public final class LkjProjectEdits {
                     UUID nextDefault =
                             c.defaultChoiceId() != null && !removedChoices.contains(c.defaultChoiceId())
                                     ? c.defaultChoiceId()
-                                    : kept.isEmpty() ? null : kept.getFirst().id();
+                                    : kept.isEmpty() ? null : Compat.first(kept).id();
                     nextConnections.add(
                             new Connection(
                                     c.id(),
@@ -623,7 +625,7 @@ public final class LkjProjectEdits {
                 var removedChoice = choices.remove(index % 10000);
                 UUID nextDefault =
                         removedChoice.id().equals(c.defaultChoiceId())
-                                ? choices.isEmpty() ? null : choices.getFirst().id()
+                                ? choices.isEmpty() ? null : Compat.first(choices).id()
                                 : c.defaultChoiceId();
                 b.combinations.removeIf(
                         comb ->

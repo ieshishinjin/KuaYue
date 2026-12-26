@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.diagram;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import java.util.*;
 import java.util.function.ToIntFunction;
 
@@ -64,7 +66,7 @@ public record TrainDiagram(List<Row> rows, List<Series> trains, List<Closure> cl
         }
 
         public Axis zoom(int at, double factor) {
-            double next = Math.clamp(pixelsPerSecond * factor, .0001, 4);
+            double next = Compat.clamp(pixelsPerSecond * factor, .0001, 4);
             return new Axis(left, timeAt(at) - (int) Math.round((at - left) / next), next);
         }
     }
@@ -157,7 +159,7 @@ public record TrainDiagram(List<Row> rows, List<Series> trains, List<Closure> cl
 
     public static double distance(int x, int y, int a, int b, int c, int d) {
         double u = c - a, v = d - b;
-        double t = Math.clamp(((x - a) * u + (y - b) * v) / Math.max(1, u * u + v * v), 0, 1);
+        double t = Compat.clamp(((x - a) * u + (y - b) * v) / Math.max(1, u * u + v * v), 0, 1);
         return Math.hypot(x - a - u * t, y - b - v * t);
     }
 }

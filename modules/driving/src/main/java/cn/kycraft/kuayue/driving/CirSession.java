@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.radio.FunctionalNumbers;
 import cn.kycraft.kuayue.radio.GsmNetwork;
 import cn.kycraft.kuayue.radio.RadioDispatch;
@@ -210,7 +212,7 @@ public final class CirSession {
                     case "down" -> 1;
                     default -> 0;
                 };
-        focus = Math.clamp(focus + delta, 0, discovered.size() - 1);
+        focus = Compat.clamp(focus + delta, 0, discovered.size() - 1);
         if (key.matches("[1-9]")) tune(focus / 9 * 9 + Integer.parseInt(key) - 1);
         if (key.equals("confirm")) tune(focus);
     }
@@ -589,7 +591,7 @@ public final class CirSession {
         if (isMaintenance(page) && (key.equals("left") || key.equals("right"))) {
             int current = maintenanceIndex(page);
             open(
-                    switch (Math.clamp(current + (key.equals("left") ? -1 : 1), 0, 2)) {
+                    switch (Compat.clamp(current + (key.equals("left") ? -1 : 1), 0, 2)) {
                         case 1 -> Page.MAINTENANCE_2;
                         case 2 -> Page.MAINTENANCE_3;
                         default -> Page.MAINTENANCE;
@@ -598,9 +600,9 @@ public final class CirSession {
         }
         if (adjust >= 0) {
             int d = key.equals("left") ? -1 : key.equals("right") ? 1 : 0;
-            if (adjust == 3) speaker = Math.clamp(speaker + d, 0, 7);
-            if (adjust == 4) handset = Math.clamp(handset + d, 0, 3);
-            if (adjust == 8) brightness = Math.clamp(brightness + d, 0, 3);
+            if (adjust == 3) speaker = Compat.clamp(speaker + d, 0, 7);
+            if (adjust == 4) handset = Compat.clamp(handset + d, 0, 3);
+            if (adjust == 8) brightness = Compat.clamp(brightness + d, 0, 3);
             if (key.equals("confirm")) adjust = -1;
             return;
         }
@@ -675,7 +677,7 @@ public final class CirSession {
         var entries = entries(page);
         if (!entries.isEmpty()) {
             if (key.equals("up") || key.equals("down"))
-                focus = Math.clamp(focus + (key.equals("up") ? -1 : 1), 0, entries.size() - 1);
+                focus = Compat.clamp(focus + (key.equals("up") ? -1 : 1), 0, entries.size() - 1);
             else if (key.matches("[0-9]")) {
                 int i = (Integer.parseInt(key) + 9) % 10;
                 if (i < entries.size()) {

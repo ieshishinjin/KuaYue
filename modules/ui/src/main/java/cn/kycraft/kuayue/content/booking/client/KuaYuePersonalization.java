@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 
@@ -224,7 +226,7 @@ final class KuaYuePersonalization {
     }
 
     private void scrollRows(int amount) {
-        firstRow = Math.clamp(firstRow + amount, 0, lastFirstRow());
+        firstRow = Compat.clamp(firstRow + amount, 0, lastFirstRow());
     }
 
     private int lastFirstRow() {

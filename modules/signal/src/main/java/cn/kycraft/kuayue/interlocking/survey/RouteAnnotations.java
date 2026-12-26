@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.survey.SurveyDocument.*;
 import static cn.kycraft.kuayue.interlocking.survey.SurveyRails.*;
 
@@ -26,7 +28,7 @@ final class RouteAnnotations {
                         .sorted(Comparator.comparing(v -> v.state().id))
                         .toList();
         var bound = matching.stream().filter(v -> v.state().section != null).toList();
-        var result = bound.size() == 1 ? bound.getFirst().state().copy() : new Route(service);
+        var result = bound.size() == 1 ? Compat.first(bound).state().copy() : new Route(service);
         if (bound.size() != 1)
             result.id = null; // The inferred section receives a deterministic identity.
         result.mileage.clear();

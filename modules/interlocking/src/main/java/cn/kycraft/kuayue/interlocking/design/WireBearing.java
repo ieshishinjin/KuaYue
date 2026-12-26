@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import net.minecraft.util.Mth;
 
 /** Signed Minecraft yaw relative to the camera. A device directly above/below stays centred. */
@@ -9,7 +11,7 @@ record WireBearing(int x, int arrow, int elevation, int distance) {
                 dx * dx + dz * dz < .25
                         ? 0
                         : Mth.wrapDegrees(Math.toDegrees(Math.atan2(-dx, dz)) - yaw);
-        int x = (int) Math.round(Math.clamp(angle, -90, 90) * 85 / 90);
+        int x = (int) Math.round(Compat.clamp(angle, -90, 90) * 85 / 90);
         return new WireBearing(
                 x,
                 Math.abs(angle) > 90 ? Integer.signum(x) : 0,

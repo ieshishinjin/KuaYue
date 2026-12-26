@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.dmis.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.client.ui.DeskPaint.*;
 import static cn.kycraft.kuayue.content.scheduling.dmis.DispatchPlan.*;
 
@@ -25,7 +27,7 @@ final class RouteWindow {
         p = d.p;
         routes = d.book.routes;
         f = d.forms.window("车次场次管理", 849, 550);
-        if (!routes.paths.isEmpty()) select(routes.paths.getFirst());
+        if (!routes.paths.isEmpty()) select(Compat.first(routes.paths));
         else reset();
         choose(routes.assigned.isEmpty() ? "" : routes.assigned.keySet().iterator().next());
         f.put("desk", d.book.online() ? d.book.section : "郑南台");
@@ -181,7 +183,7 @@ final class RouteWindow {
                     if (station >= 0) {
                         draft.remove(station);
                         station = -1;
-                    } else if (!draft.isEmpty()) draft.removeLast();
+                    } else if (!draft.isEmpty()) draft.remove(draft.size() - 1);
                 });
         p.group("径路操作", 52, 474, 508, 49);
         p.button("新建径路", 117, 483, 101, 32, this::reset);
@@ -195,7 +197,7 @@ final class RouteWindow {
                     if (selected > 0) {
                         routes.delete(selected);
                         if (routes.paths.isEmpty()) reset();
-                        else select(routes.paths.getFirst());
+                        else select(Compat.first(routes.paths));
                         choose(train);
                         d.save();
                     }
@@ -210,7 +212,7 @@ final class RouteWindow {
                         : new Via(
                                 draft.isEmpty()
                                         ? d.firstStation()
-                                        : Math.min(d.rows().size() - 1, draft.getLast().row() + 1),
+                                        : Math.min(d.rows().size() - 1, Compat.last(draft).row() + 1),
                                 1,
                                 3);
         var e = d.forms.window(i < 0 ? "新建车站" : "径路经由站", 360, 144);
@@ -352,8 +354,8 @@ final class RouteWindow {
 
     static void suggest(DeskDialog f, Train t, List<Route> paths) {
         for (var r : paths)
-            if (r.stops().getFirst().row() == t.start().row
-                    && r.stops().getLast().row() == t.end().row) {
+            if (Compat.first(r.stops()).row() == t.start().row
+                    && Compat.last(r.stops()).row() == t.end().row) {
                 f.put("route", r.name());
                 break;
             }

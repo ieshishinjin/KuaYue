@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.plan.InterlockingPlan.key;
 
 import cn.kycraft.kuayue.interlocking.plan.InterlockingPlan;
@@ -29,8 +31,8 @@ public final class BusTopology {
                     var edge = p.ends.get(id);
                     var line = s.line();
                     if (edge == null || line.size() < 2) return;
-                    var a = line.getFirst();
-                    var b = line.getLast();
+                    var a = Compat.first(line);
+                    var b = Compat.last(line);
                     var mid = line.size() > 2 ? line.get(line.size() / 2) : a.lerp(b, .5);
                     add(id, edge.a(), edge.rail(), "+", a, line.get(1), mid);
                     add(id, edge.b(), edge.rail(), "-", b, line.get(line.size() - 2), mid);
@@ -104,7 +106,7 @@ public final class BusTopology {
             if (other != l && plan.arms.get(points).contains(arm(l, other))) matches.add(other);
         if (matches.size() == 2) return "岔前 · " + suffix;
         if (matches.size() != 1) return suffix;
-        var common = matches.getFirst();
+        var common = Compat.first(matches);
         var vs = common.toward.subtract(common.at).normalize();
         double d = to.normalize().dot(vs);
         boolean straight =
@@ -209,12 +211,12 @@ public final class BusTopology {
                             list.stream().filter(id -> bus.children.get(id).leg.isEmpty()).toList();
                     if (legs.size() == 2) {
                         var ends = List.copyOf(legs.keySet());
-                        Object prev = branch.get(ends.getFirst());
+                        Object prev = branch.get(Compat.first(ends));
                         for (String id : direct) {
-                            network.link(prev, new End(id, ends.getFirst()));
-                            prev = new End(id, ends.getLast());
+                            network.link(prev, new End(id, Compat.first(ends)));
+                            prev = new End(id, Compat.last(ends));
                         }
-                        network.link(prev, branch.get(ends.getLast()));
+                        network.link(prev, branch.get(Compat.last(ends)));
                     } else if (direct.size() == 1)
                         branch.forEach(
                                 (leg, v) ->
@@ -222,7 +224,7 @@ public final class BusTopology {
                                                 v,
                                                 new End(
                                                         mappedOwners.getOrDefault(
-                                                                leg, direct.getFirst()),
+                                                                leg, Compat.first(direct)),
                                                         leg)));
                 });
         Map<Object, End> first = new HashMap<>();

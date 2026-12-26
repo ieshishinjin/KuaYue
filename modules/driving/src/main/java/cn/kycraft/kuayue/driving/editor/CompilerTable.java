@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.editor;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.driving.editor.CompilerPaint.*;
 import static cn.kycraft.kuayue.driving.editor.CompilerWidgets.*;
 
@@ -47,7 +49,7 @@ final class CompilerTable extends UIElement {
     }
 
     void offset(int value) {
-        offset = Math.clamp(value, 0, Math.max(0, binding.rows().get().size() - 31));
+        offset = Compat.clamp(value, 0, Math.max(0, binding.rows().get().size() - 31));
     }
 
     void select(int value) {
@@ -57,7 +59,7 @@ final class CompilerTable extends UIElement {
             offset = 0;
             return;
         }
-        selected = Math.clamp(value, 0, size - 1);
+        selected = Compat.clamp(value, 0, size - 1);
         if (selected < offset) offset = selected;
         else if (selected >= offset + 31) offset = selected - 30;
     }
@@ -148,7 +150,7 @@ final class CompilerTable extends UIElement {
                 UIEvents.MOUSE_WHEEL,
                 e -> {
                     offset =
-                            Math.clamp(
+                            Compat.clamp(
                                     offset + (e.deltaY > 0 ? -3 : 3),
                                     0,
                                     Math.max(0, binding.rows().get().size() - 31));

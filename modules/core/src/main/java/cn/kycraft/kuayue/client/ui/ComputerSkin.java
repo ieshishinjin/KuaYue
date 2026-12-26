@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.client.ui;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import net.minecraft.client.gui.GuiGraphics;
 
 /** Window colours shared by the workstation desktop and its full-screen LDLib applications. */
@@ -14,7 +16,7 @@ public final class ComputerSkin {
         /** Retain the desktop's integer pixel scale whenever it fits inside the case. */
         public static Monitor fit(
                 int width, int height, int canvasWidth, int canvasHeight, boolean desktop) {
-            int rim = Math.clamp(Math.round(Math.min(width, height) / 48f), 5, 24);
+            int rim = Compat.clamp(Math.round(Math.min(width, height) / 48f), 5, 24);
             if (Math.min(width, height) < 64) rim = 0;
             float scale =
                     Math.min(

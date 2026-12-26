@@ -34,7 +34,7 @@ public final class TurnoutRenderer implements BlockEntityRenderer<LogicalTurnout
                     "跨越 · 测绘");
     private static final RenderType METAL =
             RenderType.entityCutoutNoCull(
-                    ResourceLocation.withDefaultNamespace("textures/block/white_concrete.png"));
+                    new ResourceLocation("minecraft", "textures/block/white_concrete.png"));
 
     @EventBusSubscriber(modid = "kuayue", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
     public static final class Registration {

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.survey.StationSheet.*;
 import static cn.kycraft.kuayue.interlocking.survey.SurveyDocument.*;
 import static cn.kycraft.kuayue.interlocking.survey.SurveyRails.*;
@@ -293,8 +295,8 @@ public final class PaperNetwork {
 
     private static boolean joins(Visit v, Visit w, List<Leg> a, List<Leg> b) {
         if (matches(v.route.end(), w.route.start())
-                && (a.getLast().to() > a.getLast().from())
-                        == (b.getFirst().to() > b.getFirst().from())) return true;
+                && (Compat.last(a).to() > Compat.last(a).from())
+                        == (Compat.first(b).to() > Compat.first(b).from())) return true;
         double common = overlap(a, b);
         return common > EPS && common < StationSheet.length(b) - EPS;
     }
@@ -302,11 +304,11 @@ public final class PaperNetwork {
     private static boolean touches(Visit v, Visit w, List<Leg> a, List<Leg> b) {
         // Opposing journeys can meet tail-to-tail or head-to-head at the same cut.
         return matches(v.route.start(), w.route.start())
-                        && (a.getFirst().to() > a.getFirst().from())
-                                != (b.getFirst().to() > b.getFirst().from())
+                        && (Compat.first(a).to() > Compat.first(a).from())
+                                != (Compat.first(b).to() > Compat.first(b).from())
                 || matches(v.route.end(), w.route.end())
-                        && (a.getLast().to() > a.getLast().from())
-                                != (b.getLast().to() > b.getLast().from());
+                        && (Compat.last(a).to() > Compat.last(a).from())
+                                != (Compat.last(b).to() > Compat.last(b).from());
     }
 
     private void trace(Visit origin) {
@@ -386,9 +388,9 @@ public final class PaperNetwork {
                 continue;
             }
             if (back.size() != 1
-                    || back.getFirst().remotePass != v.route.service.pass()
-                    || !back.getFirst().station.equals(v.sheet.document.station)
-                    || !matches(back.getFirst().remote, d.local)) {
+                    || Compat.first(back).remotePass != v.route.service.pass()
+                    || !Compat.first(back).station.equals(v.sheet.document.station)
+                    || !matches(Compat.first(back).remote, d.local)) {
                 addConflict(pair + "：两端登记的去向或断面不符", v.sheet, other.sheet);
                 continue;
             }
@@ -454,7 +456,7 @@ public final class PaperNetwork {
 
     static double overlap(List<Leg> left, List<Leg> right) {
         if (right.isEmpty() || left.isEmpty()) return 0;
-        var first = right.getFirst();
+        var first = Compat.first(right);
         for (int i = 0; i < left.size(); i++) {
             var l = left.get(i);
             if (!SurveyRails.sameDirection(l, first)
@@ -504,7 +506,7 @@ public final class PaperNetwork {
         var seen = new HashSet<Visit>();
         seen.add(canonical);
         while (true) {
-            var incoming = predecessors.getOrDefault(parts.getFirst(), Set.of());
+            var incoming = predecessors.getOrDefault(Compat.first(parts), Set.of());
             if (incoming.size() != 1) break;
             var prior = incoming.iterator().next();
             if (!seen.add(prior)) break;

@@ -35,7 +35,7 @@ public final class SurveyClient {
 
         @SubscribeEvent
         public static void clientSetup(
-                net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
+                net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent event) {
             cn.kycraft.kuayue.spi.ui.ClientUiHooks.register(PaperMenu.class, PaperLayout::build);
             LineApproval.setClientOpener(LineApprovalScreen::open);
             BoundaryEditor.receive = BoundaryClient::receive;

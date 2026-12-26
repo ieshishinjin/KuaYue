@@ -63,9 +63,9 @@ public final class DFH2ItemClientExtensions {
 
     private static Map.Entry<ResourceLocation, Preview> entry(String itemPath, float guiScale) {
         return Map.entry(
-                ResourceLocation.fromNamespaceAndPath("kuayue", itemPath),
+                new ResourceLocation("kuayue", itemPath),
                 new Preview(
-                        ResourceLocation.fromNamespaceAndPath(
+                        new ResourceLocation(
                                 "kuayue",
                                 "models/block/dfh2/" + itemPath + ".bbmodel"
                         ),

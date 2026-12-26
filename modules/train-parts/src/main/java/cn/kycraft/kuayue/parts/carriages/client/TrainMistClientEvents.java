@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.parts.carriages.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.KuaYue;
 import com.simibubi.create.content.trains.entity.Carriage;
 import com.simibubi.create.content.trains.entity.CarriageContraption;
@@ -32,7 +34,7 @@ public final class TrainMistClientEvents {
         if (carriages.isEmpty()) return;
 
         boolean backwards = entity.movingBackwards;
-        Carriage tail = backwards ? carriages.getFirst() : carriages.getLast();
+        Carriage tail = backwards ? Compat.first(carriages) : Compat.last(carriages);
         if (carriage == tail) {
             // Create builds the consist away from its first carriage in the assembly direction.
             Direction rear = contraption.getAssemblyDirection();

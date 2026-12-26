@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.lowdragmc.lowdraglib2.gui.holder.ModularUIScreen;
 import com.lowdragmc.lowdraglib2.gui.texture.IGuiTexture;
 import com.lowdragmc.lowdraglib2.gui.texture.Icons;
@@ -199,7 +201,7 @@ public final class PaperMapView extends GraphView {
                     double ax = left + scale * view.x(a), ay = top + scale * view.y(a);
                     double dx = left + scale * view.x(b) - ax, dy = top + scale * view.y(b) - ay;
                     double t =
-                            Math.clamp(
+                            Compat.clamp(
                                     ((mx - ax) * dx + (my - ay) * dy)
                                             / Math.max(.00001, dx * dx + dy * dy),
                                     0d,
@@ -278,7 +280,7 @@ public final class PaperMapView extends GraphView {
                 if (px < x - 200 || py < y - 200 || px > x + w + 200 || py > y + h + 200) continue;
                 var glyph =
                         marker.project(
-                                view, left, top, scale, captions ? Math.clamp(scale, 1, 1.8) : .55);
+                                view, left, top, scale, captions ? Compat.clamp(scale, 1, 1.8) : .55);
                 var bounds = symbolBounds(glyph);
                 if (bounds.right() < x
                         || bounds.left() > x + w
@@ -338,7 +340,7 @@ public final class PaperMapView extends GraphView {
                 var anchor = entry.glyph().caption();
                 int tw = font.width(text);
                 int lx =
-                        Math.clamp(
+                        Compat.clamp(
                                 (int) anchor.x() - tw / 2,
                                 (int) x + 2,
                                 (int) Math.max(x + 2, x + w - tw - 2));
@@ -388,7 +390,7 @@ public final class PaperMapView extends GraphView {
                                 : font.width(label.beforeBreak() + " ") + font.width("|") / 2;
                 int lx =
                         label.beforeBreak() == null
-                                ? Math.clamp(px - anchor, (int) x, (int) Math.max(x, x + w - tw))
+                                ? Compat.clamp(px - anchor, (int) x, (int) Math.max(x, x + w - tw))
                                 : px - anchor;
                 for (int dy : LABEL_OFFSETS) {
                     int ly = py + dy;

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.design.CombinationTemplate.*;
 import static cn.kycraft.kuayue.interlocking.design.InterlockingProject.*;
 import static cn.kycraft.kuayue.interlocking.design.LogicGraph.*;
@@ -238,7 +240,7 @@ public final class CombinationModel {
                                             var match = candidates(owner, slot, true);
                                             return Link.search(
                                                     match.size() == 1
-                                                            ? match.getFirst()
+                                                            ? Compat.first(match)
                                                             : match.contains(link.target())
                                                                     ? link.target()
                                                                     : "");

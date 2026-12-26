@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.design.CombinationTemplate.*;
 import static cn.kycraft.kuayue.interlocking.design.TreeIcons.*;
 
@@ -420,7 +422,7 @@ final class ObjectTree extends TreeList<TreeNode<ObjectTree.Entry, Void>> {
             return drag.ids().size() == 1
                     && p.combinations.accepts(
                             p.combinations.template(i.template()).roles.get(item.slot),
-                            drag.ids().getFirst());
+                            Compat.first(drag.ids()));
         }
         return !item.pending()
                 && p.objects.get(item.id).kind() == Kind.SIGNAL_SECTION
@@ -448,7 +450,7 @@ final class ObjectTree extends TreeList<TreeNode<ObjectTree.Entry, Void>> {
             return;
         }
         if (!item.owner.isEmpty() && p.combinations.instances.containsKey(item.owner)) {
-            var id = drag.ids().getFirst();
+            var id = Compat.first(drag.ids());
             ui.edit(() -> p.combinations.rebind(item.owner, item.slot, new Link(id, reference)));
             ui.select(item.owner);
             ui.wiring.choices();

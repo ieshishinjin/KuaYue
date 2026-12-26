@@ -147,6 +147,6 @@ public final class LkjHostEvents {
 
     private static <T> CarriageEventBus.Type<T> type(String id, Class<T> type, boolean retained) {
         return new CarriageEventBus.Type<>(
-                ResourceLocation.fromNamespaceAndPath("kuayue", "lkj/" + id), type, retained);
+                new ResourceLocation("kuayue", "lkj/" + id), type, retained);
     }
 }

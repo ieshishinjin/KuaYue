@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.content.booking.KynFeed;
 
 import com.google.gson.JsonArray;
@@ -43,7 +45,7 @@ final class KynEditorial {
         if (!offline && request == null && !editions.containsKey(id) && !attempted.contains(id)
                 && System.currentTimeMillis() >= retryAt) {
             attempted.add(id);
-            if (attempted.size() > 48) attempted.removeFirst();
+            if (attempted.size() > 48) attempted.remove(0);
             pending = id;
             Path path = settingsPath();
             if (Files.isRegularFile(path)) request = CompletableFuture.supplyAsync(() -> generate(path, article));

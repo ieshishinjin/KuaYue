@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.coupling.client.diagnostics;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.coupling.diagnostics.*;
 import cn.kycraft.kuayue.coupling.diagnostics.VehicleBus.*;
 
@@ -64,12 +66,12 @@ class TerminalMeter extends MeterPanel {
     }
 
     void wheel(int step) {
-        offset = Math.clamp(offset + step, 0, maximum);
+        offset = Compat.clamp(offset + step, 0, maximum);
     }
 
     void limit(int count, int visible) {
         maximum = Math.max(0, count - visible);
-        offset = Math.clamp(offset, 0, maximum);
+        offset = Compat.clamp(offset, 0, maximum);
     }
 
     void draw(GuiGraphics g, int mx, int my) {

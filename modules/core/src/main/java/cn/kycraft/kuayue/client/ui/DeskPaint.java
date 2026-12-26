@@ -28,7 +28,7 @@ public final class DeskPaint {
 
     /** Creates a per-view paint context for the given 16-pixel application icon. */
     public DeskPaint(String icon) {
-        this.icon = ResourceLocation.parse("kuayue:textures/gui/booking/" + icon + ".png");
+        this.icon = new ResourceLocation("kuayue:textures/gui/booking/" + icon + ".png");
     }
 
     /** Logical workstation pixels, with the same transform for drawing and pointer events. */

@@ -30,7 +30,7 @@ import java.util.*;
 /** Network payloads and compact NBT codecs for the workstation CBI operator software. */
 public final class CbiOperatorPackets {
     public static final ResourceLocation COMMAND_ID =
-            ResourceLocation.parse("kuayue:cbi_operator_cmd");
+            new ResourceLocation("kuayue:cbi_operator_cmd");
 
     private CbiOperatorPackets() {}
 

@@ -17,22 +17,23 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /** Registration entry point. Only scanned host blocks count as installed monitors. */
 public final class MonitorModule {
-    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("kuayue");
-    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("kuayue");
+    private static final DeferredRegister<net.minecraft.world.level.block.Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, "kuayue");
+    private static final DeferredRegister<net.minecraft.world.item.Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, "kuayue");
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "kuayue");
-    private static final List<DeferredHolder<net.minecraft.world.item.Item, ? extends BlockItem>>
+    private static final List<RegistryObject<? extends BlockItem>>
             EQUIPMENT_ITEMS = new ArrayList<>();
 
-    public static final net.neoforged.neoforge.registries.DeferredItem<
+    public static final RegistryObject<
                     cn.kycraft.kuayue.driving.card.LkjCardItem>
             LKJ_CARD =
                     ITEMS.register(
@@ -40,18 +41,17 @@ public final class MonitorModule {
                             () ->
                                     new cn.kycraft.kuayue.driving.card.LkjCardItem(
                                             new Item.Properties().stacksTo(1)));
-    public static final DeferredBlock<EquipmentCabinetBlock> CABINET =
+    public static final RegistryObject<EquipmentCabinetBlock> CABINET =
             EquipmentCabinetBlock.LAYOUT.block(
                     BLOCKS,
                     "equipment_cabinet",
                     layout ->
                             new EquipmentCabinetBlock(BlockBehaviour.Properties.of().strength(3)));
-    public static final net.neoforged.neoforge.registries.DeferredItem<BlockItem> CABINET_ITEM =
+    public static final RegistryObject<BlockItem> CABINET_ITEM =
             ITEMS.register(
                     "equipment_cabinet",
                     () -> new BlockItem(CABINET.get(), new Item.Properties().stacksTo(1)));
-    public static final DeferredHolder<
-                    BlockEntityType<?>, BlockEntityType<EquipmentCabinetBlockEntity>>
+    public static final RegistryObject<BlockEntityType<EquipmentCabinetBlockEntity>>
             CABINET_ENTITY =
                     ENTITIES.register(
                             "equipment_cabinet",
@@ -60,17 +60,17 @@ public final class MonitorModule {
                                                     EquipmentCabinetBlockEntity::new, CABINET.get())
                                             .build(null));
 
-    private static final List<net.neoforged.neoforge.registries.DeferredItem<DeviceReg.Portable>>
+    private static final List<RegistryObject<DeviceReg.Portable>>
             DEVICE_ITEMS = new ArrayList<>();
 
-    private static net.neoforged.neoforge.registries.DeferredItem<DeviceReg.Portable> device(
+    private static RegistryObject<DeviceReg.Portable> device(
             DeviceType type) {
         var item = type.item(ITEMS);
         DEVICE_ITEMS.add(item);
         return item;
     }
 
-    public static final net.neoforged.neoforge.registries.DeferredItem<DeviceReg.Portable>
+    public static final RegistryObject<DeviceReg.Portable>
             LKJ_DISPLAY = device(BuiltinDevices.LKJ_DISPLAY),
             CIR = device(BuiltinDevices.CIR),
             HOST_BOARD = device(BuiltinDevices.HOST),
@@ -79,28 +79,27 @@ public final class MonitorModule {
             LOCONAUTICS_BOARD = device(BuiltinDevices.LOCONAUTICS),
             SIMURAIL_BOARD = device(BuiltinDevices.SIMURAIL);
 
-    private static DeferredBlock<AirMachineBlock> machine(DeviceType type) {
+    private static RegistryObject<AirMachineBlock> machine(DeviceType type) {
         String id = type.id().getPath();
         var block = DeviceContainerReg.standalone(type).block(BLOCKS, id, AirMachineBlock::new);
         EQUIPMENT_ITEMS.add(type.blockItem(ITEMS, id, block));
         return block;
     }
 
-    public static final DeferredBlock<AirMachineBlock> COMPRESSOR =
+    public static final RegistryObject<AirMachineBlock> COMPRESSOR =
             machine(BuiltinDevices.COMPRESSOR);
-    public static final DeferredBlock<AirMachineBlock> BRAKE = machine(BuiltinDevices.BRAKE);
-    public static final DeferredBlock<MonitorEquipmentBlock> HOST =
+    public static final RegistryObject<AirMachineBlock> BRAKE = machine(BuiltinDevices.BRAKE);
+    public static final RegistryObject<MonitorEquipmentBlock> HOST =
             block("lkj_monitor_host", MonitorEquipmentBlock.Kind.HOST);
-    public static final DeferredBlock<MonitorEquipmentBlock> CREATE_BOX =
+    public static final RegistryObject<MonitorEquipmentBlock> CREATE_BOX =
             block("create_signal_collector", MonitorEquipmentBlock.Kind.CREATE);
-    public static final DeferredBlock<MonitorEquipmentBlock> LATTICE_BOX =
+    public static final RegistryObject<MonitorEquipmentBlock> LATTICE_BOX =
             block("lattice_signal_collector", MonitorEquipmentBlock.Kind.LATTICE);
-    public static final DeferredBlock<MonitorEquipmentBlock> LOCONAUTICS_BOX =
+    public static final RegistryObject<MonitorEquipmentBlock> LOCONAUTICS_BOX =
             block("loconautics_signal_collector", MonitorEquipmentBlock.Kind.LOCONAUTICS);
-    public static final DeferredBlock<MonitorEquipmentBlock> SIMURAIL_BOX =
+    public static final RegistryObject<MonitorEquipmentBlock> SIMURAIL_BOX =
             block("simurail_signal_collector", MonitorEquipmentBlock.Kind.SIMURAIL);
-    public static final DeferredHolder<
-                    BlockEntityType<?>, BlockEntityType<MonitorEquipmentBlockEntity>>
+    public static final RegistryObject<BlockEntityType<MonitorEquipmentBlockEntity>>
             BLOCK_ENTITY =
                     ENTITIES.register(
                             "monitor_equipment",
@@ -117,11 +116,11 @@ public final class MonitorModule {
                                             .build(null));
     public static final CarriageSystemReg<MonitorDeviceSystem> DEVICE =
             CarriageSystemReg.create(
-                    ResourceLocation.parse("kuayue:monitor_equipment"), MonitorDeviceSystem::new);
+                    new ResourceLocation("kuayue:monitor_equipment"), MonitorDeviceSystem::new);
 
     private MonitorModule() {}
 
-    private static DeferredBlock<MonitorEquipmentBlock> block(
+    private static RegistryObject<MonitorEquipmentBlock> block(
             String id, MonitorEquipmentBlock.Kind kind) {
         var type =
                 switch (kind) {

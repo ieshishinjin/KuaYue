@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.diagram;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.content.scheduling.diagram.Timetable.*;
 
 import java.util.*;
@@ -79,7 +81,7 @@ public final class SectionEdit {
         if (absorb && stopping && minimum >= available && dwell() == 0)
             return new Change(train, original);
         check(minimum <= Interval.MAX, section.label() + " 起停附加后区间用时超出范围");
-        int seconds = Math.clamp(wanted, minimum, Interval.MAX);
+        int seconds = Compat.clamp(wanted, minimum, Interval.MAX);
         if (seconds == duration()) return new Change(train, original);
         return adjust(seconds - extra, absorb ? Math.max(0, available - seconds) : dwell());
     }

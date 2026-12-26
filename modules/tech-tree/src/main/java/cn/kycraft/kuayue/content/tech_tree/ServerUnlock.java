@@ -49,7 +49,7 @@ public final class ServerUnlock {
     public static TreeSnapshot applyGroup(ServerPlayer player, String group) {
         UnlockState state = PlayerProgress.of(player);
         try {
-            TechTreeGroup target = TechTreeManager.get().getGroup(ResourceLocation.parse(group));
+            TechTreeGroup target = TechTreeManager.get().getGroup(new ResourceLocation(group));
             if (target == null) {
                 TechTreeSystem.logWarn("Publish requested for unknown group {}", group);
             } else if (canPublish(player, target)) {

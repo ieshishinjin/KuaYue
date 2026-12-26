@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.LinkedHashMap;
@@ -48,7 +50,7 @@ final class WorkstationData {
 
     void put(Directory directory, List<String> values) {
         String key = key(directory, values);
-        if (values.getFirst().isBlank() || values.get(1).isBlank()) {
+        if (Compat.first(values).isBlank() || values.get(1).isBlank()) {
             throw new IllegalArgumentException("请填写代码和名称。");
         }
         if (directory == Directory.PERIODS) {
@@ -70,15 +72,15 @@ final class WorkstationData {
     }
 
     void remove(Directory directory, List<String> values) {
-        if (directory == Directory.CENTERS && rows(Directory.PICKUP).stream().anyMatch(row -> row.get(2).equals(values.getFirst()))
-                || directory == Directory.PICKUP && rows(Directory.CONTRACTS).stream().anyMatch(row -> row.get(2).equalsIgnoreCase(values.getFirst()))) {
+        if (directory == Directory.CENTERS && rows(Directory.PICKUP).stream().anyMatch(row -> row.get(2).equals(Compat.first(values)))
+                || directory == Directory.PICKUP && rows(Directory.CONTRACTS).stream().anyMatch(row -> row.get(2).equalsIgnoreCase(Compat.first(values)))) {
             throw new IllegalArgumentException("该记录仍被其他定义引用。");
         }
         directories.get(directory).remove(key(directory, values));
     }
 
     private String key(Directory directory, List<String> values) {
-        String code = values.getFirst().toUpperCase(java.util.Locale.ROOT);
+        String code = Compat.first(values).toUpperCase(java.util.Locale.ROOT);
         return directory == Directory.CODES ? code + ":" + values.get(1) : code;
     }
 
@@ -102,7 +104,7 @@ final class WorkstationData {
         var matches = rows(Directory.STATIONS).stream().filter(row -> row.stream()
                 .anyMatch(value -> value.equalsIgnoreCase(input) || ("-" + value).equalsIgnoreCase(input))).toList();
         if (matches.size() != 1) return TicketOfficeModel.resolveStation(input);
-        var row = matches.getFirst();
+        var row = Compat.first(matches);
         return new TicketOfficeModel.Station(row.get(0), row.get(1), row.get(2), row.get(3), row.get(1));
     }
 

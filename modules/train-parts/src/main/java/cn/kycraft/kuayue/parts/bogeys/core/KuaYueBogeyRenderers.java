@@ -24,7 +24,7 @@ public final class KuaYueBogeyRenderers {
         if (existing != null) {
             return existing;
         }
-        ResourceLocation rendererId = ResourceLocation.fromNamespaceAndPath(
+        ResourceLocation rendererId = new ResourceLocation(
                 sizeId.getNamespace(),
                 "proxy/" + sizeId.getPath()
         );

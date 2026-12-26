@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.storage.*;
 import cn.kycraft.kuayue.storage.Workstation.Software;
 import net.minecraft.core.*;
@@ -180,7 +182,7 @@ final class OfficeDevice extends BlockEntity
 
     OfficeDevice peripheral(boolean wantReader) {
         var choices = linkedPeripherals(wantReader);
-        return choices.size() == 1 ? choices.getFirst() : null;
+        return choices.size() == 1 ? Compat.first(choices) : null;
     }
 
     boolean hasUsb() {
@@ -279,7 +281,7 @@ final class OfficeDevice extends BlockEntity
         var choices = linkedPeripherals(false);
         if (choices.isEmpty()) throw new IllegalArgumentException("请用信号线连接一台图纸扫描打印机");
         if (choices.size() > 1) throw new IllegalArgumentException("已连接多台图纸扫描打印机，请断开多余连接");
-        return choices.getFirst();
+        return Compat.first(choices);
     }
 
     void printScan() throws IOException {
@@ -376,7 +378,7 @@ final class OfficeDevice extends BlockEntity
                 if (tray.getItem(1).getCount() < outputs.size())
                     throw new IllegalArgumentException("请在打印机内放入至少 " + outputs.size() + " 张纸");
                 tray.removeItem(1, outputs.size());
-                tray.setItem(2, outputs.getFirst());
+                tray.setItem(2, Compat.first(outputs));
                 if (outputs.size() > 1) tray.setItem(3, outputs.get(1));
             }
         };

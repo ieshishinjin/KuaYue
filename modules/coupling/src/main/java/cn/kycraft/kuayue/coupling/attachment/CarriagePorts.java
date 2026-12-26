@@ -16,7 +16,7 @@ import java.util.function.UnaryOperator;
 public final class CarriagePorts implements CarriageDeviceSystem {
     public static final CarriageSystemReg<CarriagePorts> TYPE =
             CarriageSystemReg.create(
-                    ResourceLocation.parse("kuayue:carriage_ports"), cds -> new CarriagePorts());
+                    new ResourceLocation("kuayue:carriage_ports"), cds -> new CarriagePorts());
 
     @Override
     public void loadCarriage(CompoundTag data) {

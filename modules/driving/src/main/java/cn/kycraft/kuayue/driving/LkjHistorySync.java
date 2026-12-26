@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.driving.LkjSpeedHistory.Run;
 import cn.kycraft.kuayue.driving.LkjSpeedHistory.View;
 
@@ -61,7 +63,7 @@ public final class LkjHistorySync {
             // Immutable runs retain identity until they leave the window. A host swap or
             // fresh start cannot ever share those objects, even at identical distances.
             if (!previous.runs().isEmpty()) {
-                var last = previous.runs().getLast();
+                var last = Compat.last(previous.runs());
                 int i = runs.size();
                 while (i > 0 && runs.get(i - 1).start() > last.start()) i--;
                 if (i > 0 && runs.get(i - 1) == last) keep = i;

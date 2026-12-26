@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.driving.client.DevicePaint.*;
 
 import cn.kycraft.kuayue.driving.*;
@@ -141,7 +143,7 @@ public final class LkjDisplay {
                 0xff00a800);
         frame(g, 243, 4, 96, 66);
         vertical(g, "限速", 220, 10, BLUE);
-        var current = curve.points().isEmpty() ? null : curve.points().getFirst();
+        var current = curve.points().isEmpty() ? null : Compat.first(curve.points());
         readout(
                 g,
                 current == null ? "--" : "" + (int) Math.floor(current.allowedSpeedKph()),

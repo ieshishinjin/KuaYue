@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.time.RailwayClock;
 
 import net.minecraft.client.gui.Font;
@@ -21,10 +23,10 @@ final class KuaYueTaskbar {
     private static final int SOUND_X = TRAY_X + 3, SOUND_WIDTH = 19;
     private static final int CLOCK_X = TRAY_X + TRAY_WIDTH - 71, CLOCK_WIDTH = 68;
     private static final ResourceLocation START_ICON =
-            ResourceLocation.fromNamespaceAndPath("kuayue", "textures/gui/booking/taskbar_start.png");
+            new ResourceLocation("kuayue", "textures/gui/booking/taskbar_start.png");
     private static final int START_TEXTURE_SIZE = 16;
     private static final ResourceLocation DESKTOP_ICON =
-            ResourceLocation.fromNamespaceAndPath("kuayue", "textures/gui/booking/taskbar_desktop.png");
+            new ResourceLocation("kuayue", "textures/gui/booking/taskbar_desktop.png");
 
     private KuaYueTaskbar() {}
 
@@ -50,7 +52,7 @@ final class KuaYueTaskbar {
 
     private static int taskWidth(int count) {
         int space = TRAY_X - TASK_X - 4;
-        return Math.clamp((space + TASK_GAP) / Math.max(1, count) - TASK_GAP, 1, 60);
+        return Compat.clamp((space + TASK_GAP) / Math.max(1, count) - TASK_GAP, 1, 60);
     }
 
     private static int taskX(int slot, int width) {

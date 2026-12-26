@@ -69,7 +69,7 @@ final class KynPortrait {
                         result.setPixelRGBA(x, y, 0xFF000000 | gray * 0x010101);
                     }
                 }
-                var texture = ResourceLocation.fromNamespaceAndPath("kuayue", "kyn/grayscale/" + source.getPath());
+                var texture = new ResourceLocation("kuayue", "kyn/grayscale/" + source.getPath());
                 minecraft.getTextureManager().register(texture, new DynamicTexture(result));
                 return new Illustration(texture, width, height);
             } catch (RuntimeException failure) {

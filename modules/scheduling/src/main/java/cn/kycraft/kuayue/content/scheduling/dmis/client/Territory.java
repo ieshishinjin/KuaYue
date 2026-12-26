@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.dmis.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.client.ui.DeskPaint;
 
 import static cn.kycraft.kuayue.content.scheduling.dmis.DispatchPlan.*;
@@ -85,7 +87,7 @@ final class Territory {
     }
 
     void resize(double factor) {
-        zoom = Math.clamp(zoom * factor, .55, 2.5);
+        zoom = Compat.clamp(zoom * factor, .55, 2.5);
         select(focus);
     }
 
@@ -108,7 +110,7 @@ final class Territory {
     }
 
     void select(int i) {
-        focus = Math.clamp(i, 0, NAMES.size() - 1);
+        focus = Compat.clamp(i, 0, NAMES.size() - 1);
         s = unit();
         scroll = q(start(focus));
     }
@@ -130,7 +132,7 @@ final class Territory {
         bottom = d.h - (alarm ? 140 : 18);
         s = unit();
         int total = Math.max(1, q(start(-1) + 50) - (bottom - top) / 2);
-        scroll = Math.clamp(scroll, 0, total - 1);
+        scroll = Compat.clamp(scroll, 0, total - 1);
         d.menus.yards();
         if (tools) toolbar();
         p.fill(0, top, d.w, bottom - top, BLACK);
@@ -167,7 +169,7 @@ final class Territory {
                         d.drag =
                                 b -> {
                                     scroll =
-                                            Math.clamp(
+                                            Compat.clamp(
                                                     (p.my - top - 16 - size / 2)
                                                             * total
                                                             / Math.max(1, travel),

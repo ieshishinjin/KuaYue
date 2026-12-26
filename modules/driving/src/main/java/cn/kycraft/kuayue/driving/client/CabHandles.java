@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import java.util.List;
 
 /** NeoKuayue App.tsx geometry, normalized once from its 5000 × 750 controller canvas. */
@@ -22,7 +24,7 @@ public final class CabHandles {
         }
 
         public int value(float y) {
-            int notch = Math.clamp(Math.round((y - top) / travel * steps), 0, steps);
+            int notch = Compat.clamp(Math.round((y - top) / travel * steps), 0, steps);
             return reversed ? steps - notch : notch;
         }
 

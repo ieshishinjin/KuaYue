@@ -48,7 +48,7 @@ public final class BogeyModelTypeHandler implements TypeHandler<BogeyModelDefini
     public void validate(BogeyModelDefinition definition, ValidationContext context) {
         for (int index = 0; index < definition.parts().size(); index++) {
             BogeyModelDefinition.Part part = definition.parts().get(index);
-            ResourceLocation model = ResourceLocation.parse(part.model());
+            ResourceLocation model = new ResourceLocation(part.model());
             if (!context.resourceExists(ValidationContext.ResourceDomain.ASSETS, model)) {
                 context.error(
                         cn.kycraft.lattice.registration.data_driven.pipeline.BuildDiagnostic.Code
@@ -94,13 +94,13 @@ public final class BogeyModelTypeHandler implements TypeHandler<BogeyModelDefini
             }
             parts.add(new BogeyModelPlan.Part(
                     part.id(),
-                    ResourceLocation.parse(part.model()),
+                    new ResourceLocation(part.model()),
                     compile(part.local()),
                     motion
             ));
         }
         BogeyModelPlan plan = new BogeyModelPlan(
-                ResourceLocation.parse(definition.id()),
+                new ResourceLocation(definition.id()),
                 definition.yOffset(),
                 parts
         );

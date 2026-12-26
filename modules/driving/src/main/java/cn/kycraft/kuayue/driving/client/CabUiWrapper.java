@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.driving.*;
 
 import com.lowdragmc.lowdraglib2.gui.texture.IGuiTexture;
@@ -53,7 +55,7 @@ public final class CabUiWrapper extends UIElement {
         return false;
     }
 
-    @net.neoforged.fml.common.EventBusSubscriber(modid="kuayue", value=net.neoforged.api.distmarker.Dist.CLIENT)
+    @net.minecraftforge.fml.common.EventBusSubscriber(modid="kuayue", value=net.minecraftforge.api.distmarker.Dist.CLIENT)
     public static final class Keys {
         private static CabUiWrapper current(net.minecraft.client.gui.screens.Screen screen) {
             if (screen instanceof com.lowdragmc.lowdraglib2.gui.holder.ModularUIContainerScreen gui
@@ -62,8 +64,8 @@ public final class CabUiWrapper extends UIElement {
             return null;
         }
 
-        @net.neoforged.bus.api.SubscribeEvent
-        public static void key(net.neoforged.neoforge.client.event.ScreenEvent.KeyPressed.Pre e) {
+        @net.minecraftforge.eventbus.api.SubscribeEvent
+        public static void key(net.minecraftforge.client.event.ScreenEvent.KeyPressed.Pre e) {
             var cab = current(e.getScreen());
             if (cab == null) return;
             if (!cab.bagOpen && cab.focused != null && cab.focused.view.enteringLetters()
@@ -79,8 +81,8 @@ public final class CabUiWrapper extends UIElement {
             }
         }
 
-        @net.neoforged.bus.api.SubscribeEvent
-        public static void click(net.neoforged.neoforge.client.event.ScreenEvent.MouseButtonPressed.Pre e) {
+        @net.minecraftforge.eventbus.api.SubscribeEvent
+        public static void click(net.minecraftforge.client.event.ScreenEvent.MouseButtonPressed.Pre e) {
             var cab = current(e.getScreen());
             if (cab != null && e.getButton() == 0 && cab.cardSlot(e.getMouseX(),e.getMouseY())) e.setCanceled(true);
         }
@@ -336,10 +338,10 @@ public final class CabUiWrapper extends UIElement {
 
     private void place(Window window, float x, float y) {
         window.x =
-                Math.clamp(
+                Compat.clamp(
                         x, MARGIN, Math.max(MARGIN, width - MARGIN - window.windowWidth() * scale));
         window.y =
-                Math.clamp(
+                Compat.clamp(
                         y,
                         MARGIN,
                         Math.max(

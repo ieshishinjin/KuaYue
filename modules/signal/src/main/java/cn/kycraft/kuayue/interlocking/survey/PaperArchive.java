@@ -26,7 +26,7 @@ import java.util.*;
 public final class PaperArchive extends ScopedNbtSavedData<PaperArchive.Document> {
     static long edits;
     static final ExternalNbtView<Document> VIEW =
-            new ExternalNbtView<>(ResourceLocation.parse("kuayue:survey"), Document::read);
+            new ExternalNbtView<>(new ResourceLocation("kuayue:survey"), Document::read);
 
     /**
      * Synchronous server import. The returned sheet data can be edited without changing the source.

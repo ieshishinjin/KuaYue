@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.radio;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.radio.GsmPanel.*;
 
 import net.minecraft.client.Minecraft;
@@ -62,7 +64,7 @@ public final class GsmPanelScreen extends Screen {
     @Override
     protected void init() {
         int x = width / 2 - 139, y = height / 2 - 109;
-        page = Math.clamp(page, 0, Math.max(0, (view.channels().size() - 1) / ROWS));
+        page = Compat.clamp(page, 0, Math.max(0, (view.channels().size() - 1) / ROWS));
         for (int i = 0; i < ROWS && page * ROWS + i < view.channels().size(); i++) {
             var ch = view.channels().get(page * ROWS + i);
             int id = ch.id();

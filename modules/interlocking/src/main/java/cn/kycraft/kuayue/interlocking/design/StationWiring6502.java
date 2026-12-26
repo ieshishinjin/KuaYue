@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.design.CombinationTemplate.*;
 import static cn.kycraft.kuayue.interlocking.design.InterlockingProject.*;
 import static cn.kycraft.kuayue.interlocking.design.LogicGraph.*;
@@ -59,9 +61,9 @@ public final class StationWiring6502 {
         }
         var gate = (Group) expr;
         var args = gate.parts.stream().map(part -> draw(g, part, y)).toList();
-        if (args.size() == 1 && gate.op != Op.NOT) return args.getFirst();
+        if (args.size() == 1 && gate.op != Op.NOT) return Compat.first(args);
         int x = 200 + args.stream().mapToInt(a -> a.x).max().orElseThrow();
-        var n = g.add(gate.op, "", "", x, (args.getFirst().y + args.getLast().y) / 2);
+        var n = g.add(gate.op, "", "", x, (Compat.first(args).y + Compat.last(args).y) / 2);
         for (int i = 0; i < args.size(); i++) {
             if (i >= n.sources.size()) n.addInput();
             g.wire(args.get(i).id, n, i);
@@ -263,10 +265,10 @@ public final class StationWiring6502 {
     private void stock(Td5Layout.Strip strip, Td5Layout.Element el, List<String> aux) {
         if (aux.isEmpty() || aux.size() > 2)
             throw new IllegalArgumentException("股道未配齐两端 " + el.name());
-        var end = aux.getFirst();
+        var end = Compat.first(aux);
         if (aux.size() == 2
-                && (!child(end, "opposite").equals(aux.getLast())
-                        || !child(aux.getLast(), "opposite").equals(end)))
+                && (!child(end, "opposite").equals(Compat.last(aux))
+                        || !child(Compat.last(aux), "opposite").equals(end)))
             throw new IllegalArgumentException("股道两端未相互照查 " + el.name());
         wire(strip.element(), "白光", read(end, "@2B"));
         wire(strip.element(), "红光", read(end, board.isStockMiddle(strip) ? "@3H" : "@1H"));
@@ -1161,7 +1163,7 @@ public final class StationWiring6502 {
             var firstTracks = new LinkedHashSet<String>();
             var firstQs = new LinkedHashSet<String>();
             for (var ew : entryWays) {
-                String t0 = ew.tracks().getFirst();
+                String t0 = Compat.first(ew.tracks());
                 firstTracks.add(t0);
                 if (qByTrack.containsKey(t0)) firstQs.add(qByTrack.get(t0));
             }

@@ -58,7 +58,7 @@ final class BogeyStyleRegistration {
             String source
     ) {
         aggregation.add(variant, source);
-        ResourceLocation sizeId = ResourceLocation.parse(variant.size());
+        ResourceLocation sizeId = new ResourceLocation(variant.size());
 
         BogeySizeReg size = context.getMeta(BogeyDataDrivenTypes.SIZE_REG, variant.size());
         BogeyBlockReg<CommonBogeyBlock> block =
@@ -121,7 +121,7 @@ final class BogeyStyleRegistration {
             BogeyStyleDefinition definition,
             ResourceLocation styleId
     ) {
-        ResourceLocation cycleId = ResourceLocation.parse(definition.cycleGroup());
+        ResourceLocation cycleId = new ResourceLocation(definition.cycleGroup());
         return new BogeyGroupReg(styleId.getPath(), cycleId.getPath())
                 .translationKey(definition.translationKey())
                 .withProperty(ResourceLocation.class, id -> {

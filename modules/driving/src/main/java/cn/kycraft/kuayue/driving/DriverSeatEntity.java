@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.simibubi.create.content.contraptions.actors.seat.SeatEntity;
 
 import net.minecraft.nbt.CompoundTag;
@@ -22,7 +24,7 @@ public final class DriverSeatEntity extends SeatEntity {
     }
 
     public void setIndex(int index) {
-        entityData.set(INDEX, Math.clamp(index, 0, 1));
+        entityData.set(INDEX, Compat.clamp(index, 0, 1));
     }
 
     @Override

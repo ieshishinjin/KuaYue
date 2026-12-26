@@ -40,7 +40,7 @@ public final class TrainCouplingPayloads {
             float spacing
     ) implements CustomPacketPayload {
         public static final Type<TrainMergePayload> TYPE =
-                new Type<>(ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "train_merge"));
+                new Type<>(new ResourceLocation(KuaYue.MODID, "train_merge"));
         public static final StreamCodec<FriendlyByteBuf, TrainMergePayload> STREAM_CODEC =
                 StreamCodec.composite(
                         UUIDUtil.STREAM_CODEC, TrainMergePayload::locoId,
@@ -63,7 +63,7 @@ public final class TrainCouplingPayloads {
             int carriageIndex
     ) implements CustomPacketPayload {
         public static final Type<TrainDividePayload> TYPE =
-                new Type<>(ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "train_divide"));
+                new Type<>(new ResourceLocation(KuaYue.MODID, "train_divide"));
         public static final StreamCodec<FriendlyByteBuf, TrainDividePayload> STREAM_CODEC =
                 StreamCodec.composite(
                         UUIDUtil.STREAM_CODEC, TrainDividePayload::trainId,
@@ -80,7 +80,7 @@ public final class TrainCouplingPayloads {
 
     public record TrainCrashSyncPayload(UUID trainId, float newSpeed) implements CustomPacketPayload {
         public static final Type<TrainCrashSyncPayload> TYPE =
-                new Type<>(ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "train_crash_sync"));
+                new Type<>(new ResourceLocation(KuaYue.MODID, "train_crash_sync"));
         public static final StreamCodec<FriendlyByteBuf, TrainCrashSyncPayload> STREAM_CODEC =
                 StreamCodec.composite(
                         UUIDUtil.STREAM_CODEC, TrainCrashSyncPayload::trainId,
@@ -96,7 +96,7 @@ public final class TrainCouplingPayloads {
 
     public record TrainDivideRequestPayload(UUID trainId, int splitIndex) implements CustomPacketPayload {
         public static final Type<TrainDivideRequestPayload> TYPE =
-                new Type<>(ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "train_divide_request"));
+                new Type<>(new ResourceLocation(KuaYue.MODID, "train_divide_request"));
         public static final StreamCodec<FriendlyByteBuf, TrainDivideRequestPayload> STREAM_CODEC =
                 StreamCodec.composite(
                         UUIDUtil.STREAM_CODEC, TrainDivideRequestPayload::trainId,
@@ -116,7 +116,7 @@ public final class TrainCouplingPayloads {
             float heightOffset
     ) implements CustomPacketPayload {
         public static final Type<CarriageHeightUpdatePayload> TYPE =
-                new Type<>(ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "carriage_height_update"));
+                new Type<>(new ResourceLocation(KuaYue.MODID, "carriage_height_update"));
         public static final StreamCodec<FriendlyByteBuf, CarriageHeightUpdatePayload> STREAM_CODEC =
                 StreamCodec.composite(
                         UUIDUtil.STREAM_CODEC, CarriageHeightUpdatePayload::trainId,
@@ -132,7 +132,7 @@ public final class TrainCouplingPayloads {
     }
 
     public record SocketRequest(UUID id) implements CustomPacketPayload {
-        public static final Type<SocketRequest> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "use_end_socket"));
+        public static final Type<SocketRequest> TYPE = new Type<>(new ResourceLocation(KuaYue.MODID, "use_end_socket"));
         @Override public Type<SocketRequest> type() { return TYPE; }
     }
 
@@ -140,7 +140,7 @@ public final class TrainCouplingPayloads {
     public record LinkMotion(int owner, int vehicle, net.minecraft.core.BlockPos pos, UUID port, byte action)
             implements CustomPacketPayload {
         public static final byte SELECT = 0, CANCEL = 1, JOIN = 2, OPEN = 3, CLOSE = 4;
-        public static final Type<LinkMotion> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "link_motion"));
+        public static final Type<LinkMotion> TYPE = new Type<>(new ResourceLocation(KuaYue.MODID, "link_motion"));
         @Override public Type<LinkMotion> type() { return TYPE; }
     }
 

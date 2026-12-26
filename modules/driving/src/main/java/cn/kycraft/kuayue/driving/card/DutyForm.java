@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.card;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.driving.data.LkjData.LineDirection;
 
 import com.lowdragmc.lowdraglib2.gui.ui.elements.TextField;
@@ -145,7 +147,7 @@ final class DutyForm {
         if (train.isBlank() || train.equalsIgnoreCase(last)) return;
         last = train;
         var matching = session.matches(train);
-        if (matching.size() == 1) fill(matching.getFirst());
+        if (matching.size() == 1) fill(Compat.first(matching));
         else if (!matching.isEmpty())
             ui
                     .afterInput(

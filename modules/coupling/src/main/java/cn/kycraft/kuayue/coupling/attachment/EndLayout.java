@@ -41,7 +41,7 @@ public record EndLayout(ResourceLocation block, boolean facesIn, List<Socket> so
 
     private static void model(
             String name, boolean facesIn, double hookY, double hookDepth, Socket... fittings) {
-        var id = ResourceLocation.fromNamespaceAndPath("kuayue", name);
+        var id = new ResourceLocation("kuayue", name);
         var sockets = new ArrayList<Socket>();
         sockets.add(at("hook", COUPLER, 0, hookY, hookDepth));
         Collections.addAll(sockets, fittings);

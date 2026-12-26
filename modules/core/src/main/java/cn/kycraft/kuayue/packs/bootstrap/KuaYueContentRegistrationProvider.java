@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.packs.bootstrap;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.KuaYue;
 import cn.kycraft.kuayue.packs.PackDiagnostic;
 import cn.kycraft.kuayue.packs.PackFailurePolicy;
@@ -149,7 +151,7 @@ public final class KuaYueContentRegistrationProvider {
                                 + trainCatalogs.size()
                 );
             }
-            KuaYueTrainCatalog trainCatalog = trainCatalogs.getFirst();
+            KuaYueTrainCatalog trainCatalog = Compat.first(trainCatalogs);
             KuaYueTrainCatalog.install(trainCatalog);
             LOGGER.info(
                     "Compiled {} effective trains from {} contributor declarations",

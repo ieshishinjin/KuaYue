@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.signage.client.renderer;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.KuaYue;
 import cn.kycraft.kuayue.signage.data.LaqueredBoardData;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -23,9 +25,9 @@ import org.joml.Matrix4f;
 public final class LaqueredBoardRenderer {
 
     private static final ResourceLocation WHITE_BG_TEXTURE =
-            ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "textures/laquered_board/1px_1px_white_bg.png");
+            new ResourceLocation(KuaYue.MODID, "textures/laquered_board/1px_1px_white_bg.png");
     private static final ResourceLocation LOGO_TEXTURE =
-            ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "textures/laquered_board/laquered_board_logo.png");
+            new ResourceLocation(KuaYue.MODID, "textures/laquered_board/laquered_board_logo.png");
 
     private static final float BOARD_W = 1.30f;
     private static final float BOARD_H = 0.23f;
@@ -53,7 +55,7 @@ public final class LaqueredBoardRenderer {
         LaqueredBoardData data = LaqueredBoardData.fromTag(panelData);
 
         int boardColor = data.getColor() & 0xFFFFFF;
-        int alphaByte = Math.clamp(Math.round(data.getAlpha() * 255.0f), 0, 255);
+        int alphaByte = Compat.clamp(Math.round(data.getAlpha() * 255.0f), 0, 255);
         int stripeR = (boardColor >> 16) & 0xFF;
         int stripeG = (boardColor >> 8) & 0xFF;
         int stripeB = boardColor & 0xFF;

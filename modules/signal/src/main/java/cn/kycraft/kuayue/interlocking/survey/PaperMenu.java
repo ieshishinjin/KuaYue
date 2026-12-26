@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.survey.StationSheet.*;
 
 import cn.kycraft.kuayue.spi.ui.ClientUiHooks;
@@ -29,11 +31,11 @@ import net.minecraftforge.event.entity.player.PlayerContainerEvent;
 import java.util.*;
 
 public final class PaperMenu implements PlayerUIMenuType.PlayerUIHolder {
-    public static final ResourceLocation PLAN = ResourceLocation.parse("kuayue:station_plan"),
-            FIELD = ResourceLocation.parse("kuayue:survey_field"),
-            ATLAS = ResourceLocation.parse("kuayue:railway_atlas"),
-            PRINT = ResourceLocation.parse("kuayue:atlas_print"),
-            DESK = ResourceLocation.parse("kuayue:survey_cartography");
+    public static final ResourceLocation PLAN = new ResourceLocation("kuayue:station_plan"),
+            FIELD = new ResourceLocation("kuayue:survey_field"),
+            ATLAS = new ResourceLocation("kuayue:railway_atlas"),
+            PRINT = new ResourceLocation("kuayue:atlas_print"),
+            DESK = new ResourceLocation("kuayue:survey_cartography");
 
     enum Kind {
         PLAN,
@@ -155,7 +157,7 @@ public final class PaperMenu implements PlayerUIMenuType.PlayerUIHolder {
 
     private void loadPage(int value) {
         var pages = AtlasPages.read(owner);
-        page = Math.clamp(value, 0, AtlasPages.count(StationSheet.of(owner), pages) - 1);
+        page = Compat.clamp(value, 0, AtlasPages.count(StationSheet.of(owner), pages) - 1);
         var content = page < pages.size() ? pages.get(page) : ItemContainerContents.EMPTY;
         loading = true;
         for (int i = 0; i < AtlasPages.SIZE; i++)

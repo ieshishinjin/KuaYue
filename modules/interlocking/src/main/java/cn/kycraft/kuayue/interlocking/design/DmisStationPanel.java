@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.client.ui.DeskPaint.*;
 
 import static org.lwjgl.glfw.GLFW.*;
@@ -256,7 +258,7 @@ final class DmisStationPanel {
             p.center(HEADERS[i], x + i * width, y, width, 26, BLACK);
         }
         int lines = (h - 26) / 25;
-        scroll = Math.clamp(scroll, 0, Math.max(0, rows.size() - lines));
+        scroll = Compat.clamp(scroll, 0, Math.max(0, rows.size() - lines));
         for (int i = 0; i < lines; i++) {
             int ty = y + 26 + i * 25;
             if (i % 2 == 1) p.fill(x, ty, w, 25, 0xffedf3fa);
@@ -303,7 +305,7 @@ final class DmisStationPanel {
                         .sorted(Comparator.comparingDouble(Window::y))
                         .toList();
         int capacity = Math.max(1, (bottom - top) / 40 - 1);
-        scroll = Math.clamp(scroll, 0, Math.max(0, tracks.size() - capacity));
+        scroll = Compat.clamp(scroll, 0, Math.max(0, tracks.size() - capacity));
         var lines = new ArrayList<String>();
         lines.add("进站");
         for (var win : tracks.stream().skip(scroll).limit(capacity).toList()) lines.add(win.name());
@@ -329,7 +331,7 @@ final class DmisStationPanel {
                 t ->
                         left
                                 + (int)
-                                        (Math.clamp((t - first) / (double) (last - first), 0, 1)
+                                        (Compat.clamp((t - first) / (double) (last - first), 0, 1)
                                                 * (right - left));
         for (long t = first; t < last; t += interval / 6) {
             int tx = xx.applyAsInt(t);

@@ -61,9 +61,9 @@ public class CustomRenderedEndFaceBlock extends EndFaceBlock implements IBE<Cust
                                       String leftModel, String rightModel, String frameModel, double frameOffsetY) {
         super(properties, doorType);
         this.models = Couple.create(
-                leftModel == null ? null : PartialModel.of(ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "block/" + leftModel)),
-                rightModel == null ? null : PartialModel.of(ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "block/" + rightModel)));
-        this.frameModel = frameModel == null ? null : PartialModel.of(ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "block/" + frameModel));
+                leftModel == null ? null : PartialModel.of(new ResourceLocation(KuaYue.MODID, "block/" + leftModel)),
+                rightModel == null ? null : PartialModel.of(new ResourceLocation(KuaYue.MODID, "block/" + rightModel)));
+        this.frameModel = frameModel == null ? null : PartialModel.of(new ResourceLocation(KuaYue.MODID, "block/" + frameModel));
         this.frameOffsetY = frameOffsetY;
     }
 

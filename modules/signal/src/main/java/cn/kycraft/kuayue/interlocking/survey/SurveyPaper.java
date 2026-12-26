@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.signal.SignalModule;
 import cn.kycraft.kuayue.interlocking.signal.entry.StationEntry;
 
@@ -167,7 +169,7 @@ public final class SurveyPaper extends cn.kycraft.lattice.core.saved.ExternalSav
                         && !stationPairing(
                                 device instanceof StationEntry,
                                 other == null ? null : other.sheet)) {
-                    var gate = gates.getFirst();
+                    var gate = Compat.first(gates);
                     session.signal(gate.id(), gate.number());
                     return;
                 }

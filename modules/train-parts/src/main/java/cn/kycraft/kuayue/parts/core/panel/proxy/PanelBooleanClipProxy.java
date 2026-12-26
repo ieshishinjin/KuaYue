@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.parts.core.panel.proxy;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.rendering.models.mc.proxies.ModelClipPoseEvaluator;
 import cn.kycraft.lattice.rendering.models.mc.proxies.ProxyModelInput;
 import cn.kycraft.lattice.rendering.models.mc.proxies.ProxyModelProxy;
@@ -261,7 +263,7 @@ public final class PanelBooleanClipProxy {
             if (currentPlayback != null) {
                 for (PlaybackTimeResolution time : request.playbackTimes()) {
                     if (time.instanceId().equals(currentPlayback)) {
-                        return Math.clamp(time.currentSourceLocalTime(), 0.0, duration);
+                        return Compat.clamp(time.currentSourceLocalTime(), 0.0, duration);
                     }
                 }
             }

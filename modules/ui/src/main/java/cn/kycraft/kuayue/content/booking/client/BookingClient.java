@@ -29,7 +29,7 @@ public final class BookingClient {
         }
     }
 
-    private static void registerIconReload(net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent event) {
+    private static void registerIconReload(net.minecraftforge.client.event.RegisterClientReloadListenersEvent event) {
         event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener)
                 KuaYueDesktop::reloadIconOffsets);
     }

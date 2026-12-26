@@ -151,7 +151,7 @@ public class SignalModule {
                     }
                 });
         this.eventBus.addListener(RegisterEvent.class, event -> event.register(Registries.RECIPE_SERIALIZER,
-                ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "copy_survey_document"), () -> CopySurveyDocument.SERIALIZER));
+                new ResourceLocation(KuaYue.MODID, "copy_survey_document"), () -> CopySurveyDocument.SERIALIZER));
         PaperMenu.register();
         SignalConfigurationMenu.register();
         forgeEventBus.addListener(SignalConfigurationMenu::tick);

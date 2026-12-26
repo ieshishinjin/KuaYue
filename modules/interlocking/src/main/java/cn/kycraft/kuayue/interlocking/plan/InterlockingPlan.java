@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.plan;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.survey.*;
 
 import static cn.kycraft.kuayue.interlocking.survey.SurveyRails.*;
@@ -370,7 +372,7 @@ public final class InterlockingPlan {
                                     });
             kind = hasInwardEntry ? AreaKind.STATION : AreaKind.INTERVAL;
             areaKinds.put(area, kind);
-            var first = map.rails.getFirst();
+            var first = Compat.first(map.rails);
             var name =
                     doc.name().isBlank()
                             ? (kind == AreaKind.INTERVAL ? "区间 " : "站场 ") + area.substring(0, 6)
@@ -470,7 +472,7 @@ public final class InterlockingPlan {
             }
             for (var entry : arcs.entrySet())
                 if (entry.getValue().size() > 2) {
-                    var s = entry.getValue().getFirst();
+                    var s = Compat.first(entry.getValue());
                     var id = key("points/" + entry.getKey());
                     pointIds.put(entry.getKey(), id);
                     String rawNode = s.p.rail.vertex(s.leg().from());
@@ -677,7 +679,7 @@ public final class InterlockingPlan {
         }
 
         private String receivingButton(String to, List<Step> path) {
-            var last = spans.get(path.getLast().p.id).track;
+            var last = spans.get(Compat.last(path).p.id).track;
             // Follow the actual route back through the registered stock. Numbering and
             // drawing coordinates are not reliable ways of pairing the two exit signals.
             var stock = new HashSet<String>();
@@ -718,7 +720,7 @@ public final class InterlockingPlan {
             for (var s : path) {
                 parts.add(s.p.id);
                 var track = spans.get(s.p.id).track;
-                if (tracks.isEmpty() || !tracks.getLast().equals(track)) tracks.add(track);
+                if (tracks.isEmpty() || !Compat.last(tracks).equals(track)) tracks.add(track);
                 length += s.p.hi - s.p.lo;
                 var localPoints = byArea.get(s.p.area).pointIds;
                 if (prev != null && localPoints.containsKey(prev.end())) {
@@ -796,7 +798,7 @@ public final class InterlockingPlan {
                             block ? Kind.BLOCK : Kind.ROUTE,
                             area,
                             title,
-                            path.getFirst().p.rail.xyz(path.getFirst().leg().from())));
+                            Compat.first(path).p.rail.xyz(Compat.first(path).leg().from())));
             ways.put(
                     id,
                     new Way(

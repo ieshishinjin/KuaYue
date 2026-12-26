@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.dmis;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.content.scheduling.dmis.DispatchPlan.*;
 
 /**
@@ -37,7 +39,7 @@ public final class Zhengnan {
         d.trains.get(2).at(3).dep = 1271;
         for (var train : d.trains) for (var call : train.calls) call.plannedDep = call.dep;
         d.marks.add(new Mark("站内天窗修", 1, 1210, 1259, "上下行综合天窗修"));
-        d.marks.getFirst().label = "中";
+        Compat.first(d.marks).label = "中";
         d.labels.put("0:0", "F26031");
         d.labels.put("0:1", "F25960");
         d.labels.put("7:1", "24026");

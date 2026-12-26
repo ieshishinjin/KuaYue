@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.diagram;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.content.scheduling.diagram.Timetable.*;
 
 import cn.kycraft.kuayue.interlocking.survey.*;
@@ -16,11 +18,11 @@ public final class SurveyLines {
 
     private record Path(List<Part> stations, List<Double> sections) {
         boolean up() {
-            return stations.getFirst().source().service().direction() == RouteService.Direction.UP;
+            return Compat.first(stations).source().service().direction() == RouteService.Direction.UP;
         }
 
         UUID line() {
-            return stations.getFirst().source().service().line();
+            return Compat.first(stations).source().service().line();
         }
 
         List<UUID> ids() {
@@ -70,7 +72,7 @@ public final class SurveyLines {
     private static void walk(
             Map<UUID, List<Part>> next, List<Part> chain, List<Path> paths, Set<String> errors) {
         check(chain.size() <= 512 && paths.size() < 128, "径路过长或分支过多，请缩小图册范围");
-        var last = chain.getLast();
+        var last = Compat.last(chain);
         var choices = next.getOrDefault(last.source().id(), List.of());
         if (choices.isEmpty() && chain.size() > 1 && last.document().stationId() != null) {
             try {
@@ -83,7 +85,7 @@ public final class SurveyLines {
             if (chain.contains(n)) continue;
             chain.add(n);
             walk(next, chain, paths, errors);
-            chain.removeLast();
+            chain.remove(chain.size() - 1);
         }
     }
 
@@ -104,7 +106,7 @@ public final class SurveyLines {
                             .distinct()
                             .toList();
             check(centres.size() == 1, p.document().name() + " 请在该行别正线上标定唯一车站中心");
-            double centre = centres.getFirst();
+            double centre = Compat.first(centres);
             if (!stations.isEmpty()) sections.add(metres + centre);
             stations.add(p);
             metres = SurveyRails.length(path) - centre;
@@ -162,7 +164,7 @@ public final class SurveyLines {
                         .toList();
         if (matches.size() == 1)
             for (int i = 0; i < tracks.size(); i++)
-                if (tracks.get(i).id().equals(matches.getFirst())) return i;
+                if (tracks.get(i).id().equals(Compat.first(matches))) return i;
         throw new IllegalArgumentException(station.document().name() + " 请登记股道并确认正线经由股道");
     }
 }

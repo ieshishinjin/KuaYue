@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.survey.SurveyDocument.*;
 import static cn.kycraft.kuayue.interlocking.survey.SurveyRails.*;
 
@@ -26,7 +28,7 @@ final class SurveyDraft {
         pins = List.copyOf(stock.pins);
         // Rebuild saved branch choices so an existing stock can undo and replace its last branch.
         if (!mainline && stock.pins.size() > 1) {
-            var prior = original.map.track(stock.pins.getFirst());
+            var prior = original.map.track(Compat.first(stock.pins));
             var history = new ArrayDeque<State>();
             for (int i = 1; i < stock.pins.size(); i++) {
                 var next = original.map.extend(prior, stock.pins.get(i), false);
@@ -49,7 +51,7 @@ final class SurveyDraft {
             stock.pins = List.of(point);
             stock.path = document.map.track(point);
             if (stock.path.isEmpty()) throw new IllegalArgumentException("请点股道内部钢轨");
-        } else stock = hits.getFirst();
+        } else stock = Compat.first(hits);
         return new SurveyDraft(document, stock, null, stock.path);
     }
 
@@ -60,7 +62,7 @@ final class SurveyDraft {
         var sheet = new StationSheet(document);
         var route = sheet.visit(true);
         if (route == null) throw new IllegalArgumentException("此线路有多次经过，请先在图纸中选择对应径路");
-        return new SurveyDraft(document, hits.getFirst(), route, hits.getFirst().path);
+        return new SurveyDraft(document, Compat.first(hits), route, Compat.first(hits).path);
     }
 
     List<Leg> path() { return path; }
@@ -68,7 +70,7 @@ final class SurveyDraft {
     String name() { return stock.name; }
     boolean complete() {
         if (path.isEmpty()) return false;
-        var first = path.getFirst(); var last = path.getLast();
+        var first = Compat.first(path); var last = Compat.last(path);
         return mainline
                 ? startChosen && original.map.boundaryAt(original.map.pointAt(first.edge(), first.from()))
                     && original.map.boundaryAt(original.map.pointAt(last.edge(), last.to()))
@@ -79,7 +81,7 @@ final class SurveyDraft {
         if (original.map.rail(point) == null) return "未测绘";
         if (!offsets(path, point).isEmpty()) {
             if (mainline && !startChosen && original.map.boundaryAt(point)) {
-                var first = path.getFirst(); var last = path.getLast();
+                var first = Compat.first(path); var last = Compat.last(path);
                 boolean front = first.edge().equals(point.edge()) && Math.abs(first.from()-point.at()) < EPS;
                 boolean back = last.edge().equals(point.edge()) && Math.abs(last.to()-point.at()) < EPS;
                 if (front || back) {
@@ -101,7 +103,7 @@ final class SurveyDraft {
             var backwards = new ArrayList<Boolean>();
             for (boolean back : List.of(true, false)) {
                 var oriented = back ? reverse(path) : path;
-                var last = oriented.getLast();
+                var last = Compat.last(oriented);
                 var tip = original.map.pointAt(last.edge(), last.to());
                 if (original.map.boundaryAt(tip)) continue;
                 // Extend only in the existing travel direction and never retrace the selected stock.
@@ -116,12 +118,12 @@ final class SurveyDraft {
             }
             if (candidates.size() != 1) return candidates.isEmpty()
                     ? "所点轨道不是当前正线的接线" : "存在多条接线，请先点要经过的岔后钢轨";
-            next = candidates.getFirst();
-            boolean back = backwards.getFirst();
+            next = Compat.first(candidates);
+            boolean back = Compat.first(backwards);
             var completed = original.map.extendUnique(back ? reverse(next) : next);
             next = back ? reverse(completed) : completed;
             // The first connection selected is the starting end; subsequent choices retain it.
-            reversed = !startChosen && !backwards.getFirst();
+            reversed = !startChosen && !Compat.first(backwards);
             if (reversed) next = reverse(next);
         }
         undo.push(new State(path, pins, startChosen));
@@ -164,7 +166,7 @@ final class SurveyDraft {
             if (!Objects.equals(beforeRoute, nowRoute)) throw new IllegalArgumentException("正线已被修改，请取消草稿后重新选择");
             var saved = route.copy();
             var plan = new RoutePlan(); plan.path = path;
-            var first = path.getFirst(); var last = path.getLast();
+            var first = Compat.first(path); var last = Compat.last(path);
             plan.start = waypoint(original.map.pointAt(first.edge(), first.from()));
             plan.end = waypoint(original.map.pointAt(last.edge(), last.to()));
             var via = waypoint(stock.point); via.stock = stock.id; via.name = stock.name; plan.via.add(via);

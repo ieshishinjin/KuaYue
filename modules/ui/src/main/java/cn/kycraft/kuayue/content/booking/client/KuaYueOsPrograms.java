@@ -44,7 +44,7 @@ public final class KuaYueOsPrograms {
             try (var reader = file.getValue().openAsReader()) {
                 var json = JsonParser.parseReader(reader).getAsJsonObject();
                 var id = file.getKey().withPath(path -> path.substring("kuayue_os/programs/".length(), path.length() - 5));
-                var entry = ResourceLocation.parse(GsonHelper.getAsString(json, "entry"));
+                var entry = new ResourceLocation(GsonHelper.getAsString(json, "entry"));
                 var title = GsonHelper.getAsString(json, "title").strip();
                 if (title.isEmpty()) throw new IllegalArgumentException("Empty program title");
                 int order = GsonHelper.getAsInt(json, "order", 100);
@@ -53,12 +53,12 @@ public final class KuaYueOsPrograms {
                 if (builtIn.isPresent()) {
                     var program = builtIn.get();
                     if (!entry.equals(id)) throw new IllegalArgumentException("Invalid built-in entry: " + entry);
-                    var icon = ResourceLocation.parse(GsonHelper.getAsString(json, "icon", program.icon().toString()));
+                    var icon = new ResourceLocation(GsonHelper.getAsString(json, "icon", program.icon().toString()));
                     programs.remove(program);
                     programs.add(new KuaYueOsSession.Program(id, title, icon, order,
                             GsonHelper.getAsString(json, "folder", program.folder()).strip(), program.open()));
                 } else {
-                    var icon = ResourceLocation.parse(GsonHelper.getAsString(json, "icon", "kuayue:program"));
+                    var icon = new ResourceLocation(GsonHelper.getAsString(json, "icon", "kuayue:program"));
                     var factory = ENTRY_POINTS.get(entry);
                     if (factory == null) throw new IllegalArgumentException("Unknown program entry: " + entry);
                     programs.add(new KuaYueOsSession.Program(id, title, icon, order,

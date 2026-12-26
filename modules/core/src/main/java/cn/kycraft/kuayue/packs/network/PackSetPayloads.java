@@ -7,12 +7,12 @@ import net.minecraft.resources.ResourceLocation;
 /** Configuration-phase payload types for the pack-set gate. */
 public final class PackSetPayloads {
     public static final CustomPacketPayload.Type<Query> QUERY_TYPE =
-            new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(
+            new CustomPacketPayload.Type<>(new ResourceLocation(
                     "kuayue",
                     "configuration/pack_set/query"
             ));
     public static final CustomPacketPayload.Type<Declaration> DECLARATION_TYPE =
-            new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(
+            new CustomPacketPayload.Type<>(new ResourceLocation(
                     "kuayue",
                     "configuration/pack_set/declaration"
             ));

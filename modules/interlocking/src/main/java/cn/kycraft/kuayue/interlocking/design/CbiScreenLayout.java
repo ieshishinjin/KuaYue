@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.design.StandardPorts.BlockPort;
 import cn.kycraft.kuayue.interlocking.design.StandardPorts.PointPort;
 import cn.kycraft.kuayue.interlocking.design.StandardPorts.PortBindingDescriptor;
@@ -667,7 +669,7 @@ public final class CbiScreenLayout {
         }
         String layoutTitle =
                 title == null || title.isBlank()
-                        ? selectedDocs.getFirst().name() + " CBI 操表"
+                        ? Compat.first(selectedDocs).name() + " CBI 操表"
                         : title;
         return new CbiScreenLayout(
                 FORMAT_VERSION,

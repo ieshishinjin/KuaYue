@@ -26,7 +26,7 @@ public final class RelayRenderer implements BlockEntityRenderer<RelayTile> {
     }
 
     @SubscribeEvent
-    public static void onClientSetup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) {
+    public static void onClientSetup(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent e) {
         cn.kycraft.kuayue.spi.ui.ClientUiHooks.register(
                 DesignMenu.class, (menu, player) -> DesignLayout.build(player));
         cn.kycraft.kuayue.spi.ui.ClientUiHooks.register(
@@ -38,7 +38,7 @@ public final class RelayRenderer implements BlockEntityRenderer<RelayTile> {
     }
 
     private static final ResourceLocation WHITE =
-            ResourceLocation.withDefaultNamespace("textures/block/white_concrete.png");
+            new ResourceLocation("minecraft", "textures/block/white_concrete.png");
     private static final ResourceLocation DETAILS =
             RelayEquipment.id("textures/block/relay_rack_detail.png");
     private static final RenderType RELAY = RenderType.entityCutoutNoCull(DETAILS);

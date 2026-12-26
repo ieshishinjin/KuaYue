@@ -13,7 +13,7 @@ import cn.kycraft.lattice.registration.minecraft.block_entity.BlockEntityRendere
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
+import net.minecraftforge.event.BlockEntityTypeAddBlocksEvent;
 
 /**
  * Registers the host {@link TrainPanelSignageBlockEntity}, its renderer, and Create contraption

@@ -44,7 +44,7 @@ public class TechTreeModule {
         BlueprintTableRegistry.init();
         ReloadHandlerRegistry.register(new TechTreeReloadHandler(TechTreeManager.get()));
         MinecraftForge.EVENT_BUS.register(AdvancementProgressListener.class);
-        if (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT) {
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT) {
             TechTreeKeyMappings.register(modEventBus);
             TechTreeClientEvents.register();
         }

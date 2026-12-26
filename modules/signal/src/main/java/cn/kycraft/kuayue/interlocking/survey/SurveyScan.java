@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.signal.SignalModule;
 import cn.kycraft.kuayue.storage.Workstation;
 import static cn.kycraft.kuayue.interlocking.survey.PaperArchive.*;
@@ -47,7 +49,7 @@ public final class SurveyScan implements Workstation.Drawings {
         if (scan.atlas == null) {
             if (!(paper.is(Items.PAPER) || SurveyPaper.isSheet(paper) && isBlank(paper)))
                 throw new IllegalArgumentException("请放入纸张");
-            return sheet(scan.sheets.getFirst());
+            return sheet(Compat.first(scan.sheets));
         }
         if (!paper.is(SignalModule.RAILWAY_ATLAS.getEntry()) || !isBlank(paper))
             throw new IllegalArgumentException("请放入空白铁路路网图");

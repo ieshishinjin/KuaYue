@@ -52,9 +52,7 @@ public final class BoundarySign extends Block {
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(
-            ItemStack stack,
-            BlockState state,
+    protected InteractionResult use(BlockState state,
             Level level,
             BlockPos pos,
             Player player,
@@ -62,9 +60,9 @@ public final class BoundarySign extends Block {
             BlockHitResult hit) {
         if (AllItems.WRENCH.isIn(stack) && hand == InteractionHand.MAIN_HAND) {
             if (player instanceof ServerPlayer p) BoundaryEditor.open(p, pos, false);
-            return ItemInteractionResult.SUCCESS;
+            return InteractionResult.SUCCESS;
         }
-        return super.useItemOn(stack, state, level, pos, player, hand, hit);
+        return super.use(state, level, pos, player, hand, hit);
     }
 
     @Override

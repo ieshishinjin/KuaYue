@@ -16,9 +16,9 @@ import java.util.function.Supplier;
 public final class DrinkItems {
 
     public static final ResourceLocation EMPTY_CAN_ID =
-            ResourceLocation.fromNamespaceAndPath("kuayue", "empty_can");
+            new ResourceLocation("kuayue", "empty_can");
     public static final ResourceLocation EMPTY_CAN_BLUE_ID =
-            ResourceLocation.fromNamespaceAndPath("kuayue", "empty_can_blue");
+            new ResourceLocation("kuayue", "empty_can_blue");
 
     private DrinkItems() {
     }

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.create.content.train.drive.TrainGradeModel;
 
 import java.util.ArrayList;
@@ -115,7 +117,7 @@ public record LkjRouteGrades(List<Segment> segments) {
         var merged = new ArrayList<LkjGradeProfile.Segment>();
         for (var segment : result) {
             if (!merged.isEmpty()) {
-                var previous = merged.getLast();
+                var previous = Compat.last(merged);
                 if (previous.endMeters() == segment.startMeters()
                         && previous.decelerationMps2() == segment.decelerationMps2()) {
                     merged.set(

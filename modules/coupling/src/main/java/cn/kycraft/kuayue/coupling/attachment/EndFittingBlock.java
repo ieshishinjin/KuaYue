@@ -153,9 +153,7 @@ public final class EndFittingBlock extends Block implements EntityBlock, IWrench
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(
-            ItemStack stack,
-            BlockState s,
+    protected InteractionResult use(BlockState s,
             Level l,
             BlockPos p,
             Player player,
@@ -167,11 +165,11 @@ public final class EndFittingBlock extends Block implements EntityBlock, IWrench
             if (!l.isClientSide)
                 PortInteraction.operate(
                         player, SocketHit.fixed(l, p, aimed(s, p, hit.getLocation())));
-            return ItemInteractionResult.sidedSuccess(l.isClientSide);
+            return InteractionResult.sidedSuccess(l.isClientSide);
         }
         return stack.isEmpty()
-                ? ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
-                : ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+                ? InteractionResult.PASS
+                : InteractionResult.SUCCESS;
     }
 
     @Override

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import net.minecraft.Util;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -69,7 +71,7 @@ final class OutlinkBodyEditor extends AbstractScrollWidget {
             }
             g.drawString(font, value.substring(from, to), x, y, ink, false);
             if (isFocused() && lineNumber == cursorLine && Util.getMillis() / 450 % 2 == 0) {
-                int cursor = Math.clamp(text.cursor(), from, to);
+                int cursor = Compat.clamp(text.cursor(), from, to);
                 TrsSkin.vline(g, x + font.width(value.substring(from, cursor)), y - 1, LINE_HEIGHT, ink);
             }
             y += LINE_HEIGHT;

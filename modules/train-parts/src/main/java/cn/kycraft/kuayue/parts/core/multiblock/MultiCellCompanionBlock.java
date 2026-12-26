@@ -8,7 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -164,9 +164,7 @@ public final class MultiCellCompanionBlock extends BaseEntityBlock implements Co
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(
-            ItemStack stack,
-            BlockState state,
+    protected InteractionResult use(BlockState state,
             Level level,
             BlockPos pos,
             Player player,
@@ -174,14 +172,14 @@ public final class MultiCellCompanionBlock extends BaseEntityBlock implements Co
             BlockHitResult hitResult
     ) {
         if (!isValidParentCell(level, pos)) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.PASS;
         }
         BlockPos parentPos = parentPos(level, pos);
         if (parentPos == null) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.PASS;
         }
         BlockState parentState = level.getBlockState(parentPos);
-        return parentState.useItemOn(stack, level, player, hand, parentHit(parentPos, hitResult));
+        return parentState.use(level, player, hand, parentHit(parentPos, hitResult));
     }
 
     @Override

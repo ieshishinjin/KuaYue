@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.card;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.time.RailwayClock;
 
 import cn.kycraft.kuayue.driving.data.LkjData.LineDirection;
@@ -204,7 +206,7 @@ public final class IckglSession {
                 resultReady = true;
             }
             case DUTY_READ -> {
-                checked = DutyCard.Duty.decode(data.getFirst());
+                checked = DutyCard.Duty.decode(Compat.first(data));
                 cardNotices = data.stream().skip(1).map(IckglNotice::decode).toList();
                 change++;
             }
@@ -517,7 +519,7 @@ public final class IckglSession {
         if (notices.size() >= DutyCard.MAX_NOTICES)
             throw new IllegalArgumentException("揭示超过 512 条");
         int number = notices.stream().mapToInt(IckglNotice::command).max().orElse(0) + 1;
-        if (!remote) return referenceNotices().getFirst().edit(0, "" + number);
+        if (!remote) return Compat.first(referenceNotices()).edit(0, "" + number);
         var time =
                 RailwayClock.now()
                         .withSecond(0)

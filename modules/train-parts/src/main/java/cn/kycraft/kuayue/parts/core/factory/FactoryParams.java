@@ -39,8 +39,8 @@ public class FactoryParams {
         JsonArray array = params.getAsJsonArray(key);
         if (array == null || array.size() < 2) return Couple.create(null, null);
         return Couple.create(
-                ResourceLocation.parse(array.get(0).getAsString()),
-                ResourceLocation.parse(array.get(1).getAsString())
+                new ResourceLocation(array.get(0).getAsString()),
+                new ResourceLocation(array.get(1).getAsString())
         );
     }
 

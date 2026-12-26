@@ -22,7 +22,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -53,9 +53,9 @@ import java.util.*;
  */
 public final class CbiEquipment {
     public static final ResourceLocation BLOCK_ID =
-            ResourceLocation.fromNamespaceAndPath("kuayue", "cbi_interlocking");
+            new ResourceLocation("kuayue", "cbi_interlocking");
     public static final ResourceLocation DISTRIBUTION_FRAME_ID =
-            ResourceLocation.fromNamespaceAndPath("kuayue", "distribution_frame");
+            new ResourceLocation("kuayue", "distribution_frame");
 
     public static Block BLOCK;
     public static Item ITEM;
@@ -123,9 +123,7 @@ public final class CbiEquipment {
         }
 
         @Override
-        protected ItemInteractionResult useItemOn(
-                ItemStack stack,
-                BlockState state,
+        protected InteractionResult use(BlockState state,
                 Level level,
                 BlockPos pos,
                 Player player,
@@ -137,9 +135,9 @@ public final class CbiEquipment {
                     String msg = be.loadPlanFromUsb(sp, stack);
                     sp.displayClientMessage(Component.literal(msg), false);
                 }
-                return ItemInteractionResult.sidedSuccess(level.isClientSide);
+                return InteractionResult.sidedSuccess(level.isClientSide);
             }
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.PASS;
         }
 
         @Override

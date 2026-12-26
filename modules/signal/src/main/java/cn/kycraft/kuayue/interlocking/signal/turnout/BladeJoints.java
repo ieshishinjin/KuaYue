@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.signal.turnout;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import java.util.function.DoubleUnaryOperator;
 
 /** Dimensions along the stem. The rail centres approach, cross, then separate. */
@@ -43,7 +45,7 @@ record BladeJoints(double toe, double heel, double joint, double travel) {
         Wing approach(double u, double previousFork, double spacing, double otherWidth) {
             var bend = wing(spacing, otherWidth);
             if (previousFork <= throat || u >= nose) return bend;
-            double t = Math.clamp((u - previousFork) / (nose - previousFork), 0, 1);
+            double t = Compat.clamp((u - previousFork) / (nose - previousFork), 0, 1);
             double blend = t * t * (3 - 2 * t);
             return new Wing(blend * bend.shift, blend * bend.blend);
         }
@@ -63,7 +65,7 @@ record BladeJoints(double toe, double heel, double joint, double travel) {
         }
 
         static double share(double spacing) {
-            return Math.clamp((1 - spacing) * .5, .5, 1);
+            return Compat.clamp((1 - spacing) * .5, .5, 1);
         }
     }
 
@@ -101,7 +103,7 @@ record BladeJoints(double toe, double heel, double joint, double travel) {
         if (delta == 0) return tip;
         // Limit the end tangent to the monotone Hermite range. An unrestricted
         // tangent makes a short blade double back before reaching the heel.
-        double m = Math.clamp(slope / delta, 0, 3);
+        double m = Compat.clamp(slope / delta, 0, 3);
         double fraction = t * t * ((3 - 2 * t) - (1 - t) * m);
         if (delta > 0 && slope == 0) fraction = t * t * (2 - t * t);
         return tip + delta * fraction;
@@ -109,7 +111,7 @@ record BladeJoints(double toe, double heel, double joint, double travel) {
 
     double opening(double u) {
         // The two toes share a bar. Throw falls linearly to zero at the heel.
-        return travel * Math.clamp((heel - u) / (heel - toe), 0, 1);
+        return travel * Compat.clamp((heel - u) / (heel - toe), 0, 1);
     }
 
     // A shallow groove leaves the web continuous below the running surface.

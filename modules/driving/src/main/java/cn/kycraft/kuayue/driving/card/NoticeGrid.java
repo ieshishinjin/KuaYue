@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.card;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.driving.card.IckglPaint.*;
 
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
@@ -73,7 +75,7 @@ final class NoticeGrid {
                     if (commit()) {
                         int visible = Math.max(1, (height - HEADER - 17) / ROW);
                         rowOffset =
-                                Math.clamp(
+                                Compat.clamp(
                                         rowOffset - (int) Math.signum(e.deltaY) * 3,
                                         0,
                                         Math.max(0, records.get().size() - visible));
@@ -163,7 +165,7 @@ final class NoticeGrid {
         int total = 12;
         for (int w : WIDTHS) total += w;
         horizontalOffset =
-                Math.clamp(horizontalOffset + delta, 0, Math.max(0, total - (width - 17)));
+                Compat.clamp(horizontalOffset + delta, 0, Math.max(0, total - (width - 17)));
     }
 
     private void draw(IckglPaint original) {
@@ -366,7 +368,7 @@ final class NoticeGrid {
 
     void move(int amount) {
         if (!commit()) return;
-        selected = Math.clamp(selected + amount, 0, Math.max(0, records.get().size() - 1));
+        selected = Compat.clamp(selected + amount, 0, Math.max(0, records.get().size() - 1));
         int visible = Math.max(1, (height - HEADER - 17) / ROW);
         rowOffset = Math.min(rowOffset, selected);
         if (selected >= rowOffset + visible) rowOffset = selected - visible + 1;

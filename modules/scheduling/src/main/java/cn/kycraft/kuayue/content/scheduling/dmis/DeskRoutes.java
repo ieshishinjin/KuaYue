@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.dmis;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.content.scheduling.dmis.DispatchPlan.*;
 
 import java.util.*;
@@ -22,8 +24,8 @@ public final class DeskRoutes {
                     || name.contains("|")
                     || stops.size() < 2
                     || stops.size() > 512) throw new IllegalArgumentException("请填写径路号、名称和经由站");
-            var previous = stops.getFirst();
-            boolean up = stops.getLast().row < previous.row;
+            var previous = Compat.first(stops);
+            boolean up = Compat.last(stops).row < previous.row;
             for (int i = 0; i < stops.size(); i++) {
                 var c = stops.get(i);
                 if (c.entrance < 1
@@ -38,7 +40,7 @@ public final class DeskRoutes {
         }
 
         public boolean up() {
-            return stops.getLast().row < stops.getFirst().row;
+            return Compat.last(stops).row < Compat.first(stops).row;
         }
 
         public boolean passes(int row) {

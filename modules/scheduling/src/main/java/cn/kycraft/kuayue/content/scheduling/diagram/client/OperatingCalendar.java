@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.diagram.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.content.scheduling.diagram.Timetable.CALENDAR_DAYS;
 import static cn.kycraft.kuayue.content.scheduling.diagram.client.DeskPaint.*;
 
@@ -18,7 +20,7 @@ final class OperatingCalendar {
     private final int weekday;
     private final NavigableSet<Integer> selected = new TreeSet<>();
     private final Set<Integer> suspended = new HashSet<>();
-    private int span = SPANS.getFirst();
+    private int span = Compat.first(SPANS);
     private Fixed fixed;
     private int anchor, page;
     private int lastInterval = 1;
@@ -41,7 +43,7 @@ final class OperatingCalendar {
         this.fixed = fixed;
         if (fixed != null && fixed.weekdays() == 0) lastInterval = fixed.period();
         intervalText = Integer.toString(lastInterval);
-        anchor = days.isEmpty() ? 0 : days.getFirst();
+        anchor = days.isEmpty() ? 0 : Compat.first(days);
         this.page = fixed == null ? 0 : page;
         this.weekday = base.getDayOfWeek().getValue() - 1;
         selected.addAll(days);

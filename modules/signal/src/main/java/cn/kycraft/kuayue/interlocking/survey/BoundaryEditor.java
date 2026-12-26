@@ -45,7 +45,7 @@ public final class BoundaryEditor {
     record Request(Op op, BlockPos pos, BezierTrackPointLocation curve, UUID token)
             implements CustomPacketPayload {
         static final Type<Request> TYPE =
-                new Type<>(ResourceLocation.parse("kuayue:boundary_edit"));
+                new Type<>(new ResourceLocation("kuayue:boundary_edit"));
 
         @Override
         public Type<Request> type() {
@@ -57,7 +57,7 @@ public final class BoundaryEditor {
 
     record View(Mode mode, BlockPos pos, List<Row> rows, String hint, int color, UUID token)
             implements CustomPacketPayload {
-        static final Type<View> TYPE = new Type<>(ResourceLocation.parse("kuayue:boundary_view"));
+        static final Type<View> TYPE = new Type<>(new ResourceLocation("kuayue:boundary_view"));
 
         @Override
         public Type<View> type() {

@@ -116,6 +116,6 @@ public final class UndebuggedVehicleTooltips {
     }
 
     private static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath("kuayue", path);
+        return new ResourceLocation("kuayue", path);
     }
 }

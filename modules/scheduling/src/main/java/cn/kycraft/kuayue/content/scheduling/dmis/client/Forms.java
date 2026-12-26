@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.dmis.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.client.ui.DeskPaint.*;
 import static cn.kycraft.kuayue.content.scheduling.dmis.DispatchPlan.*;
 
@@ -88,7 +90,7 @@ final class Forms {
     }
 
     void message(String title, String msg, Runnable yes) {
-        var f = window(title, Math.clamp(p.width(msg) + 77, 250, 580), 132);
+        var f = window(title, Compat.clamp(p.width(msg) + 77, 250, 580), 132);
         f.confirm =
                 () -> {
                     f.close();

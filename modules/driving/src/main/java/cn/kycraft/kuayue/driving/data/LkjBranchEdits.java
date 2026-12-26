@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.data;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.driving.data.LkjData.*;
 
 import java.util.*;
@@ -79,7 +81,7 @@ public final class LkjBranchEdits {
                 return Result.refused(
                         "股道 " + track.number() + " 的出站信号机前没有同方向信号机，无法建立分区");
             var existing = LkjBranches.branchConnections(next, owner, track);
-            var connection = existing.isEmpty() ? null : existing.getFirst();
+            var connection = existing.isEmpty() ? null : Compat.first(existing);
             var choices =
                     new ArrayList<>(connection == null ? List.<Choice>of() : connection.choices());
             // The hidden 00 continuation is created by the compiler, never by the user, and always
@@ -206,7 +208,7 @@ public final class LkjBranchEdits {
         if (track == null) return List.of();
         var connections = LkjBranches.branchConnections(project, null, track);
         if (connections.size() != 1) return List.of();
-        return connections.getFirst().choices().stream()
+        return Compat.first(connections).choices().stream()
                 .filter(choice -> choice.number() > 0)
                 .sorted(Comparator.comparingInt(Choice::number))
                 .toList();
@@ -227,7 +229,7 @@ public final class LkjBranchEdits {
                 if (!track.id().equals(trackId)) continue;
                 var connections = LkjBranches.branchConnections(project, route, track);
                 if (connections.size() != 1) return null;
-                var connection = connections.getFirst();
+                var connection = Compat.first(connections);
                 for (int i = 0; i < connection.choices().size(); i++)
                     if (connection.choices().get(i).id().equals(choiceId))
                         return new Located(

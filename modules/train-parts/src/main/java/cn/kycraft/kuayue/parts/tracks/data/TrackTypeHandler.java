@@ -127,7 +127,7 @@ public final class TrackTypeHandler implements TypeHandler<TrackDefinition> {
             );
         }
         for (int index = 0; index < definition.material().sleepers().size(); index++) {
-            ResourceLocation sleeper = ResourceLocation.parse(
+            ResourceLocation sleeper = new ResourceLocation(
                     definition.material().sleepers().get(index)
             );
             if (net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(sleeper)) {
@@ -151,9 +151,9 @@ public final class TrackTypeHandler implements TypeHandler<TrackDefinition> {
 
     @Override
     public List<RegistryClaim> claims(TrackDefinition definition, ValidationContext context) {
-        ResourceLocation id = ResourceLocation.parse(
+        ResourceLocation id = new ResourceLocation(
                 EffectiveId.of(context.hostModId(), definition.id()));
-        ResourceLocation materialId = ResourceLocation.parse(definition.material().id());
+        ResourceLocation materialId = new ResourceLocation(definition.material().id());
         return List.of(
                 context.claimAt("minecraft:block", id, "/id"),
                 context.claimAt("minecraft:item", id, "/id"),
@@ -193,19 +193,19 @@ public final class TrackTypeHandler implements TypeHandler<TrackDefinition> {
                     + "' for track " + definition.id());
         }
 
-        ResourceLocation trackId = ResourceLocation.parse(definition.id());
+        ResourceLocation trackId = new ResourceLocation(definition.id());
         TrackMaterialDefinition materialDefinition = definition.material();
-        ResourceLocation materialId = ResourceLocation.parse(materialDefinition.id());
-        ResourceLocation defaultBogey = ResourceLocation.parse(definition.defaultBogey());
+        ResourceLocation materialId = new ResourceLocation(materialDefinition.id());
+        ResourceLocation defaultBogey = new ResourceLocation(definition.defaultBogey());
 
         TrackMaterialReg material = new TrackMaterialReg(materialId.getPath())
                 .withProperty(ResourceLocation.class, ignored -> materialId)
                 .lang(materialDefinition.name())
-                .particle(ResourceLocation.parse(materialDefinition.particle()))
+                .particle(new ResourceLocation(materialDefinition.particle()))
                 .customModels(
-                        ResourceLocation.parse(materialDefinition.models().tie()),
-                        ResourceLocation.parse(materialDefinition.models().left()),
-                        ResourceLocation.parse(materialDefinition.models().right())
+                        new ResourceLocation(materialDefinition.models().tie()),
+                        new ResourceLocation(materialDefinition.models().left()),
+                        new ResourceLocation(materialDefinition.models().right())
                 )
                 .simpleTrackModelOffset(materialDefinition.halfDistance())
                 .sleeper(resolveBlocks(materialDefinition.sleepers(), definition.id()).toArray(ItemLike[]::new));
@@ -225,7 +225,7 @@ public final class TrackTypeHandler implements TypeHandler<TrackDefinition> {
         applyBlockProperties(definition.properties(), track);
         applyItemProperties(definition.itemProperties(), track);
         String tabId = DataJson.creativeTab(definition.itemProperties());
-        ResourceLocation tab = tabId == null ? null : ResourceLocation.parse(tabId);
+        ResourceLocation tab = tabId == null ? null : new ResourceLocation(tabId);
         if (tab == null) {
             tab = context.getRegistryGroupCreativeTab(definition.registryGroup());
         }
@@ -294,7 +294,7 @@ public final class TrackTypeHandler implements TypeHandler<TrackDefinition> {
      */
     private static List<ItemLike> resolveBlocks(List<String> ids, String trackId) {
         return ids.stream().map(rawId -> {
-            ResourceLocation id = ResourceLocation.parse(rawId);
+            ResourceLocation id = new ResourceLocation(rawId);
             Block block = BuiltInRegistries.BLOCK.get(id);
             if (block == null || block == Blocks.AIR) {
                 throw new IllegalArgumentException("Unknown sleeper block '" + rawId

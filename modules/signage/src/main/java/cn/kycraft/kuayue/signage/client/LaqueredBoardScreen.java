@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.signage.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.KuaYue;
 import cn.kycraft.kuayue.signage.data.LaqueredBoardData;
 import cn.kycraft.kuayue.signage.menu.LaqueredBoardMenu;
@@ -29,7 +31,7 @@ import java.util.Locale;
 public class LaqueredBoardScreen extends FloatingResizableScreen<LaqueredBoardMenu> {
 
     private static final ResourceLocation LOGO_TEXTURE =
-            ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "textures/laquered_board/laquered_board_logo.png");
+            new ResourceLocation(KuaYue.MODID, "textures/laquered_board/laquered_board_logo.png");
 
     private static final float BOARD_ASPECT_RATIO = 0.23f / 1.3f;
     private static final float OFFSET_MIN = -0.5f;
@@ -448,7 +450,7 @@ public class LaqueredBoardScreen extends FloatingResizableScreen<LaqueredBoardMe
         int stripeW = Math.round(previewW * (0.5f / 1.3f));
         int stripeH = Math.round(previewH * (0.07f / 0.23f));
         int stripeY = previewY + Math.round(previewH * (0.152f / 0.23f));
-        int stripeColor = (Math.clamp(Math.round(boardData.getAlpha() * 255.0f), 0, 255) << 24)
+        int stripeColor = (Compat.clamp(Math.round(boardData.getAlpha() * 255.0f), 0, 255) << 24)
                 | (boardData.getColor() & 0xFFFFFF);
 
         guiGraphics.fill(previewX, stripeY, previewX + stripeW, Math.min(previewY + previewH, stripeY + stripeH), stripeColor);

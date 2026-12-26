@@ -42,7 +42,7 @@ public record PackOriginIndex(
                     new RootKey(captured.source().descriptor().sourceId(), captured.rootId()),
                     new Affiliation(root.id(), captured.parcelId() == null
                             ? null
-                            : ResourceLocation.parse(captured.parcelId()))
+                            : new ResourceLocation(captured.parcelId()))
             ));
         }
 

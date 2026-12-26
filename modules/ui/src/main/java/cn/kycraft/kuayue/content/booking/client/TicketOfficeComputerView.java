@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.client.event.RenderHighlightEvent;
@@ -25,15 +27,15 @@ final class TicketOfficeComputerView {
         var view = TicketOfficeComputerPanel.activeView();
         if (view == null || event.getMouseButton() != GLFW.GLFW_MOUSE_BUTTON_MIDDLE) return;
         double sensitivity = .28 * view.zoom;
-        view.yaw = (float) Math.clamp(view.yaw - event.getDragX() * sensitivity, -70, 70);
-        view.pitch = (float) Math.clamp(view.pitch - event.getDragY() * sensitivity, -55, 55);
+        view.yaw = (float) Compat.clamp(view.yaw - event.getDragX() * sensitivity, -70, 70);
+        view.pitch = (float) Compat.clamp(view.pitch - event.getDragY() * sensitivity, -55, 55);
         event.setCanceled(true);
     }
 
     private static void zoom(ScreenEvent.MouseScrolled.Pre event) {
         var view = TicketOfficeComputerPanel.activeView();
         if (view == null || !Screen.hasShiftDown() || event.getScrollDeltaY() == 0) return;
-        view.zoom = Math.clamp(view.zoom * Math.pow(.82, event.getScrollDeltaY()), .24, 1.0);
+        view.zoom = Compat.clamp(view.zoom * Math.pow(.82, event.getScrollDeltaY()), .24, 1.0);
         event.setCanceled(true);
     }
 
@@ -41,7 +43,7 @@ final class TicketOfficeComputerView {
         var view = TicketOfficeComputerPanel.activeView();
         if (view == null) return;
         event.setYaw(event.getYaw() + view.yaw);
-        event.setPitch(Math.clamp(event.getPitch() + view.pitch, -89.5f, 89.5f));
+        event.setPitch(Compat.clamp(event.getPitch() + view.pitch, -89.5f, 89.5f));
     }
 
     private static void fov(ViewportEvent.ComputeFov event) {

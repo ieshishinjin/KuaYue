@@ -208,7 +208,7 @@ public final class InstrumentViews {
                 .play(
                         net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
                                 net.minecraft.sounds.SoundEvent.createVariableRangeEvent(
-                                        ResourceLocation.parse("kuayue:lkj2000/" + path)),
+                                        new ResourceLocation("kuayue:lkj2000/" + path)),
                                 1));
     }
 }

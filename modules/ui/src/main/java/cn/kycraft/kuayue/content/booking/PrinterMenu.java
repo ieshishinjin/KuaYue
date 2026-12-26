@@ -18,7 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import java.util.List;
 
 final class PrinterMenu implements PlayerUIMenuType.PlayerUIHolder {
-    static final ResourceLocation ID = ResourceLocation.parse("kuayue:drawing_printer");
+    static final ResourceLocation ID = new ResourceLocation("kuayue:drawing_printer");
     private final OfficeDevice device;
     private final SimpleContainer slots;
 

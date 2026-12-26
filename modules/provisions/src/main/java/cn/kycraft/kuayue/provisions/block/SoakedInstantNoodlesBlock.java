@@ -74,13 +74,13 @@ public class SoakedInstantNoodlesBlock extends Block {
     }
 
     @Override
-    protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level,
+    protected net.minecraft.world.InteractionResult use(BlockState state, Level level,
                                                                  BlockPos pos, Player player,
                                                                  net.minecraft.world.InteractionHand hand,
                                                                  net.minecraft.world.phys.BlockHitResult hit) {
         return eat(level, pos, state, player).consumesAction()
-                ? net.minecraft.world.ItemInteractionResult.SUCCESS
-                : net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+                ? net.minecraft.world.InteractionResult.SUCCESS
+                : net.minecraft.world.InteractionResult.PASS;
     }
 
     private InteractionResult eat(Level level, BlockPos pos, BlockState state, Player player) {

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.diagram.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.content.scheduling.diagram.TrainDiagram.*;
 import static cn.kycraft.kuayue.content.scheduling.diagram.client.DeskPaint.*;
 
@@ -107,8 +109,8 @@ public final class DiagramView {
         p.fill(x - 2, y - 2, 5, 5, WHITE);
         if (!text.isEmpty()) {
             int w = p.width(text) + 12;
-            int left = Math.clamp(dx > 0 ? x - w - 12 : x + 12, LEFT + 2, width - w - 2);
-            int top = Math.clamp(dy > 0 ? y - 30 : y + 9, TOP + 2, height - 25);
+            int left = Compat.clamp(dx > 0 ? x - w - 12 : x + 12, LEFT + 2, width - w - 2);
+            int top = Compat.clamp(dy > 0 ? y - 30 : y + 9, TOP + 2, height - 25);
             p.fill(left, top, w, 22, 0xffffffe1);
             p.box(left, top, w, 22, BLACK);
             p.center(text, left, top, w, 22, BLACK);
@@ -147,7 +149,7 @@ public final class DiagramView {
     }
 
     private StationAxis.Anchor anchorAt(int y) {
-        return StationAxis.anchor(data.rows(), expanded, rows, Math.clamp(y, TOP, height));
+        return StationAxis.anchor(data.rows(), expanded, rows, Compat.clamp(y, TOP, height));
     }
 
     java.util.function.DoubleConsumer stationZoomFromCurrent() {
@@ -164,7 +166,7 @@ public final class DiagramView {
 
     void zoomStations(int y, double factor) {
         stationAnchor = anchorAt(y);
-        stationZoom = Math.clamp(stationZoom * factor, 1, StationAxis.MAX_ZOOM);
+        stationZoom = Compat.clamp(stationZoom * factor, 1, StationAxis.MAX_ZOOM);
     }
 
     private int panRange() {
@@ -177,7 +179,7 @@ public final class DiagramView {
     }
 
     double panOffset() {
-        return Math.clamp(
+        return Compat.clamp(
                 (axis.origin() - whole.origin()) / (double) Math.max(1, panRange()), 0, 1);
     }
 
@@ -202,7 +204,7 @@ public final class DiagramView {
     }
 
     double zoomLevel() {
-        return Math.clamp(
+        return Compat.clamp(
                 Math.log(axis.pixelsPerSecond() / whole.pixelsPerSecond())
                         / Math.log(4 / whole.pixelsPerSecond()),
                 0,
@@ -250,7 +252,7 @@ public final class DiagramView {
     }
 
     public void zoom(int x, double factor) {
-        zoomAt(axis, Math.clamp(x, LEFT, width), axis.pixelsPerSecond() * factor);
+        zoomAt(axis, Compat.clamp(x, LEFT, width), axis.pixelsPerSecond() * factor);
     }
 
     public void pan(int px) {
@@ -259,7 +261,7 @@ public final class DiagramView {
     }
 
     public void scroll(int dy) {
-        scroll = Math.clamp(scroll + dy, 0, maxScroll);
+        scroll = Compat.clamp(scroll + dy, 0, maxScroll);
     }
 
     public void select(int index) {
@@ -521,7 +523,7 @@ public final class DiagramView {
     private void caption(String text, int a, int y, int dir, int color, boolean incoming) {
         if (a < LEFT || a >= width) return;
         int w = Math.min(p.width(text), 150);
-        int x = Math.clamp(incoming ? a - w : a - w / 2, LEFT + 2, width - w - 2);
+        int x = Compat.clamp(incoming ? a - w : a - w / 2, LEFT + 2, width - w - 2);
         int top = dir > 0 ? y - 32 : y + 18;
         if (incoming) top -= dir * 7;
         if (top < TOP || top + 13 > height) return;
@@ -538,7 +540,7 @@ public final class DiagramView {
         int outer = y - dir * 15;
         p.line(x, y, x, outer, color);
         if (origin) {
-            int half = Math.clamp(p.width(text) / 2, 10, 24);
+            int half = Compat.clamp(p.width(text) / 2, 10, 24);
             p.line(x - half, outer, x + half, outer, color);
         } else {
             p.line(x - 24, outer, x, outer, color);
@@ -570,7 +572,7 @@ public final class DiagramView {
 
     private void plot(Series train, boolean active) {
         var calls = train.calls();
-        if (axis.x(calls.getLast().departure()) < LEFT - 100
+        if (axis.x(Compat.last(calls).departure()) < LEFT - 100
                 || axis.x(calls.getFirst().arrival()) > width + 100) return;
         int dir = calls.getFirst().row() < calls.getLast().row() ? 1 : -1;
         Point prev = null;

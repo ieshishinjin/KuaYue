@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.parts.locomotives.dfh;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.parts.core.panel.proxy.PanelBooleanClipProxy;
 import cn.kycraft.kuayue.parts.core.panel.proxy.TrainPanelProxyBlockEntity;
 import cn.kycraft.lattice.rendering.models.mc.proxies.ProxyModelInput;
@@ -177,7 +179,7 @@ public final class DFH2CabRightDoorProxy {
         if (clip == null) {
             return;
         }
-        float sourceTime = (float) Math.clamp(time.currentSourceLocalTime(), 0.0, clip.duration());
+        float sourceTime = (float) Compat.clamp(time.currentSourceLocalTime(), 0.0, clip.duration());
         Pose pose = clip.sample(sourceTime);
         if (pose != null && !pose.bones().isEmpty()) {
             targetBones.putAll(pose.bones());

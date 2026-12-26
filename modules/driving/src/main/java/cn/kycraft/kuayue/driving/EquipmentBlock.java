@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.registration.lattice.equipment.*;
 
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
@@ -90,13 +92,11 @@ public abstract class EquipmentBlock extends Block
 
     public int row(BlockPos pos, BlockHitResult hit) {
         double y = hit.getLocation().y - pos.getY();
-        return Math.clamp((int) ((.90 - y) * deviceSlots() / .80), 0, deviceSlots() - 1);
+        return Compat.clamp((int) ((.90 - y) * deviceSlots() / .80), 0, deviceSlots() - 1);
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(
-            ItemStack held,
-            BlockState state,
+    protected InteractionResult use(BlockState state,
             Level level,
             BlockPos pos,
             Player player,
@@ -104,20 +104,20 @@ public abstract class EquipmentBlock extends Block
             BlockHitResult hit) {
         if (!(held.getItem() instanceof DeviceReg.Carrier carrier))
             return held.isEmpty()
-                    ? ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
-                    : ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+                    ? InteractionResult.PASS
+                    : InteractionResult.SUCCESS;
         if (layout.fixed() != null
                 || carrier.type().role() != layout.role()
                 || hit.getDirection() != state.getValue(FACING))
-            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
-        if (!player.mayBuild()) return ItemInteractionResult.FAIL;
+            return InteractionResult.SUCCESS;
+        if (!player.mayBuild()) return InteractionResult.FAIL;
         if (!level.isClientSide
                 && level.getBlockEntity(pos) instanceof DeviceContainerEntity host) {
             if (cn.kycraft.lattice.create.compat.drive.ExternalTrainCarriers.ownership(
                             level.getBlockEntity(pos))
                     != null) {
                 if (player instanceof ServerPlayer server) EquipmentMenu.open(server, pos);
-                return ItemInteractionResult.SUCCESS;
+                return InteractionResult.SUCCESS;
             }
             try {
                 host.devices().insert(row(pos, hit), held.copyWithCount(1));
@@ -127,7 +127,7 @@ public abstract class EquipmentBlock extends Block
                 player.displayClientMessage(Component.literal(ex.getMessage()), true);
             }
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override

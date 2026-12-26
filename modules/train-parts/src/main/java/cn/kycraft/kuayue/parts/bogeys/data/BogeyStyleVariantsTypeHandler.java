@@ -60,8 +60,8 @@ public final class BogeyStyleVariantsTypeHandler
         for (int index = 0; index < definition.variants().size(); index++) {
             BogeyStyleDefinition.Variant variant = definition.variants().get(index);
             String pointer = "/variants/" + index;
-            ResourceLocation sizeId = ResourceLocation.parse(variant.size());
-            ResourceLocation blockId = ResourceLocation.parse(variant.block());
+            ResourceLocation sizeId = new ResourceLocation(variant.size());
+            ResourceLocation blockId = new ResourceLocation(variant.block());
 
             if (!localSizes.add(sizeId)) {
                 context.error(
@@ -191,7 +191,7 @@ public final class BogeyStyleVariantsTypeHandler
         if (styleCandidate != null
                 && styleCandidate.definition() instanceof BogeyStyleDefinition styleDefinition) {
             boolean declared = styleDefinition.variants().stream()
-                    .map(variant -> ResourceLocation.parse(
+                    .map(variant -> new ResourceLocation(
                             canonicalId(context.hostModId(), variant.block())
                     ))
                     .anyMatch(blockId::equals);

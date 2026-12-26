@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.editor;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.driving.data.LkjWorkspace.Operation.*;
 import static cn.kycraft.kuayue.driving.editor.CompilerPaint.*;
 import static cn.kycraft.kuayue.driving.editor.CompilerWidgets.*;
@@ -1167,7 +1169,7 @@ final class CompilerLayout {
     }
 
     private void scrollTree(int delta) {
-        treeOffset = Math.clamp(treeOffset + delta, 0, Math.max(0, treeLines().size() - 38));
+        treeOffset = Compat.clamp(treeOffset + delta, 0, Math.max(0, treeLines().size() - 38));
     }
 
     /** LDLib clips child contents, but a custom background texture needs its own clip. */

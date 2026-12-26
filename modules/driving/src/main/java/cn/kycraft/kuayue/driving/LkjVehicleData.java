@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import java.util.List;
 import java.util.Objects;
 import java.util.function.ToDoubleFunction;
@@ -101,7 +103,7 @@ public record LkjVehicleData(
     public record DirectBrake(List<Band> bands) implements Deceleration {
         public DirectBrake {
             bands = List.copyOf(bands);
-            if (bands.isEmpty() || bands.getFirst().minimumStartSpeedKph() != 0)
+            if (bands.isEmpty() || Compat.first(bands).minimumStartSpeedKph() != 0)
                 throw new IllegalArgumentException("brake bands must start at zero");
             for (int i = 1; i < bands.size(); i++)
                 if (bands.get(i).minimumStartSpeedKph() <= bands.get(i - 1).minimumStartSpeedKph())
@@ -110,7 +112,7 @@ public record LkjVehicleData(
 
         @Override
         public double metersPerSecondSquared(double startMps, double targetMps, LkjCurve.Context context) {
-            Band selected = bands.getFirst();
+            Band selected = Compat.first(bands);
             for (Band band : bands) {
                 if (startMps < band.minimumStartSpeedKph() / 3.6) break;
                 selected = band;

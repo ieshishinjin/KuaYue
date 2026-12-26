@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.design.LogicGraph.*;
 import static cn.kycraft.kuayue.interlocking.plan.InterlockingPlan.key;
 
@@ -739,7 +741,7 @@ public final class InterlockingProject {
 
     public String normal(String id) {
         var arms = plan.arms.get(id);
-        return edits.normal.getOrDefault(id, arms.isEmpty() ? "" : arms.getFirst());
+        return edits.normal.getOrDefault(id, arms.isEmpty() ? "" : Compat.first(arms));
     }
 
     public String describe(String id) {
@@ -864,7 +866,7 @@ public final class InterlockingProject {
                         plan.next(id, range.equals("前方分区")).stream()
                                 .filter(t -> plan.ways.get(t).block())
                                 .toList();
-                yield next.size() == 1 ? members(next.getFirst()) : List.of();
+                yield next.size() == 1 ? members(Compat.first(next)) : List.of();
             }
             default -> tracks;
         };

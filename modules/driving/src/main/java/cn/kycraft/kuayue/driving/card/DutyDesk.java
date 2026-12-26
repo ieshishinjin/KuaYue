@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.card;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.driving.card.DutyCard.Duty;
 
 import cn.kycraft.kuayue.driving.LkjNotices;
@@ -220,7 +222,7 @@ public final class DutyDesk {
                                                     && LkjNotices.applies(n, r.lineDirection()))
                             .toList();
             if (candidates.isEmpty()) continue;
-            entries.add(new DutyCard.Entry(line, candidates.getFirst().lineName(), n));
+            entries.add(new DutyCard.Entry(line, Compat.first(candidates).lineName(), n));
         }
         return new DutyCard(UUID.randomUUID(), duty, entries);
     }

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.dmis;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.content.scheduling.dmis.DispatchCentre.*;
 
 import cn.kycraft.kuayue.interlocking.dispatch.StationFeed;
@@ -209,7 +211,7 @@ final class WiredStations extends SavedData {
             long now) {
         var old = local(pc);
         if (boards.size() != 1) throw new IllegalArgumentException("请在文件管理中选用单站画面");
-        var board = boards.getFirst();
+        var board = Compat.first(boards);
         if (old != null && old.owner == null) {
             var originalRack = racks.find(old.cabinet);
             if (originalRack != null) old.owner = originalRack.owner();
@@ -329,7 +331,7 @@ final class WiredStations extends SavedData {
         return choices.size() > 1
                 || (choices.size() == 1
                         && pc.selectedRack() != null
-                        && !pc.selectedRack().equals(choices.getFirst().id()));
+                        && !pc.selectedRack().equals(Compat.first(choices).id()));
     }
 
     /** Resolve the clicked machine by identity, never by its position in the displayed list. */
@@ -337,7 +339,7 @@ final class WiredStations extends SavedData {
         var choices = pc.racks();
         if (choices.isEmpty()) throw new IllegalArgumentException("请用信号线接入服务器机柜");
         var id = requested != null ? requested : pc.selectedRack();
-        if (id == null && choices.size() == 1) return choices.getFirst();
+        if (id == null && choices.size() == 1) return Compat.first(choices);
         return choices.stream()
                 .filter(r -> r.id().equals(id))
                 .findFirst()

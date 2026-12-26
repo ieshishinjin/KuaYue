@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.survey.StationSheet.*;
 
 import com.lowdragmc.lowdraglib2.gui.texture.IGuiTexture;
@@ -293,7 +295,7 @@ final class PaperLayout {
         if (menu.kind == PaperMenu.Kind.ATLAS) {
             var pages = AtlasPages.read(stack);
             int pageCount = AtlasPages.count(s, pages);
-            int page = Math.clamp(s.document.selection.page, 0, pageCount - 1);
+            int page = Compat.clamp(s.document.selection.page, 0, pageCount - 1);
             pageNumber.setText(
                     Component.literal("第 " + (page + 1) + " 页")
                             .withStyle(ChatFormatting.DARK_GRAY));

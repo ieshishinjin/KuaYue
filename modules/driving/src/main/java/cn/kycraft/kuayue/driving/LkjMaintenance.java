@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.driving.card.*;
 import cn.kycraft.kuayue.storage.WorkFiles;
 import cn.kycraft.kuayue.storage.Workstation;
@@ -121,7 +123,7 @@ public final class LkjMaintenance {
         targetValid = valid;
     }
 
-    public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event) {
+    public static void stopped(net.minecraftforge.event.server.ServerStoppedEvent event) {
         for (var session : List.copyOf(ACTIVE))
             if (session.server == event.getServer()) {
                 session.running = false;
@@ -331,7 +333,7 @@ public final class LkjMaintenance {
                 queue = List.copyOf(selected);
                 done.clear();
                 completed = 0;
-                currentFile = queue.getFirst();
+                currentFile = Compat.first(queue);
                 currentFileComplete = false;
                 running = transferVisible = true;
                 this.server = server;

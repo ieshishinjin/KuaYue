@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.driving.client.DevicePaint.*;
 
 import cn.kycraft.kuayue.driving.*;
@@ -177,7 +179,7 @@ final class LkjPanelLayout {
                 248,
                 125);
         text(g, "请输入密码:", 300, 265, 20, BLACK);
-        input(g, "*".repeat(v.values().getFirst().length()), 376, 291, 57, 25, true);
+        input(g, "*".repeat(Compat.first(v.values()).length()), 376, 291, 57, 25, true);
         button(g, "确认", 377, 322, 56, 31, true);
     }
 

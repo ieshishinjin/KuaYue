@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.survey.SurveyRails.*;
 
 import java.util.*;
@@ -45,7 +47,7 @@ public final class StockMeasurements {
         var matches = map.gates.stream().filter(g -> g.kind() == kind
                 && path.stream().anyMatch(l -> l.contains(g.point()) && g.forward() == (l.to() > l.from())))
                 .toList();
-        return matches.size() == 1 ? matches.getFirst() : null;
+        return matches.size() == 1 ? Compat.first(matches) : null;
     }
 
     public static Gate stockExit(SurveyRails map, List<Leg> path, SurveyDocument.Stock stock) {
@@ -57,6 +59,6 @@ public final class StockMeasurements {
                 .filter(g -> !SurveyRails.offsets(stock, g.point()).isEmpty())
                 .filter(g -> path.stream().anyMatch(l -> l.contains(g.point()) && g.forward() == (l.to() > l.from())))
                 .toList();
-        return matches.size() == 1 ? matches.getFirst() : null;
+        return matches.size() == 1 ? Compat.first(matches) : null;
     }
 }

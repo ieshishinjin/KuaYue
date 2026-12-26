@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.diagram;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.content.scheduling.diagram.Timetable.*;
 import static cn.kycraft.kuayue.time.RailwayClock.SECONDS_PER_SIM_SECOND;
 
@@ -49,7 +51,7 @@ public final class TrainPlanner {
         return new Result(
                 routes,
                 job,
-                runs.stream().filter(r -> r.calls().getLast().arrival() >= 0).toList(),
+                runs.stream().filter(r -> Compat.last(r.calls()).arrival() >= 0).toList(),
                 SECONDS_PER_SIM_SECOND,
                 window);
     }

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.dmis;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.time.RailwayClock;
 
 import java.time.*;
@@ -186,11 +188,11 @@ public final class DispatchPlan {
         }
 
         public Call start() {
-            return calls.getFirst();
+            return Compat.first(calls);
         }
 
         public Call end() {
-            return calls.getLast();
+            return Compat.last(calls);
         }
 
         public boolean up() {
@@ -238,7 +240,7 @@ public final class DispatchPlan {
 
         public void change(int i, int arr, int dep, boolean follow, boolean online) {
             var p = calls.get(i);
-            int minArr = online || (!calls.isEmpty() && calls.getFirst().arr < 0) ? -1440 : 0;
+            int minArr = online || (!calls.isEmpty() && Compat.first(calls).arr < 0) ? -1440 : 0;
             if (dep < arr || arr < minArr || dep > LIMIT || i > 0 && arr < calls.get(i - 1).dep)
                 throw new IllegalArgumentException("请检查到发时刻");
             int shift = dep - p.dep, edge = i + 1;

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.time.RailwayClock;
 
 import cn.kycraft.kuayue.content.booking.KuaYueFiles;
@@ -596,7 +598,7 @@ final class DesktopUtilityScreen extends ModularUIScreen implements KuaYueOsSess
     }
 
     private void updateListMarquee(float x, float y) {
-        listMarquee.move(Math.clamp(x, 112, 471), Math.clamp(y, LIST_TOP, LIST_TOP + 229));
+        listMarquee.move(Compat.clamp(x, 112, 471), Compat.clamp(y, LIST_TOP, LIST_TOP + 229));
         selectedEntries.clear();
         var rows = contents();
         for (int index = topRow; index < Math.min(topRow + LIST_VISIBLE, rows.size()); index++) {
@@ -806,8 +808,8 @@ final class DesktopUtilityScreen extends ModularUIScreen implements KuaYueOsSess
             String visible = font.plainSubstrByWidth(text.substring(visibleStart, start + lines[line].length()), 450);
             int visibleEnd = visibleStart + visible.length();
             TrsSkin.text(g, font, visible, 13, y, TrsSkin.BLACK);
-            int selectedStart = Math.clamp(Math.min(textAnchor, cursor), visibleStart, visibleEnd);
-            int selectedEnd = Math.clamp(Math.max(textAnchor, cursor), visibleStart, visibleEnd);
+            int selectedStart = Compat.clamp(Math.min(textAnchor, cursor), visibleStart, visibleEnd);
+            int selectedEnd = Compat.clamp(Math.max(textAnchor, cursor), visibleStart, visibleEnd);
             if (selectedStart < selectedEnd) {
                 int left = 13 + font.width(text.substring(visibleStart, selectedStart));
                 String selected = text.substring(selectedStart, selectedEnd);
@@ -997,7 +999,7 @@ final class DesktopUtilityScreen extends ModularUIScreen implements KuaYueOsSess
         if (files.entry(folder) == null || files.inRecycle(folder) && !KuaYueFiles.RECYCLE.equals(folder)) {
             navigate(KuaYueFiles.DOCUMENTS);
         }
-        topRow = Math.clamp(topRow, 0, Math.max(0, contents().size() - LIST_VISIBLE));
+        topRow = Compat.clamp(topRow, 0, Math.max(0, contents().size() - LIST_VISIBLE));
         selectedEntries.removeIf(id -> {
             var entry = files.entry(id);
             return entry == null || !entry.parent().equals(folder);
@@ -1013,7 +1015,7 @@ final class DesktopUtilityScreen extends ModularUIScreen implements KuaYueOsSess
         var entry = selected();
         int row = contents().indexOf(entry);
         if (row < 0) return;
-        topRow = Math.clamp(topRow, Math.max(0, row - LIST_VISIBLE + 1), row);
+        topRow = Compat.clamp(topRow, Math.max(0, row - LIST_VISIBLE + 1), row);
         addressFocused = false;
         clickedEntry = null;
         notice = "";
@@ -1025,7 +1027,7 @@ final class DesktopUtilityScreen extends ModularUIScreen implements KuaYueOsSess
         inlineRename = null;
         sessionFilesChanged();
         int row = contents().indexOf(selected());
-        if (row >= 0) topRow = Math.clamp(topRow, Math.max(0, row - LIST_VISIBLE + 1), row);
+        if (row >= 0) topRow = Compat.clamp(topRow, Math.max(0, row - LIST_VISIBLE + 1), row);
         return true;
     }
 
@@ -1169,7 +1171,7 @@ final class DesktopUtilityScreen extends ModularUIScreen implements KuaYueOsSess
     private int lineStart() { return cursor == 0 ? 0 : text.lastIndexOf("\n", cursor - 1) + 1; }
     private int lineEnd() { int end = text.indexOf("\n", cursor); return end < 0 ? text.length() : end; }
     private int cursorLine() { return (int) text.substring(0, cursor).chars().filter(c -> c == '\n').count(); }
-    private void scrollCursor() { firstLine = Math.clamp(firstLine, Math.max(0, cursorLine() - 24), cursorLine()); }
+    private void scrollCursor() { firstLine = Compat.clamp(firstLine, Math.max(0, cursorLine() - 24), cursorLine()); }
 
     private void moveCursor(int key, boolean extend) {
         int column = cursor - lineStart();
@@ -1215,7 +1217,7 @@ final class DesktopUtilityScreen extends ModularUIScreen implements KuaYueOsSess
 
     private int textPoint(float x, float y) {
         var lines = text.toString().split("\n", -1);
-        int row = Math.clamp(firstLine + (int) Math.floor((y - 44) / 11), 0, lines.length - 1);
+        int row = Compat.clamp(firstLine + (int) Math.floor((y - 44) / 11), 0, lines.length - 1);
         int start = 0;
         for (int line = 0; line < row; line++) start += lines[line].length() + 1;
         int skip = row == cursorLine() ? scrollForLine(start) : 0;
@@ -1520,14 +1522,14 @@ final class DesktopUtilityScreen extends ModularUIScreen implements KuaYueOsSess
         if (vertical == 0 || dialog != null || inlineRename != null || listMarquee != null || buttonPress != null) return true;
         int delta = vertical < 0 ? 3 : -3;
         if (mode == Mode.CONTROL) controlPanel.scroll(delta);
-        else if (mode == Mode.BROWSER) topRow = Math.clamp(topRow + delta, 0, Math.max(0, contents().size() - LIST_VISIBLE));
+        else if (mode == Mode.BROWSER) topRow = Compat.clamp(topRow + delta, 0, Math.max(0, contents().size() - LIST_VISIBLE));
         else if (mode == Mode.WEB && onKyn()) kyn.scroll(Integer.signum(delta));
         else if (mode == Mode.WEB) {
             var page = webPage();
-            pageScroll = Math.clamp(pageScroll + delta * 7, 0,
+            pageScroll = Compat.clamp(pageScroll + delta * 7, 0,
                     Math.max(0, 144 + pageParagraphHeight(page) + page.links().size() * 19 - 327));
         }
-        else if (mode == Mode.TEXT) firstLine = Math.clamp(firstLine + delta, 0, Math.max(0, (int) text.chars().filter(c -> c == '\n').count()));
+        else if (mode == Mode.TEXT) firstLine = Compat.clamp(firstLine + delta, 0, Math.max(0, (int) text.chars().filter(c -> c == '\n').count()));
         return true;
     }
 
@@ -1594,9 +1596,9 @@ final class DesktopUtilityScreen extends ModularUIScreen implements KuaYueOsSess
             else if (key == GLFW.GLFW_KEY_UP || key == GLFW.GLFW_KEY_DOWN) {
                 var rows = contents();
                 if (!rows.isEmpty()) {
-                    int row = Math.clamp(rows.indexOf(selected()) + (key == GLFW.GLFW_KEY_UP ? -1 : 1), 0, rows.size() - 1);
+                    int row = Compat.clamp(rows.indexOf(selected()) + (key == GLFW.GLFW_KEY_UP ? -1 : 1), 0, rows.size() - 1);
                     selectRow(rows.get(row));
-                    topRow = Math.clamp(topRow, Math.max(0, row - LIST_VISIBLE + 1), row);
+                    topRow = Compat.clamp(topRow, Math.max(0, row - LIST_VISIBLE + 1), row);
                 }
             }
         } else if (control && key == GLFW.GLFW_KEY_S) saveDocument();

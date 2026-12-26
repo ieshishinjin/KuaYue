@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.card;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.time.RailwayClock;
 
 import static cn.kycraft.kuayue.driving.card.IckglPaint.*;
@@ -28,7 +30,7 @@ import java.util.function.Consumer;
 /** S70 main/screen-card windows and S71 notice editor. No cross-depot software is mixed in. */
 final class IckglLayout {
     private static final net.minecraft.resources.ResourceLocation BACKDROP =
-            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+            net.minecraft.resources.new ResourceLocation(
                     "kuayue", "textures/gui/office/railway.png");
 
     enum Page {
@@ -735,7 +737,7 @@ final class IckglLayout {
         if (session.sheetsResult != null) {
             var result = session.sheetsResult;
             session.sheetsResult = null;
-            String selected = result.getFirst();
+            String selected = Compat.first(result);
             var sheets = result.subList(1, result.size());
             if (sheets.isEmpty()) message("测绘图", "请先用扫描与打印将测绘图存入电脑。");
             else if (pickingRange && sheets.contains(selected)) session.listPaths("");
@@ -755,7 +757,7 @@ final class IckglLayout {
             var options = session.pathResult;
             session.pathResult = null;
             if (pickingRange && page == Page.NOTICES) {
-                if (options.size() == 1) loadPath(options.getFirst());
+                if (options.size() == 1) loadPath(Compat.first(options));
                 else
                     choose(
                             "测绘图 — 选择走向",

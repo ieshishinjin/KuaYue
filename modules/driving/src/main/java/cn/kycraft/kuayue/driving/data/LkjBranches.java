@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.data;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.driving.data.LkjData.*;
 
 import java.util.*;
@@ -129,7 +131,7 @@ public final class LkjBranches {
     public static Optional<Signal> named(Collection<Signal> candidates, String number) {
         if (number == null || number.isBlank()) return Optional.empty();
         var matches = candidates.stream().filter(signal -> signal.number().equals(number)).toList();
-        return matches.size() == 1 ? Optional.of(matches.getFirst()) : Optional.empty();
+        return matches.size() == 1 ? Optional.of(Compat.first(matches)) : Optional.empty();
     }
 
     /** Target route for the explicit compiler inputs, or empty when unusable. */
@@ -170,7 +172,7 @@ public final class LkjBranches {
                         .orElse(null);
         if (source == null) return Optional.empty();
         var candidates = matching(project, track, journeyNumber, direction, source.number());
-        return candidates.size() == 1 ? Optional.of(candidates.getFirst()) : Optional.empty();
+        return candidates.size() == 1 ? Optional.of(Compat.first(candidates)) : Optional.empty();
     }
 
     /**
@@ -273,7 +275,7 @@ public final class LkjBranches {
         var candidates = at(target, stationId, choice.entryAt());
         var signal =
                 named(candidates, choice.name())
-                        .or(() -> candidates.size() == 1 ? Optional.of(candidates.getFirst()) : Optional.empty());
+                        .or(() -> candidates.size() == 1 ? Optional.of(Compat.first(candidates)) : Optional.empty());
         String number =
                 signal.map(Signal::number)
                         .orElseGet(
@@ -316,7 +318,7 @@ public final class LkjBranches {
         if (defaults.size() != 1) {
             problems.add(defaults.isEmpty() ? "缺少本线默认支线记录" : "本线默认支线记录重复");
         } else {
-            var value = defaults.getFirst();
+            var value = Compat.first(defaults);
             if (!value.id().equals(connection.defaultChoiceId()))
                 problems.add("本线默认支线必须是默认选项");
             if (!value.routeId().equals(owner.id()))
@@ -359,7 +361,7 @@ public final class LkjBranches {
                 problems.add(where + " 目标出站信号机不唯一，请手动选择");
                 continue;
             }
-            var signal = matches.getFirst();
+            var signal = Compat.first(matches);
             if (track.stationId() != null && !track.stationId().equals(signal.stationId()))
                 problems.add(where + " 目标出站信号机与来源股道不属于同一车站");
         }

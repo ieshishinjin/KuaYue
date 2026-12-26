@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.diagram.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.content.scheduling.diagram.TrainDiagram.Row;
 
 import java.util.Arrays;
@@ -33,7 +35,7 @@ final class StationAxis {
         for (int i : expanded) available -= tracks(stations, expanded, i);
         for (int i = 1; i < rows.length; i++)
             if (!stations.get(i).heading().isEmpty()) available -= LINE_GAP;
-        double scale = Math.max(1, available) / Math.max(1, stations.getLast().distance());
+        double scale = Math.max(1, available) / Math.max(1, Compat.last(stations).distance());
         double y = top + MARGIN;
         for (int i = 0; i < rows.length; i++) {
             var row = stations.get(i);

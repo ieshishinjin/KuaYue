@@ -1,7 +1,7 @@
 package cn.kycraft.kuayue.spi.signage;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -38,14 +38,14 @@ public final class SignageSpi {
         return Optional.empty();
     }
 
-    public static ItemInteractionResult handleUse(SignageUseContext context) {
+    public static InteractionResult handleUse(SignageUseContext context) {
         Objects.requireNonNull(context, "context");
         for (SignageInteractionHandler handler : INTERACTION_HANDLERS) {
-            ItemInteractionResult result = handler.handleUse(context);
-            if (result != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {
+            InteractionResult result = handler.handleUse(context);
+            if (result != InteractionResult.PASS) {
                 return result;
             }
         }
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        return InteractionResult.PASS;
     }
 }

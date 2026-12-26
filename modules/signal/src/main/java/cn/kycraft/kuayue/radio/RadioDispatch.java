@@ -19,9 +19,9 @@ import java.util.function.Predicate;
  * Dispatch application over the data bearer. Receipt state is server-owned, outside editable plans.
  */
 public final class RadioDispatch extends SavedData {
-    private static final ResourceLocation DOCUMENT = ResourceLocation.parse("kuayue:cir/document");
-    private static final ResourceLocation RECEIPT = ResourceLocation.parse("kuayue:cir/receipt");
-    private static final ResourceLocation RETIRED = ResourceLocation.parse("kuayue:cir/retired");
+    private static final ResourceLocation DOCUMENT = new ResourceLocation("kuayue:cir/document");
+    private static final ResourceLocation RECEIPT = new ResourceLocation("kuayue:cir/receipt");
+    private static final ResourceLocation RETIRED = new ResourceLocation("kuayue:cir/retired");
     private static final Gson JSON = new Gson();
 
     /** A document is identified independently of its human-readable command number. */

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -103,10 +105,10 @@ public final class SurveyLessonView {
         g.drawString(mc.font, "站名", x + 10, y + 27, 0xffffff);
         g.drawString(mc.font, "车站码", x + 10, y + 49, 0xffffff);
         name.setValue(
-                station.name.substring(0, Math.clamp((int) (t * 2.5), 0, station.name.length())));
+                station.name.substring(0, Compat.clamp((int) (t * 2.5), 0, station.name.length())));
         code.setValue(
                 station.stationCode.substring(
-                        0, Math.clamp((int) ((t - 1.35) * 2.5), 0, station.stationCode.length())));
+                        0, Compat.clamp((int) ((t - 1.35) * 2.5), 0, station.stationCode.length())));
         name.render(g, -1, -1, partial);
         code.render(g, -1, -1, partial);
         done.render(g, t >= 3.15 ? x + 160 : -1, y + 76, partial);

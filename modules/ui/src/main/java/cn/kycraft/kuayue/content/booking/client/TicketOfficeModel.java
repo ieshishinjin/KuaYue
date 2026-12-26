@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.time.RailwayClock;
 
 import java.time.DateTimeException;
@@ -63,7 +65,7 @@ final class TicketOfficeModel {
     static Station resolveStation(String input) {
         String code = input.strip().toUpperCase(Locale.ROOT);
         List<Station> matches = stationMatches(code);
-        if (matches.size() == 1) return matches.getFirst();
+        if (matches.size() == 1) return Compat.first(matches);
         return matches.stream().filter(station -> station.name().equals(code) || station.pinyinCode().equals(code)
                 || station.telegraphCode().equals(code) || ("-" + station.telegraphCode()).equals(code)
                 || station.pinyin().equals(code) || station.initials().equals(code)).findFirst().orElse(null);

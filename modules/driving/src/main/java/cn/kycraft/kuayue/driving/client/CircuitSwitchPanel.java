@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.driving.CircuitPanelState;
 
 import com.lowdragmc.lowdraglib2.gui.texture.IGuiTexture;
@@ -88,8 +90,8 @@ public final class CircuitSwitchPanel extends UIElement {
 
     private void place() {
         float w = (expanded ? WIDTH : 72) * scale, h = (expanded ? HEIGHT : 18) * scale;
-        x = Math.clamp(x, 2, Math.max(2, screenWidth - w - 2));
-        y = Math.clamp(y, 2, Math.max(2, screenHeight - h - 2));
+        x = Compat.clamp(x, 2, Math.max(2, screenWidth - w - 2));
+        y = Compat.clamp(y, 2, Math.max(2, screenHeight - h - 2));
         layout(l -> l.left(x).top(y).width(w).height(h));
     }
 

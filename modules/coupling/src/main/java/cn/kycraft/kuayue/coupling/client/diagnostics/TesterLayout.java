@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.coupling.client.diagnostics;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.coupling.client.diagnostics.MeterPanel.*;
 import static cn.kycraft.kuayue.coupling.diagnostics.VehicleBus.*;
 import static cn.kycraft.kuayue.coupling.diagnostics.VehicleMonitor.*;
@@ -213,12 +215,12 @@ public final class TesterLayout {
         }
 
         void wheel(int step) {
-            offset = Math.clamp(offset + step * 2, 0, Math.max(0, rows().size() - VISIBLE));
+            offset = Compat.clamp(offset + step * 2, 0, Math.max(0, rows().size() - VISIBLE));
         }
 
         void draw(GuiGraphics g, int mx, int my) {
             var list = rows();
-            offset = Math.clamp(offset, 0, Math.max(0, list.size() - VISIBLE));
+            offset = Compat.clamp(offset, 0, Math.max(0, list.size() - VISIBLE));
             header(g, TREE, "车载总线");
             right(
                     g,

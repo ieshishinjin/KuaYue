@@ -22,7 +22,7 @@ import java.util.function.*;
 public final class MountedCabDevices implements CarriageDeviceSystem {
     static final CarriageSystemReg<MountedCabDevices> TYPE =
             CarriageSystemReg.create(
-                    ResourceLocation.parse("kuayue:mounted_cab_devices"),
+                    new ResourceLocation("kuayue:mounted_cab_devices"),
                     owner -> new MountedCabDevices());
 
     private MountedCabDevices() {}

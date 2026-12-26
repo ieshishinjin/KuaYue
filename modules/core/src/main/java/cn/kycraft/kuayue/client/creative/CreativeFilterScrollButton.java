@@ -11,7 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 /** Up/down arrow from KuaYue 1.0's creative vehicle selector. */
 final class CreativeFilterScrollButton extends AbstractWidget {
     private static final ResourceLocation BACKGROUND =
-            ResourceLocation.fromNamespaceAndPath("kuayue", "textures/gui/button_background.png");
+            new ResourceLocation("kuayue", "textures/gui/button_background.png");
     private static final int ARROW_SIZE = 12;
     private static final int ARROW_OFFSET = (CreativeFilterButton.SIZE - ARROW_SIZE) / 2;
 
@@ -23,7 +23,7 @@ final class CreativeFilterScrollButton extends AbstractWidget {
         private final String tooltipKey;
 
         Direction(String texture, String tooltipKey) {
-            this.texture = ResourceLocation.fromNamespaceAndPath(
+            this.texture = new ResourceLocation(
                     "kuayue",
                     "textures/gui/" + texture + ".png"
             );

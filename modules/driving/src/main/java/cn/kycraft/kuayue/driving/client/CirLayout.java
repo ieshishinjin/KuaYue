@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.driving.client.DevicePaint.*;
 
 import cn.kycraft.kuayue.driving.CirSession;
@@ -212,7 +214,7 @@ public final class CirLayout {
         fill(g, 0, 160, 320, 40, STATUS_BACKGROUND);
         fill(g, 0, 200, 320, 40, FUNCTION_BACKGROUND);
         g.blit(
-                net.minecraft.resources.ResourceLocation.parse(
+                net.minecraft.resources.new ResourceLocation(
                         "kuayue:textures/gui/lkj2000/devices.png"),
                 6,
                 6,
@@ -316,7 +318,7 @@ public final class CirLayout {
         // form.
         text(
                 g,
-                v.values().getFirst() + "|",
+                Compat.first(v.values()) + "|",
                 12 + textWidth(prompt, MENU_SIZE),
                 204,
                 MENU_SIZE,
@@ -573,7 +575,7 @@ public final class CirLayout {
 
     private static void keySkin(GuiGraphics g, Key k) {
         var texture =
-                net.minecraft.resources.ResourceLocation.parse(
+                net.minecraft.resources.new ResourceLocation(
                         "kuayue:textures/gui/lkj2000/devices.png");
         int u = k.danger ? 128 : k.dark ? 144 : 136, v = k.dark ? 128 : 136;
         int[] src = {0, 3, 5, 8};

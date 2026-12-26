@@ -38,7 +38,7 @@ public final class LegacyIdMappings {
     }
 
     private static ResourceLocation ky(String path) {
-        return ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, path);
+        return new ResourceLocation(KuaYue.MODID, path);
     }
 
     /**

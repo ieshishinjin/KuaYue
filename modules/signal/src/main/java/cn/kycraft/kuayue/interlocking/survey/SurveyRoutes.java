@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.survey.SurveyRails.*;
 import java.util.*;
 
@@ -34,8 +36,8 @@ public final class SurveyRoutes {
     }
 
     public static List<List<Leg>> paths(SurveyRails map, SurveyDocument.Route route) {
-        var first = route.path().getFirst();
-        var last = route.path().getLast();
+        var first = Compat.first(route.path());
+        var last = Compat.last(route.path());
         return map.paths(route.startPoint(), route.endPoint(),
                 leg -> heading(leg, first), leg -> heading(leg, last));
     }

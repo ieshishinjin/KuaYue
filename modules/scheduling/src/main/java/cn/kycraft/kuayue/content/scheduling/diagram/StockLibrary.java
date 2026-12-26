@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.diagram;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.content.scheduling.diagram.Timetable.*;
 
 import java.util.*;
@@ -29,8 +31,8 @@ public record StockLibrary(List<Stock> entries) {
     }
 
     public Stock forNewTrain(List<Request> trains) {
-        if (!trains.isEmpty() && entries.contains(trains.getLast().stock()))
-            return trains.getLast().stock();
-        return entries.isEmpty() ? PASSENGER : entries.getFirst();
+        if (!trains.isEmpty() && entries.contains(Compat.last(trains).stock()))
+            return Compat.last(trains).stock();
+        return entries.isEmpty() ? PASSENGER : Compat.first(entries);
     }
 }

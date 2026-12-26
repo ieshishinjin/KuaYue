@@ -22,9 +22,9 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 
 public final class TicketOfficeComputer extends HorizontalDirectionalBlock implements net.minecraft.world.level.block.EntityBlock {
     private static final VoxelShape[] SHAPES = new VoxelShape[4];
@@ -42,11 +42,11 @@ public final class TicketOfficeComputer extends HorizontalDirectionalBlock imple
     }
 
     private static final String ID = "computer";
-    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("kuayue");
-    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("kuayue");
-    public static final DeferredBlock<TicketOfficeComputer> BLOCK =
-            BLOCKS.registerBlock(ID, TicketOfficeComputer::new, BlockBehaviour.Properties.of().strength(1.2f).noOcclusion());
-    private static final DeferredItem<BlockItem> ITEM = ITEMS.registerSimpleBlockItem(BLOCK);
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, "kuayue");
+    private static final DeferredRegister<net.minecraft.world.item.Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, "kuayue");
+    public static final RegistryObject<TicketOfficeComputer> BLOCK =
+            BLOCKS.register(ID, () -> new TicketOfficeComputer(BlockBehaviour.Properties.of().strength(1.2f).noOcclusion()));
+    private static final RegistryObject<BlockItem> ITEM = ITEMS.register(ID, () -> new BlockItem(BLOCK.get(), new net.minecraft.world.item.Item.Properties()));
 
     static void register(IEventBus bus) {
         BLOCKS.register(bus);
@@ -131,19 +131,18 @@ public final class TicketOfficeComputer extends HorizontalDirectionalBlock imple
         return drops;
     }
 
-    @Override protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack stack,
-            BlockState state, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+    @Override protected net.minecraft.world.InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
         if (stack.getItem() instanceof ComputerHardware.Floppy) {
-            return net.minecraft.world.ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+            return net.minecraft.world.InteractionResult.SUCCESS;
         }
         if (cn.kycraft.kuayue.storage.UsbDrives.isUsb(stack)) {
             if (player instanceof net.minecraft.server.level.ServerPlayer server
                     && level.getBlockEntity(pos) instanceof OfficeDevice pc && pc.computer()) {
                 pc.insertUsb(server, stack);
             }
-            return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
+            return net.minecraft.world.InteractionResult.sidedSuccess(level.isClientSide);
         }
-        return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        return net.minecraft.world.InteractionResult.PASS;
     }
 
     @Override protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {

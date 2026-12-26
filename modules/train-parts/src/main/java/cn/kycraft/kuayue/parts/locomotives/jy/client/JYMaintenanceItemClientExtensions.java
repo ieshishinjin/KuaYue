@@ -49,9 +49,9 @@ public final class JYMaintenanceItemClientExtensions {
             float guiScale
     ) {
         return Map.entry(
-                ResourceLocation.fromNamespaceAndPath("kuayue", itemPath),
+                new ResourceLocation("kuayue", itemPath),
                 new Preview(
-                        ResourceLocation.fromNamespaceAndPath(
+                        new ResourceLocation(
                                 "kuayue",
                                 "models/block/jy_maintenance/" + modelFile
                         ),

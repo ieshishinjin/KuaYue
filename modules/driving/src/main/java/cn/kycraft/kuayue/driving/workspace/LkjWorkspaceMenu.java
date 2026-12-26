@@ -25,8 +25,8 @@ import java.util.function.BiFunction;
 
 /** LDLib owns transport, menu identity, synchronization and menu lifetime. */
 public final class LkjWorkspaceMenu implements PlayerUIMenuType.PlayerUIHolder {
-    private static final ResourceLocation EDITOR = ResourceLocation.parse("kuayue:lkj_editor");
-    private static final ResourceLocation CARD = ResourceLocation.parse("kuayue:lkj_card");
+    private static final ResourceLocation EDITOR = new ResourceLocation("kuayue:lkj_editor");
+    private static final ResourceLocation CARD = new ResourceLocation("kuayue:lkj_card");
     private static volatile BiFunction<LkjWorkspaceClient, Boolean, UI> clientViewFactory =
             (client, card) -> UI.empty();
 

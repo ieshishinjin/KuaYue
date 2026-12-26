@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.design.LogicGraph.*;
 
 import com.lowdragmc.lowdraglib2.gui.texture.ColorRectTexture;
@@ -216,7 +218,7 @@ final class NodeFields {
                 if (!(type instanceof GraphType.Enumeration choices)) return;
                 fields.addChild(new Button()
                         .setText(Component.translatable("gui.kuayue.design.output.add", field).getString(), false)
-                        .setOnClick(e -> change(() -> n.rule(field, choices.choices().getFirst(), 0)))
+                        .setOnClick(e -> change(() -> n.rule(field, Compat.first(choices.choices()), 0)))
                         .layout(l -> l.height(14)));
             });
         }
@@ -225,7 +227,7 @@ final class NodeFields {
             fields.addChild(
                     new Button()
                             .setText("+ 载频组", false)
-                            .setOnClick(e -> change(() -> n.rule(unused.getFirst(), "L", 0)))
+                            .setOnClick(e -> change(() -> n.rule(Compat.first(unused), "L", 0)))
                             .setActive(!unused.isEmpty())
                             .layout(l -> l.height(14)));
         } else if (n.op == Op.LAMP) {
@@ -239,11 +241,11 @@ final class NodeFields {
                 (band, inputs) -> {
                     if (n.op == Op.CODE)
                         carrierHeader(
-                                model.getInputsById().get(n.socket(inputs.getFirst())),
+                                model.getInputsById().get(n.socket(Compat.first(inputs))),
                                 band,
                                 groups.keySet());
                     for (int i : inputs)
-                        ruleRow(model, i, i != inputs.getFirst(), i != inputs.getLast());
+                        ruleRow(model, i, i != Compat.first(inputs), i != Compat.last(inputs));
                 });
     }
 

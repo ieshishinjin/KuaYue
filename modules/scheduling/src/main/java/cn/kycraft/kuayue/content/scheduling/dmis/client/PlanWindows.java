@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.dmis.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.client.ui.DeskPaint.*;
 import static cn.kycraft.kuayue.content.scheduling.dmis.DispatchPlan.*;
 
@@ -466,7 +468,7 @@ final class PlanWindows {
                                         return;
                                     }
                                     int pos =
-                                            Math.clamp(
+                                            Compat.clamp(
                                                     switch (k) {
                                                         case 0 -> 0;
                                                         case 1 -> ix[0] - 1;

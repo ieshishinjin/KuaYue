@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.coupling.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.coupling.attachment.*;
 import cn.kycraft.kuayue.coupling.network.TrainCouplingPayloads.LinkMotion;
 
@@ -35,7 +37,7 @@ public final class LinkPreview {
 
     private record Motion(LinkMotion event, long since) {
         float progress(float partial, int ticks) {
-            float t = Math.clamp((world.getGameTime() - since + partial) / ticks, 0f, 1f);
+            float t = Compat.clamp((world.getGameTime() - since + partial) / ticks, 0f, 1f);
             return t * t * (3 - 2 * t);
         }
 
@@ -51,7 +53,7 @@ public final class LinkPreview {
 
         private static PartialModel model(TrainLine line, String part) {
             return PartialModel.of(
-                    ResourceLocation.fromNamespaceAndPath(
+                    new ResourceLocation(
                             "kuayue", "block/fittings/" + line.id().getPath() + "_" + part));
         }
     }
@@ -268,7 +270,7 @@ public final class LinkPreview {
     }
 
     static void register() {
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(LinkPreview::tick);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(LinkPreview::tick);
     }
 
     private LinkPreview() {}

@@ -16,7 +16,7 @@ import java.util.Objects;
 public final class CarriageBogeyWeights implements CarriageDeviceSystem {
     public static final CarriageSystemReg<CarriageBogeyWeights> TYPE =
             CarriageSystemReg.create(
-                    ResourceLocation.parse("kuayue:installed_bogeys"), CarriageBogeyWeights::new);
+                    new ResourceLocation("kuayue:installed_bogeys"), CarriageBogeyWeights::new);
 
     private final CarriageDeviceManager car;
 

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.design.LogicGraph.Op;
 import cn.kycraft.kuayue.interlocking.design.LogicGraph.Value;
 
@@ -178,7 +180,7 @@ public final class RelayExchange {
                     Value prev = previousDelivered.put(key, merged);
                     if (prev != merged) {
                         log.add(r.channel() + " -> " + merged + " (writers=" + vals.size() + ")");
-                        if (log.size() > 256) log.removeFirst();
+                        if (log.size() > 256) log.remove(0);
                     }
                 }
             }

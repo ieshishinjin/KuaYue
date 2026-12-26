@@ -56,7 +56,7 @@ public final class NodeLocation {
     }
 
     public ResourceLocation groupId() {
-        return ResourceLocation.fromNamespaceAndPath(namespace, group);
+        return new ResourceLocation(namespace, group);
     }
 
     @Override

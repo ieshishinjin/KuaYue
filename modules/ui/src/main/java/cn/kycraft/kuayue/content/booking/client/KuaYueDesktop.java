@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.client.ui.ComputerSkin;
 import cn.kycraft.kuayue.content.booking.KuaYueFiles;
 
@@ -21,9 +23,9 @@ final class KuaYueDesktop {
 
     /** KuaYue desktop artwork: 8 cells per row, 16 and 32 pixel variants. */
     private static final ResourceLocation ICONS_SMALL =
-            ResourceLocation.fromNamespaceAndPath("kuayue", "textures/gui/booking/icons.png");
+            new ResourceLocation("kuayue", "textures/gui/booking/icons.png");
     private static final ResourceLocation ICONS_LARGE =
-            ResourceLocation.fromNamespaceAndPath("kuayue", "textures/gui/booking/icons32.png");
+            new ResourceLocation("kuayue", "textures/gui/booking/icons32.png");
     private static final java.util.List<String> ICON_KINDS = java.util.List.of(
             "computer", "recycle", "folder", "text", "paint", "web", "control", "run", "logoff",
             "power", "program", "programs", "documents", "recycle_full", "sale", "refund",
@@ -59,14 +61,14 @@ final class KuaYueDesktop {
 
         float clampAppX(double position, float titleLeft, float titleWidth) {
             float visibleTitle = 64 * appScale();
-            return (float) Math.clamp(position,
+            return (float) Compat.clamp(position,
                     x + visibleTitle - (titleLeft + titleWidth) * appScale(),
                     x + WIDTH * scale - visibleTitle - titleLeft * appScale());
         }
 
         float clampAppY(double position, float titleTop) {
             float titleOffset = titleTop * appScale();
-            return (float) Math.clamp(position, y - titleOffset,
+            return (float) Compat.clamp(position, y - titleOffset,
                     y + (HEIGHT - TASKBAR_HEIGHT) * scale - titleOffset - 16 * appScale());
         }
 
@@ -205,8 +207,8 @@ final class KuaYueDesktop {
             var program = session.shortcutAt(drag.source());
             var file = program == null ? session.desktopFile(drag.source()) : null;
             if (program != null || file != null) {
-                int x = left + Math.clamp(drag.x(), 0, right - left - SHORTCUT_WIDTH);
-                int y = top + Math.clamp(drag.y(), 0, bottom - top - TASKBAR_HEIGHT - SHORTCUT_HEIGHT);
+                int x = left + Compat.clamp(drag.x(), 0, right - left - SHORTCUT_WIDTH);
+                int y = top + Compat.clamp(drag.y(), 0, bottom - top - TASKBAR_HEIGHT - SHORTCUT_HEIGHT);
                 TrsSkin.rect(graphics, x + 1, y, SHORTCUT_WIDTH - 2, SHORTCUT_HEIGHT - 1, 0x80687993);
                 TrsSkin.outline(graphics, x + 1, y, SHORTCUT_WIDTH - 2, SHORTCUT_HEIGHT - 1,
                         drag.target() >= 0 ? TrsSkin.WHITE : 0xFFC4B3B3);
@@ -282,8 +284,8 @@ final class KuaYueDesktop {
     }
 
     static int nearestShortcutSlot(int x, int y) {
-        int column = Math.clamp(Math.round(x / (float) SHORTCUT_WIDTH), 0, SHORTCUT_COLUMNS - 1);
-        int row = Math.clamp(Math.round((y - SHORTCUT_TOP) / (float) SHORTCUT_HEIGHT), 0, SHORTCUT_ROWS - 1);
+        int column = Compat.clamp(Math.round(x / (float) SHORTCUT_WIDTH), 0, SHORTCUT_COLUMNS - 1);
+        int row = Compat.clamp(Math.round((y - SHORTCUT_TOP) / (float) SHORTCUT_HEIGHT), 0, SHORTCUT_ROWS - 1);
         return column * SHORTCUT_ROWS + row;
     }
 

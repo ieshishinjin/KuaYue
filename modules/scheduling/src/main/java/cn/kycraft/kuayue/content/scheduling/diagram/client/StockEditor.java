@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.diagram.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.content.scheduling.diagram.client.DeskPaint.*;
 
 import cn.kycraft.kuayue.content.scheduling.diagram.StockLibrary;
@@ -20,15 +22,15 @@ final class StockEditor {
     }
 
     private void select(int row) {
-        selected = entries.isEmpty() ? -1 : Math.clamp(row, 0, entries.size() - 1);
-        first = Math.clamp(first, Math.max(0, selected - ROWS + 1), Math.max(0, selected));
+        selected = entries.isEmpty() ? -1 : Compat.clamp(row, 0, entries.size() - 1);
+        first = Compat.clamp(first, Math.max(0, selected - ROWS + 1), Math.max(0, selected));
         scroll(0);
     }
 
     void scroll(int delta) {
-        first = Math.clamp(first + delta, 0, Math.max(0, entries.size() - ROWS));
+        first = Compat.clamp(first + delta, 0, Math.max(0, entries.size() - ROWS));
         if (!entries.isEmpty())
-            selected = Math.clamp(selected, first, Math.min(first + ROWS, entries.size()) - 1);
+            selected = Compat.clamp(selected, first, Math.min(first + ROWS, entries.size()) - 1);
     }
 
     void move(int delta) {

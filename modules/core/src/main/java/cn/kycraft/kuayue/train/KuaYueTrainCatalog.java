@@ -74,7 +74,7 @@ public final class KuaYueTrainCatalog {
     }
 
     public Optional<KuaYueTrainDefinition> find(String id) {
-        return find(ResourceLocation.parse(Objects.requireNonNull(id, "id")));
+        return find(new ResourceLocation(Objects.requireNonNull(id, "id")));
     }
 
     public List<KuaYueTrainDefinition> all() {
@@ -98,19 +98,19 @@ public final class KuaYueTrainCatalog {
     }
 
     public List<KuaYueTrainDefinition> byBlock(String id) {
-        return byBlock(ResourceLocation.parse(id));
+        return byBlock(new ResourceLocation(id));
     }
 
     public List<KuaYueTrainDefinition> byItem(String id) {
-        return byItem(ResourceLocation.parse(id));
+        return byItem(new ResourceLocation(id));
     }
 
     public List<KuaYueTrainDefinition> byBogeyBlock(String id) {
-        return byBogeyBlock(ResourceLocation.parse(id));
+        return byBogeyBlock(new ResourceLocation(id));
     }
 
     public List<KuaYueTrainDefinition> byBogeyStyle(String id) {
-        return byBogeyStyle(ResourceLocation.parse(id));
+        return byBogeyStyle(new ResourceLocation(id));
     }
 
     private static List<KuaYueTrainDefinition> lookup(

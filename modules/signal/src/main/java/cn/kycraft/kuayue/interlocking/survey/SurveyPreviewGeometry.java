@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import net.minecraft.world.phys.Vec3;
 
 import java.util.*;
@@ -135,7 +137,7 @@ final class SurveyPreviewGeometry {
         List<Sample> samples() { return samples; }
         Sample at(double distance) {
             if (samples.isEmpty()) return null;
-            distance = Math.clamp(distance, 0, length);
+            distance = Compat.clamp(distance, 0, length);
             int low = 0, high = samples.size() - 1;
             while (low < high) {
                 int mid = (low + high) >>> 1;

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.diagram.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.content.scheduling.diagram.client.DeskPaint.*;
 import static cn.kycraft.kuayue.time.RailwayClock.SECONDS_PER_SIM_SECOND;
 
@@ -55,7 +57,7 @@ final class PlanTimeField {
     }
 
     private void move(int delta) {
-        select(Math.clamp(part + delta, real() ? REAL : 0, real() ? 4 : 2));
+        select(Compat.clamp(part + delta, real() ? REAL : 0, real() ? 4 : 2));
     }
 
     void derive(int next) {

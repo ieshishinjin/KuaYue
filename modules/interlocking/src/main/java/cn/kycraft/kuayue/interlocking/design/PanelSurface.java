@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.plan.Td5Layout;
 
 /** TD5 positions start at the upper left. One in-game block represents 500 mm on the fascia. */
@@ -10,11 +12,11 @@ record PanelSurface(double left, double top) {
     static final double FRONT = 13d / 16;
 
     static int width(Td5Layout layout) {
-        return Math.ceilDiv(layout.columns() * Td5Layout.WIDTH, MM);
+        return Compat.ceilDiv(layout.columns() * Td5Layout.WIDTH, MM);
     }
 
     static int height(Td5Layout layout) {
-        return Math.ceilDiv(layout.rows() * Td5Layout.HEIGHT, MM);
+        return Compat.ceilDiv(layout.rows() * Td5Layout.HEIGHT, MM);
     }
 
     static PanelSurface of(RelayPlant.Unit unit, Td5Layout layout) {

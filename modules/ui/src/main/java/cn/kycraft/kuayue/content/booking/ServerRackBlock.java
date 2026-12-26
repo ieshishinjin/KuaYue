@@ -173,16 +173,14 @@ final class ServerRackBlock extends HorizontalDirectionalBlock implements Entity
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(
-            ItemStack stack,
-            BlockState s,
+    protected InteractionResult use(BlockState s,
             Level l,
             BlockPos p,
             Player player,
             InteractionHand hand,
             BlockHitResult hit) {
         if (!stack.is(ComputerHardware.SERVER_DISC.get()))
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.PASS;
         if (l instanceof ServerLevel world && l.getBlockEntity(origin(s, p)) instanceof Tile tile) {
             var r = ServerRacks.get(world).at(p);
             if (r == null || !r.permits(player.getUUID(), "admin") || player.isSpectator())
@@ -211,7 +209,7 @@ final class ServerRackBlock extends HorizontalDirectionalBlock implements Entity
                 say(player, r.name() + " · 已安装 DMIS 中心系统，潜行空手右击可启停");
             }
         }
-        return ItemInteractionResult.sidedSuccess(l.isClientSide);
+        return InteractionResult.sidedSuccess(l.isClientSide);
     }
 
     @Override

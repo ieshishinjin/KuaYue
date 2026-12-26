@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.signal.line;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.signal.SignalModule.*;
 
 import cn.kycraft.kuayue.interlocking.signal.axle.AxleCounter;
@@ -171,8 +173,8 @@ public final class TerminalLines extends SavedData {
     public Row peer(Row r) {
         if (r == null || r.card == null || rows.get(r.id()) != r) return null;
         var found = slots(r.card);
-        if (found.size() != 2 || found.getFirst().card.b() == found.getLast().card.b()) return null;
-        var peer = found.getFirst() == r ? found.getLast() : found.getFirst();
+        if (found.size() != 2 || Compat.first(found).card.b() == Compat.last(found).card.b()) return null;
+        var peer = Compat.first(found) == r ? Compat.last(found) : Compat.first(found);
         return peer.box.equals(r.box) ? null : peer;
     }
 

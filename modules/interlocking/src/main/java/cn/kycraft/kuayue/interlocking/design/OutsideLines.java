@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.design.RelayExchange.*;
 
 import cn.kycraft.kuayue.interlocking.design.StationDesign.*;
@@ -123,7 +125,7 @@ final class OutsideLines {
         }
         var handled = new HashSet<UUID>();
         for (var group : ends.values()) {
-            var a = group.getFirst();
+            var a = Compat.first(group);
             if (group.size() != 1) {
                 if (a.row != null) a.row.state("端子被多个装置占用");
                 continue;

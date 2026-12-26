@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.survey.StationSheet.*;
 import static cn.kycraft.kuayue.interlocking.survey.SurveyDocument.*;
 
@@ -140,7 +142,7 @@ final class SheetMerge {
             if (!mileageOnly) RouteEdits.replace(local, other);
         }
         if (result.document.lines.size() == 1 && result.document.selection.line == null)
-            result.activate(result.document.lines.getFirst().id());
+            result.activate(Compat.first(result.document.lines).id());
         result.revalidate(result.map());
         for (var r : result.document.routes) RouteMileage.orient(r, result.map());
         return result;
@@ -216,7 +218,7 @@ final class SheetMerge {
                     });
             var cuts = new ArrayList<Double>();
             for (double c : rawCuts) {
-                if (cuts.isEmpty() || c - cuts.getLast() > SurveyRails.EPS) cuts.add(c);
+                if (cuts.isEmpty() || c - Compat.last(cuts) > SurveyRails.EPS) cuts.add(c);
             }
             if (cuts.size() < 2) continue;
             for (int idx = 0; idx + 1 < cuts.size(); idx++) {

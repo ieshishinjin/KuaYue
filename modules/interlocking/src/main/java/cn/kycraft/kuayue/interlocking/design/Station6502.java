@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.plan.*;
 import cn.kycraft.kuayue.interlocking.plan.SwitchZones.SwitchZone;
 import cn.kycraft.kuayue.interlocking.survey.*;
@@ -190,7 +192,7 @@ public final class Station6502 {
         require(stationDocs.isEmpty() || library.containsKey("Q"), "尚未载入内置 6502 组合");
         pairs = edits.paired;
         var blockIssues = blockProblems(p);
-        if (!blockIssues.isEmpty()) throw blockIssues.getFirst();
+        if (!blockIssues.isEmpty()) throw Compat.first(blockIssues);
         for (String id : plan.incompleteWays) throw problem(id, "经由的转辙机未装齐");
         for (String id : plan.external) {
             var dev = plan.devices.get(id);
@@ -267,7 +269,7 @@ public final class Station6502 {
         for (var z : currentZones)
             if (z.points().contains(id) || z.signals().contains(id) || z.tracks().contains(id))
                 return z;
-        if (!currentZones.isEmpty()) return currentZones.getFirst();
+        if (!currentZones.isEmpty()) return Compat.first(currentZones);
         throw problem(id, "未找到所属岔区");
     }
 
@@ -302,7 +304,7 @@ public final class Station6502 {
         for (var span : plan.spans.values()) {
             if (!areaId.equals(span.area()) || span.line().size() < 2) continue;
             if (!areaStockTracks.isEmpty() && !areaStockTracks.contains(span.track())) continue;
-            var delta = span.line().getLast().subtract(span.line().getFirst());
+            var delta = Compat.last(span.line()).subtract(Compat.first(span.line()));
             double len = delta.length();
             if (len > bestLen) {
                 bestLen = len;
@@ -312,7 +314,7 @@ public final class Station6502 {
         if (bestLen <= 1e-6) {
             for (var span : plan.spans.values()) {
                 if (!areaId.equals(span.area()) || span.line().size() < 2) continue;
-                var delta = span.line().getLast().subtract(span.line().getFirst());
+                var delta = Compat.last(span.line()).subtract(Compat.first(span.line()));
                 double len = delta.length();
                 if (len > bestLen) {
                     bestLen = len;
@@ -385,7 +387,7 @@ public final class Station6502 {
                     };
             var g = t.graphs.get(graphKey);
             var result = g.output();
-            var previous = g.get(result.sources.getFirst());
+            var previous = g.get(Compat.first(result.sources));
             var read = g.add(LogicGraph.Op.READ, "self", "#" + input, previous.x, previous.y + 150);
             var or = g.add(LogicGraph.Op.OR, "", "", previous.x + 220, previous.y + 60);
             g.wire(previous.id, or, 0);
@@ -644,17 +646,17 @@ public final class Station6502 {
                                                     w ->
                                                             plan.signals.get(w.from()).entry()
                                                                     && w.to().equals(
-                                                                                    exit.getFirst())
+                                                                                    Compat.first(exit))
                                                                     && w.tracks()
                                                                             .getLast()
                                                                             .equals(track))
                             || exit.size() == 2
                                     && !plan.sites
-                                            .get(exit.getFirst())
-                                            .equals(plan.sites.get(exit.getLast()))
+                                            .get(Compat.first(exit))
+                                            .equals(plan.sites.get(Compat.last(exit)))
                                     && plan.directions
-                                                    .get(exit.getFirst())
-                                                    .dot(plan.directions.get(exit.getLast()))
+                                                    .get(Compat.first(exit))
+                                                    .dot(plan.directions.get(Compat.last(exit)))
                                             < 0,
                     "股道两端");
             byStock.put(track, exit);
@@ -719,7 +721,7 @@ public final class Station6502 {
                 ways.stream().filter(w -> reverses(w) == count).map(Way::to).distinct().toList();
         if (options.size() != 1)
             throw problem(id, "无法区分主方向 " + options.stream().map(this::gate).toList() + "，请核对道岔定位");
-        return options.getFirst();
+        return Compat.first(options);
     }
 
     // An outlet YX is shared by the whole throat. Never let the last head win.
@@ -774,11 +776,11 @@ public final class Station6502 {
                 require(!spans.isEmpty(), "区段没有所有进路共用的轨道");
                 loc = spans.iterator().next();
             } else if (points.size() == 1) {
-                loc = forks.get(points.getFirst()).toe.span();
+                loc = forks.get(Compat.first(points)).toe.span();
                 require(spans.contains(loc), "岔前未覆盖所有进路");
             } else {
                 require(points.size() == 2 && spans.isEmpty(), "非标准区段 " + p.name(z));
-                String a = points.getFirst(), b = points.getLast();
+                String a = Compat.first(points), b = Compat.last(points);
                 require(
                         pairs.containsKey(a)
                                 && pairs.containsKey(b)
@@ -790,7 +792,7 @@ public final class Station6502 {
                 swap.put(a, b);
                 swap.put(b, a);
             }
-            var sz = zoneOf(points.isEmpty() ? z : points.getFirst());
+            var sz = zoneOf(points.isEmpty() ? z : Compat.first(points));
             var id =
                     box(
                             "Q",
@@ -809,7 +811,7 @@ public final class Station6502 {
             current = j;
             var sides = legs(j);
             if (sides.size() == 2
-                    && !track(sides.getFirst()).equals(track(sides.getLast()))
+                    && !track(Compat.first(sides)).equals(track(Compat.last(sides)))
                     && sides.stream().allMatch(l -> q.containsKey(track(l))))
                 mount(box("INDICATION_BREAK", "光带分界 " + p.name(j)), j, "", "");
         }
@@ -944,9 +946,9 @@ public final class Station6502 {
                                 "调车信号防护端");
                 if (allLegs.size() == 2) {
                     var back =
-                            allLegs.getFirst().equals(front)
-                                    ? allLegs.getLast()
-                                    : allLegs.getFirst();
+                            Compat.first(allLegs).equals(front)
+                                    ? Compat.last(allLegs)
+                                    : Compat.first(allLegs);
                     mount(l, s, "", "", front, back);
                 } else mount(l, s, "", "");
                 boolean inside = isTowardOuter(sz, s, front);

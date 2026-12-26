@@ -19,7 +19,7 @@ import java.util.*;
 
 public final class LogicalTurnoutBlockEntity extends SmartBlockEntity {
     public static final SoundEvent MOTOR =
-            SoundEvent.createVariableRangeEvent(ResourceLocation.parse("kuayue:turnout_motor"));
+            SoundEvent.createVariableRangeEvent(new ResourceLocation("kuayue:turnout_motor"));
     TurnoutItem.Selection selection;
     BlockPos parent;
     boolean connected;

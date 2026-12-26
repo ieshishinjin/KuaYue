@@ -25,10 +25,10 @@ public record TrainLine(
     private static TrainLine builtin(String name, boolean valve, boolean mechanical, String plug) {
         return register(
                 new TrainLine(
-                        ResourceLocation.fromNamespaceAndPath("kuayue", name),
+                        new ResourceLocation("kuayue", name),
                         valve,
                         mechanical,
-                        ResourceLocation.fromNamespaceAndPath("kuayue", plug)));
+                        new ResourceLocation("kuayue", plug)));
     }
 
     public boolean electrical() {

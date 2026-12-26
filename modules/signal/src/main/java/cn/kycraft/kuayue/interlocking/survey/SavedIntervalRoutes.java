@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.survey.SurveyDocument.*;
 import static cn.kycraft.kuayue.interlocking.survey.SurveyRails.*;
 
@@ -282,7 +284,7 @@ public final class SavedIntervalRoutes {
                     var delta = rail.xyz(rHi).subtract(a);
                     double lenSqr = delta.lengthSqr();
                     if (lenSqr > EPS) {
-                        double f = Math.clamp(mark.xyz().subtract(a).dot(delta) / lenSqr, 0, 1);
+                        double f = Compat.clamp(mark.xyz().subtract(a).dot(delta) / lenSqr, 0, 1);
                         at = rLo + (rHi - rLo) * f;
                     } else if (rHi - rLo <= EPS) {
                         at = rLo;

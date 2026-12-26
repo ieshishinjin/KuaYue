@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.cbi;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.cbi.CbiConditionHooks.EvaluationContext;
 import cn.kycraft.kuayue.interlocking.cbi.CbiConditionHooks.HookSlot;
 import cn.kycraft.kuayue.interlocking.cbi.CbiInterlockingTable.BlockGateEntry;
@@ -862,7 +864,7 @@ public final class CbiRuntimeEngine implements InterlockingHostEndpoint {
             ar.signalCommandedOpen = false;
             ar.commandedAspect = stopAspect;
             if (!ar.lockedSections.isEmpty()
-                    && sectionOccupiedValue(ar.lockedSections.getFirst()) == Value.ON) {
+                    && sectionOccupiedValue(Compat.first(ar.lockedSections)) == Value.ON) {
                 // Keep observing the train even while the cancellation timer is running.
                 ar.enteredRoute = true;
                 ar.phase = RoutePhase.RELEASING;
@@ -890,7 +892,7 @@ public final class CbiRuntimeEngine implements InterlockingHostEndpoint {
         // Occupancy of the first section is an irreversible entry observation even while
         // points are still moving. It must never be treated as a temporary motor pause.
         if (!ar.enteredRoute && !ar.lockedSections.isEmpty()) {
-            String first = ar.lockedSections.getFirst();
+            String first = Compat.first(ar.lockedSections);
             if (sectionOccupiedValue(first) == Value.ON) {
                 ar.enteredRoute = true;
                 ar.signalCommandedOpen = false;
@@ -1076,14 +1078,14 @@ public final class CbiRuntimeEngine implements InterlockingHostEndpoint {
         if (ar.releaseTimerTicks > 0 || !hasRedProof(entry.startPort().signalId())) return;
         // Release strictly from the front of the locked queue when three-point check is complete.
         while (!ar.lockedSections.isEmpty()) {
-            String front = ar.lockedSections.getFirst();
+            String front = Compat.first(ar.lockedSections);
             var st = ar.sectionProgress.getOrDefault(front, SectionReleaseState.CLEAR);
             Value occ = sectionOccupiedValue(front);
             if (st != SectionReleaseState.OCCUPIED_CURR || occ != Value.OFF) break;
             if (CbiConditionHooks.evaluatePermission(routeHooks.canReleaseSection(), ctx)
                     != Value.ON) break;
 
-            ar.lockedSections.removeFirst();
+            ar.lockedSections.remove(0);
             ar.sectionProgress.put(front, SectionReleaseState.CLEARED);
             if (!ar.firstSectionReleased) {
                 ar.firstSectionReleased = true;
@@ -1127,7 +1129,7 @@ public final class CbiRuntimeEngine implements InterlockingHostEndpoint {
             }
             return;
         }
-        if (sectionOccupiedValue(ar.lockedSections.getFirst()) == Value.ON) return;
+        if (sectionOccupiedValue(Compat.first(ar.lockedSections)) == Value.ON) return;
         for (int i = 1; i < ar.lockedSections.size(); i++) {
             if (sectionOccupiedValue(ar.lockedSections.get(i)) != Value.OFF) {
                 if (!ar.passageInvalid) {

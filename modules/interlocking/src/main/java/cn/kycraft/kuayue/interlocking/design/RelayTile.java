@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.design.RelayPlan.PER_BLOCK;
 import static cn.kycraft.kuayue.interlocking.design.RelayPlant.*;
 
@@ -296,9 +298,9 @@ final class RelayTile extends BlockEntity {
         }
         for (var j : board.junctions())
             for (var arc : j.arcs()) {
-                var a = arc.getFirst();
+                var a = Compat.first(arc);
                 var m = arc.get(1);
-                var end = arc.getLast();
+                var end = Compat.last(arc);
                 var prev = a;
                 for (int i = 1; i <= 6; i++) {
                     double t = i / 6d, v = 1 - t;

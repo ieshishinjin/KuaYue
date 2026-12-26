@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.time.RailwayClock;
 import cn.kycraft.kuayue.content.booking.OutlinkAddress;
 
@@ -447,8 +449,8 @@ final class KynMailScreen extends Screen implements KuaYueOsSession.Window {
         if (starting() || !containsWindowPoint(mx, my) || vertical == 0) return false;
         if (composing) return body.mouseScrolled(x(mx), y(my), horizontal, vertical);
         int step = vertical > 0 ? -1 : 1;
-        if (y(my) < 175) rowOffset = Math.clamp(rowOffset + step, 0, Math.max(0, folder().size() - LIST_ROWS));
-        else if (selected() != null) previewOffset = Math.clamp(previewOffset + step, 0, Math.max(0, preview(selected()).size() - previewRows()));
+        if (y(my) < 175) rowOffset = Compat.clamp(rowOffset + step, 0, Math.max(0, folder().size() - LIST_ROWS));
+        else if (selected() != null) previewOffset = Compat.clamp(previewOffset + step, 0, Math.max(0, preview(selected()).size() - previewRows()));
         return true;
     }
 

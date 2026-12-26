@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.concurrent.ThreadLocalRandom;
@@ -87,7 +89,7 @@ final class KuaYueMinefield {
     int seconds() { return status == Status.PLAYING ? elapsedSeconds() : finalSeconds; }
 
     private int elapsedSeconds() {
-        return (int) Math.clamp((clock.getAsLong() - startTime) / 1_000_000_000L, 0, 999);
+        return (int) Compat.clamp((clock.getAsLong() - startTime) / 1_000_000_000L, 0, 999);
     }
 
     boolean neighboring(int first, int second) {

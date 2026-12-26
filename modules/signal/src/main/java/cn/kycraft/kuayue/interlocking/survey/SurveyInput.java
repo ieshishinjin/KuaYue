@@ -13,7 +13,7 @@ import cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent;
 public record SurveyInput(Op op, UUID document, BlockPos pos, BezierTrackPointLocation curve,
         int step, String value, long token) implements CustomPacketPayload {
     public enum Op { CYCLE, USE, ANSWER, DISMISS, REFRESH, CONTEXT, SELECT_TOOL, SELECT_ACTION, EXECUTE_ACTION }
-    private static final Type<SurveyInput> TYPE = new Type<>(ResourceLocation.parse("kuayue:survey_input"));
+    private static final Type<SurveyInput> TYPE = new Type<>(new ResourceLocation("kuayue:survey_input"));
     @Override public Type<SurveyInput> type() { return TYPE; }
     public static void register(RegisterPayloadHandlersEvent event) {
         StreamCodec<FriendlyByteBuf, SurveyInput> codec = StreamCodec.of((b,m) -> {

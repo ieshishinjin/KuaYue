@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.driving.data.LkjData.ChoiceKind;
 
 import java.time.DateTimeException;
@@ -292,7 +294,7 @@ public final class LkjPanels {
                     || key.equals("left")
                     || key.equals("right")) {
                 focus =
-                        Math.clamp(
+                        Compat.clamp(
                                 focus
                                         + (key.equals("up")
                                                 ? -2

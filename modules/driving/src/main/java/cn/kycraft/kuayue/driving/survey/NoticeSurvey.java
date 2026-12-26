@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.driving.data.LkjData;
 import cn.kycraft.kuayue.interlocking.survey.*;
 import cn.kycraft.kuayue.interlocking.survey.RailwaySnapshot.Part;
@@ -66,7 +68,7 @@ public final class NoticeSurvey {
             extend(b, chain, next, covered);
         }
         if (terminal) {
-            var first = chain.getFirst();
+            var first = Compat.first(chain);
             var service = first.source().service();
             String line =
                     first.document().lines().stream()
@@ -97,7 +99,7 @@ public final class NoticeSurvey {
             paths.put(id, new LkjSurveyImport.Candidate(option, List.copyOf(chain)));
             if (paths.size() > 1024) throw new IllegalArgumentException("测绘图走向过多，请分图选点");
         }
-        chain.removeLast();
+        chain.remove(chain.size() - 1);
     }
 
     public List<String> options() {

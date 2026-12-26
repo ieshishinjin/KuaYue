@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.signal.turnout;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.simibubi.create.Create;
 import com.simibubi.create.content.trains.graph.*;
 import com.simibubi.create.content.trains.track.ITrackBlock;
@@ -28,7 +30,7 @@ public final class TurnoutItem extends BlockItem {
 
     public record Cycle(int amount) implements CustomPacketPayload {
         static final Type<Cycle> TYPE =
-                new Type<>(ResourceLocation.parse("kuayue:machine_direction"));
+                new Type<>(new ResourceLocation("kuayue:machine_direction"));
 
         public Type<Cycle> type() {
             return TYPE;
@@ -79,7 +81,7 @@ public final class TurnoutItem extends BlockItem {
                     || side > 2.8) return false;
             for (var tip : tips) {
                 var end = tip.subtract(site.getLocation());
-                double t = Math.clamp(along / Math.max(1, end.dot(axis)), 0, 1);
+                double t = Compat.clamp(along / Math.max(1, end.dot(axis)), 0, 1);
                 if (Math.abs(delta.subtract(end.scale(t * t)).cross(axis).y) < 1.46) return false;
             }
             return true;

@@ -78,7 +78,7 @@ public final class BogeyBlockTypeHandler implements TypeHandler<BogeyBlockDefini
                 EffectiveId.of(context.hostModId(), definition.defaultStyle())
         )).orElse(null);
         if (style != null && style.definition() instanceof BogeyStyleDefinition styleDefinition) {
-            ResourceLocation blockId = ResourceLocation.parse(
+            ResourceLocation blockId = new ResourceLocation(
                     EffectiveId.of(context.hostModId(), definition.id())
             );
             boolean declared = BogeyStyleVariantsTypeHandler.declaresBlock(
@@ -137,7 +137,7 @@ public final class BogeyBlockTypeHandler implements TypeHandler<BogeyBlockDefini
             BogeyBlockDefinition definition,
             ValidationContext context
     ) {
-        ResourceLocation id = ResourceLocation.parse(
+        ResourceLocation id = new ResourceLocation(
                 EffectiveId.of(context.hostModId(), definition.id()));
         return List.of(context.claim("minecraft:block", id));
     }
@@ -159,8 +159,8 @@ public final class BogeyBlockTypeHandler implements TypeHandler<BogeyBlockDefini
             );
         }
 
-        ResourceLocation blockId = ResourceLocation.parse(definition.id());
-        ResourceLocation defaultStyleId = ResourceLocation.parse(definition.defaultStyle());
+        ResourceLocation blockId = new ResourceLocation(definition.id());
+        ResourceLocation defaultStyleId = new ResourceLocation(definition.defaultStyle());
         Supplier<BogeyStyle> defaultStyle = () -> {
             BogeyStyle style = AllBogeyStyles.BOGEY_STYLES.get(defaultStyleId);
             if (style == null) {

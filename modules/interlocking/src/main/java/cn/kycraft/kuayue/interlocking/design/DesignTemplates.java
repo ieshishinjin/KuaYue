@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.design.LogicGraph.*;
 import static cn.kycraft.kuayue.interlocking.plan.InterlockingPlan.*;
 
@@ -146,7 +148,7 @@ public final class DesignTemplates {
 
     private Node join(Op op, List<Node> nodes) {
         if (nodes.isEmpty()) return add(Op.FALSE, "", "");
-        return nodes.size() == 1 ? nodes.getFirst() : add(op, "", "", nodes.toArray(Node[]::new));
+        return nodes.size() == 1 ? Compat.first(nodes) : add(op, "", "", nodes.toArray(Node[]::new));
     }
 
     private void generate() {
@@ -346,10 +348,10 @@ public final class DesignTemplates {
                     var next = read(w.to(), "开放");
                     if (green != null && !yellow.isEmpty())
                         lamp(
-                                green + "+" + yellow.getFirst(),
+                                green + "+" + Compat.first(yellow),
                                 all(clear, next, read(w.to(), "显示 U")));
                     if (green != null) lamp(green, all(clear, next));
-                    if (!yellow.isEmpty()) lamp(yellow.getFirst(), all(clear, read(w.to(), "关闭")));
+                    if (!yellow.isEmpty()) lamp(Compat.first(yellow), all(clear, read(w.to(), "关闭")));
                 }
         } else {
             String side = key("direction/" + id + "/true"),
@@ -362,14 +364,14 @@ public final class DesignTemplates {
                 direct.also.addAll(List.of("次架开放", "接续全部直向"));
                 var diverge = add(Op.READ, large, "开放");
                 diverge.also.addAll(List.of("次架开放", "接续侧向均≥18号"));
-                lamp(yellow.getFirst() + "S+" + yellow.get(1), add(Op.OR, "", "", direct, diverge));
+                lamp(Compat.first(yellow) + "S+" + yellow.get(1), add(Op.OR, "", "", direct, diverge));
             }
             if (project.objects.containsKey(side) && !yellow.isEmpty())
                 lamp(String.join("+", yellow.stream().limit(2).toList()), read(side, "开放"));
             if (project.objects.containsKey(straight)) {
                 if (green != null && plan.signals.get(id).kind() != SurveyRails.SignalKind.ENTRY)
                     lamp(green, all(read(straight, "开放"), read(d.area(), "允许发车")));
-                if (!yellow.isEmpty()) lamp(yellow.getFirst(), read(straight, "开放"));
+                if (!yellow.isEmpty()) lamp(Compat.first(yellow), read(straight, "开放"));
             }
         }
         lamp(red, add(Op.TRUE, "", ""));
@@ -387,7 +389,7 @@ public final class DesignTemplates {
             if (!w.block()) return add(Op.FALSE, "", "");
             var next = plan.next(w.id(), true).stream().map(plan.ways::get).filter(Way::block).toList();
             if (next.size() != 1) return add(Op.FALSE, "", "");
-            return all(read(w.to(), "开放"), read(next.getFirst().to(),
+            return all(read(w.to(), "开放"), read(Compat.first(next).to(),
                     code.equals("U2S") ? "显示 UUS" : "显示 UU"));
         }
         var lamp = read(w.to(), "显示 " + (code.equals("HU") ? "H" : code));
@@ -409,7 +411,7 @@ public final class DesignTemplates {
             var in = arriving.getOrDefault(sigId, List.of());
             var out = leaving.getOrDefault(sigId, List.of());
             if (in.size() != 1 || out.size() != 1) return null;
-            cur = forward ? out.getFirst() : in.getFirst();
+            cur = forward ? Compat.first(out) : Compat.first(in);
         }
         return null;
     }
@@ -435,9 +437,9 @@ public final class DesignTemplates {
             // Separate opposing block requests whenever they share the same track or carrier band.
             boolean sameRunDir = blocks.size() == 1
                     || (blocks.stream().map(project.station::blockDirection).distinct().count() == 1
-                            && !project.station.blockDirection(blocks.getFirst()).isEmpty());
+                            && !project.station.blockDirection(Compat.first(blocks)).isEmpty());
             boolean oneBand = measured && areas.size() == 1
-                    && blocks.stream().allMatch(w -> w.area().equals(areas.getFirst()))
+                    && blocks.stream().allMatch(w -> w.area().equals(Compat.first(areas)))
                     && blocks.stream().map(project.station::blockBand).distinct().count() == 1
                     && sameRunDir;
             for (String direction : List.of("下行", "上行")) {
@@ -513,7 +515,7 @@ public final class DesignTemplates {
                     }
                     if (areas.size() == 1)
                         requests.add(
-                                all(read(id, code + "码条件"), read(areas.getFirst(), direction)));
+                                all(read(id, code + "码条件"), read(Compat.first(areas), direction)));
                     for (var track : tracks) {
                         var area = project.objects.get(track).area();
                         // Across a jurisdiction boundary the requesting direction must come from

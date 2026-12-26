@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.design.InterlockingProject.Page;
 import static cn.kycraft.kuayue.interlocking.design.LogicGraph.*;
 
@@ -57,7 +59,7 @@ public final class RelayPlan {
             return switch (op) {
                 case TRUE -> OPEN;
                 case FALSE -> LIVE;
-                case NOT -> parts.getFirst();
+                case NOT -> Compat.first(parts);
                 case AND, OR ->
                         join(
                                 op == Op.AND ? Op.OR : Op.AND,

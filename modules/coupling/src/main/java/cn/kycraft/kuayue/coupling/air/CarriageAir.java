@@ -14,7 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 /** A section of both pipes lives on the CDS even if this car only passes the air through. */
 public final class CarriageAir implements CarriageDeviceSystem {
     public static final CarriageSystemReg<CarriageAir> TYPE =
-            CarriageSystemReg.create(ResourceLocation.parse("kuayue:air"), CarriageAir::new);
+            CarriageSystemReg.create(new ResourceLocation("kuayue:air"), CarriageAir::new);
 
     public record Reading(
             double train,
@@ -26,7 +26,7 @@ public final class CarriageAir implements CarriageDeviceSystem {
 
     public static final CarriageEventBus.Type<Reading> PRESSURES =
             new CarriageEventBus.Type<>(
-                    ResourceLocation.parse("kuayue:air_reading"), Reading.class, true);
+                    new ResourceLocation("kuayue:air_reading"), Reading.class, true);
     private final CarriageEventBus.Port telemetry;
     private final CarriageDeviceManager car;
     private final CircuitLines lines;
@@ -64,7 +64,7 @@ public final class CarriageAir implements CarriageDeviceSystem {
     public void scan(net.minecraft.world.level.Level level) {
         if (level == null
                 || level.isClientSide
-                || !net.neoforged.fml.ModList.get().isLoaded("sable")) return;
+                || !net.minecraftforge.fml.ModList.get().isLoaded("sable")) return;
         for (var carrier :
                 cn.kycraft.lattice.create.compat.drive.ExternalTrainCarriers.carriers(
                         car.trainManager())) {

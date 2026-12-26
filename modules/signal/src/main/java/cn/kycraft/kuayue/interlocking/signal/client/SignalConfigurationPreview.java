@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.signal.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.content.scheduling.semaphore.SemaphoreModel;
 import cn.kycraft.kuayue.content.scheduling.semaphore.SignalInstallationDisplay;
 import cn.kycraft.kuayue.interlocking.signal.SignalConfiguration;
@@ -60,7 +62,7 @@ final class SignalConfigurationPreview extends UIElement {
                 e -> {
                     if (!dragging) return;
                     yaw += (e.x - mouseX) * .018f;
-                    pitch = Math.clamp(pitch + (e.y - mouseY) * .018f, -1.4f, 1.4f);
+                    pitch = Compat.clamp(pitch + (e.y - mouseY) * .018f, -1.4f, 1.4f);
                     mouseX = e.x;
                     mouseY = e.y;
                 });
@@ -70,7 +72,7 @@ final class SignalConfigurationPreview extends UIElement {
         addEventListener(
                 UIEvents.MOUSE_WHEEL,
                 e -> {
-                    zoom = Math.clamp(zoom * (float) Math.exp(.14 * e.deltaY), .45f, 5f);
+                    zoom = Compat.clamp(zoom * (float) Math.exp(.14 * e.deltaY), .45f, 5f);
                     e.stopPropagation();
                 });
     }

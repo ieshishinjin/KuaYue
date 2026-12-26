@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.cbi;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.design.ChannelKey;
 import cn.kycraft.kuayue.interlocking.design.FieldIndex;
 import cn.kycraft.kuayue.interlocking.design.InterlockingProject;
@@ -142,7 +144,7 @@ public record CbiPlan(
         }
         String resolvedName =
                 stationName == null || stationName.isBlank()
-                        ? (project.sheets.isEmpty() ? "CBI 车站" : project.sheets.getFirst().name())
+                        ? (project.sheets.isEmpty() ? "CBI 车站" : Compat.first(project.sheets).name())
                         : stationName;
 
         var sites = new LinkedHashMap<String, Site>();

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.driving.client.DevicePaint.*;
 
 import cn.kycraft.kuayue.driving.*;
@@ -12,7 +14,7 @@ import java.util.Locale;
 /** All strips and symbols share the same host-relative metre axis. */
 final class LkjRouteLayers {
     private static final ResourceLocation ATLAS =
-            ResourceLocation.parse("kuayue:textures/gui/lkj2000/devices.png");
+            new ResourceLocation("kuayue:textures/gui/lkj2000/devices.png");
     private static final int INK = 0xff5454fc;
 
     static int x(double meters) {
@@ -134,7 +136,7 @@ final class LkjRouteLayers {
         fit(g, f.label(), labelX, 375, 80, 16, INK);
         String mileage = String.format(Locale.ROOT, "%.3f", f.value());
         int mileageWidth = Math.min(58, (int) Math.ceil(textWidth(mileage, 12)));
-        fit(g, mileage, Math.clamp(center - 15, 46, 746 - mileageWidth), 435, 58, 12, INK);
+        fit(g, mileage, Compat.clamp(center - 15, 46, 746 - mileageWidth), 435, 58, 12, INK);
     }
 
     private static void body(GuiGraphics g, int x, int y, int u, int v, int w, int h) {

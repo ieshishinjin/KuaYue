@@ -33,10 +33,10 @@ public final class KuaYueCreativeTabs {
                 .title(Component.translatable(titleKey))
                 .icon(() -> {
                     Item item = BuiltInRegistries.ITEM.get(
-                            ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, iconItemPath));
+                            new ResourceLocation(KuaYue.MODID, iconItemPath));
                     if (item == null || item == net.minecraft.world.item.Items.AIR) {
                         item = BuiltInRegistries.ITEM.get(
-                                ResourceLocation.withDefaultNamespace(fallbackItemPath));
+                                new ResourceLocation("minecraft", fallbackItemPath));
                     }
                     return new ItemStack(item);
                 })

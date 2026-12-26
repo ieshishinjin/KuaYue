@@ -50,7 +50,7 @@ public enum OfficeIcon {
     PROFILE(44);
 
     private static final ResourceLocation ATLAS =
-            ResourceLocation.fromNamespaceAndPath("kuayue", "textures/gui/office/tools.png");
+            new ResourceLocation("kuayue", "textures/gui/office/tools.png");
     private final int u, v;
 
     OfficeIcon(int tile) {

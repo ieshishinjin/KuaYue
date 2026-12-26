@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.plan;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.plan.InterlockingPlan.AreaKind;
 import cn.kycraft.kuayue.interlocking.plan.InterlockingPlan.Kind;
 import cn.kycraft.kuayue.interlocking.survey.SurveyRails.SignalKind;
@@ -91,8 +93,8 @@ public final class SwitchZones {
             allVertices.add(ends.a());
             allVertices.add(ends.b());
             if (!span.line().isEmpty()) {
-                vertexPos.putIfAbsent(ends.a(), span.line().getFirst());
-                vertexPos.putIfAbsent(ends.b(), span.line().getLast());
+                vertexPos.putIfAbsent(ends.a(), Compat.first(span.line()));
+                vertexPos.putIfAbsent(ends.b(), Compat.last(span.line()));
             }
             fullAdj.computeIfAbsent(ends.a(), k -> new LinkedHashSet<>()).add(span.id());
             fullAdj.computeIfAbsent(ends.b(), k -> new LinkedHashSet<>()).add(span.id());
@@ -255,7 +257,7 @@ public final class SwitchZones {
         for (var span : plan.spans.values()) {
             if (!area.equals(span.area()) || span.line().size() < 2) continue;
             if (!stockTracks.isEmpty() && !stockTracks.contains(span.track())) continue;
-            var delta = span.line().getLast().subtract(span.line().getFirst());
+            var delta = Compat.last(span.line()).subtract(Compat.first(span.line()));
             double len = delta.length();
             if (len > bestLen) {
                 bestLen = len;
@@ -276,8 +278,8 @@ public final class SwitchZones {
             if (!area.equals(span.area()) || span.line().isEmpty()) continue;
             var ends = plan.ends.get(span.id());
             if (ends == null) continue;
-            pos.putIfAbsent(ends.a(), span.line().getFirst());
-            pos.putIfAbsent(ends.b(), span.line().getLast());
+            pos.putIfAbsent(ends.a(), Compat.first(span.line()));
+            pos.putIfAbsent(ends.b(), Compat.last(span.line()));
         }
         for (var d : plan.devices.values()) {
             if (!area.equals(d.area())) continue;

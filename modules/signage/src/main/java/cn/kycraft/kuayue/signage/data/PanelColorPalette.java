@@ -40,7 +40,7 @@ public final class PanelColorPalette {
     }
 
     private static TagKey<Block> tag(String path) {
-        return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, path));
+        return TagKey.create(Registries.BLOCK, new ResourceLocation(KuaYue.MODID, path));
     }
 
     public static SeriesDefaults resolve(BlockState state) {

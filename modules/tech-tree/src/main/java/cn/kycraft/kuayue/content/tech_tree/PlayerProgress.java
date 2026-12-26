@@ -1,39 +1,60 @@
 package cn.kycraft.kuayue.content.tech_tree;
 
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.attachment.AttachmentType;
 
-import java.util.Objects;
-import java.util.function.Supplier;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
-/** NeoForge data attachment holding one player's tech tree progress. */
+/**
+ * Per-player tech tree progress stored in the player's persistent Forge NBT.
+ *
+ * <p>Forge 1.20.1 has no data attachment API, so the state lives in a compact NBT compound
+ * inside {@code player.getPersistentData()} and is cached while the player is online.</p>
+ */
 public final class PlayerProgress {
 
-    public static final ResourceLocation ATTACHMENT_ID = ResourceLocation.fromNamespaceAndPath("kuayue", "tech_tree");
-
-    /**
-     * Resolved lazily: the attachment registry does not exist while the mod object is being constructed,
-     * so the holder must not be dereferenced during {@code @PostConstruct}.
-     */
-    public static Supplier<AttachmentType<UnlockState>> SUPPLIER;
-
-    /** @deprecated resolve through {@link #of(ServerPlayer)} so the supplier is honoured. */
-    @Deprecated
-    public static AttachmentType<UnlockState> TYPE;
+    public static final ResourceLocation ATTACHMENT_ID = new ResourceLocation("kuayue", "tech_tree");
+    private static final String TAG = "kuayue_tech_tree";
+    private static final Map<UUID, UnlockState> CACHE = new ConcurrentHashMap<>();
 
     private PlayerProgress() {
     }
 
-    public static AttachmentType<UnlockState> type() {
-        AttachmentType<UnlockState> resolved = TYPE;
-        if (resolved == null) {
-            resolved = Objects.requireNonNull(SUPPLIER, "tech tree attachment was never registered").get();
-        }
-        return resolved;
+    /** Returns the live progress object for a player, loading it from persistent data on first use. */
+    public static UnlockState of(ServerPlayer player) {
+        return CACHE.computeIfAbsent(player.getUUID(), id -> load(player));
     }
 
-    public static UnlockState of(ServerPlayer player) {
-        return player.getData(type());
+    private static UnlockState load(ServerPlayer player) {
+        UnlockState state = new UnlockState();
+        CompoundTag data = player.getPersistentData();
+        if (data.contains(TAG, net.minecraft.nbt.Tag.TAG_COMPOUND)) {
+            state.read(data.getCompound(TAG), player.level().registryAccess());
+        }
+        return state;
+    }
+
+    /** Writes the cached progress back to the player's persistent data. */
+    public static void save(ServerPlayer player) {
+        UnlockState state = CACHE.get(player.getUUID());
+        if (state == null) return;
+        CompoundTag tag = new CompoundTag();
+        state.write(tag, player.level().registryAccess());
+        player.getPersistentData().put(TAG, tag);
+    }
+
+    /** Copies cached progress when the player entity is cloned across dimensions/death. */
+    public static void clone(ServerPlayer original, ServerPlayer replacement) {
+        UnlockState existing = CACHE.remove(original.getUUID());
+        if (existing == null) existing = load(original);
+        CACHE.put(replacement.getUUID(), existing);
+    }
+
+    /** Drops cached state when the player disconnects. */
+    public static void unload(UUID playerId) {
+        CACHE.remove(playerId);
     }
 }

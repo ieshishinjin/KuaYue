@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.driving.client.DevicePaint.*;
 import static cn.kycraft.kuayue.driving.LkjSpeedPlot.*;
 
@@ -37,7 +39,7 @@ final class LkjSpeedLayers {
 
     private static void ruler(GuiGraphics g, LkjSpeedPlot plot) {
         int x = LkjPlotAxis.LEFT + 1;
-        int red = Math.clamp(plot.headY(), TOP + 35, BOTTOM - 58);
+        int red = Compat.clamp(plot.headY(), TOP + 35, BOTTOM - 58);
         int top = red - 35, bottom = red + 57;
         fill(g, x, top, 50, bottom - top, BLACK);
         fill(g, x, top + 2, 15, bottom - top - 4, 0xff808080);
@@ -48,7 +50,7 @@ final class LkjSpeedLayers {
             fill(g, x + 15, red + 20, 33, (warning.warningRange() - 2) * 10, warning.color());
         fill(g, x + 15, red, 33, 2, RED);
         int margin = warning.margin();
-        int green = red + Math.clamp(margin, -3, 5) * 10;
+        int green = red + Compat.clamp(margin, -3, 5) * 10;
         fill(g, x + 15, green, 33, 1, GREEN);
         if (margin > 0) {
             int size = Math.min(18, margin * 10 - 2);

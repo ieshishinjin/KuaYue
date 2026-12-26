@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.driving.client.DevicePaint.*;
 
 import cn.kycraft.kuayue.driving.LkjMaintenance;
@@ -184,7 +186,7 @@ final class LkjMaintenanceLayout {
 
     private static void progressBar(GuiGraphics g, int x, int y, double fraction) {
         fill(g, x, y, 201, 17, PAPER);
-        fill(g, x, y, (int) Math.round(201 * Math.clamp(fraction, 0, 1)), 17, BLUE);
+        fill(g, x, y, (int) Math.round(201 * Compat.clamp(fraction, 0, 1)), 17, BLUE);
     }
 
     private static boolean extended(LkjMaintenance.View v) {

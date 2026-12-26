@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import net.minecraft.nbt.CompoundTag;
 
 import java.util.ArrayList;
@@ -23,7 +25,7 @@ public final class LkjSpeedHistory {
         public View {
             LkjCurve.nonnegative(distance);
             runs = List.copyOf(runs);
-            if (runs.size() > MAX_RUNS || !runs.isEmpty() && runs.getLast().start >= distance)
+            if (runs.size() > MAX_RUNS || !runs.isEmpty() && Compat.last(runs).start >= distance)
                 throw new IllegalArgumentException("history window");
         }
     }
@@ -68,7 +70,7 @@ public final class LkjSpeedHistory {
         int control = point == null ? -1 : (int) Math.floor(point.allowedSpeedKph());
         boolean platform = LkjSpeedRestriction.platform(point);
         var runs = view.runs;
-        var last = runs.isEmpty() ? null : runs.getLast();
+        var last = runs.isEmpty() ? null : Compat.last(runs);
         boolean append = last == null || last.actual != actual || last.control != control
                 || last.platform != platform;
         double window = LkjPlotAxis.behindMeters();
@@ -83,7 +85,7 @@ public final class LkjSpeedHistory {
                 // Carry sub-interval travel into the next run, never round each tick to pixels.
                 if (!next.isEmpty() && start - last.start < window / (MAX_RUNS - 1))
                     start = next.removeLast().start;
-                if (next.size() >= MAX_RUNS) next.removeFirst();
+                if (next.size() >= MAX_RUNS) next.remove(0);
                 next.add(new Run(start, actual, control, platform));
             }
             runs = next;
@@ -115,7 +117,7 @@ public final class LkjSpeedHistory {
             var runs = new ArrayList<Run>();
             for (int i = 0; i < starts.length; i++) {
                 double start = Double.longBitsToDouble(starts[i]);
-                if (!runs.isEmpty() && start <= runs.getLast().start) return;
+                if (!runs.isEmpty() && start <= Compat.last(runs).start) return;
                 int value = values[2 * i + 1];
                 runs.add(new Run(start, values[2 * i], Math.abs(value) - 1, value > 0));
             }

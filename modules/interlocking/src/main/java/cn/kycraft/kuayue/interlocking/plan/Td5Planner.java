@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.plan;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.plan.*;
 import cn.kycraft.kuayue.interlocking.survey.*;
 
@@ -123,8 +125,8 @@ final class Td5Planner {
                     || !Double.isFinite(r.hi() - r.lo()))
                 throw new Limit("轨道 " + r.edge() + " 的测绘范围无效");
             if (r.a().equals(r.b())) throw new Limit("轨道 " + r.edge() + " 的首尾在同一接点");
-            put(r, r.a(), r.shape().getFirst());
-            put(r, r.b(), r.shape().getLast());
+            put(r, r.a(), Compat.first(r.shape()));
+            put(r, r.b(), Compat.last(r.shape()));
             edges.computeIfAbsent(r.edge(), k -> new ArrayList<>()).add(r);
         }
         for (var list : edges.values()) {
@@ -153,8 +155,8 @@ final class Td5Planner {
         axis = direction.normalize();
         origin =
                 stocks.isEmpty()
-                        ? map.rails.getFirst().shape().getFirst()
-                        : stocks.getFirst().point().xyz();
+                        ? Compat.first(map.rails.getFirst().shape())
+                        : Compat.first(stocks).point().xyz();
         var anchors = new ArrayList<>(vertices.values());
         map.gates.forEach(g -> anchors.add(g.point().xyz()));
         map.insulators.forEach(j -> anchors.add(j.point().xyz()));
@@ -182,7 +184,7 @@ final class Td5Planner {
     }
 
     static Vec3 vector(Rail r) {
-        return r.shape().getLast().subtract(r.shape().getFirst());
+        return Compat.last(r.shape()).subtract(Compat.first(r.shape()));
     }
 
     double project(Vec3 p) {
@@ -229,8 +231,8 @@ final class Td5Planner {
     private boolean bend(String node) {
         if (degree(node) != 2 || marked.containsKey(node)) return true;
         var links = adj.get(node);
-        var a = away(links.getFirst(), node);
-        var b = away(links.getLast(), node);
+        var a = away(Compat.first(links), node);
+        var b = away(Compat.last(links), node);
         return Math.abs(a.x * b.z - b.x * a.z) > .001 || a.x * b.x + a.z * b.z >= 0;
     }
 
@@ -246,7 +248,7 @@ final class Td5Planner {
         for (var g : map.gates) {
             var p = g.point();
             var r = rail(p, g.forward());
-            double delta = u(r.shape().getLast()) - u(r.shape().getFirst());
+            double delta = u(Compat.last(r.shape())) - u(Compat.first(r.shape()));
             String name = g.number().isBlank() ? "#" + (signals.size() + 1) : g.number();
             if (delta == 0) throw new Limit("信号机 " + name + " 位于横向轨段，无法放置水平信号单元");
             if (!labels.add(name)) throw new Limit("信号机编号重复 " + name);
@@ -326,7 +328,7 @@ final class Td5Planner {
                 fork =
                         new Fork(
                                 node,
-                                drives.isEmpty() ? id : drives.getFirst(),
+                                drives.isEmpty() ? id : Compat.first(drives),
                                 String.join("/", labelsHere),
                                 arms,
                                 to);
@@ -360,7 +362,7 @@ final class Td5Planner {
                     at = rail.a().equals(at) ? rail.b() : rail.a();
                     if (degree(at) != 2) break;
                     var pair = adj.get(at);
-                    rail = pair.getFirst() == rail ? pair.getLast() : pair.getFirst();
+                    rail = Compat.first(pair) == rail ? Compat.last(pair) : Compat.first(pair);
                 }
                 if (degree(at) == 3 && u(vertices.get(at)) > u(vertices.get(f.node)))
                     links.put(new Ends(f.node, at), chain);
@@ -417,7 +419,7 @@ final class Td5Planner {
                         break;
                     }
                     var links = adj.get(at);
-                    r = links.getFirst() == r ? links.getLast() : links.getFirst();
+                    r = Compat.first(links) == r ? Compat.last(links) : Compat.first(links);
                 }
             }
         }
@@ -499,7 +501,7 @@ final class Td5Planner {
         }
         for (var st : stocks)
             if (st.pins().size() == 2) {
-                double a = u(st.pins().getFirst().xyz()), b = u(st.pins().getLast().xyz());
+                double a = u(Compat.first(st.pins()).xyz()), b = u(Compat.last(st.pins()).xyz());
                 if (a != b && columns.containsKey(a) && columns.containsKey(b)) gap(a, b, 8);
             }
         Double prev = null;

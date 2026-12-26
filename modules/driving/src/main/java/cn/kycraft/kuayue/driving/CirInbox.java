@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.radio.RadioDispatch.Document;
 import cn.kycraft.kuayue.time.RailwayClock;
 
@@ -101,7 +103,7 @@ public final class CirInbox {
     }
 
     int move(int type, int index) {
-        return Math.clamp(index, 0, Math.max(0, list(type).size() - 1));
+        return Compat.clamp(index, 0, Math.max(0, list(type).size() - 1));
     }
 
     boolean open(int type, int index) {
@@ -148,7 +150,7 @@ public final class CirInbox {
 
     void turn(int delta) {
         var e = current();
-        if (e != null) e.bookmark = offset = Math.clamp(offset + delta, 0, (body(e).size() - 1) / LINES);
+        if (e != null) e.bookmark = offset = Compat.clamp(offset + delta, 0, (body(e).size() - 1) / LINES);
     }
 
     boolean isSigned() {

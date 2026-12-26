@@ -47,8 +47,8 @@ public final class UnlockState {
         visibleGroups.clear();
         visibleNodes.clear();
         readStrings(tag, "nodes", raw -> unlocked.add(NodeLocation.parseFull(raw)));
-        readStrings(tag, "unlock_groups", raw -> unlockedGroups.add(ResourceLocation.parse(raw)));
-        readStrings(tag, "visible_groups", raw -> visibleGroups.add(ResourceLocation.parse(raw)));
+        readStrings(tag, "unlock_groups", raw -> unlockedGroups.add(new ResourceLocation(raw)));
+        readStrings(tag, "visible_groups", raw -> visibleGroups.add(new ResourceLocation(raw)));
         readStrings(tag, "visible_nodes", raw -> visibleNodes.add(NodeLocation.parseFull(raw)));
     }
 

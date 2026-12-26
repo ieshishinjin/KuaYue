@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.design.RelayPlant.*;
 
 import cn.kycraft.kuayue.interlocking.signal.ConfiguredSignalBlock;
@@ -43,7 +45,7 @@ public final class RelayEquipment {
     static Item indoor, desk, wire, pliers;
 
     static ResourceLocation id(String key) {
-        return ResourceLocation.fromNamespaceAndPath("kuayue", key);
+        return new ResourceLocation("kuayue", key);
     }
 
     public static void register(IEventBus bus) {
@@ -152,13 +154,13 @@ public final class RelayEquipment {
         PlayerUIMenuType.register(RelayMenu.ID, RelayMenu::new);
         MinecraftForge.EVENT_BUS.addListener(RelayWorld::tick);
         MinecraftForge.EVENT_BUS.addListener(
-                (net.neoforged.neoforge.event.level.BlockEvent.EntityPlaceEvent ev) -> {
+                (net.minecraftforge.event.level.BlockEvent.EntityPlaceEvent ev) -> {
                     if (ev.getLevel() instanceof ServerLevel server
                             && isFieldRelevant(ev.getPlacedBlock()))
                         RelayWorld.markRescan(server);
                 });
         MinecraftForge.EVENT_BUS.addListener(
-                (net.neoforged.neoforge.event.level.BlockEvent.BreakEvent ev) -> {
+                (net.minecraftforge.event.level.BlockEvent.BreakEvent ev) -> {
                     if (ev.getLevel() instanceof ServerLevel server
                             && isFieldRelevant(ev.getState()))
                         RelayWorld.markRescan(server);
@@ -169,11 +171,11 @@ public final class RelayEquipment {
                 (cn.kycraft.kuayue.interlocking.signal.line.TerminalLinesChangedEvent ev) ->
                         RelayWorld.markRescan(ev.level));
         MinecraftForge.EVENT_BUS.addListener(
-                (net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent ev) -> {
+                (net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent ev) -> {
                     if (ev.getEntity() instanceof ServerPlayer sp) WirePackets.clear(sp);
                 });
         MinecraftForge.EVENT_BUS.addListener(
-                (net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerChangedDimensionEvent
+                (net.minecraftforge.event.entity.player.PlayerEvent.PlayerChangedDimensionEvent
                                 ev) -> {
                     if (ev.getEntity() instanceof ServerPlayer sp) WirePackets.clear(sp);
                 });
@@ -219,9 +221,9 @@ public final class RelayEquipment {
         }
         var blockIssues = Station6502.blockProblems(p);
         if (!blockIssues.isEmpty())
-            throw new IllegalArgumentException(blockIssues.getFirst().getMessage());
+            throw new IllegalArgumentException(Compat.first(blockIssues).getMessage());
         var errors = p.check();
-        if (!errors.isEmpty()) throw new IllegalArgumentException(errors.getFirst());
+        if (!errors.isEmpty()) throw new IllegalArgumentException(Compat.first(errors));
         var plan = new RelayPlan(p);
         boolean includesDesk = !stationAreas.isEmpty();
         return new PrintJob(plan, includesDesk ? 2 : 1, includesDesk);
@@ -235,7 +237,7 @@ public final class RelayEquipment {
             PrintJob job) {
         var plan = job.plan();
         String dimension = player.level().dimension().location().toString();
-        String stationName = name.isBlank() ? p.sheets.getFirst().name() : name;
+        String stationName = name.isBlank() ? Compat.first(p.sheets).name() : name;
         String hash = planDigest(plan, dimension, stationName);
         var world = RelayWorld.get(player.serverLevel());
         var existing = world.existing(dimension, hash);

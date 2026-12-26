@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.design.CbiScreenLayout.Point2D;
 import cn.kycraft.kuayue.interlocking.plan.InterlockingPlan;
 import cn.kycraft.kuayue.interlocking.plan.InterlockingPlan.Kind;
@@ -125,7 +127,7 @@ public record DmisDiagram(String area, List<Window> windows, List<Path> paths, U
                                                     && (!in
                                                             || w.tracks()
                                                                     .contains(
-                                                                            way.tracks().getLast()))
+                                                                            Compat.last(way.tracks())))
                                                     && (in
                                                             || !w.tracks()
                                                                     .contains(
@@ -133,7 +135,7 @@ public record DmisDiagram(String area, List<Window> windows, List<Path> paths, U
                                                                                     .getFirst())))
                             .toList();
             if (candidates.size() != 1) continue;
-            var stock = candidates.getFirst();
+            var stock = Compat.first(candidates);
             var throat = way.tracks().stream().filter(t -> !stock.tracks().contains(t)).toList();
             if (throat.isEmpty()) continue;
             var reverse = new TreeMap<String, Boolean>();

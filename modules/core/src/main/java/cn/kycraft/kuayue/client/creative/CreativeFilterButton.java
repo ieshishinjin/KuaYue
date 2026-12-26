@@ -18,9 +18,9 @@ final class CreativeFilterButton extends AbstractWidget {
     static final int SIZE = 20;
     private static final int EXPANDED_WIDTH = 40;
     private static final ResourceLocation BACKGROUND =
-            ResourceLocation.fromNamespaceAndPath("kuayue", "textures/gui/button_background.png");
+            new ResourceLocation("kuayue", "textures/gui/button_background.png");
     private static final ResourceLocation SELECTED_BACKGROUND =
-            ResourceLocation.fromNamespaceAndPath("kuayue", "textures/gui/chosen_button_background.png");
+            new ResourceLocation("kuayue", "textures/gui/chosen_button_background.png");
 
     private final CreativeFilterCatalog.Entry entry;
     private final Runnable action;

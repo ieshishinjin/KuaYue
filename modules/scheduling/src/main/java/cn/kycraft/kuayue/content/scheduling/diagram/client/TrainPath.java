@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.diagram.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.content.scheduling.diagram.Timetable.*;
 
 import cn.kycraft.kuayue.content.scheduling.diagram.SectionSpeed;
@@ -146,7 +148,7 @@ final class TrainPath {
     private void extend(Exit e, int end) {
         var line = line(e.route);
         for (int row = e.row; row != end; row += e.step()) {
-            visits.getLast().exit = new Exit(e.route, row, e.up);
+            Compat.last(visits).exit = new Exit(e.route, row, e.up);
             visits.add(new Visit(line, row + e.step(), e.up));
         }
     }
@@ -157,8 +159,8 @@ final class TrainPath {
         int from = up ? line.stations().size() - 1 : 0;
         int to = up ? 0 : line.stations().size() - 1;
         if (!before.isEmpty()) {
-            int a = indexOf(line, before.getFirst().station.id());
-            int b = indexOf(line, before.getLast().station.id());
+            int a = indexOf(line, Compat.first(before).station.id());
+            int b = indexOf(line, Compat.last(before).station.id());
             if (a >= 0 && b >= 0 && a != b) {
                 from = up ? Math.max(a, b) : Math.min(a, b);
                 to = up ? Math.min(a, b) : Math.max(a, b);
@@ -270,8 +272,8 @@ final class TrainPath {
         if (index < 1 || index > latest()) throw new IllegalArgumentException("终点超出范围");
         if (index < size()) {
             visits.subList(index + 1, size()).clear();
-            visits.getLast().exit = null;
-            visits.getLast().number = "";
+            Compat.last(visits).exit = null;
+            Compat.last(visits).number = "";
         } else {
             var e = at(size() - 2).exit;
             extend(new Exit(e.route, e.next(), e.up), e.row + (index - size() + 2) * e.step());

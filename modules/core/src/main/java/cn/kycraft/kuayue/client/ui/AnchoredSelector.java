@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.client.ui;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.lowdragmc.lowdraglib2.gui.ui.elements.Selector;
 import com.lowdragmc.lowdraglib2.gui.ui.event.UIEvents;
 
@@ -31,7 +33,7 @@ public class AnchoredSelector<T> extends Selector<T> {
                                             selector.getPositionY() + selector.getSizeHeight()));
                     float width = Math.max(130, selector.getSizeWidth());
                     float x =
-                            Math.clamp(
+                            Compat.clamp(
                                     anchor.x - root.getPositionX(),
                                     0f,
                                     Math.max(0, root.getSizeWidth() - width));

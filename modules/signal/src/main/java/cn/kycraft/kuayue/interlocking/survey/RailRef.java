@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.simibubi.create.content.trains.graph.*;
 
 import net.createmod.catnip.data.Couple;
@@ -130,7 +132,7 @@ public record RailRef(
                             graph,
                             n,
                             edge.node2.getLocation(),
-                            Math.clamp(offset, 0, edge.getLength()));
+                            Compat.clamp(offset, 0, edge.getLength()));
             }
         }
         return null;

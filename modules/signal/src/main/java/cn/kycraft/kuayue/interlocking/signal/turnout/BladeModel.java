@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.signal.turnout;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.signal.turnout.TurnoutRails.*;
 import static cn.kycraft.kuayue.interlocking.signal.turnout.TurnoutTrackModel.*;
 
@@ -118,7 +120,7 @@ final class BladeModel {
         // including its own taper when it is another switch blade.
         Head closed(double u) {
             if (outside == null || u >= heel) return nativeHead(u);
-            double t = Math.clamp(u / heel, 0, 1);
+            double t = Compat.clamp(u / heel, 0, 1);
             double w = nativeHead(u).width() * BladeJoints.bladeWidth(t);
             return outside.closed(u).seat(BladeJoints.seatedCentre(t, tip, finish, slope), w);
         }
@@ -402,7 +404,7 @@ final class BladeModel {
                 // Use one ordered strip for the entire rail, including the wings.
                 // Adjacent crossings in a three-way can share the same section.
                 double start = c.frog.throat(), stop = c.frog.fork();
-                int steps = Math.clamp((int) Math.ceil((stop - start) / .11), 6, 24);
+                int steps = Compat.clamp((int) Math.ceil((stop - start) / .11), 6, 24);
                 for (int j = 0; j < steps; j++)
                     marks.add(Mth.lerp((double) j / steps, start, stop));
                 marks.add(c.frog.nose());
@@ -511,7 +513,7 @@ final class BladeModel {
     private Cross addNose(Run rail, Crossing c) {
         var f = c.frog;
         var previous = nose(rail, c, f.nose());
-        int tiles = Math.clamp((int) Math.round((f.fork() - f.nose()) / rail.part.length()), 1, 6);
+        int tiles = Compat.clamp((int) Math.round((f.fork() - f.nose()) / rail.part.length()), 1, 6);
         for (int i = 0; i < tiles * 3; i++) {
             var next =
                     nose(
@@ -660,7 +662,7 @@ final class BladeModel {
     record Rod(double along, double left, double right) {}
 
     Rod rod(double along, double stroke) {
-        double u = Math.clamp(along, movement.toe() * .94, movement.heel() * .8);
+        double u = Compat.clamp(along, movement.toe() * .94, movement.heel() * .8);
         var base =
                 attachments.computeIfAbsent(
                         u,

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.survey.SurveyRails.*;
 
 import cn.kycraft.kuayue.interlocking.survey.SurveyDocument.Route;
@@ -92,7 +94,7 @@ public final class PaperMileage {
         for (var m : r.mileage) {
             if (m.pending) continue;
             var at = offsets(path, m.point);
-            if (!at.isEmpty()) out.add(new Calibration(at.getFirst(), m.millimetres));
+            if (!at.isEmpty()) out.add(new Calibration(Compat.first(at), m.millimetres));
         }
         return out;
     }

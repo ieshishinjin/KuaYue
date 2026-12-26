@@ -17,7 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 public final class TechTreeTextures {
 
     public static final ResourceLocation TABLE_BUTTONS =
-            ResourceLocation.fromNamespaceAndPath("kuayue", "textures/gui/tech_tree/blueprint_table/blueprint_buttons.png");
+            new ResourceLocation("kuayue", "textures/gui/tech_tree/blueprint_table/blueprint_buttons.png");
 
     /** Sheet dimensions, hard-coded so no texture-manager probing is involved. */
     private static final int BUTTONS = 128;
@@ -25,20 +25,20 @@ public final class TechTreeTextures {
     /** Group-unlock panel: its own 120x80 sheet. */
     /** Node plate sprite: one 64x32 sheet, drawn at 32x16 on the board. */
     private static final ResourceLocation NODE_PLATE =
-            ResourceLocation.fromNamespaceAndPath("kuayue",
+            new ResourceLocation("kuayue",
                     "textures/gui/tech_tree/blueprint_table/node_plate.png");
 
     private static final ResourceLocation UNLOCK_BOARD =
-            ResourceLocation.fromNamespaceAndPath("kuayue", "textures/gui/tech_tree/blueprint_table/group_unlock_board.png");
+            new ResourceLocation("kuayue", "textures/gui/tech_tree/blueprint_table/group_unlock_board.png");
 
     private static final ResourceLocation TABLE_SHEET =
-            ResourceLocation.fromNamespaceAndPath("kuayue", "textures/gui/tech_tree/blueprint_table/blueprint_table.png");
+            new ResourceLocation("kuayue", "textures/gui/tech_tree/blueprint_table/blueprint_table.png");
 
     private static final ResourceLocation TABLE_SHEET_NO_INVENTORY =
-            ResourceLocation.fromNamespaceAndPath("kuayue", "textures/gui/tech_tree/blueprint_table/blueprint_table_no_sub.png");
+            new ResourceLocation("kuayue", "textures/gui/tech_tree/blueprint_table/blueprint_table_no_sub.png");
 
     private static final ResourceLocation TABLE_SHEET_COMPLETED =
-            ResourceLocation.fromNamespaceAndPath("kuayue", "textures/gui/tech_tree/blueprint_table/blueprint_table_completed.png");
+            new ResourceLocation("kuayue", "textures/gui/tech_tree/blueprint_table/blueprint_table_completed.png");
 
     private TechTreeTextures() {
     }

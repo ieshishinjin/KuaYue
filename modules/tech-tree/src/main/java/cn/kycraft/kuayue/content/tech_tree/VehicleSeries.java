@@ -21,7 +21,7 @@ public enum VehicleSeries {
     ASSEMBLY("Assembly", "carriage_marshalled"),
     EMU("EMU", "carriage_cr200j");
 
-    public static final ResourceLocation GROUP = ResourceLocation.fromNamespaceAndPath("kuayue", "carriage_blueprint_group");
+    public static final ResourceLocation GROUP = new ResourceLocation("kuayue", "carriage_blueprint_group");
 
     public final String fallbackName;
     private final List<String> vehicles;

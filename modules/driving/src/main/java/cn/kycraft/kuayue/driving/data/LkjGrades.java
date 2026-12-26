@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.data;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.driving.data.LkjData.Grade;
 import java.util.*;
 
@@ -23,7 +25,7 @@ final class LkjGrades {
         var result = new ArrayList<Grade>();
         for (var grade : sorted) {
             if (grade.perMille() == 0) continue;
-            var previous = result.isEmpty() ? null : result.getLast();
+            var previous = result.isEmpty() ? null : Compat.last(result);
             if (previous != null && previous.to() == grade.from()
                     && previous.perMille() == grade.perMille())
                 result.set(result.size() - 1, new Grade(previous.from(), grade.to(), grade.perMille()));

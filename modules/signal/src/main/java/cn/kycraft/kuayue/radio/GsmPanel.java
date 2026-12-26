@@ -34,7 +34,7 @@ final class GsmPanel {
             int selected,
             List<GsmNetwork.Channel> channels)
             implements CustomPacketPayload {
-        static final Type<View> TYPE = new Type<>(ResourceLocation.parse("kuayue:gsmr_panel"));
+        static final Type<View> TYPE = new Type<>(new ResourceLocation("kuayue:gsmr_panel"));
 
         public Type<View> type() {
             return TYPE;
@@ -49,7 +49,7 @@ final class GsmPanel {
     }
 
     record Edit(UUID token, Action action, int id, String name) implements CustomPacketPayload {
-        static final Type<Edit> TYPE = new Type<>(ResourceLocation.parse("kuayue:gsmr_select"));
+        static final Type<Edit> TYPE = new Type<>(new ResourceLocation("kuayue:gsmr_select"));
 
         public Type<Edit> type() {
             return TYPE;

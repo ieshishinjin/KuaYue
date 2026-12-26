@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import java.util.*;
 import java.util.function.BiFunction;
 
@@ -368,7 +370,7 @@ public final class LogicGraph {
     public boolean validOutput(Op expected, String owner, String key) {
         var results = nodes.stream().filter(n -> n.op.sink()).toList();
         if (results.size() != 1) return false;
-        var out = results.getFirst();
+        var out = Compat.first(results);
         return out.op == expected
                 && owner.equals(out.target)
                 && key.equals(out.port)

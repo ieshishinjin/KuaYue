@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.lowdragmc.lowdraglib2.gui.ui.*;
 import com.lowdragmc.lowdraglib2.gui.ui.elements.*;
 import com.lowdragmc.lowdraglib2.gui.ui.event.UIEvents;
@@ -146,7 +148,7 @@ final class AtlasPrintLayout {
 
     private void pick(List<UUID> ids) {
         if (ids.size() == 1) {
-            var slot = diagram.slots.get(ids.getFirst());
+            var slot = diagram.slots.get(Compat.first(ids));
             if (slot != null) chosen.flip(slot);
             updateLabels();
             return;

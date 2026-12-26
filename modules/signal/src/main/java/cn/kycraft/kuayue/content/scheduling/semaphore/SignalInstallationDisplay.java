@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.semaphore;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.signal.RouteIndicator;
 import cn.kycraft.kuayue.interlocking.signal.SignalConfiguration;
 
@@ -102,7 +104,7 @@ public final class SignalInstallationDisplay extends LowerSemaphoreDisplayModel 
 
     // The model faces -Z, so an observer looking at it sees the +X pole on their left.
     private SignalConfiguration.Column column(boolean negativeX) {
-        return negativeX ? installation.columns().getLast() : installation.columns().getFirst();
+        return negativeX ? Compat.last(installation.columns()) : Compat.first(installation.columns());
     }
 
     SignalConfiguration.Lamp lens(int index, boolean negativeX) {

@@ -21,7 +21,7 @@ import net.minecraftforge.client.event.RenderLevelStageEvent;
 public final class CarriageLinkRenderer {
     static final RenderType SPAN =
             RenderType.entityCutoutNoCull(
-                    ResourceLocation.withDefaultNamespace("textures/block/white_concrete.png"));
+                    new ResourceLocation("minecraft", "textures/block/white_concrete.png"));
 
     private CarriageLinkRenderer() {}
 

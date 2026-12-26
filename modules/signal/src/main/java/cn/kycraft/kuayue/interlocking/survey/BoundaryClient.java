@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.survey.BoundaryEditor.*;
 
 import com.simibubi.create.AllItems;
@@ -89,7 +91,7 @@ public final class BoundaryClient {
         var end = b.add(0, .29, 0);
         outline.showAABB(id, AABB.ofSize(end, .52, .56, .52)).colored(color).lineWidth(.055f);
         var delta = end.subtract(a);
-        int count = Math.clamp((int) Math.ceil(delta.length() * 1.6), 1, 100);
+        int count = Compat.clamp((int) Math.ceil(delta.length() * 1.6), 1, 100);
         for (int i = 0; i < count; i++) {
             var start = a.add(delta.scale((double) i / count));
             if (Minecraft.getInstance().player.distanceToSqr(start) > 96 * 96) continue;

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.client.ui.ComputerSkin;
 import cn.kycraft.kuayue.content.booking.ComputerNetwork;
 import net.minecraft.client.gui.GuiGraphics;
@@ -78,7 +80,7 @@ final class DrawingScreen extends Screen {
         name.setHint(Component.literal("扫描件名称"));
         name.setValue(draft);
         button("扫描原稿", 201, 31, 89, false, this::scan);
-        page = Math.clamp(page, 0, Math.max(0, (drawings.size() - 1) / 5));
+        page = Compat.clamp(page, 0, Math.max(0, (drawings.size() - 1) / 5));
         for (int i = page * 5; i < Math.min(drawings.size(), page * 5 + 5); i++) {
             String path = drawings.get(i);
             button(path.substring(ComputerNetwork.SCANS.length()), 12, 58 + (i % 5) * 18, 276, true, () -> pc.choose(path));
@@ -91,7 +93,7 @@ final class DrawingScreen extends Screen {
 
     @Override public void render(GuiGraphics g, int x, int y, float t) {
         renderBackground(g, x, y, t);
-        int rim = Math.clamp(Math.min(left, 2 * top / 3), 0, 8);
+        int rim = Compat.clamp(Math.min(left, 2 * top / 3), 0, 8);
         if (rim >= 5) new ComputerSkin.Monitor(left, top, 300, 212, 1, rim).draw(g);
         TrsSkin.windowChrome(g, left, top, 300, 212);
         TrsSkin.modalTitleBar(g, left + 3, top + 3, 294, 19);

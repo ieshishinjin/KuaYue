@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.driving.client.DevicePaint.*;
 
 import cn.kycraft.kuayue.driving.*;
@@ -51,7 +53,7 @@ public final class EquipmentLayout {
                                             g,
                                             menu.view.rows().isEmpty()
                                                     ? ""
-                                                    : menu.view.rows().getFirst(),
+                                                    : Compat.first(menu.view.rows()),
                                             0,
                                             0,
                                             540,
@@ -153,7 +155,7 @@ public final class EquipmentLayout {
                                                     12,
                                                     BLACK);
                                         if (!menu.view.rows().isEmpty()
-                                                && menu.view.rows().getFirst().startsWith("通过"))
+                                                && Compat.first(menu.view.rows()).startsWith("通过"))
                                             input(g, number[0], 20, 220, 490, 30, true);
                                     }
                                     g.pose().popPose();
@@ -191,7 +193,7 @@ public final class EquipmentLayout {
         root.addEventListener(
                 UIEvents.KEY_DOWN,
                 e -> {
-                    if (menu.view.rows().isEmpty() || !menu.view.rows().getFirst().startsWith("通过"))
+                    if (menu.view.rows().isEmpty() || !Compat.first(menu.view.rows()).startsWith("通过"))
                         return;
                     if (e.keyCode == 257) send.accept("number:" + number[0]);
                     else if (e.keyCode == 259 && !number[0].isEmpty())

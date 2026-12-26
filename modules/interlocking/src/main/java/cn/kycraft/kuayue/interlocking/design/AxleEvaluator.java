@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.design.RelayExchange.*;
 
 import java.util.List;
@@ -10,8 +12,8 @@ final class AxleEvaluator {
 
     static AxleState evaluate(List<AxleReading> samples) {
         if (samples.size() != 2) return FAILED;
-        var a = samples.getFirst();
-        var b = samples.getLast();
+        var a = Compat.first(samples);
+        var b = Compat.last(samples);
         var left = a.channel().local();
         var right = b.channel().local();
         if (!a.healthy()

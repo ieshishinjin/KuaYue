@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.diagram;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.content.scheduling.diagram.Timetable.*;
 
 import java.util.*;
@@ -74,7 +76,7 @@ public record WorkWindow(
         int index = day - calendarBase;
         return fixed == null
                 ? days.contains(index)
-                : fixed.runs(days.getFirst(), index, (weekday + calendarBase % 7) % 7);
+                : fixed.runs(Compat.first(days), index, (weekday + calendarBase % 7) % 7);
     }
 
     public void occurrences(int page, int weekday, int left, int right, IntConsumer draw) {

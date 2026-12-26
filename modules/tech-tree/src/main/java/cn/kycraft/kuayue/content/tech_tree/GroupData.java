@@ -29,7 +29,7 @@ public final class GroupData {
         this.nameKey = schema.name != null ? schema.name : "";
         this.descriptionKey = schema.description != null ? schema.description : "";
         this.icon = schema.icon != null && !schema.icon.isEmpty() ? schema.icon : "minecraft:barrier";
-        this.cover = schema.cover != null && !schema.cover.isEmpty() ? ResourceLocation.parse(schema.cover) : null;
+        this.cover = schema.cover != null && !schema.cover.isEmpty() ? new ResourceLocation(schema.cover) : null;
         this.rootNode = schema.rootNode != null ? schema.rootNode : "";
         this.initialVisibility = schema.initialVisibility;
         this.requiredPercentage = schema.requiredPercentage();

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.diagram;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.time.RailwayClock.SECONDS_PER_SIM_SECOND;
 
 import java.time.LocalDate;
@@ -49,9 +51,9 @@ public final class Timetable {
         public String title() {
             return name
                     + "   "
-                    + stations.getFirst().name
+                    + Compat.first(stations).name
                     + " — "
-                    + stations.getLast().name
+                    + Compat.last(stations).name
                     + (available(true) ? available(false) ? "   上下行" : "   上行" : "   下行");
         }
     }
@@ -284,10 +286,10 @@ public final class Timetable {
             }
             legs = List.copyOf(legs);
             check(!legs.isEmpty() && legs.size() + 1 == stops.size(), number + " 请核对经由站与区间");
-            var first = legs.getFirst();
+            var first = Compat.first(legs);
             check(
                     first.route == route
-                            && first.from == stops.getFirst().row
+                            && first.from == Compat.first(stops).row
                             && number.equals(first.number),
                     "请核对首段车次及径路");
             // The calendar records exact offsets from the diagram date. An old single request
@@ -306,7 +308,7 @@ public final class Timetable {
                 check(d > previous && d < CALENDAR_DAYS, number + " 开行日期超出范围或重复");
                 previous = d;
             }
-            check(departure >= 0 && departure / DAY == days.getFirst(), number + " 请核对首日开车时间");
+            check(departure >= 0 && departure / DAY == Compat.first(days), number + " 请核对首日开车时间");
         }
 
         public int departureOn(int day) {
@@ -316,12 +318,12 @@ public final class Timetable {
         public boolean runsOn(int day, int firstWeekday) {
             return fixed == null
                     ? days.contains(day) && !suspendedDays.contains(day)
-                    : fixed.runs(days.getFirst(), day, firstWeekday);
+                    : fixed.runs(Compat.first(days), day, firstWeekday);
         }
 
         private Request suspend(int day, int weekday) {
             if (!runsOn(day, weekday)) return this;
-            if (fixed != null) return withFixed(fixed.toggle(days.getFirst(), day, weekday));
+            if (fixed != null) return withFixed(fixed.toggle(Compat.first(days), day, weekday));
             var suspended = new HashSet<>(suspendedDays);
             suspended.add(day);
             return new Request(
@@ -338,7 +340,7 @@ public final class Timetable {
                     stops,
                     origin,
                     terminal,
-                    List.of(days.getFirst()),
+                    List.of(Compat.first(days)),
                     rule,
                     route,
                     legs);
@@ -350,7 +352,7 @@ public final class Timetable {
                     number,
                     passenger,
                     stock,
-                    departureOn(dates.getFirst()),
+                    departureOn(Compat.first(dates)),
                     stops,
                     origin,
                     terminal,
@@ -379,7 +381,7 @@ public final class Timetable {
                     terminal,
                     days,
                     fixed,
-                    mapped.getFirst().route,
+                    Compat.first(mapped).route,
                     mapped,
                     suspendedDays);
         }
@@ -405,7 +407,7 @@ public final class Timetable {
         }
 
         public boolean up() {
-            return legs.getFirst().up();
+            return Compat.first(legs).up();
         }
     }
 
@@ -594,12 +596,12 @@ public final class Timetable {
         }
 
         public LocalDate firstDate(Run run) {
-            return job.dateAt(run.calls.getFirst().departure).plusDays(run.entry.windowDay);
+            return job.dateAt(Compat.first(run.calls).departure).plusDays(run.entry.windowDay);
         }
 
         /** Local planned boarding date. A train may have started several days earlier. */
         public List<Run> departures(int stationRow, LocalDate date) {
-            return departures(routes.getFirst().line().stations().get(stationRow).id(), date);
+            return departures(Compat.first(routes).line().stations().get(stationRow).id(), date);
         }
 
         public List<Run> departures(UUID station, LocalDate date) {
@@ -684,9 +686,9 @@ public final class Timetable {
                 check(s.track >= 0 && s.track < station.tracks.size(), station.name + " 股道未登记");
                 if (s.standard != null)
                     check(
-                            s != t.stops.getFirst() && s.standard.through.railwaySeconds() > 0,
+                            s != Compat.first(t.stops) && s.standard.through.railwaySeconds() > 0,
                             station.name + " 请核对纯运行时分");
-                if (s == t.stops.getFirst() || s == t.stops.getLast())
+                if (s == Compat.first(t.stops) || s == Compat.last(t.stops))
                     check(s.dwell.railwaySeconds() == 0, "起讫站不填停时");
             }
         }

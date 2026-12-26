@@ -85,7 +85,7 @@ public final class VehicleBus {
                     .events(car -> car.security().localEvents());
     public static final VehicleBus TIS =
             register(
-                            ResourceLocation.parse("lattice:train_information"),
+                            new ResourceLocation("lattice:train_information"),
                             "TIS",
                             "车辆信息",
                             TrainLine.INFORMATION,

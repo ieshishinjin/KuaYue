@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.signal.RouteIndicator;
 import cn.kycraft.kuayue.interlocking.survey.*;
 import cn.kycraft.kuayue.interlocking.plan.InterlockingPlan.*;
@@ -81,7 +83,7 @@ final class StationMap extends UIElement {
         addEventListener(
                 UIEvents.MOUSE_WHEEL,
                 e -> {
-                    float z = Math.clamp(zoom * (float) Math.exp(e.deltaY * .18), .16f, 18f);
+                    float z = Compat.clamp(zoom * (float) Math.exp(e.deltaY * .18), .16f, 18f);
                     float x = x(e), y = y(e);
                     dx = x - (x - dx) * z / zoom;
                     dy = y - (y - dy) * z / zoom;
@@ -262,7 +264,7 @@ final class StationMap extends UIElement {
                     var b = s.line().get(i);
                     double ax = px(a), ay = py(a), u = px(b) - ax, v = py(b) - ay;
                     double t =
-                            Math.clamp(
+                            Compat.clamp(
                                     ((x - ax) * u + (y - ay) * v) / Math.max(.00001, u * u + v * v),
                                     0d,
                                     1d);
@@ -361,7 +363,7 @@ final class StationMap extends UIElement {
             if (editor.testing && dev.kind() == Kind.JOINT) continue;
             var label = owner.name(id);
             int w = Minecraft.getInstance().font.width(label);
-            int left = Math.clamp(x - w / 2, 1, Math.max(1, W - w - 1));
+            int left = Compat.clamp(x - w / 2, 1, Math.max(1, W - w - 1));
             for (int offset : new int[] {-23, 15, -36, 28, -49, 41}) {
                 int top = y + offset;
                 if (top < 1
@@ -414,7 +416,7 @@ final class StationMap extends UIElement {
                 labels.put(id, label);
                 width += font.width(label) + 10;
             }
-            int left = Math.clamp(x - width / 2, 2, Math.max(2, W - width - 2)), top = y - 7;
+            int left = Compat.clamp(x - width / 2, 2, Math.max(2, W - width - 2)), top = y - 7;
             for (int off :
                     editor.testing
                             ? new int[] {18, 36, -52, 54, -70, 72, -88}
@@ -513,7 +515,7 @@ final class StationMap extends UIElement {
         int nameWidth = font.width(label);
         int count = signal ? p.departure(id).directions() : 0;
         int width = nameWidth + 10 + (signal ? lamps.size() * 9 : 25) + (count > 0 ? 21 : 0);
-        int left = Math.clamp(x - width / 2, 2, Math.max(2, W - width - 2));
+        int left = Compat.clamp(x - width / 2, 2, Math.max(2, W - width - 2));
         int top = y - 26;
         for (int offset : new int[] {-26, -44, 10, -62, 28, 46}) {
             if (free(left, y + offset, width, 14)) {
@@ -637,11 +639,11 @@ final class StationMap extends UIElement {
         int cols = Math.max(1, (values.size() + rows - 1) / rows);
         int width = Math.min(W - 6, Math.max(110, cols * 154)), height = 23 + rows * 12;
         int x =
-                Math.clamp(
+                Compat.clamp(
                         (int) lastX + 13 + width > W ? (int) lastX - width - 13 : (int) lastX + 13,
                         3,
                         Math.max(3, W - width - 3));
-        int y = Math.clamp((int) lastY - 10, 3, Math.max(3, H - height - 3));
+        int y = Compat.clamp((int) lastY - 10, 3, Math.max(3, H - height - 3));
         g.fill(x, y, x + width, y + height, 0xfa131e29);
         g.renderOutline(x, y, width, height, 0xff7894aa);
         text(

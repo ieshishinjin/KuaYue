@@ -31,7 +31,7 @@ public final class KuaYueSchematicDistribution {
 
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final ResourceLocation BUNDLED_SCHEMATICS =
-            ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "schematic");
+            new ResourceLocation(KuaYue.MODID, "schematic");
     private static final Path OUTPUT_DIRECTORY = Path.of("schematics");
     private static final Path DF11G_SCHEMATIC = OUTPUT_DIRECTORY.resolve("df11g.nbt");
     private static final HashCode LEGACY_DF11G = HashCode.fromString(

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.dmis.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.client.ui.DeskPaint.*;
 import static cn.kycraft.kuayue.content.scheduling.dmis.DispatchPlan.*;
 
@@ -319,10 +321,10 @@ public final class DispatchDesk {
                                 restored = minimized = false;
                             });
                 } else {
-                    ww = Math.clamp(ww, 1045, w - 10);
-                    wh = Math.clamp(wh, 350, h - 73);
-                    wx = Math.clamp(wx, 4, w - ww - 4);
-                    wy = Math.clamp(wy, 42, h - wh - 25);
+                    ww = Compat.clamp(ww, 1045, w - 10);
+                    wh = Compat.clamp(wh, 350, h - 73);
+                    wx = Compat.clamp(wx, 4, w - ww - 4);
+                    wy = Compat.clamp(wy, 42, h - wh - 25);
                     p.bevel(wx, wy, ww, wh, false);
                     p.title(wx + 3, wy + 3, ww - 6, "阶段计划");
                     p.captionButton(wx + ww - 38, wy + 5, 0, () -> minimized = true);

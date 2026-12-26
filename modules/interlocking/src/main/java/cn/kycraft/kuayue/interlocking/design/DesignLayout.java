@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.design.DesignApplication.Operation.*;
 import static cn.kycraft.kuayue.interlocking.design.LogicGraph.*;
 
@@ -161,7 +163,7 @@ final class DesignLayout {
     }
 
     void exportCbiPlan() {
-        String initial = project.sheets.isEmpty() ? "CBI联锁" : project.sheets.getFirst().name();
+        String initial = project.sheets.isEmpty() ? "CBI联锁" : Compat.first(project.sheets).name();
         prompt("导出 CBI 联锁计划到 VFS", initial, name -> ask(EXPORT_CBI_PLAN, name));
     }
 
@@ -170,7 +172,7 @@ final class DesignLayout {
                 !currentFile.isBlank()
                         ? currentFile
                         : project != null && !project.sheets.isEmpty()
-                                ? project.sheets.getFirst().name() + "_CBI"
+                                ? Compat.first(project.sheets).name() + "_CBI"
                                 : "CBI画面";
         prompt("导出 CBI 操表画面到 VFS", initial, name -> ask(EXPORT_CBI_SCREEN, name));
     }
@@ -441,7 +443,7 @@ final class DesignLayout {
 
     String primary() {
         if (project.edits.draft == null && !project.station.data.managedAreas.isEmpty())
-            return project.station.data.managedAreas.getFirst().toString();
+            return Compat.first(project.station.data.managedAreas).toString();
         return project.edits.draft == null
                 ? project.plan.of(Kind.AREA).getFirst()
                 : CombinationTemplate.SELF;
@@ -771,7 +773,7 @@ final class DesignLayout {
                     desk.alternatives(alternatives);
                     return;
                 }
-                var chosen = alternatives.getFirst();
+                var chosen = Compat.first(alternatives);
                 select(chosen.id());
                 status("已找到 " + alternatives.size() + " 条走向");
                 return;

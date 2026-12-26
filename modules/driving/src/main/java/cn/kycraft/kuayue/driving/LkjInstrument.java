@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import cn.kycraft.kuayue.storage.Workstation;
@@ -98,7 +100,7 @@ public final class LkjInstrument implements InstrumentRuntime {
         if (context == null) return null;
         var hosts = MonitorModule.hosts(context.manager(), context.location().carriageId());
         if (state.displayHostId == null && hosts.size() == 1)
-            state.displayHostId = hosts.getFirst().id();
+            state.displayHostId = Compat.first(hosts).id();
         return hosts.stream()
                 .filter(h -> h.id().equals(state.displayHostId) && h.online())
                 .findFirst()

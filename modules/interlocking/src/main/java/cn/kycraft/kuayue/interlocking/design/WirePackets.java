@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.design.RelayEquipment.id;
 
 import net.minecraft.core.BlockPos;
@@ -161,7 +163,7 @@ final class WirePackets {
                     known
                             ? request.target
                             : !request.pinned && request.target.equals(NONE) && !peers.isEmpty()
-                                    ? peers.getFirst().id()
+                                    ? Compat.first(peers).id()
                                     : NONE;
             focuses.put(
                     player,

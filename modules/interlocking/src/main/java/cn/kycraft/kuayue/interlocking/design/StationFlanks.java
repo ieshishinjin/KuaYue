@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.survey.*;
 
 import cn.kycraft.kuayue.interlocking.design.BusTopology.Leg;
@@ -57,13 +59,13 @@ public final class StationFlanks {
                                                                                                     sharedRail))))
                             .toList();
             if (toes.size() != 1) continue;
-            var toe = toes.getFirst();
+            var toe = Compat.first(toes);
             var exits = all.stream().filter(l -> l != toe).toList();
             if (initialize && measured == null && !p.edits.normal.containsKey(id)) {
                 p.edits.normal.put(id, arm(toe, straight(toe, exits), sharedRail));
             }
-            var a = exits.getFirst();
-            var b = exits.getLast();
+            var a = Compat.first(exits);
+            var b = Compat.last(exits);
             boolean n =
                     measured == null
                             ? p.normal(id).equals(arm(a, toe, sharedRail))

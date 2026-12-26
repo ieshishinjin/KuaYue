@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 /** Shared physical display interaction state. Only explicit confirmation submits a draft. */
 public final class LkjSession {
     public enum Page {
@@ -197,7 +199,7 @@ public final class LkjSession {
     }
 
     private static int moveGrid(int index, String key, int count) {
-        return Math.clamp(
+        return Compat.clamp(
                 index
                         + switch (key) {
                             case "up" -> -2;

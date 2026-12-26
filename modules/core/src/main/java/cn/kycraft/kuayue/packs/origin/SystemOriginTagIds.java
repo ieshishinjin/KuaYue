@@ -14,7 +14,7 @@ public final class SystemOriginTagIds {
         if (!PackPathRules.isPackId(packId)) {
             throw new IllegalArgumentException("Invalid pack ID: " + packId);
         }
-        return ResourceLocation.fromNamespaceAndPath(
+        return new ResourceLocation(
                 NAMESPACE,
                 "system/pack/" + packId
         );
@@ -26,7 +26,7 @@ public final class SystemOriginTagIds {
         if (!PackPathRules.isSafeRelativePath(suffix)) {
             throw new IllegalArgumentException("Unsafe parcel identity: " + parcelId);
         }
-        return ResourceLocation.fromNamespaceAndPath(
+        return new ResourceLocation(
                 NAMESPACE,
                 "system/parcel/" + packId + "/" + suffix
         );
@@ -40,7 +40,7 @@ public final class SystemOriginTagIds {
         if (!PackPathRules.isSafeRelativePath(suffix)) {
             throw new IllegalArgumentException("Unsafe train identity: " + trainId);
         }
-        return ResourceLocation.fromNamespaceAndPath(
+        return new ResourceLocation(
                 NAMESPACE,
                 "system/train/" + suffix
         );

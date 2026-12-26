@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.content.booking.KuaYueFiles;
 
 import com.lowdragmc.lowdraglib2.gui.holder.ModularUIScreen;
@@ -81,11 +83,11 @@ final class KuaYueOsScreen extends ModularUIScreen {
     private static final int POWER_OFF_TICKS = 16;
     private static final int MEMORY_KB = 512 * 1024;
     private static final ResourceLocation MENU_WORDMARK =
-            ResourceLocation.fromNamespaceAndPath("kuayue", "textures/gui/booking/os_menu_wordmark.png");
+            new ResourceLocation("kuayue", "textures/gui/booking/os_menu_wordmark.png");
     private static final ResourceLocation WORDMARK =
-            ResourceLocation.fromNamespaceAndPath("kuayue", "textures/gui/booking/os_kuayue_wordmark_black.png");
+            new ResourceLocation("kuayue", "textures/gui/booking/os_kuayue_wordmark_black.png");
     private static final ResourceLocation BOOT_ART =
-            ResourceLocation.fromNamespaceAndPath("kuayue", "textures/gui/booking/os_boot_professional.png");
+            new ResourceLocation("kuayue", "textures/gui/booking/os_boot_professional.png");
     private static final int POWER_X = 91;
     private static final int POWER_Y = 99;
     private static final int POWER_W = 298;
@@ -457,7 +459,7 @@ final class KuaYueOsScreen extends ModularUIScreen {
         for (int offset = 0; offset < width; offset += 2) {
             float distance = Math.abs(offset / (float) width - center);
             distance = Math.min(distance, 1 - distance);
-            float intensity = Math.clamp((0.28f - distance) / 0.16f, 0f, 1f);
+            float intensity = Compat.clamp((0.28f - distance) / 0.16f, 0f, 1f);
             TrsSkin.rect(g, x + offset, y, Math.min(2, width - offset), height,
                     TrsSkin.blend(navy, highlight, intensity));
         }
@@ -1046,7 +1048,7 @@ final class KuaYueOsScreen extends ModularUIScreen {
     }
 
     private int renameX(int slot) {
-        return Math.clamp(KuaYueDesktop.shortcutCenterX(slot) - DESKTOP_RENAME_WIDTH / 2,
+        return Compat.clamp(KuaYueDesktop.shortcutCenterX(slot) - DESKTOP_RENAME_WIDTH / 2,
                 2, W - DESKTOP_RENAME_WIDTH - 2);
     }
 
@@ -1160,8 +1162,8 @@ final class KuaYueOsScreen extends ModularUIScreen {
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
         if (shellDialog != null) {
             if (button == 0 && draggingAbout) {
-                aboutX = Math.clamp(Math.round((float) ((mouseX - originX) / scale) - aboutGrabX), 0, W - ABOUT_WIDTH);
-                aboutY = Math.clamp(Math.round((float) ((mouseY - originY) / scale) - aboutGrabY), 0, taskbarY() - ABOUT_HEIGHT);
+                aboutX = Compat.clamp(Math.round((float) ((mouseX - originX) / scale) - aboutGrabX), 0, W - ABOUT_WIDTH);
+                aboutY = Compat.clamp(Math.round((float) ((mouseY - originY) / scale) - aboutGrabY), 0, taskbarY() - ABOUT_HEIGHT);
             }
             return true;
         }
@@ -1219,14 +1221,14 @@ final class KuaYueOsScreen extends ModularUIScreen {
             return true;
         }
         if (startOpen && programsOpen && folderMenuRow(x, y) >= 0 && vertical != 0) {
-            folderOffset = Math.clamp(folderOffset + (vertical < 0 ? 1 : -1),
+            folderOffset = Compat.clamp(folderOffset + (vertical < 0 ? 1 : -1),
                     0, folderPrograms().size() - visibleRows(folderPrograms().size()));
             folderProgramIndex = folderMenuRow(x, y);
             return true;
         }
         if (startOpen && programsOpen && menuRow(x, y, true) >= 0 && vertical != 0) {
             closeFolder();
-            programOffset = Math.clamp(programOffset + (vertical < 0 ? 1 : -1),
+            programOffset = Compat.clamp(programOffset + (vertical < 0 ? 1 : -1),
                     0, programEntries.size() - visibleProgramRows());
             programIndex = menuRow(x, y, true);
             return true;
@@ -1497,7 +1499,7 @@ final class KuaYueOsScreen extends ModularUIScreen {
 
     private static int menuOffset(int offset, int index, int count) {
         int visible = visibleRows(count);
-        return index < 0 ? offset : Math.clamp(offset, Math.max(0, index - visible + 1), Math.min(index, count - visible));
+        return index < 0 ? offset : Compat.clamp(offset, Math.max(0, index - visible + 1), Math.min(index, count - visible));
     }
 
     private String removeLast(String value) {

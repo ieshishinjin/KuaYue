@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 
@@ -21,7 +23,7 @@ public final class AtlasPages {
     }
 
     static int count(StationSheet sheet, List<ItemContainerContents> pages) {
-        return Math.clamp(Math.max(sheet.document.selection.pageCount, pages.size()), 1, LIMIT);
+        return Compat.clamp(Math.max(sheet.document.selection.pageCount, pages.size()), 1, LIMIT);
     }
 
     static void store(ItemStack atlas, int index, List<ItemStack> slots) {

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.time.RailwayClock;
 
 import cn.kycraft.kuayue.content.booking.KuaYueFiles;
@@ -456,7 +458,7 @@ final class KuaYueNetworkScreen extends Screen implements KuaYueOsSession.Window
         if (textEditor != null) return textEditor.mouseScrolled(localX(x), localY(y), horizontal, vertical);
         int delta = vertical > 0 ? 3 : -3;
         if (messenger && !chatting && !addingContact && !showHelp) {
-            contactOffset = Math.clamp(contactOffset - delta, 0, Math.max(0, roster().size() - CONTACT_ROWS));
+            contactOffset = Compat.clamp(contactOffset - delta, 0, Math.max(0, roster().size() - CONTACT_ROWS));
         } else if (!messenger || chatting) {
             scrollOutput(delta);
         }
@@ -467,7 +469,7 @@ final class KuaYueNetworkScreen extends Screen implements KuaYueOsSession.Window
         int count = messenger ? wrap(conversations.getOrDefault(contact, new ArrayDeque<>()), windowWidth - 30).size()
                 : consoleRows().size();
         int visibleRows = messenger ? TRANSCRIPT_ROWS : CONSOLE_ROWS - 1;
-        scroll = Math.clamp(scroll + delta, 0, Math.max(0, count - visibleRows));
+        scroll = Compat.clamp(scroll + delta, 0, Math.max(0, count - visibleRows));
     }
 
     @Override public boolean charTyped(char c, int modifiers) {
@@ -515,7 +517,7 @@ final class KuaYueNetworkScreen extends Screen implements KuaYueOsSession.Window
                 return true;
             }
             if (historyIndex == history.size()) historyDraft = input.value();
-            historyIndex = Math.clamp(historyIndex + (key == GLFW.GLFW_KEY_UP ? -1 : 1), 0, history.size());
+            historyIndex = Compat.clamp(historyIndex + (key == GLFW.GLFW_KEY_UP ? -1 : 1), 0, history.size());
             input.set(historyIndex == history.size() ? historyDraft : history.get(historyIndex));
         } else if (key == GLFW.GLFW_KEY_ESCAPE) input.set("");
         else if (Screen.isCopy(key) && !input.hasSelection()) {

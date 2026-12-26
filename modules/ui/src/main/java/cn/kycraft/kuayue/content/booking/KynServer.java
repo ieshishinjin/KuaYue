@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.time.RailwayClock;
 
 import com.simibubi.create.Create;
@@ -40,7 +42,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public final class KynServer {
     private static final ResourceKey<net.minecraft.world.damagesource.DamageType> TRAIN_DAMAGE =
-            ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath("create", "run_over"));
+            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("create", "run_over"));
     private static final SavedData.Factory<Archive> FACTORY = new SavedData.Factory<>(Archive::new, Archive::load);
 
     private KynServer() {}
@@ -244,7 +246,7 @@ public final class KynServer {
             String route = previous.id().compareTo(current.id()) < 0
                     ? previous.id() + "/" + current.id() : current.id() + "/" + previous.id();
             if (!routes.add(route)) return;
-            if (routes.size() > 1024) routes.removeFirst();
+            if (routes.size() > 1024) routes.remove(0);
             news(KynFeed.Kind.ROUTE, previous.name() + " → " + current.name());
         }
 
@@ -265,8 +267,8 @@ public final class KynServer {
         }
 
         void add(List<KynFeed.Entry> list, KynFeed.Entry entry) {
-            list.addFirst(entry);
-            if (list.size() > KynFeed.LIMIT) list.removeLast();
+            list.add(0, entry);
+            if (list.size() > KynFeed.LIMIT) list.remove(list.size() - 1);
             setDirty();
         }
     }

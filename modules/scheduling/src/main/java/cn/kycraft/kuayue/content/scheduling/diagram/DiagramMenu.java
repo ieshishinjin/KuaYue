@@ -29,7 +29,7 @@ import java.io.*;
 import java.util.*;
 
 public final class DiagramMenu implements PlayerUIMenuType.PlayerUIHolder {
-    private static final ResourceLocation ID = ResourceLocation.parse("kuayue:timetable");
+    private static final ResourceLocation ID = new ResourceLocation("kuayue:timetable");
     private static final int PART = 24000;
     private final Workstation pc;
     private final DiagramFile file;

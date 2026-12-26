@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.content.booking.KuaYueFiles;
 import cn.kycraft.kuayue.content.booking.ComputerNetwork;
 
@@ -58,10 +60,10 @@ final class KuaYueOsSession {
         @Override public int hashCode() { return id.hashCode(); }
     }
 
-    static final Program SALE = new Program(ResourceLocation.fromNamespaceAndPath("kuayue", "sale"), "售票窗口", ResourceLocation.fromNamespaceAndPath("kuayue", "ticket_sale"), 10, os -> new TicketOfficeScreen(os));
-    static final Program REFUND = new Program(ResourceLocation.fromNamespaceAndPath("kuayue", "refund"), "退票窗口", ResourceLocation.fromNamespaceAndPath("kuayue", "ticket_refund"), 20, TicketOfficeScreen::refundLogin);
-    static final Program RESERVATION = new Program(ResourceLocation.fromNamespaceAndPath("kuayue", "reservation"),
-            "预约预定", ResourceLocation.fromNamespaceAndPath("kuayue", "reservation"), 30,
+    static final Program SALE = new Program(new ResourceLocation("kuayue", "sale"), "售票窗口", new ResourceLocation("kuayue", "ticket_sale"), 10, os -> new TicketOfficeScreen(os));
+    static final Program REFUND = new Program(new ResourceLocation("kuayue", "refund"), "退票窗口", new ResourceLocation("kuayue", "ticket_refund"), 20, TicketOfficeScreen::refundLogin);
+    static final Program RESERVATION = new Program(new ResourceLocation("kuayue", "reservation"),
+            "预约预定", new ResourceLocation("kuayue", "reservation"), 30,
             TicketOfficeScreen::reservationLogin);
     static final Program RESERVATION_ADMIN = workstation("reservation_admin", "订票管理", 40);
     static final Program DATA_MAINTENANCE = workstation("data_maintenance", "数据维护", 50);
@@ -74,8 +76,8 @@ final class KuaYueOsSession {
     static final Program TICKET_STOCK = workstation("ticket_stock", "票卷管理", 120);
     static final Program FRONT_AUDIT = workstation("front_audit", "前台查账", 130);
     static final Program REVENUE = workstation("revenue", "收入管理", 140);
-    static final Program EMERGENCY = new Program(ResourceLocation.fromNamespaceAndPath("kuayue", "emergency"),
-            "应急售票", ResourceLocation.fromNamespaceAndPath("kuayue", "emergency"), 150,
+    static final Program EMERGENCY = new Program(new ResourceLocation("kuayue", "emergency"),
+            "应急售票", new ResourceLocation("kuayue", "emergency"), 150,
             TicketOfficeScreen::emergencyLogin);
     static final Program COMPUTER = utility("computer", "我的电脑", "computer", -30);
     static final Program RECYCLE = utility("recycle", "回收站", "recycle", -20);
@@ -85,15 +87,15 @@ final class KuaYueOsSession {
     static final Program WEB = utility("browser", "浏览器", "web", -7);
     static final Program CONTROL_PANEL = utility("control_panel", "控制面板", "control", -6);
 
-    static final Program MAIL = new Program(ResourceLocation.fromNamespaceAndPath("kuayue", "mail"),
-            KynMailScreen.TITLE, ResourceLocation.fromNamespaceAndPath("kuayue", "textures/gui/booking/mail.png"),
+    static final Program MAIL = new Program(new ResourceLocation("kuayue", "mail"),
+            KynMailScreen.TITLE, new ResourceLocation("kuayue", "textures/gui/booking/mail.png"),
             -3, "附件", KynMailScreen::new);
     static final Program CMD = networkProgram("cmd", "命令提示符");
     static final Program MESSENGER = networkProgram("messenger", "KYN Messenger");
 
     private static Program networkProgram(String id, String title) {
-        var key = ResourceLocation.fromNamespaceAndPath("kuayue", id);
-        return new Program(key, title, ResourceLocation.fromNamespaceAndPath("kuayue", "textures/gui/booking/" + id + ".png"),
+        var key = new ResourceLocation("kuayue", id);
+        return new Program(key, title, new ResourceLocation("kuayue", "textures/gui/booking/" + id + ".png"),
                 -5, "附件", os -> new KuaYueNetworkScreen(os, os.program(key)));
     }
 
@@ -101,20 +103,20 @@ final class KuaYueOsSession {
     static final Program SNAKE = game("snake", "贪吃蛇", 170, DesktopGameScreen::new);
 
     private static Program game(String id, String title, int order, BiFunction<KuaYueOsSession, Program, Screen> open) {
-        var key = ResourceLocation.fromNamespaceAndPath("kuayue", id);
+        var key = new ResourceLocation("kuayue", id);
         return new Program(key, title, key, order,
                 "游戏", os -> open.apply(os, os.program(key)));
     }
 
     private static Program utility(String id, String title, String icon, int order) {
-        var key = ResourceLocation.fromNamespaceAndPath("kuayue", id);
-        return new Program(key, title, ResourceLocation.fromNamespaceAndPath("kuayue", icon), order,
+        var key = new ResourceLocation("kuayue", id);
+        return new Program(key, title, new ResourceLocation("kuayue", icon), order,
                 order < -10 ? "" : "附件", os -> new DesktopUtilityScreen(os, os.program(key)));
     }
 
     private static Program professional(String key, String name, int order) {
-        return new Program(ResourceLocation.parse("kuayue:" + key), name,
-                ResourceLocation.parse("kuayue:textures/gui/booking/" + key + ".png"),
+        return new Program(new ResourceLocation("kuayue:" + key), name,
+                new ResourceLocation("kuayue:textures/gui/booking/" + key + ".png"),
                 order, "铁路工具", os -> { throw new IllegalStateException("Requires physical computer"); });
     }
 
@@ -137,7 +139,7 @@ final class KuaYueOsSession {
             PLANS, TICKET_STOCK, FRONT_AUDIT, REVENUE, EMERGENCY, COMPUTER, RECYCLE, FILE_MANAGER, NOTEPAD, PAINT, WEB, CONTROL_PANEL, CMD, MESSENGER, MAIL, MINEFIELD, SNAKE);
 
     private static Program workstation(String id, String title, int order) {
-        var key = ResourceLocation.fromNamespaceAndPath("kuayue", id);
+        var key = new ResourceLocation("kuayue", id);
         return new Program(key, title, key, order,
                 os -> TicketOfficeScreen.workstationLogin(os, os.program(key)));
     }
@@ -774,8 +776,8 @@ final class KuaYueOsSession {
     private void updateDesktopMarquee(KuaYueDesktop.Viewport viewport, double mouseX, double mouseY) {
         float x = (float) ((mouseX - viewport.x()) / viewport.scale());
         float y = (float) ((mouseY - viewport.y()) / viewport.scale());
-        desktopMarquee.move(Math.clamp(x, 0, KuaYueDesktop.WIDTH - 1),
-                Math.clamp(y, 0, KuaYueDesktop.HEIGHT - KuaYueDesktop.TASKBAR_HEIGHT - 1));
+        desktopMarquee.move(Compat.clamp(x, 0, KuaYueDesktop.WIDTH - 1),
+                Compat.clamp(y, 0, KuaYueDesktop.HEIGHT - KuaYueDesktop.TASKBAR_HEIGHT - 1));
         selectedDesktopFiles.clear();
         selectedDesktopShortcuts.clear();
         for (int slot = 0; slot < shortcuts.length; slot++) {

@@ -27,11 +27,11 @@ import net.minecraft.world.item.Items;
 public final class SignageRegistries {
 
     public static final ResourceLocation LAQUERED_BOARD_ITEM_ID =
-            ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "laquered_board_item");
+            new ResourceLocation(KuaYue.MODID, "laquered_board_item");
     public static final ResourceLocation COLORED_BRUSH_ITEM_ID =
-            ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "colored_brush");
+            new ResourceLocation(KuaYue.MODID, "colored_brush");
     public static final ResourceLocation STICKER_ITEM_ID =
-            ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "sticker");
+            new ResourceLocation(KuaYue.MODID, "sticker");
 
     public static final CreativeTabReg SIGNAGE_TAB = new CreativeTabReg("signage_tab")
             .title(Component.translatable("itemGroup.kuayue.signage_tab"))

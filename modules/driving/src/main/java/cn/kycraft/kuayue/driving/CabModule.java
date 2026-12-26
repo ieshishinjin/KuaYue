@@ -17,35 +17,34 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.registries.*;
+import net.minecraft.world.level.block.Block;
 
 import java.util.List;
 
 public final class CabModule {
-    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("kuayue");
-    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("kuayue");
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, "kuayue");
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, "kuayue");
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "kuayue");
-    public static final DeferredBlock<CabBlock> CAB =
+    public static final RegistryObject<CabBlock> CAB =
             CabBlock.LAYOUT.block(BLOCKS,
                     "internal_combustion_drive_controller",
                     layout -> new CabBlock(BlockBehaviour.Properties.of().strength(2).noOcclusion()));
-    public static final DeferredItem<BlockItem> CAB_ITEM = ITEMS.registerSimpleBlockItem(CAB);
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CabBlockEntity>>
-            CAB_ENTITY =
+    public static final RegistryObject<BlockItem> CAB_ITEM = ITEMS.register("internal_combustion_drive_controller", () -> new BlockItem(CAB.get(), new Item.Properties()));
+    public static final RegistryObject<BlockEntityType<CabBlockEntity>> CAB_ENTITY =
                     ENTITIES.register(
                             "internal_combustion_drive_controller",
                             () ->
                                     BlockEntityType.Builder.of(CabBlockEntity::new, CAB.get())
                                             .build(null));
-    public static final DeferredBlock<DriverSeatBlock> SEAT =
+    public static final RegistryObject<DriverSeatBlock> SEAT =
             BLOCKS.register(
                     "double_driver_seat",
                     () ->
                             new DriverSeatBlock(
                                     BlockBehaviour.Properties.of().strength(2).noOcclusion()));
-    public static final DeferredItem<BlockItem> SEAT_ITEM = ITEMS.registerSimpleBlockItem(SEAT);
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DriverSeatBlockEntity>>
-            SEAT_ENTITY =
+    public static final RegistryObject<BlockItem> SEAT_ITEM = ITEMS.register("double_driver_seat", () -> new BlockItem(SEAT.get(), new Item.Properties()));
+    public static final RegistryObject<BlockEntityType<DriverSeatBlockEntity>> SEAT_ENTITY =
                     ENTITIES.register(
                             "double_driver_seat",
                             () ->
@@ -54,7 +53,7 @@ public final class CabModule {
                                             .build(null));
     private static final DeferredRegister<EntityType<?>> RIDERS =
             DeferredRegister.create(Registries.ENTITY_TYPE, "kuayue");
-    public static final DeferredHolder<EntityType<?>, EntityType<DriverSeatEntity>> SEAT_RIDER =
+    public static final RegistryObject<EntityType<DriverSeatEntity>> SEAT_RIDER =
             RIDERS.register(
                     "driver_seat",
                     () ->
@@ -64,18 +63,18 @@ public final class CabModule {
                                     .clientTrackingRange(10)
                                     .build("kuayue:driver_seat"));
     public static final CarriageSystemReg<CabDevice> DEVICE =
-            CarriageSystemReg.create(ResourceLocation.parse("kuayue:driving_cabs"), CabDevice::new);
+            CarriageSystemReg.create(new ResourceLocation("kuayue:driving_cabs"), CabDevice::new);
 
     public static void register(IEventBus bus) {
         for (var key : List.of("internal_combustion_drive_controller", "double_driver_seat")) {
-            var id = ResourceLocation.fromNamespaceAndPath("kuayue", key);
+            var id = new ResourceLocation("kuayue", key);
             cn.kycraft.kuayue.KuaYue.reserveClaim("minecraft:block", id);
             cn.kycraft.kuayue.KuaYue.reserveClaim("minecraft:item", id);
             cn.kycraft.kuayue.KuaYue.reserveClaim("minecraft:block_entity_type", id);
         }
         cn.kycraft.kuayue.KuaYue.reserveClaim(
                 "minecraft:entity_type",
-                ResourceLocation.fromNamespaceAndPath("kuayue", "driver_seat"));
+                new ResourceLocation("kuayue", "driver_seat"));
         MonitorModule.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);

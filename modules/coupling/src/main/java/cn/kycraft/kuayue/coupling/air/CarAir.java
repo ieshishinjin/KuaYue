@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.coupling.air;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import net.minecraft.nbt.CompoundTag;
 
 /**
@@ -65,10 +67,10 @@ public final class CarAir {
             double independent,
             boolean emergency) {
         public Control {
-            governor = Math.clamp(governor, 650, 1000);
-            nominal = Math.clamp(nominal, 500, 600);
-            automatic = Math.clamp(automatic, 0, 1);
-            independent = Math.clamp(independent, 0, 1);
+            governor = Compat.clamp(governor, 650, 1000);
+            nominal = Compat.clamp(nominal, 500, 600);
+            automatic = Compat.clamp(automatic, 0, 1);
+            independent = Compat.clamp(independent, 0, 1);
         }
 
         double reduction() {
@@ -212,7 +214,7 @@ public final class CarAir {
             if (emergency) cylinder.charge(reserve, automatic, 140);
             if (independent > automatic) cylinder.charge(main, independent, 120);
         }
-        force = Math.clamp(cylinder.pressure / 450, 0, 1);
+        force = Compat.clamp(cylinder.pressure / 450, 0, 1);
     }
 
     public void write(CompoundTag tag) {

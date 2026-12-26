@@ -11,7 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 /** Position and initialized length, drawn inside the existing supersampled plot. */
 final class LkjTrainPosition {
     private static final ResourceLocation ATLAS =
-            ResourceLocation.parse("kuayue:textures/gui/lkj2000/devices.png");
+            new ResourceLocation("kuayue:textures/gui/lkj2000/devices.png");
     private static final int YELLOW = 0xfffff433;
 
     static void draw(GuiGraphics g, LkjRouteView route) {

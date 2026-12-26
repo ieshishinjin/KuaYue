@@ -15,13 +15,13 @@ public class BookingUiModule {
     @Named("modEventBus")
     IEventBus modEventBus;
 
-    @Inject net.neoforged.fml.ModContainer container;
+    @Inject net.minecraftforge.fml.ModContainer container;
 
     @PostConstruct
     public void init() {
         TicketOfficeComputer.register(modEventBus);
         ComputerHardware.register(modEventBus);
-        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.CLIENT, ComputerSettings.SPEC, "kuayue-computer-client.toml");
+        container.registerConfig(net.minecraftforge.fml.config.ModConfig.Type.CLIENT, ComputerSettings.SPEC, "kuayue-computer-client.toml");
         modEventBus.addListener(KynNetwork::register);
         KynServer.register();
         KynMailbox.register();

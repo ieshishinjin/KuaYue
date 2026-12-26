@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.plan;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.survey.*;
 
 import static cn.kycraft.kuayue.interlocking.plan.InterlockingPlan.key;
@@ -65,7 +67,7 @@ final class Td5Elements {
                 throw new Limit(f.name() + " 号岔的双动关系不完整或搭档不在本图");
             groups.add(order.compare(f, g) <= 0 ? List.of(f, g) : List.of(g, f));
         }
-        groups.sort(Comparator.comparing(g -> g.getFirst(), order));
+        groups.sort(Comparator.comparing(g -> Compat.first(g), order));
         var stockTracks = new HashSet<String>();
         for (var d : p.plan.devices.values())
             if (d.kind() == InterlockingPlan.Kind.STOCK && p.area.equals(d.area()))
@@ -217,7 +219,7 @@ final class Td5Elements {
         for (var group : r.groups) {
             double x = x(r, i++, r.top);
             String label = String.join("/", group.stream().map(Fork::name).toList());
-            var id = group.getFirst().id();
+            var id = Compat.first(group).id();
             labels.add(new Label(label, new XY(x, 1.26), 8));
             int count = 0;
             for (var f : group) {
@@ -355,7 +357,7 @@ final class Td5Elements {
             tips.add(q.shift(.38 * end, .38 * slope * end));
             if (measured != null) {
                 int index = measured.exits().indexOf(a.r().edge());
-                if (index >= 0) exitTips.put(index, tips.getLast());
+                if (index >= 0) exitTips.put(index, Compat.last(tips));
             }
         }
         if (!centers.add(here)) throw new Limit(f.name() + " 号岔与另一处岔心重合");
@@ -475,13 +477,13 @@ final class Td5Elements {
             var legs = s.path();
             if (legs.isEmpty()
                     && s.pins().size() == 2
-                    && s.pins().getFirst().edge().equals(s.pins().getLast().edge()))
+                    && Compat.first(s.pins()).edge().equals(Compat.last(s.pins()).edge()))
                 legs =
                         List.of(
                                 new Leg(
-                                        s.pins().getFirst().edge(),
-                                        s.pins().getFirst().at(),
-                                        s.pins().getLast().at()));
+                                        Compat.first(s.pins()).edge(),
+                                        Compat.first(s.pins()).at(),
+                                        Compat.last(s.pins()).at()));
             var stock =
                     new Stock(
                             label,
@@ -533,7 +535,7 @@ final class Td5Elements {
                     throw new Limit(label + " 的路径未完整测绘 " + leg.edge());
             }
             if (s.pins().size() == 2) {
-                Point a = s.pins().getFirst(), b = s.pins().getLast();
+                Point a = Compat.first(s.pins()), b = Compat.last(s.pins());
                 if (!(pin(a, first) && pin(b, last) || pin(b, first) && pin(a, last)))
                     throw new Limit(label + " 的登记端点与股道路径不一致");
             }

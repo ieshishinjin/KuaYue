@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.plan.Td5Layout.*;
 
 import cn.kycraft.kuayue.interlocking.plan.*;
@@ -114,7 +116,7 @@ final class Td5View extends UIElement {
         addEventListener(
                 UIEvents.MOUSE_WHEEL,
                 e -> {
-                    float next = Math.clamp(zoom * (float) Math.exp(e.deltaY * .2), 1, 12);
+                    float next = Compat.clamp(zoom * (float) Math.exp(e.deltaY * .2), 1, 12);
                     var q = local(e);
                     dx = (float) (q.x() - (q.x() - dx) * next / zoom);
                     dy = (float) (q.y() - (q.y() - dy) * next / zoom);
@@ -254,7 +256,7 @@ final class Td5View extends UIElement {
                 count++;
             }
         }
-        int height = Math.clamp(13 * count + 10, 44, 130);
+        int height = Compat.clamp(13 * count + 10, 44, 130);
         d.addContent(list.layout(l -> l.widthPercent(100).height(height)));
         d.addButton(new Button().setText("确定", false).setOnClick(e -> d.close()));
         d.show(ui.root);
@@ -425,7 +427,7 @@ final class Td5View extends UIElement {
                 var b = path.get(i);
                 double x = b.x() - a.x(), y = b.y() - a.y(), len = x * x + y * y;
                 if (len == 0) continue;
-                double t = Math.clamp(((pt.x() - a.x()) * x + (pt.y() - a.y()) * y) / len, 0, 1);
+                double t = Compat.clamp(((pt.x() - a.x()) * x + (pt.y() - a.y()) * y) / len, 0, 1);
                 if (dist(pt, new XY(a.x() + x * t, a.y() + y * t)) < 4.3) return s.element();
             }
         }

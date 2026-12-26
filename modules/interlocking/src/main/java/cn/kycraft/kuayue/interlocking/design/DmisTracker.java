@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.design.DmisDiagram.Path;
 import cn.kycraft.kuayue.interlocking.design.LogicGraph.Value;
 import cn.kycraft.kuayue.interlocking.design.StationTelemetry.*;
@@ -352,7 +354,7 @@ final class DmisTracker {
                                                     && indications.ready(q, diagram.area())
                                                     && proved(snap, q))
                             .toList();
-            boolean through = from.gate() && exits.size() == 1 && at(exits.getFirst().to()) == null;
+            boolean through = from.gate() && exits.size() == 1 && at(Compat.first(exits).to()) == null;
             if (format != null && (!proved(snap, path) || !indications.ready(path, diagram.area())))
                 continue;
             String body =
@@ -384,7 +386,7 @@ final class DmisTracker {
             if (send.test(row.number, body)) {
                 row.address = target.apply(row.number);
                 row.watching = true;
-                row.throughExit = through && body.contains("通过") ? exits.getFirst() : null;
+                row.throughExit = through && body.contains("通过") ? Compat.first(exits) : null;
                 row.lastBody = body;
                 row.advised = path;
                 row.nextAttempt = 0;
@@ -413,7 +415,7 @@ final class DmisTracker {
             // the signal in the very same sample; a signal change alone never moves a number.
             var path = r.candidate;
             r.candidate = null;
-            if (path == null || !rises(path.throat().getFirst(), sample)) {
+            if (path == null || !rises(Compat.first(path.throat()), sample)) {
                 var source = diagram.window(r.window);
                 if (!source.gate()
                         && previous != null
@@ -471,7 +473,7 @@ final class DmisTracker {
             }
             // Through movement is proved only when the exit was already clear
             // on entering the track and the train actually reaches that exit.
-            if (r.onward != null && rises(r.onward.throat().getFirst(), sample)) {
+            if (r.onward != null && rises(Compat.first(r.onward.throat()), sample)) {
                 if (at(r.onward.to()) != null) {
                     uncertain(r);
                     return;

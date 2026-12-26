@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.design.InterlockingProject.Page;
 import static cn.kycraft.kuayue.interlocking.design.LogicGraph.Op;
 import static cn.kycraft.kuayue.interlocking.design.RelayPlan.*;
@@ -99,12 +101,12 @@ final class RelayDrawing extends UIElement {
                 e -> {
                     if (mx < left)
                         scroll =
-                                Math.clamp(
+                                Compat.clamp(
                                         scroll - (int) Math.signum(e.deltaY) * 3,
                                         0,
                                         Math.max(0, items().size() - 1));
                     else {
-                        float z = Math.clamp(zoom * (float) Math.exp(e.deltaY * .16), .3f, 10f);
+                        float z = Compat.clamp(zoom * (float) Math.exp(e.deltaY * .16), .3f, 10f);
                         float x = mx - left, y = my - 36;
                         dx = x - (x - dx) * z / zoom;
                         dy = y - (y - dy) * z / zoom;
@@ -352,7 +354,7 @@ final class RelayDrawing extends UIElement {
                             var list = plan.modules.get(id);
                             yield (list == null
                                             ? "       "
-                                            : rackNumber(list.getFirst().rack())
+                                            : rackNumber(Compat.first(list).rack())
                                                     + "-"
                                                     + list.getFirst().layer()
                                                     + "   ")
@@ -499,7 +501,7 @@ final class RelayDrawing extends UIElement {
                                                                         "")
                                                                 .strip()
                                                         : p.name(plan.host(id)))
-                                                : rackNumber(slots.getFirst().rack())
+                                                : rackNumber(Compat.first(slots).rack())
                                                         + "-"
                                                         + slots.getFirst().layer();
                         center(clip(sub, size - 7), a, b + 1, FAINT);

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.design.InterlockingProject.Page;
 
 import cn.kycraft.kuayue.interlocking.plan.InterlockingPlan.AreaKind;
@@ -98,7 +100,7 @@ final class LinePorts {
                         next.add(candidate);
                 }
                 if (next.size() != 1) break;
-                curSpanId = next.getFirst();
+                curSpanId = Compat.first(next);
                 curVertex = nextVertex;
             }
             break;

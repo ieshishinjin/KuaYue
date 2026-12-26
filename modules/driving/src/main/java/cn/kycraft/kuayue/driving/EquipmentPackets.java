@@ -58,7 +58,7 @@ public final class EquipmentPackets {
     public record Action(int menu, String action, int slot, UUID expected, long request)
             implements CustomPacketPayload {
         static final Type<Action> TYPE =
-                new Type<>(ResourceLocation.parse("kuayue:equipment_action"));
+                new Type<>(new ResourceLocation("kuayue:equipment_action"));
 
         public Type<Action> type() {
             return TYPE;
@@ -66,7 +66,7 @@ public final class EquipmentPackets {
     }
 
     public record View(int menu, State state) implements CustomPacketPayload {
-        static final Type<View> TYPE = new Type<>(ResourceLocation.parse("kuayue:equipment_view"));
+        static final Type<View> TYPE = new Type<>(new ResourceLocation("kuayue:equipment_view"));
 
         public Type<View> type() {
             return TYPE;
@@ -103,7 +103,7 @@ public final class EquipmentPackets {
             List<Indicator> indicators)
             implements CustomPacketPayload {
         static final Type<Indicators> TYPE =
-                new Type<>(ResourceLocation.parse("kuayue:equipment_indicators"));
+                new Type<>(new ResourceLocation("kuayue:equipment_indicators"));
 
         public Indicators {
             if (entity < -1 || capacity < 1 || capacity > 64)

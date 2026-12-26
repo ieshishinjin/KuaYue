@@ -18,7 +18,7 @@ enum KuaYueOsSound {
     private final SoundEvent event;
 
     KuaYueOsSound(String filename) {
-        event = SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("kuayue", "os." + filename));
+        event = SoundEvent.createVariableRangeEvent(new ResourceLocation("kuayue", "os." + filename));
     }
 
     void play() {

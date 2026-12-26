@@ -17,7 +17,7 @@ import java.util.*;
 public final class MonitorDeviceSystem implements CarriageDeviceSystem {
     private static final CarriageEventBus.Type<String> INDICATION =
             new CarriageEventBus.Type<>(
-                    net.minecraft.resources.ResourceLocation.parse("kuayue:device_indication"),
+                    net.minecraft.resources.new ResourceLocation("kuayue:device_indication"),
                     String.class,
                     true);
 

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.survey.StationSheet.*;
 import static cn.kycraft.kuayue.interlocking.survey.SurveyRails.*;
 
@@ -380,7 +382,7 @@ public final class PaperDiagram {
             s.append("</g>");
             if (!marker.label().isEmpty()) {
                 int width = textWidth(marker.label());
-                int left = Math.clamp((int) glyph.caption().x() - width / 2, 4, 1440 - width - 4);
+                int left = Compat.clamp((int) glyph.caption().x() - width / 2, 4, 1440 - width - 4);
                 int y = (int) glyph.caption().y() + 5;
                 for (int step = 0; step <= 12; step++) {
                     int baseline = y + (step % 2 == 0 ? 1 : -1) * ((step + 1) / 2) * 16;
@@ -399,7 +401,7 @@ public final class PaperDiagram {
             int width = textWidth(label.text);
             int left =
                     label.beforeBreak == null
-                            ? Math.clamp(x + 2, 4, 1440 - width - 4)
+                            ? Compat.clamp(x + 2, 4, 1440 - width - 4)
                             : x - textWidth(label.beforeBreak) - 5;
             LabelBox box = null;
             for (int i = 0; i < 52; i++) {
@@ -411,7 +413,7 @@ public final class PaperDiagram {
                     break;
                 }
             }
-            if (box == null) box = new LabelBox(left, left + width, Math.clamp(y - 12, 12, 424));
+            if (box == null) box = new LabelBox(left, left + width, Compat.clamp(y - 12, 12, 424));
             occupied.add(box);
             int ly = box.baseline();
             s.append("<path stroke=\"#777\" d=\"M")

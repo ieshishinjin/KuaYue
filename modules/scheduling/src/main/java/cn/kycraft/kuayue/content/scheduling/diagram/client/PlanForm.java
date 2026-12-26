@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.diagram.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.content.scheduling.diagram.Timetable.*;
 import static cn.kycraft.kuayue.content.scheduling.diagram.client.DeskPaint.*;
 
@@ -170,7 +172,7 @@ final class PlanForm {
                         names.add(
                                 desk.routes.get(i).label(i)
                                         + "    "
-                                        + line.stations().getFirst().name()
+                                        + Compat.first(line.stations()).name()
                                         + " — "
                                         + line.stations().getLast().name());
                     }
@@ -917,7 +919,7 @@ final class PlanForm {
     private Runnable openStockList;
 
     private void list(int width, List<String> entries, int selected, IntConsumer accept) {
-        int left = Math.clamp(comboX, 3, width() - width - 3);
+        int left = Compat.clamp(comboX, 3, width() - width - 3);
         choices = new PlanChoices(left, comboY, width, height - 4, entries, selected, accept);
     }
 
@@ -1017,7 +1019,7 @@ final class PlanForm {
         p.text("车次", 905, 232);
         p.well(13, 252, width() - 27, 240, WHITE);
         if (focusedRow >= 0)
-            first = Math.clamp(first, Math.max(0, focusedRow - rows() + 1), focusedRow);
+            first = Compat.clamp(first, Math.max(0, focusedRow - rows() + 1), focusedRow);
         first = Math.min(first, Math.max(0, size - rows()));
         for (int i = first; i < Math.min(size, first + rows()); i++) {
             int index = i, y = 256 + (i - first) * 29;
@@ -1215,7 +1217,7 @@ final class PlanForm {
             return;
         }
         if (focusedRow >= 0) blurTime();
-        first = Math.clamp(first + amount, 0, Math.max(0, size - rows()));
+        first = Compat.clamp(first + amount, 0, Math.max(0, size - rows()));
     }
 
     int width() {

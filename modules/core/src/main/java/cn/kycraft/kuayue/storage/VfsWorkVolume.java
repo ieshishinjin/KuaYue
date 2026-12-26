@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.storage;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.core.vfs.*;
 
 import java.io.IOException;
@@ -36,7 +38,7 @@ public class VfsWorkVolume implements WorkVolume {
     }
 
     private boolean visible(VfsPath path) {
-        return path.isRoot() || !reserved.contains(path.segments().getFirst());
+        return path.isRoot() || !reserved.contains(Compat.first(path.segments()));
     }
 
     private VfsPath path(String value) throws IOException {

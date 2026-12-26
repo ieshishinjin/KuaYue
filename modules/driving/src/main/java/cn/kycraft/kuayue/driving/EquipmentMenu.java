@@ -20,7 +20,7 @@ import java.util.*;
 
 /** Explicit command test entry for real physical devices. */
 public final class EquipmentMenu implements PlayerUIMenuType.PlayerUIHolder {
-    public static final ResourceLocation ID = ResourceLocation.parse("kuayue:equipment_panel");
+    public static final ResourceLocation ID = new ResourceLocation("kuayue:equipment_panel");
     private final Player owner;
     private BlockPos pos;
     private int entity = -1;

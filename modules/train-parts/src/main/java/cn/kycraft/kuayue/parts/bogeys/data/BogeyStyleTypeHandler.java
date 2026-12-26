@@ -47,8 +47,8 @@ public final class BogeyStyleTypeHandler implements TypeHandler<BogeyStyleDefini
 
     @Override
     public void validate(BogeyStyleDefinition definition, ValidationContext context) {
-        ResourceLocation styleId = ResourceLocation.parse(definition.id());
-        ResourceLocation cycleId = ResourceLocation.parse(definition.cycleGroup());
+        ResourceLocation styleId = new ResourceLocation(definition.id());
+        ResourceLocation cycleId = new ResourceLocation(definition.cycleGroup());
         if (styleId.getPath().equals(cycleId.getPath())) {
             context.error(
                     BuildDiagnostic.Code.CONTENT_INVALID,
@@ -62,7 +62,7 @@ public final class BogeyStyleTypeHandler implements TypeHandler<BogeyStyleDefini
         for (int index = 0; index < definition.variants().size(); index++) {
             BogeyStyleDefinition.Variant variant = definition.variants().get(index);
             String pointer = "/variants/" + index;
-            ResourceLocation sizeId = ResourceLocation.parse(variant.size());
+            ResourceLocation sizeId = new ResourceLocation(variant.size());
             if (!configuredSizes.add(sizeId)) {
                 context.error(
                         BuildDiagnostic.Code.CONTENT_INVALID,
@@ -71,7 +71,7 @@ public final class BogeyStyleTypeHandler implements TypeHandler<BogeyStyleDefini
                         "Use each size at most once."
                 );
             }
-            ResourceLocation blockId = ResourceLocation.parse(variant.block());
+            ResourceLocation blockId = new ResourceLocation(variant.block());
             if (!configuredBlocks.add(blockId)) {
                 context.error(
                         BuildDiagnostic.Code.CONTENT_INVALID,
@@ -109,7 +109,7 @@ public final class BogeyStyleTypeHandler implements TypeHandler<BogeyStyleDefini
             ).orElse(null);
             if (blockCandidate != null
                     && blockCandidate.definition() instanceof BogeyBlockDefinition block) {
-                if (!ResourceLocation.parse(block.size()).equals(sizeId)) {
+                if (!new ResourceLocation(block.size()).equals(sizeId)) {
                     context.error(
                             BuildDiagnostic.Code.CONTENT_INVALID,
                             pointer + "/size",
@@ -117,7 +117,7 @@ public final class BogeyStyleTypeHandler implements TypeHandler<BogeyStyleDefini
                             "Use the size declared by the referenced bogey block."
                     );
                 }
-                if (!ResourceLocation.parse(block.defaultStyle()).equals(styleId)) {
+                if (!new ResourceLocation(block.defaultStyle()).equals(styleId)) {
                     context.error(
                             BuildDiagnostic.Code.CONTENT_INVALID,
                             pointer + "/block",
@@ -140,7 +140,7 @@ public final class BogeyStyleTypeHandler implements TypeHandler<BogeyStyleDefini
             BogeyStyleDefinition definition,
             ValidationContext context
     ) {
-        ResourceLocation style = ResourceLocation.parse(
+        ResourceLocation style = new ResourceLocation(
                 EffectiveId.of(context.hostModId(), definition.id()));
         return List.of(context.claim("create:bogey_style", style));
     }
@@ -156,8 +156,8 @@ public final class BogeyStyleTypeHandler implements TypeHandler<BogeyStyleDefini
             throw new IllegalArgumentException(getTypeName() + " requires RegBuildContext");
         }
 
-        ResourceLocation styleId = ResourceLocation.parse(definition.id());
-        ResourceLocation cycleId = ResourceLocation.parse(definition.cycleGroup());
+        ResourceLocation styleId = new ResourceLocation(definition.id());
+        ResourceLocation cycleId = new ResourceLocation(definition.cycleGroup());
         if (styleId.getPath().equals(cycleId.getPath())) {
             throw new IllegalArgumentException(
                     "Bogey style path must differ from cycle path: " + styleId
@@ -181,7 +181,7 @@ public final class BogeyStyleTypeHandler implements TypeHandler<BogeyStyleDefini
         );
         Set<ResourceLocation> configuredSizes = new java.util.LinkedHashSet<>();
         for (BogeyStyleDefinition.Variant variant : definition.variants()) {
-            ResourceLocation sizeId = ResourceLocation.parse(variant.size());
+            ResourceLocation sizeId = new ResourceLocation(variant.size());
             if (!configuredSizes.add(sizeId)) {
                 throw new IllegalArgumentException(
                         "Bogey style " + styleId + " configures size twice: " + sizeId

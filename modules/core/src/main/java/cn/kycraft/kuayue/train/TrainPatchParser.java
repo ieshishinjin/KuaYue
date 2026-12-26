@@ -62,7 +62,7 @@ public final class TrainPatchParser {
             throw invalid(pointer, "resource id must use an explicit namespace:path form: " + value);
         }
         try {
-            return ResourceLocation.parse(value);
+            return new ResourceLocation(value);
         } catch (RuntimeException exception) {
             throw invalid(pointer, "invalid resource id '" + value + "': " + exception.getMessage());
         }

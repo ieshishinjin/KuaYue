@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.signal.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.signal.*;
 import cn.kycraft.kuayue.interlocking.signal.SignalConfiguration.Color;
 import cn.kycraft.kuayue.interlocking.signal.SignalConfiguration.Lamp;
@@ -193,8 +195,8 @@ public final class SignalConfigurationLayout {
                         columns.add(new ArrayList<>(List.of(unused(Color.B, false))));
                         breaks.add(new HashSet<>());
                     } else {
-                        columns.removeLast();
-                        breaks.removeLast();
+                        columns.remove(columns.size() - 1);
+                        breaks.remove(breaks.size() - 1);
                     }
                     rebuild();
                 });

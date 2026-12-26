@@ -32,7 +32,7 @@ import java.util.*;
 @EventBusSubscriber(modid = "kuayue", value = Dist.CLIENT)
 public final class CabRenderer implements BlockEntityRenderer<CabBlockEntity> {
     public static final ResourceLocation MODEL =
-            ResourceLocation.parse("kuayue:models/block/drive/drive_internal_combustion.geo.json");
+            new ResourceLocation("kuayue:models/block/drive/drive_internal_combustion.geo.json");
     private static final IdentityHashMap<Object, Mounted> MODELS = new IdentityHashMap<>();
     private static long tick;
     private static Object lastLevel;
@@ -93,7 +93,7 @@ public final class CabRenderer implements BlockEntityRenderer<CabBlockEntity> {
                         ? McModelHandle.of(
                                         MODEL,
                                         null,
-                                        ResourceLocation.parse("kuayue:cab/" + UUID.randomUUID()),
+                                        new ResourceLocation("kuayue:cab/" + UUID.randomUUID()),
                                         null)
                                 .scheduleVanillaRenderer()
                         : old.handle;

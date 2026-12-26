@@ -100,7 +100,7 @@ public record KuaYueTrainDefinition(
                 || !value.getAsJsonPrimitive().isString()) {
             return Optional.empty();
         }
-        return Optional.of(ResourceLocation.parse(value.getAsString()));
+        return Optional.of(new ResourceLocation(value.getAsString()));
     }
 
     private static List<ResourceLocation> immutableLocations(

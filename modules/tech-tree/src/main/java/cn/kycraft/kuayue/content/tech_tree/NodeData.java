@@ -57,7 +57,7 @@ public final class NodeData {
         }
         if (schema.nextGroups != null) {
             for (String next : schema.nextGroups) {
-                nextGroups.add(ResourceLocation.parse(next));
+                nextGroups.add(new ResourceLocation(next));
             }
         }
     }

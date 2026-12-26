@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.design.CircuitBoard.*;
 import static cn.kycraft.kuayue.interlocking.design.LogicGraph.*;
 import static cn.kycraft.kuayue.interlocking.design.StationMap.*;
@@ -78,7 +80,7 @@ final class CircuitCanvas extends UIElement {
                 e -> {
                     float x = x(e),
                             y = y(e),
-                            z = Math.clamp(zoom * (float) Math.exp(e.deltaY * .18), .32f, 4f);
+                            z = Compat.clamp(zoom * (float) Math.exp(e.deltaY * .18), .32f, 4f);
                     dx = x - (x - dx) * z / zoom;
                     dy = y - (y - dy) * z / zoom;
                     zoom = z;
@@ -133,7 +135,7 @@ final class CircuitCanvas extends UIElement {
     }
 
     void reset() {
-        zoom = Math.clamp((w - 12f) / WIDTH, .45f, 1.5f);
+        zoom = Compat.clamp((w - 12f) / WIDTH, .45f, 1.5f);
         dx = (w - WIDTH * zoom) / 2;
         dy = 4;
         var c = circuit();
@@ -585,7 +587,7 @@ final class CircuitCanvas extends UIElement {
             if (a == null || b == null) continue;
             double x = b.x() - a.x(), y = b.y() - a.y();
             double t =
-                    Math.clamp(
+                    Compat.clamp(
                             ((mx - a.x()) * x + (my - a.y()) * y) / Math.max(1, x * x + y * y),
                             0d,
                             1d);

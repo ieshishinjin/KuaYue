@@ -30,10 +30,10 @@ public class KuaYueRunningGearCreativeTabs {
                 .title(Component.translatable(titleKey))
                 .icon(() -> {
                     Item item = BuiltInRegistries.ITEM.get(
-                            ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, iconItemPath));
+                            new ResourceLocation(KuaYue.MODID, iconItemPath));
                     if (item == null || item == Items.AIR) {
                         item = BuiltInRegistries.ITEM.get(
-                                ResourceLocation.withDefaultNamespace("minecart"));
+                                new ResourceLocation("minecraft", "minecart"));
                     }
                     return new ItemStack(item);
                 })

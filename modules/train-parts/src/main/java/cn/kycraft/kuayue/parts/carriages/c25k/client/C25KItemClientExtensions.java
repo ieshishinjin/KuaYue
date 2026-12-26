@@ -72,11 +72,11 @@ public final class C25KItemClientExtensions {
     @SubscribeEvent
     public static void register(RegisterClientExtensionsEvent event) {
         for (Preview preview : PREVIEWS) {
-            ResourceLocation model = ResourceLocation.fromNamespaceAndPath(
+            ResourceLocation model = new ResourceLocation(
                     "kuayue", "models/block/carriage/c25k/" + preview.modelName() + ".bbmodel");
             ModelLightingDefaults.register(model, ModelLightingMode.BLOCK);
             Item item = BuiltInRegistries.ITEM.get(
-                    ResourceLocation.fromNamespaceAndPath("kuayue", preview.name()));
+                    new ResourceLocation("kuayue", preview.name()));
             if (item == Items.AIR) {
                 continue;
             }

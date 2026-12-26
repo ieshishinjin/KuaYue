@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import java.util.random.RandomGenerator;
 
 enum KuaYueBootMode {
@@ -37,7 +39,7 @@ enum KuaYueBootMode {
     /** Build progress frames with short pauses inside a fixed time budget. */
     static float[] progressFrames(int duration, RandomGenerator random) {
         int count = random.nextInt(2, 4);
-        int maxPause = Math.clamp(duration / 12, 3, 22);
+        int maxPause = Compat.clamp(duration / 12, 3, 22);
         int[] pauses = new int[count];
         int moving = duration;
         for (int index = 0; index < count; index++) {

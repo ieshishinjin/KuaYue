@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
@@ -108,7 +110,7 @@ public final class WireClient {
                 return;
             }
             // When a chunk loads, follow its device at the same coordinate.
-            var first = next.peers().getFirst();
+            var first = Compat.first(next.peers());
             if (old != null)
                 for (var peer : next.peers()) {
                     if (old.pos().equals(peer.pos()) && (!old.loaded() || !peer.loaded()))

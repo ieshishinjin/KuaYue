@@ -113,11 +113,11 @@ public final class SemaphoreModel implements AutoCloseable {
     static final float HEAD_LABEL_Z_PX = -10.08333f - 0.96f;
 
     private static ResourceLocation model(String name) {
-        return ResourceLocation.fromNamespaceAndPath("kuayue", "models/semaphore/" + name + ".bbmodel");
+        return new ResourceLocation("kuayue", "models/semaphore/" + name + ".bbmodel");
     }
 
     private static ResourceLocation bulb(String name) {
-        return ResourceLocation.fromNamespaceAndPath("kuayue", "models/semaphore/bulb/" + name + ".bbmodel");
+        return new ResourceLocation("kuayue", "models/semaphore/bulb/" + name + ".bbmodel");
     }
 
     /** Stretch factor of a pole carrying {@code count} heads lifted by {@code yOffsetPx}, about its base. */

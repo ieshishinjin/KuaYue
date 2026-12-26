@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -32,7 +34,7 @@ final class KuaYueTextField {
 
     void selectPrefix(int end) {
         anchor = 0;
-        caret = Math.clamp(end, 0, value.length());
+        caret = Compat.clamp(end, 0, value.length());
     }
 
     void insert(String input) {
@@ -108,8 +110,8 @@ final class KuaYueTextField {
         int start = focused ? visibleStart(font, display, content) : 0;
         String shown = font.plainSubstrByWidth(display.substring(start), content);
         int end = start + shown.length();
-        int selectedStart = Math.clamp(Math.min(caret, anchor), start, end);
-        int selectedEnd = Math.clamp(Math.max(caret, anchor), start, end);
+        int selectedStart = Compat.clamp(Math.min(caret, anchor), start, end);
+        int selectedEnd = Compat.clamp(Math.max(caret, anchor), start, end);
         TrsSkin.textIn(graphics, font, shown, textX, y, height, ink);
         if (focused && selectedStart < selectedEnd) {
             String selected = display.substring(selectedStart, selectedEnd);

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.cbi;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.design.InterlockingProject;
 import cn.kycraft.kuayue.interlocking.design.StandardPorts.BlockPort;
 import cn.kycraft.kuayue.interlocking.design.StandardPorts.PointPort;
@@ -304,7 +306,7 @@ public final class CbiInterlockingTable {
         var firstArrivalTrackByGate = new HashMap<String, String>();
         for (var w : plan.ways.values()) {
             if (!w.block() && !w.tracks().isEmpty()) {
-                firstArrivalTrackByGate.putIfAbsent(w.from(), w.tracks().getFirst());
+                firstArrivalTrackByGate.putIfAbsent(w.from(), Compat.first(w.tracks()));
             }
         }
         for (var entry : plan.signals.entrySet()) {
@@ -499,7 +501,7 @@ public final class CbiInterlockingTable {
                 }
             }
 
-            var approachSections = findApproachTracks(plan, w.from(), w.spans().isEmpty() ? "" : w.spans().getFirst());
+            var approachSections = findApproachTracks(plan, w.from(), w.spans().isEmpty() ? "" : Compat.first(w.spans()));
             var routeSections = new ArrayList<String>();
             for (String tid : w.tracks()) {
                 if (table.sections.containsKey(tid)) routeSections.add(tid);

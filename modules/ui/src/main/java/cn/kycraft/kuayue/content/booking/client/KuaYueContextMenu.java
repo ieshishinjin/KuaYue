@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 
@@ -20,9 +22,9 @@ final class KuaYueContextMenu {
 
     KuaYueContextMenu(Font font, float x, float y, int bottom, List<Item> items) {
         this.items = List.copyOf(items);
-        width = Math.clamp(items.stream().mapToInt(item -> font.width(item.label())).max().orElse(0) + 14, 92, 290);
-        this.x = Math.clamp(Math.round(x), 0, KuaYueDesktop.WIDTH - width);
-        this.y = Math.clamp(Math.round(y), 0, bottom - height() - 2);
+        width = Compat.clamp(items.stream().mapToInt(item -> font.width(item.label())).max().orElse(0) + 14, 92, 290);
+        this.x = Compat.clamp(Math.round(x), 0, KuaYueDesktop.WIDTH - width);
+        this.y = Compat.clamp(Math.round(y), 0, bottom - height() - 2);
     }
 
     private static final int SEPARATOR = 7;

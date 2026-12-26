@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.diagram.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.content.scheduling.diagram.client.DeskPaint.*;
 
 import static org.lwjgl.glfw.GLFW.*;
@@ -31,12 +33,12 @@ final class PlanChoices {
         rows = Math.min(Math.min(8, entries.size()), Math.max(1, Math.max(above, below)));
         this.y = below >= rows ? y + 24 : y - rows * ROW - 4;
         active = selected;
-        first = Math.clamp(selected - rows / 2, 0, entries.size() - rows);
+        first = Compat.clamp(selected - rows / 2, 0, entries.size() - rows);
     }
 
     void scroll(int step) {
-        first = Math.clamp(first + step, 0, entries.size() - rows);
-        active = Math.clamp(active, first, first + rows - 1);
+        first = Compat.clamp(first + step, 0, entries.size() - rows);
+        active = Compat.clamp(active, first, first + rows - 1);
     }
 
     boolean key(int key) {
@@ -55,8 +57,8 @@ final class PlanChoices {
             case GLFW_KEY_HOME -> active = 0;
             case GLFW_KEY_END -> active = entries.size() - 1;
         }
-        active = Math.clamp(active, 0, entries.size() - 1);
-        first = Math.clamp(first, active - rows + 1, active);
+        active = Compat.clamp(active, 0, entries.size() - 1);
+        first = Compat.clamp(first, active - rows + 1, active);
         return false;
     }
 

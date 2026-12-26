@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.plan.Td5Layout.*;
 
 import cn.kycraft.kuayue.interlocking.signal.SignalFlash;
@@ -74,7 +76,7 @@ public final class Td5Renderer {
     }
 
     private void disk(double x, double y, double r, int color) {
-        int rows = Math.clamp((int) (r * pixels * 2), 10, 48);
+        int rows = Compat.clamp((int) (r * pixels * 2), 10, 48);
         for (int i = 0; i < rows; i++) {
             double f = 2 * (i + .5) / rows - 1, w = r * Math.sqrt(1 - f * f);
             rect(x - w, y + r * (2d * i / rows - 1), 2 * w, 2 * r / rows, color);
@@ -260,7 +262,7 @@ public final class Td5Renderer {
         for (var s : board.strips()) strip(s, false);
         for (var j : board.junctions()) {
             for (var arc : j.arcs()) {
-                var a = arc.getFirst();
+                var a = Compat.first(arc);
                 var m = arc.get(1);
                 var b = arc.getLast();
                 var prev = a;

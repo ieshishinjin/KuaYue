@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.card;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.driving.card.IckglPaint.*;
 
 import cn.kycraft.kuayue.driving.data.LkjData;
@@ -60,8 +62,8 @@ final class NoticeChart {
         }
 
         double position(double pixel, boolean snap) {
-            double travel = left + Math.clamp(pixel, 0, WIDTH) * span / WIDTH;
-            double at = Math.clamp(reverse ? length - travel : travel, 0, length);
+            double travel = left + Compat.clamp(pixel, 0, WIDTH) * span / WIDTH;
+            double at = Compat.clamp(reverse ? length - travel : travel, 0, length);
             return snap ? snap(at, WIDTH / span) : at;
         }
 
@@ -77,13 +79,13 @@ final class NoticeChart {
         }
 
         void zoom(double pixel, double factor) {
-            double next = Math.clamp(span * factor, Math.min(32, length), length);
-            left = Math.clamp(left + pixel / WIDTH * (span - next), 0, length - next);
+            double next = Compat.clamp(span * factor, Math.min(32, length), length);
+            left = Compat.clamp(left + pixel / WIDTH * (span - next), 0, length - next);
             span = next;
         }
 
         void pan(double fraction) {
-            left = Math.clamp(left + span * fraction, 0, length - span);
+            left = Compat.clamp(left + span * fraction, 0, length - span);
         }
     }
 
@@ -192,7 +194,7 @@ final class NoticeChart {
                     double x = v.x - plot.getPositionX(), y = v.y - plot.getPositionY();
                     hover(x, y);
                     double focus = Double.isFinite(cursor) ? axis.x(cursor) : x - LEFT;
-                    axis.zoom(Math.clamp(focus, 0, WIDTH), e.deltaY > 0 ? .5 : 2);
+                    axis.zoom(Compat.clamp(focus, 0, WIDTH), e.deltaY > 0 ? .5 : 2);
                     updateTicks();
                     hover(x, y);
                     e.stopPropagation();
@@ -322,7 +324,7 @@ final class NoticeChart {
         }
         p.line(2, 215, 948, GRID);
         if (range) {
-            int a = Math.clamp(x(first), LEFT, LEFT + WIDTH), b = x(cursor);
+            int a = Compat.clamp(x(first), LEFT, LEFT + WIDTH), b = x(cursor);
             p.fill(Math.min(a, b), 220, Math.abs(a - b), 19, 0xffc0ecdc);
         }
         p.line(LEFT, BOTTOM, WIDTH, INK);
@@ -331,7 +333,7 @@ final class NoticeChart {
             int x = LEFT + pixel;
 
             p.fill(x, BOTTOM, 1, 6, INK);
-            p.center(ticks[j], Math.clamp(x - 48, 2, 854), 250, 96, INK);
+            p.center(ticks[j], Compat.clamp(x - 48, 2, 854), 250, 96, INK);
         }
         var labels = new ArrayList<int[]>();
         int chainEnd = 0;
@@ -343,7 +345,7 @@ final class NoticeChart {
             p.fill(tick, 231, 1, 9, color);
             if (m.seam) {
                 for (int j = -15; j < 17; j += 6) p.fill(x, y + j, 2, 3, RED);
-                int l = Math.clamp(tick - 112, 2, 726);
+                int l = Compat.clamp(tick - 112, 2, 726);
                 if (l > chainEnd) {
                     p.center(m.label, l, 275, 224, RED);
                     chainEnd = l + 224;
@@ -352,7 +354,7 @@ final class NoticeChart {
             }
             int labelY = m.station ? y - 35 : y + 17;
             int w = Math.min(110, Math.round(p.width(m.label)) + 8);
-            int left = Math.clamp(x - w / 2, 4, 948 - w);
+            int left = Compat.clamp(x - w / 2, 4, 948 - w);
             p.fill(x, m.station ? y - 17 : y, 1, 17, color);
             p.fill(x - 3, m.station ? y - 18 : y + 11, 7, 6, color);
             if (labels.stream()

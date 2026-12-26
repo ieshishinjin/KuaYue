@@ -32,7 +32,7 @@ import cn.kycraft.lattice.compat.network.PacketDistributor;
 import java.util.*;
 
 public final class VehicleMonitor implements PlayerUIMenuType.PlayerUIHolder {
-    public static final ResourceLocation ID = ResourceLocation.parse("kuayue:vehicle_tester");
+    public static final ResourceLocation ID = new ResourceLocation("kuayue:vehicle_tester");
     public static final int WIDTH = 496, HEIGHT = 236;
     private final Player owner;
     private BlockPos anchor;

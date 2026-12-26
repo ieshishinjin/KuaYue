@@ -26,7 +26,7 @@ public sealed interface CompiledBogeyMotion extends BogeyModelPlan.Motion
         return switch (definition.type()) {
             case "wheel_spin" -> new WheelSpin(definition.scale(), definition.sign());
             case "rod_rotation" -> new RodRotation(definition.scale(), definition.sign());
-            case "formula" -> new Formula(ResourceLocation.parse(definition.clip()));
+            case "formula" -> new Formula(new ResourceLocation(definition.clip()));
             default -> throw new IllegalArgumentException(
                     "Unsupported bogey motion type: " + definition.type()
             );

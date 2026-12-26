@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.signal.turnout;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.signal.turnout.TurnoutLogic.*;
 
 import net.minecraft.nbt.CompoundTag;
@@ -198,7 +200,7 @@ public final class PointMachine {
                     .warn("Ignoring unknown PointMachine phase '{}', falling back to STOPPED", rawPhase);
             phase = Phase.STOPPED;
         }
-        stroke = Math.clamp(t.getInt("Stroke"), 0, END);
+        stroke = Compat.clamp(t.getInt("Stroke"), 0, END);
         remaining = t.getInt("Remaining");
         routeLock = t.getBoolean("RouteLock");
         reversing = t.getBoolean("Reverse");

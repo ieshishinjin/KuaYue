@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.data;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.time.RailwayClock;
 
 import cn.kycraft.kuayue.driving.card.*;
@@ -478,14 +480,14 @@ public final class LkjWorkspace {
                                     LkjBranchEdits.update(
                                             project,
                                             q.route(),
-                                            change.tracks().getFirst(),
+                                            Compat.first(change.tracks()),
                                             change.choice(),
                                             change.draft());
                             case DELETE ->
                                     LkjBranchEdits.delete(
                                             project,
                                             q.route(),
-                                            change.tracks().getFirst(),
+                                            Compat.first(change.tracks()),
                                             change.choice());
                         };
                 if (!result.accepted()) throw new IllegalArgumentException(result.problem());
@@ -580,7 +582,7 @@ public final class LkjWorkspace {
                     }
                     case NOTICE_PATHS -> {
                         noticeSurvey = null;
-                        if (!v.isEmpty()) host.selectScan(v.getFirst());
+                        if (!v.isEmpty()) host.selectScan(Compat.first(v));
                         noticeSurvey = new NoticeSurvey(host.survey());
                         dutyRows = noticeSurvey.options();
                     }
@@ -592,12 +594,12 @@ public final class LkjWorkspace {
                     case DUTY_CATALOG, DUTY_SAVE, DUTY_DELETE -> {
                         String dir =
                                 q.operation() == Operation.DUTY_CATALOG && !v.isEmpty()
-                                        ? v.getFirst()
+                                        ? Compat.first(v)
                                         : directory;
                         var duty =
                                 q.operation() == Operation.DUTY_CATALOG
                                         ? null
-                                        : DutyCard.Duty.decode(v.getFirst());
+                                        : DutyCard.Duty.decode(Compat.first(v));
                         dutyRows =
                                 desk.catalog(
                                         dir,
@@ -617,7 +619,7 @@ public final class LkjWorkspace {
                                                         : "已删除出勤信息");
                     }
                     case NOTICE_OPEN -> {
-                        dutyRows = desk.open(v.getFirst());
+                        dutyRows = desk.open(Compat.first(v));
                         status = Component.literal("揭示文件已读入");
                     }
                     case DUTY_READ -> {
@@ -634,13 +636,13 @@ public final class LkjWorkspace {
                             throw new IllegalArgumentException("揭示超过 512 条");
                         var notices = v.stream().skip(1).map(IckglNotice::decode).toList();
                         if (q.operation() == Operation.NOTICE_SAVE) {
-                            desk.save(v.getFirst(), notices);
+                            desk.save(Compat.first(v), notices);
                             status = Component.literal("揭示文件已保存");
                         } else {
                             host.validateCard();
                             var issue =
                                     desk.issue(
-                                            directory, DutyCard.Duty.decode(v.getFirst()), notices);
+                                            directory, DutyCard.Duty.decode(Compat.first(v)), notices);
                             host.writeDuty(issue);
                             cardDirty = true;
                             status =

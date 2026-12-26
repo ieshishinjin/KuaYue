@@ -11,7 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 /** Tells a joining client whether the server runs a nightly KuaYue build. */
 public record NightlyStatusPayload(boolean serverNightly) implements CustomPacketPayload {
     public static final Type<NightlyStatusPayload> TYPE =
-            new Type<>(ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "nightly/status"));
+            new Type<>(new ResourceLocation(KuaYue.MODID, "nightly/status"));
     public static final StreamCodec<FriendlyByteBuf, NightlyStatusPayload> STREAM_CODEC =
             StreamCodec.composite(
                     ByteBufCodecs.BOOL,

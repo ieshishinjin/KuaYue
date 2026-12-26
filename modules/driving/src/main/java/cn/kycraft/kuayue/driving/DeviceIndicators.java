@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.lattice.create.content.train.device.TrainDeviceManager;
 
 import net.minecraft.core.BlockPos;
@@ -46,7 +48,7 @@ final class DeviceIndicators {
                             List.of()));
         }
         for (var group : groups.entrySet()) {
-            var entry = group.getValue().getFirst();
+            var entry = Compat.first(group.getValue());
             var indicators =
                     group.getValue().stream()
                             .map(

@@ -11,7 +11,7 @@ import java.util.UUID;
 final class StockPreviewTransport {
     static final ExternalNbtView<StockPreview> VIEW =
             new ExternalNbtView<>(
-                    ResourceLocation.parse("kuayue:stock_survey"),
+                    new ResourceLocation("kuayue:stock_survey"),
                     (tag, registry) -> SurveyDocumentCodec.preview(tag));
 
     static void send(ServerPlayer player, int menu, UUID id, StockPreview view) {

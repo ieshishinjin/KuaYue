@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.time.RailwayClock;
 
 import cn.kycraft.kuayue.content.booking.client.TicketOfficeModel.Fare;
@@ -2152,7 +2154,7 @@ public final class TicketOfficeScreen extends ModularUIScreen implements KuaYueO
         };
         if (prefix.isEmpty()) return false;
         String shortcut = prefix + (char) ('A' + keyCode - GLFW.GLFW_KEY_A);
-        for (MenuItem item : MENUS.getFirst()) {
+        for (MenuItem item : Compat.first(MENUS)) {
             if (item.mode() != null && item.accelerator().equals(shortcut)) {
                 chooseMenuItem(item);
                 return true;
@@ -2573,7 +2575,7 @@ public final class TicketOfficeScreen extends ModularUIScreen implements KuaYueO
         }
         List<Seat> seats = allocatableSeats(route, date, seatFilter, 1);
         if (seats.isEmpty()) return saleError("签证车次没有该席别余票。");
-        Seat seat = seats.getFirst();
+        Seat seat = Compat.first(seats);
         FareKind originalKind = java.util.Arrays.stream(FareKind.values())
                 .filter(kind -> kind.caption.equals(original.fareMark())).findFirst().orElse(FareKind.FULL);
         double newFare = original.fareMark().equals("惠") ? seat.price() * .9 : originalKind.price(route, seat);
@@ -2786,7 +2788,7 @@ public final class TicketOfficeScreen extends ModularUIScreen implements KuaYueO
         for (Entry entry : List.of(Entry.TRAIN, Entry.TO, Entry.TYPE, Entry.CHILD, Entry.LEG, Entry.TERMINUS,
                 Entry.ORIGINAL, Entry.DISCOUNT)) {
             values.put(entry, entry == Entry.DISCOUNT && mode == TicketOfficeModel.Mode.DISCOUNT
-                    ? DISCOUNT_MODES.getFirst() : "");
+                    ? Compat.first(DISCOUNT_MODES) : "");
             carets.put(entry, 0);
         }
         focusEntry(Entry.TRAIN);

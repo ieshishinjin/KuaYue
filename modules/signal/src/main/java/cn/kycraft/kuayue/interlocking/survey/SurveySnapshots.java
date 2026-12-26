@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.survey.SurveyRails.*;
 
 import java.util.*;
@@ -140,8 +142,8 @@ public final class SurveySnapshots {
     }
 
     public static List<List<Leg>> paths(RailwaySnapshot.Area area, RailwaySnapshot.Route route) {
-        var first = route.path().getFirst();
-        var last = route.path().getLast();
+        var first = Compat.first(route.path());
+        var last = Compat.last(route.path());
         return area.map()
                 .paths(
                         route.startPoint(),
@@ -184,8 +186,8 @@ public final class SurveySnapshots {
         if (last.successors().isPresent() && next.successors().isPresent()) {
             if (!last.successors().get().contains(b.id())) return false;
         } else if (a.service().pass() != b.service().pass()) return false;
-        var outgoing = a.path().getLast();
-        var incoming = b.path().getFirst();
+        var outgoing = Compat.last(a.path());
+        var incoming = Compat.first(b.path());
         return (outgoing.to() > outgoing.from()) == (incoming.to() > incoming.from());
     }
 }

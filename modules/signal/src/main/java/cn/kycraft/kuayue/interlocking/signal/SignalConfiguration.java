@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.signal;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import java.util.*;
 
 /** Front view of the installed lenses. A layout carries no live aspect or route authority. */
@@ -219,7 +221,7 @@ public record SignalConfiguration(
         }
 
         public SignalConfiguration configuration() {
-            return templates.getFirst().layout;
+            return Compat.first(templates).layout;
         }
 
         public boolean exit() {

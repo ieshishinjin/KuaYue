@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.design.CircuitBoard.*;
 import static cn.kycraft.kuayue.interlocking.design.CombinationTemplate.*;
 import static cn.kycraft.kuayue.interlocking.design.InterlockingProject.Page;
@@ -223,7 +225,7 @@ final class WiringPanel {
                         ? "宿主 MASTER"
                         : t.opposite.contains(key)
                                 ? "对端引用"
-                                : t.searches.contains(key) ? "同级引用" : modes.getFirst();
+                                : t.searches.contains(key) ? "同级引用" : Compat.first(modes);
         ui.choose(
                 modes,
                 mode,
@@ -239,7 +241,7 @@ final class WiringPanel {
                                                     "模板已有宿主 " + t.roles.get(t.master).name());
                                         t.master = key;
                                     } else if (next.endsWith("引用")
-                                            && !next.equals(modes.getFirst())) {
+                                            && !next.equals(Compat.first(modes))) {
                                         t.searches.add(key);
                                         if (next.equals("对端引用")) t.opposite.add(key);
                                     }
@@ -288,7 +290,7 @@ final class WiringPanel {
         if (p.edits.draft == null && (dev.kind() == Kind.POINTS || dev.kind() == Kind.SIGNAL)) {
             var other = new ArrayList<>(p.plan.of(dev.kind()));
             other.remove(id);
-            other.addFirst("");
+            other.add(0, "");
             ui.label(dev.kind() == Kind.SIGNAL ? "同股道对端" : "双动配对");
             ui.options(
                     other,
@@ -380,7 +382,7 @@ final class WiringPanel {
         var m = p.bus.mount(owner);
         var b = p.bus.board(owner);
         var available = new ArrayList<>(p.bus.topology.directions(m));
-        available.addFirst("");
+        available.add(0, "");
         var draft = new StationBus.Mount(m.host, m.site);
         m.mapping.forEach(
                 (key, v) -> {
@@ -450,7 +452,7 @@ final class WiringPanel {
 
     void drop(String bus, Object payload, String target, String span) {
         var p = ui.project;
-        String moving = payload instanceof ObjectBrowser.Drag drag ? drag.ids().getFirst() : "";
+        String moving = payload instanceof ObjectBrowser.Drag drag ? Compat.first(drag.ids()) : "";
         if (moving.isEmpty() && !(payload instanceof Pack)) return;
         var sibling = p.bus.mount(target);
         if (sibling != null && p.bus.parents.get(target).equals(bus)) {

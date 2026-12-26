@@ -32,7 +32,7 @@ public final class HideRules {
         List<String> namespaces = condition.containsNamespaces != null ? condition.containsNamespaces : List.of();
         List<ResourceLocation> advancements = new ArrayList<>();
         if (condition.advancements != null) {
-            condition.advancements.forEach(raw -> advancements.add(ResourceLocation.parse(raw)));
+            condition.advancements.forEach(raw -> advancements.add(new ResourceLocation(raw)));
         }
         List<NodeLocation> nodes = new ArrayList<>();
         if (condition.nodes != null) {

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.card;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.driving.survey.NoticeSurvey;
 import cn.kycraft.kuayue.driving.survey.NoticeSurvey.Point;
 
@@ -80,7 +82,7 @@ final class SurveyPlan {
         }
         var a = points.get(l);
         var b = points.get(r);
-        double t = Math.clamp((metres - a.metres()) / (b.metres() - a.metres()), 0, 1);
+        double t = Compat.clamp((metres - a.metres()) / (b.metres() - a.metres()), 0, 1);
         return new Point(metres, a.x() + t * (b.x() - a.x()), a.z() + t * (b.z() - a.z()));
     }
 
@@ -113,7 +115,7 @@ final class SurveyPlan {
             double dx = s.b.x - s.a.x, dy = s.b.y - s.a.y;
             double l2 = dx * dx + dy * dy;
             if (l2 < 1e-12) continue;
-            double t = Math.clamp(((x - s.a.x) * dx + (y - s.a.y) * dy) / l2, 0, 1);
+            double t = Compat.clamp(((x - s.a.x) * dx + (y - s.a.y) * dy) / l2, 0, 1);
             double ex = x - s.a.x - t * dx, ey = y - s.a.y - t * dy, d2 = ex * ex + ey * ey;
             if (d2 <= best) {
                 best = d2;

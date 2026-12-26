@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.survey.SurveyDocument.*;
 import static cn.kycraft.kuayue.interlocking.survey.SurveyRails.*;
 
@@ -94,14 +96,14 @@ public final class RouteMileage {
             if (mark.pending || mark.point == null) continue;
             var at = offsets(path, mark.point);
             if (at.size() != 1) continue;
-            raw.add(new Sample(axis.position(at.getFirst()), mark.millimetres));
+            raw.add(new Sample(axis.position(Compat.first(at)), mark.millimetres));
         }
         if (raw.isEmpty()) return new Result(Orientation.UNKNOWN, path, false, "");
         raw.sort(Comparator.comparingDouble(Sample::pos));
         var samples = new ArrayList<Sample>();
         for (var sample : raw) {
-            if (!samples.isEmpty() && Math.abs(sample.pos - samples.getLast().pos) <= EPS) {
-                if (sample.mm != samples.getLast().mm)
+            if (!samples.isEmpty() && Math.abs(sample.pos - Compat.last(samples).pos) <= EPS) {
+                if (sample.mm != Compat.last(samples).mm)
                     return new Result(Orientation.CONFLICT, path, false, CONFLICT_SAME_POS);
                 continue;
             }
@@ -182,7 +184,7 @@ public final class RouteMileage {
             if (marks.get(i).millimetres == marks.get(i - 1).millimetres)
                 return new Result(Orientation.CONFLICT, List.of(), false, CONFLICT_DUPLICATE_KM);
         // Fast path: extreme mileage marks span the unique boundary-free track.
-        var span = uniquePath(map, marks.getFirst().point, marks.getLast().point);
+        var span = uniquePath(map, Compat.first(marks).point, Compat.last(marks).point);
         if (!span.isEmpty() && coversAll(span, marks))
             return new Result(Orientation.UNKNOWN, span, false, "");
         // Non-monotonic case: check whether any pair spans all marks along one unique simple path.
@@ -203,7 +205,7 @@ public final class RouteMileage {
     private static List<Leg> uniquePath(SurveyRails map, Point start, Point end) {
         var paths = map.paths(start, end, first -> true, last -> true);
         if (paths.size() != 1) return List.of();
-        var path = paths.getFirst();
+        var path = Compat.first(paths);
         double total = SurveyRails.length(path);
         for (var cut : map.boundaries())
             for (var at : offsets(path, cut)) if (at > EPS && at < total - EPS) return List.of();
@@ -257,8 +259,8 @@ public final class RouteMileage {
                 var pathA = resA.path();
                 var startA = pointOf(a.doc.map, pathA, true);
                 var endA = pointOf(a.doc.map, pathA, false);
-                boolean startPosA = pathA.getFirst().to() > pathA.getFirst().from();
-                boolean endPosA = pathA.getLast().to() > pathA.getLast().from();
+                boolean startPosA = Compat.first(pathA).to() > Compat.first(pathA).from();
+                boolean endPosA = Compat.last(pathA).to() > Compat.last(pathA).from();
 
                 // Direct boundary contact and physical overlap on same dimension & line.
                 for (var b : entries) {
@@ -271,8 +273,8 @@ public final class RouteMileage {
                     var pathB = resB.path();
                     var startB = pointOf(b.doc.map, pathB, true);
                     var endB = pointOf(b.doc.map, pathB, false);
-                    boolean startPosB = pathB.getFirst().to() > pathB.getFirst().from();
-                    boolean endPosB = pathB.getLast().to() > pathB.getLast().from();
+                    boolean startPosB = Compat.first(pathB).to() > Compat.first(pathB).from();
+                    boolean endPosB = Compat.last(pathB).to() > Compat.last(pathB).from();
 
                     Boolean flip = null;
                     if (PaperNetwork.matches(endA, startB) && endPosA == startPosB) flip = false;
@@ -439,7 +441,7 @@ public final class RouteMileage {
                                                     && (l.to() > l.from()) == step.positive,
                                     l -> true);
                     if (paths.size() != 1) continue;
-                    var path = paths.getFirst();
+                    var path = Compat.first(paths);
                     double len = SurveyRails.length(path);
                     if (doc.map.boundaries().stream()
                             .flatMap(p -> offsets(path, p).stream())
@@ -464,8 +466,8 @@ public final class RouteMileage {
                             } else if (targetDoc != originDoc) {
                                 var startB = pointOf(targetDoc.map, pathB, true);
                                 var endB = pointOf(targetDoc.map, pathB, false);
-                                boolean startPosB = pathB.getFirst().to() > pathB.getFirst().from();
-                                boolean endPosB = pathB.getLast().to() > pathB.getLast().from();
+                                boolean startPosB = Compat.first(pathB).to() > Compat.first(pathB).from();
+                                boolean endPosB = Compat.last(pathB).to() > Compat.last(pathB).from();
                                 if (fromEnd) {
                                     if (PaperNetwork.matches(end, startB) && nextPos == startPosB)
                                         claims.computeIfAbsent(key, k -> new HashSet<>()).add(false);
@@ -512,7 +514,7 @@ public final class RouteMileage {
 
     private static Point pointOf(SurveyRails map, List<Leg> path, boolean start) {
         if (map == null || path.isEmpty()) return null;
-        var leg = start ? path.getFirst() : path.getLast();
+        var leg = start ? Compat.first(path) : Compat.last(path);
         double at = start ? leg.from() : leg.to();
         for (var boundary : map.boundaries())
             if (boundary.edge().equals(leg.edge()) && Math.abs(boundary.at() - at) <= EPS)
@@ -523,7 +525,7 @@ public final class RouteMileage {
     /** Orient and project a single document into directed DOWN/UP routes (idempotent). */
     public static SurveyDocument orientAndProject(SurveyDocument source) {
         var oriented = orientAll(List.of(source));
-        return projectDirected(oriented.documents().getFirst(), oriented);
+        return projectDirected(Compat.first(oriented.documents()), oriented);
     }
 
     /**

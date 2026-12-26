@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.dmis;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.content.scheduling.dmis.DispatchPlan.*;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
@@ -74,7 +76,7 @@ public final class PlanFile {
                 for (var stop : route.stops())
                     if (stop.row() >= rows
                             || !d.online()
-                                    && first(stop.row()) != first(route.stops().getFirst().row()))
+                                    && first(stop.row()) != first(Compat.first(route.stops()).row()))
                         throw new IllegalArgumentException();
             if (d.trains.size() > 500
                     || d.marks.size() > 500

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.design.InterlockingProject.Page;
 import static cn.kycraft.kuayue.interlocking.design.LogicGraph.*;
 import static cn.kycraft.kuayue.interlocking.design.RelayPlan.*;
@@ -510,7 +512,7 @@ final class RelayKernel {
                 coilSetExpr[ci] = ec.compile(w.rows().get(0));
                 coilResetExpr[ci] = ec.compile(w.rows().get(1));
             } else {
-                coilSetExpr[ci] = ec.compile(w.rows().getFirst());
+                coilSetExpr[ci] = ec.compile(Compat.first(w.rows()));
             }
             ci++;
         }

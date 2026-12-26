@@ -26,7 +26,7 @@ public final class SignalConfigurationPackets {
         }
 
         static final Type<Save> TYPE =
-                new Type<>(ResourceLocation.parse("kuayue:signal_config_save"));
+                new Type<>(new ResourceLocation("kuayue:signal_config_save"));
 
         public Type<Save> type() {
             return TYPE;
@@ -42,7 +42,7 @@ public final class SignalConfigurationPackets {
             String message)
             implements CustomPacketPayload {
         static final Type<View> TYPE =
-                new Type<>(ResourceLocation.parse("kuayue:signal_config_view"));
+                new Type<>(new ResourceLocation("kuayue:signal_config_view"));
 
         public Type<View> type() {
             return TYPE;
@@ -51,7 +51,7 @@ public final class SignalConfigurationPackets {
 
     public record Levels(BlockPos pos, Map<String, Integer> levels) implements CustomPacketPayload {
         static final Type<Levels> TYPE =
-                new Type<>(ResourceLocation.parse("kuayue:signal_levels"));
+                new Type<>(new ResourceLocation("kuayue:signal_levels"));
 
         public Levels {
             pos = pos.immutable();

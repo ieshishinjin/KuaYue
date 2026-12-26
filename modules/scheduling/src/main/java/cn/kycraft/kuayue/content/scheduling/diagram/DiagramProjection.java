@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.diagram;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.content.scheduling.diagram.Timetable.*;
 import static cn.kycraft.kuayue.content.scheduling.diagram.TrainDiagram.*;
 
@@ -26,7 +28,7 @@ final class DiagramProjection {
                     for (int j = 0; j < indices.length; j++)
                         indices[j] = reverse[indices.length - 1 - j];
                 } else {
-                    double offset = rows.isEmpty() ? 0 : rows.getLast().distance();
+                    double offset = rows.isEmpty() ? 0 : Compat.last(rows).distance();
                     double metres = 0;
                     boolean up = !line.available(false);
                     for (int j = 0; j < indices.length; j++) {
@@ -96,8 +98,8 @@ final class DiagramProjection {
         int left = 0, right = CALENDAR_DAYS * DAY;
         for (var run : result.runs()) {
             var req = result.request(run);
-            left = Math.min(left, run.calls().getFirst().departure());
-            right = Math.max(right, run.calls().getLast().arrival());
+            left = Math.min(left, Compat.first(run.calls()).departure());
+            right = Math.max(right, Compat.last(run.calls()).arrival());
             trains.add(
                     new Series(
                             run.number(),

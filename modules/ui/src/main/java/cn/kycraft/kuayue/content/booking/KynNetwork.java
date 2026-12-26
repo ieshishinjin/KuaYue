@@ -22,37 +22,37 @@ public final class KynNetwork {
     private static final Map<Connection, CompoundTag> INBOX = new WeakHashMap<>();
 
     public record Request(String message) implements CustomPacketPayload {
-        public static final Type<Request> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("kuayue", "kyn_request"));
+        public static final Type<Request> TYPE = new Type<>(new ResourceLocation("kuayue", "kyn_request"));
         @Override public Type<Request> type() { return TYPE; }
     }
 
     public record PostRequest(String message) implements CustomPacketPayload {
-        public static final Type<PostRequest> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("kuayue", "kyn_post"));
+        public static final Type<PostRequest> TYPE = new Type<>(new ResourceLocation("kuayue", "kyn_post"));
         @Override public Type<PostRequest> type() { return TYPE; }
     }
 
     public record Snapshot(CompoundTag data) implements CustomPacketPayload {
-        public static final Type<Snapshot> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("kuayue", "kyn_snapshot"));
+        public static final Type<Snapshot> TYPE = new Type<>(new ResourceLocation("kuayue", "kyn_snapshot"));
         @Override public Type<Snapshot> type() { return TYPE; }
     }
 
     public record MailRequest(String action, String target, String subject, String body) implements CustomPacketPayload {
-        public static final Type<MailRequest> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("kuayue", "kyn_mail"));
+        public static final Type<MailRequest> TYPE = new Type<>(new ResourceLocation("kuayue", "kyn_mail"));
         @Override public Type<MailRequest> type() { return TYPE; }
     }
 
     public record MailReply(CompoundTag data) implements CustomPacketPayload {
-        public static final Type<MailReply> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("kuayue", "kyn_mail_reply"));
+        public static final Type<MailReply> TYPE = new Type<>(new ResourceLocation("kuayue", "kyn_mail_reply"));
         @Override public Type<MailReply> type() { return TYPE; }
     }
 
     public record MessengerRequest(String target, String message) implements CustomPacketPayload {
-        public static final Type<MessengerRequest> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("kuayue", "kyn_messenger"));
+        public static final Type<MessengerRequest> TYPE = new Type<>(new ResourceLocation("kuayue", "kyn_messenger"));
         @Override public Type<MessengerRequest> type() { return TYPE; }
     }
 
     public record MessengerReply(CompoundTag data) implements CustomPacketPayload {
-        public static final Type<MessengerReply> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("kuayue", "kyn_messenger_reply"));
+        public static final Type<MessengerReply> TYPE = new Type<>(new ResourceLocation("kuayue", "kyn_messenger_reply"));
         @Override public Type<MessengerReply> type() { return TYPE; }
     }
 

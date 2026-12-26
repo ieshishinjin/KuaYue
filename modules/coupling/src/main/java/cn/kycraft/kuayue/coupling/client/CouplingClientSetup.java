@@ -19,7 +19,7 @@ public final class CouplingClientSetup {
 
     static final PartialModel HOSE_JOINT =
             PartialModel.of(
-                    ResourceLocation.fromNamespaceAndPath("kuayue", "block/fittings/knuckle"));
+                    new ResourceLocation("kuayue", "block/fittings/knuckle"));
 
     private CouplingClientSetup() {}
 

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.signal.line;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.signal.SignalModule;
 import cn.kycraft.kuayue.interlocking.signal.axle.AxleCounterBlockEntity;
 import cn.kycraft.kuayue.interlocking.signal.entry.StationEntryBlockEntity;
@@ -25,11 +27,11 @@ import net.minecraft.world.phys.BlockHitResult;
 import java.util.*;
 
 /** Select an existing entry, optionally a head, then place a box or click an installed box. */
-@net.neoforged.fml.common.EventBusSubscriber(modid = "kuayue")
+@net.minecraftforge.fml.common.EventBusSubscriber(modid = "kuayue")
 public final class TerminalBox extends Block {
-    @net.neoforged.bus.api.SubscribeEvent
+    @net.minecraftforge.eventbus.api.SubscribeEvent
     public static void allowMaintenance(
-            net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) {
+            net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) {
         if (event.getHand() != InteractionHand.MAIN_HAND
                 || !event.getEntity().isShiftKeyDown()
                 || !(event.getLevel().getBlockState(event.getPos()).getBlock()
@@ -226,7 +228,7 @@ public final class TerminalBox extends Block {
                 rows.stream()
                         .filter(a -> a.id().equals(selected.get(p)))
                         .findFirst()
-                        .orElse(rows.getFirst());
+                        .orElse(Compat.first(rows));
         boolean spare = p.isShiftKeyDown();
         var current = spare ? r.spare : r.card;
         if (!p.mayBuild() || !server.mayInteract(p, pos)) return;
@@ -296,18 +298,16 @@ public final class TerminalBox extends Block {
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(
-            ItemStack stack,
-            BlockState state,
+    protected InteractionResult use(BlockState state,
             Level l,
             BlockPos pos,
             Player p,
             InteractionHand hand,
             BlockHitResult hit) {
         if (hand != InteractionHand.MAIN_HAND)
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.PASS;
         if (l instanceof ServerLevel server) action(server, pos, p, stack);
-        return ItemInteractionResult.SUCCESS;
+        return InteractionResult.SUCCESS;
     }
 
     @Override

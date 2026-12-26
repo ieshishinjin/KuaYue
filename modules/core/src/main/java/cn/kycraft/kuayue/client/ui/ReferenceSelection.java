@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.client.ui;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import java.util.*;
 import java.util.function.Function;
 
@@ -52,7 +54,7 @@ public final class ReferenceSelection<T> {
                 candidates.stream()
                         .filter(v -> label.apply(v).toLowerCase(Locale.ROOT).contains(query))
                         .toList();
-        offset = Math.clamp(offset, 0, Math.max(0, matches.size() - pageSize));
+        offset = Compat.clamp(offset, 0, Math.max(0, matches.size() - pageSize));
         return matches.subList(offset, Math.min(matches.size(), offset + pageSize));
     }
 }

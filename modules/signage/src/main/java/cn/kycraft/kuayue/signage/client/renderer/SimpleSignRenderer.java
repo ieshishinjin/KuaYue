@@ -20,7 +20,7 @@ import org.joml.Matrix4f;
 public final class SimpleSignRenderer {
 
     private static final ResourceLocation CARRIAGE_NO_BG_TEXTURE =
-            ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "textures/gui/editable/carriage_no_sign_texture.png");
+            new ResourceLocation(KuaYue.MODID, "textures/gui/editable/carriage_no_sign_texture.png");
 
     private static final float NO_PLATE_SIZE = 0.1875f; // 3/16 block (0.125 * 1.5 from NeoKuayue)
 

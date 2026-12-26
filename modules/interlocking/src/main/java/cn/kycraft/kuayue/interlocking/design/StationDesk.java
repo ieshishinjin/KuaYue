@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.design.StationDesign.*;
 import cn.kycraft.kuayue.interlocking.survey.*;
 import cn.kycraft.kuayue.interlocking.plan.InterlockingPlan.*;
@@ -883,7 +885,7 @@ final class StationDesk {
                             .filter(w -> w.spans().contains(span) || w.points().containsKey(id))
                             .toList();
             if (hit.size() == 1) {
-                preview(hit.getFirst());
+                preview(Compat.first(hit));
                 return true;
             }
         }
@@ -901,7 +903,7 @@ final class StationDesk {
                                                     .anyMatch(l -> l.span().equals(span)))
                             .toList();
             if (gates.size() == 1) {
-                ui.select(gates.getFirst());
+                ui.select(Compat.first(gates));
                 return true;
             }
         }
@@ -910,12 +912,12 @@ final class StationDesk {
 
     void alternatives(List<Way> ways) {
         table = "进路";
-        if (ways.size() == 1 && p().enabledRoutes.contains(ways.getFirst().id())) {
-            ui.select(ways.getFirst().id());
+        if (ways.size() == 1 && p().enabledRoutes.contains(Compat.first(ways).id())) {
+            ui.select(Compat.first(ways).id());
             return;
         }
         choices = ways;
-        preview(ways.getFirst());
+        preview(Compat.first(ways));
     }
 
     private void preview(Way w) {

@@ -19,8 +19,8 @@ public final class CabLayout {
     public static final int KEY_TOP = LkjDisplay.HEIGHT + 8;
     public static final int HEIGHT = KEY_TOP + 15 + 12;
     private static final ResourceLocation DEVICES =
-            ResourceLocation.parse("kuayue:textures/gui/lkj2000/devices.png");
-    private static final Style FONT = Style.EMPTY.withFont(ResourceLocation.parse("kuayue:lkj"));
+            new ResourceLocation("kuayue:textures/gui/lkj2000/devices.png");
+    private static final Style FONT = Style.EMPTY.withFont(new ResourceLocation("kuayue:lkj"));
 
     public static ModularUI build(CabMenu menu, Player player) {
         return CabUiWrapper.build(menu, player);

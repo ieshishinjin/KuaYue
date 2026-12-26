@@ -41,7 +41,7 @@ import java.util.Optional;
 public final class CouplerOverlayHandler {
 
     public static final ResourceLocation OVERLAY_ID =
-            ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "coupler_overlay");
+            new ResourceLocation(KuaYue.MODID, "coupler_overlay");
 
     private static int hoverTicks = 0;
 

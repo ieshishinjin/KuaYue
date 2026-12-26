@@ -50,7 +50,7 @@ final class PeripheralBlock extends HorizontalDirectionalBlock implements Entity
         };
     }
 
-    @Override protected ItemInteractionResult useItemOn(ItemStack item, BlockState state, Level level,
+    @Override protected InteractionResult use(BlockState state, Level level,
             BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (reader && item.getItem() instanceof Workstation.Card card) {
             if (level.getBlockEntity(pos) instanceof OfficeDevice machine && machine.card().isEmpty()
@@ -59,9 +59,9 @@ final class PeripheralBlock extends HorizontalDirectionalBlock implements Entity
                 machine.slots.setItem(0, item.split(1));
                 level.setBlockAndUpdate(pos, state.setValue(INSERTED, true));
             }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        return InteractionResult.PASS;
     }
 
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,

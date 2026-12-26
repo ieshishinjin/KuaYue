@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.dmis.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.client.ui.DeskPaint.*;
 
 import cn.kycraft.kuayue.client.ui.DeskPaint;
@@ -226,7 +228,7 @@ final class Orders {
                     }
                     if (f.val("unit").equals("显示车站")) {
                         f.maxScroll = Math.max(0, d.receivers().size() - 10);
-                        f.scroll = Math.clamp(f.scroll, 0, f.maxScroll);
+                        f.scroll = Compat.clamp(f.scroll, 0, f.maxScroll);
                         for (int i = f.scroll;
                                 i < Math.min(f.scroll + 10, d.receivers().size());
                                 i++) {
@@ -252,7 +254,7 @@ final class Orders {
                         int track = 182;
                         int total = Math.max(10, d.receivers().size());
                         int thumb =
-                                f.maxScroll == 0 ? track : Math.clamp(track * 10 / total, 16, track);
+                                f.maxScroll == 0 ? track : Compat.clamp(track * 10 / total, 16, track);
                         int thumbY =
                                 f.maxScroll == 0
                                         ? 518
@@ -800,7 +802,7 @@ final class Orders {
                                             }
                                             case 3, 4 -> {
                                                 int n =
-                                                        Math.clamp(
+                                                        Compat.clamp(
                                                                 j + (k == 3 ? -1 : 1),
                                                                 0,
                                                                 list.size() - 1);

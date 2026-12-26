@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.driving.data.LkjData.*;
 
 import cn.kycraft.kuayue.driving.data.LkjData;
@@ -36,8 +38,8 @@ public final class LkjSurveyImport {
     }
 
     private static void collect(List<Part> available, List<Part> chain, List<Candidate> result) {
-        var first = chain.getFirst();
-        var last = chain.getLast();
+        var first = Compat.first(chain);
+        var last = Compat.last(chain);
         if (chain.size() > 1 && last.document().stationId() != null
                 && !last.document().stationId().equals(first.document().stationId())) {
             var stations = chain.stream().filter(p -> p.document().stationId() != null)
@@ -54,8 +56,8 @@ public final class LkjSurveyImport {
                     .collect(java.util.stream.Collectors.joining(" → "));
             result.add(new Candidate(new ImportOption(stable(identity), lineId, line,
                     first.source().service().direction() == cn.kycraft.kuayue.interlocking.survey.RouteService.Direction.UP ? LineDirection.UP : LineDirection.DOWN,
-                    first.document().stationId(), stations.getFirst(), last.document().stationId(),
-                    stations.getLast(), via + intervalDescription(chain), chain.stream().mapToDouble(p -> StationSheet.length(p.source().path())).sum()),
+                    first.document().stationId(), Compat.first(stations), last.document().stationId(),
+                    Compat.last(stations), via + intervalDescription(chain), chain.stream().mapToDouble(p -> StationSheet.length(p.source().path())).sum()),
                     List.copyOf(chain)));
             if (result.size() > 1024) throw new IllegalArgumentException("已保存路线候选过多，请先明确测绘走向");
         }
@@ -64,7 +66,7 @@ public final class LkjSurveyImport {
             if (!connects(last, next)) continue;
             chain.add(next);
             collect(available, chain, result);
-            chain.removeLast();
+            chain.remove(chain.size() - 1);
         }
     }
 
@@ -112,7 +114,7 @@ public final class LkjSurveyImport {
                     chosen.parts().stream().map(p -> p.source().id()).collect(java.util.stream.Collectors.toSet()));
             var route = compose(chosen, journeyId, number);
             var withStocks = LkjStockImport.attach(chosen, route, journeyId, number);
-            imported.add(withStocks.getFirst());
+            imported.add(Compat.first(withStocks));
             routes.addAll(withStocks);
             for (var station : fragments.stations())
                 if (stations.stream().noneMatch(s -> s.id().equals(station.id())))
@@ -130,7 +132,7 @@ public final class LkjSurveyImport {
         var fragments = extractRailway(Project.empty("导入快照"), documents, selected);
         var ordered = chosen.parts().stream().map(p -> fragments.routes().stream()
                 .filter(r -> r.id().equals(p.source().id())).findFirst().orElseThrow().number()).toList();
-        var merged = join(fragments, documents, ordered, chosen.option().pathName()).routes().getLast();
+        var merged = join(fragments, documents, ordered, chosen.option().pathName()).Compat.last(routes());
         var option = chosen.option();
         return new LkjData.Route(merged.id(), number, option.pathName(), merged.length(), merged.direction(),
                 option.startStationId(), option.endStationId(), merged.mileage(), merged.grades(), merged.limits(),
@@ -148,7 +150,7 @@ public final class LkjSurveyImport {
                                                 && s.direction() == Direction.FORWARD)
                         .toList();
         if (exits.isEmpty()) return null;
-        if (exits.size() == 1) return exits.getFirst();
+        if (exits.size() == 1) return Compat.first(exits);
         return exits.stream()
                 .filter(s -> s.at() >= centreAt - 1e-6)
                 .min(Comparator.comparingDouble(Signal::at))
@@ -271,7 +273,7 @@ public final class LkjSurveyImport {
                 // The last sampled slope ends at the same canonical path endpoint as this route.
                 // Incremental sums and the stream-computed length can differ by a few ULPs.
                 if (!grades.isEmpty()) {
-                    var terminal = grades.getLast();
+                    var terminal = Compat.last(grades);
                     grades.set(grades.size() - 1, new Grade(terminal.from(), length, terminal.perMille()));
                 }
                 var scale = source.mileage();
@@ -301,7 +303,7 @@ public final class LkjSurveyImport {
                     if (!centre.pending() && doc.stationId() != null) {
                         var offsets = SurveyRails.offsets(source.path(), centre.point());
                         if (offsets.size() == 1) {
-                            double centreAt = offsets.getFirst();
+                            double centreAt = Compat.first(offsets);
                             var alignSignal = alignmentExitSignal(signals, centreAt);
                             centres.add(
                                     new StationPoint(
@@ -371,7 +373,7 @@ public final class LkjSurveyImport {
             var bend = ordered.subList(start, end);
             var byRadius = bend.stream().sorted(Comparator.comparingDouble(Curve::radius)).toList();
             double threshold = bend.stream().mapToDouble(c -> c.to() - c.from()).sum() * 0.8;
-            double covered = 0, radius = byRadius.getLast().radius();
+            double covered = 0, radius = Compat.last(byRadius).radius();
             for (var sample : byRadius) {
                 covered += sample.to() - sample.from();
                 if (covered >= threshold) {
@@ -440,9 +442,9 @@ public final class LkjSurveyImport {
                     .filter(r -> r.id().equals(route.id())).findFirst().orElseThrow();
             spans.add(new Span(offset, offset + route.length(), source.service().direction().sign));
             mileageBreaks(source).forEach(at -> explicitMileageBreaks.add(offset + at));
-            double firstMapped = route.mileage().isEmpty() ? route.length() : route.mileage().getFirst().from();
+            double firstMapped = route.mileage().isEmpty() ? route.length() : Compat.first(route.mileage()).from();
             if (firstMapped > 0 && (boundaryCalibration != null || !mileage.isEmpty())) {
-                var prior = mileage.isEmpty() ? null : mileage.getLast();
+                var prior = mileage.isEmpty() ? null : Compat.last(mileage);
                 if (boundaryCalibration != null || Math.abs(prior.to() - offset) < 1e-6) {
                     double kilometre = boundaryCalibration != null ? boundaryCalibration
                             : prior.kilometreAtFrom() + (prior.to() - prior.from()) * prior.sign() / 1000;
@@ -564,9 +566,9 @@ public final class LkjSurveyImport {
             }
             length += route.length();
         }
-        if (!mileage.isEmpty() && mileage.getFirst().from() > 1e-6) {
-            double cursor = mileage.getFirst().from();
-            double km = mileage.getFirst().kilometreAtFrom();
+        if (!mileage.isEmpty() && Compat.first(mileage).from() > 1e-6) {
+            double cursor = Compat.first(mileage).from();
+            double km = Compat.first(mileage).kilometreAtFrom();
             var prefix = new ArrayList<Mileage>();
             for (int i = spans.size() - 1; i >= 0 && cursor > 1e-6; i--) {
                 var span = spans.get(i);
@@ -621,7 +623,7 @@ public final class LkjSurveyImport {
     private static List<Mileage> compactMileage(List<Mileage> segments, Set<Double> explicitBreaks) {
         var result = new ArrayList<Mileage>();
         for (var next : segments) {
-            var previous = result.isEmpty() ? null : result.getLast();
+            var previous = result.isEmpty() ? null : Compat.last(result);
             boolean explicit = explicitBreaks.stream().anyMatch(at -> Math.abs(at - next.from()) < 1e-6);
             if (previous != null && !explicit && previous.sign() == next.sign()
                     && Math.abs(previous.to() - next.from()) < 1e-6

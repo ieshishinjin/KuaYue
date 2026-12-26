@@ -28,7 +28,7 @@ import java.util.Objects;
 public class BogeyWeightDeviceSystem extends TrainDeviceSystem {
 
     public static final ResourceLocation ID =
-            ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "bogey_weight");
+            new ResourceLocation(KuaYue.MODID, "bogey_weight");
 
     public static final TrainDeviceSystemType<BogeyWeightDeviceSystem> TYPE =
             TrainDeviceSystemType.of(ID, BogeyWeightDeviceSystem::new);

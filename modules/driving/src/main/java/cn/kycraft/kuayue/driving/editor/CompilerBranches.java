@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.editor;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.driving.data.LkjData.*;
 
 import cn.kycraft.kuayue.driving.data.LkjBranchEdits;
@@ -70,7 +72,7 @@ final class CompilerBranches {
 
     /** Same clamp for a dock whose visible row count differs from the dialog's. */
     static int windowStart(int size, int offset, int visible) {
-        return Math.clamp(offset, 0, Math.max(0, size - Math.max(1, visible)));
+        return Compat.clamp(offset, 0, Math.max(0, size - Math.max(1, visible)));
     }
 
     /** Row indices currently visible, in display order. */

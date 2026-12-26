@@ -24,7 +24,7 @@ final class DeskPaint {
             TEAL = 0xff008080,
             YELLOW = 0xffffff00;
     static final ResourceLocation ICON =
-            ResourceLocation.parse("kuayue:textures/gui/booking/timetable.png");
+            new ResourceLocation("kuayue:textures/gui/booking/timetable.png");
 
     record Hit(int x, int y, int w, int h, Runnable action) {
         boolean contains(int a, int b) {

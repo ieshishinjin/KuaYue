@@ -12,6 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -21,21 +22,21 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+import net.minecraft.world.level.block.Block;
 
 import java.util.List;
 import java.util.UUID;
 
 final class ComputerHardware {
-    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("kuayue");
-    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("kuayue");
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, "kuayue");
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, "kuayue");
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "kuayue");
-    static final DeferredBlock<ServerRackBlock> RACK = BLOCKS.register("server_rack", ServerRackBlock::new);
-    static final DeferredItem<Item> SERVER_DISC =
+    static final RegistryObject<ServerRackBlock> RACK = BLOCKS.register("server_rack", ServerRackBlock::new);
+    static final RegistryObject<Item> SERVER_DISC =
             ITEMS.register(
                     "dmis_server_disc",
                     () ->
@@ -49,16 +50,16 @@ final class ComputerHardware {
                                     return level.getBlockState(pos).is(RACK.get());
                                 }
                             });
-    static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ServerRackBlock.Tile>> RACK_TILE =
+    static final RegistryObject<BlockEntityType<ServerRackBlock.Tile>> RACK_TILE =
             ENTITIES.register("server_rack",
                     () -> BlockEntityType.Builder.of(ServerRackBlock.Tile::new, RACK.get()).build(null));
-    static final DeferredBlock<PeripheralBlock> READER =
+    static final RegistryObject<PeripheralBlock> READER =
             BLOCKS.register("ic_card_reader", () -> new PeripheralBlock(true));
-    static final DeferredBlock<PeripheralBlock> PRINTER =
+    static final RegistryObject<PeripheralBlock> PRINTER =
             BLOCKS.register("drawing_printer", () -> new PeripheralBlock(false));
-    static final DeferredItem<UsbDriveItem> USB_DRIVE =
+    static final RegistryObject<UsbDriveItem> USB_DRIVE =
             ITEMS.register("usb_drive", UsbDriveItem::new);
-    static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OfficeDevice>> DEVICE =
+    static final RegistryObject<BlockEntityType<OfficeDevice>> DEVICE =
             ENTITIES.register(
                     "office_device",
                     () ->
@@ -70,7 +71,7 @@ final class ComputerHardware {
                                     .build(null));
 
     private static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath("kuayue", path);
+        return new ResourceLocation("kuayue", path);
     }
 
     static void register(IEventBus bus) {
@@ -83,9 +84,9 @@ final class ComputerHardware {
         for (String type : List.of("block","block_entity_type","item"))
             KuaYue.reserveClaim("minecraft:" + type, id("server_rack"));
         KuaYue.reserveClaim("minecraft:item",id("dmis_server_disc"));
-        ITEMS.registerSimpleBlockItem(RACK);
-        ITEMS.registerSimpleBlockItem(READER);
-        ITEMS.registerSimpleBlockItem(PRINTER);
+        ITEMS.register("server_rack", () -> new BlockItem(RACK.get(), new Item.Properties()));
+        ITEMS.register("ic_card_reader", () -> new BlockItem(READER.get(), new Item.Properties()));
+        ITEMS.register("drawing_printer", () -> new BlockItem(PRINTER.get(), new Item.Properties()));
         for (var program : Software.values()) {
             String floppyId = program.key() + "_floppy";
             KuaYue.reserveClaim("minecraft:item", id(floppyId));

@@ -7,7 +7,7 @@ import cn.kycraft.kuayue.parts.core.panel.window.TrainOpenableWindowBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -127,9 +127,7 @@ public class TrainPanelProxyMirrorDoorBlock extends TrainPanelProxyBlock {
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(
-            ItemStack stack,
-            BlockState state,
+    protected InteractionResult use(BlockState state,
             Level level,
             BlockPos pos,
             Player player,
@@ -138,10 +136,10 @@ public class TrainPanelProxyMirrorDoorBlock extends TrainPanelProxyBlock {
     ) {
         if (stack.getItem() instanceof BlockItem blockItem
                 && blockItem.getBlock() instanceof TrainPanelBlock) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.PASS;
         }
         toggle(state, level, pos, player, hand, hitResult);
-        return level.isClientSide ? ItemInteractionResult.SUCCESS : ItemInteractionResult.CONSUME;
+        return level.isClientSide ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
     }
 
     /** Flips OPEN and the matching DOOR pose together (windowUse only cycles OPEN). */

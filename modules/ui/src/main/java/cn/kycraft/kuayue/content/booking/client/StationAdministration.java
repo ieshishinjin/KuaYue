@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.time.RailwayClock;
 
 import cn.kycraft.kuayue.content.booking.client.TicketOfficeModel.Fare;
@@ -151,7 +153,7 @@ final class StationAdministration {
                 long received, boolean emergency) {
         var issued = ledger.issuedThisShift;
         settlements.add(new Settlement(RailwayClock.now(), operator, "101", shift,
-                issued.isEmpty() ? "" : issued.getFirst().number(), issued.isEmpty() ? "" : issued.getLast().number(),
+                issued.isEmpty() ? "" : Compat.first(issued).number(), issued.isEmpty() ? "" : Compat.last(issued).number(),
                 tickets, expected, cash, nonCash, received, emergency));
     }
 

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.data;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.driving.data.LkjData.*;
 
 import java.util.*;
@@ -195,8 +197,8 @@ public final class LkjValidator {
                     error(errors, loc + "/组合 " + group.getKey(), "同一分界的支线或侧线分区重复");
                     continue;
                 }
-                var branch = branches.getFirst();
-                var siding = sidings.getFirst();
+                var branch = Compat.first(branches);
+                var siding = Compat.first(sidings);
                 if (r.combinations().stream().noneMatch(c -> c.switchSignalId().equals(group.getKey())
                         && c.branchChoiceId().equals(branch.defaultChoiceId()) && c.sidingChoiceId().equals(siding.defaultChoiceId())))
                     error(errors, loc + "/组合 " + group.getKey(), "缺少默认支线与侧线组合");

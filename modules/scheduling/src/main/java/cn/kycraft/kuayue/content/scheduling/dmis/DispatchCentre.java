@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.dmis;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.content.scheduling.dmis.DispatchPlan.*;
 
 import cn.kycraft.kuayue.content.scheduling.diagram.DiagramFile;
@@ -118,7 +120,7 @@ public final class DispatchCentre implements ServerRacks.Database {
         var problems = result.conflicts();
         PlanFile.decode(PlanFile.encode(project(result, result.startDate())));
         if (!problems.isEmpty())
-            throw new IllegalArgumentException("运行图存在冲突 · " + problems.getFirst().kind().label);
+            throw new IllegalArgumentException("运行图存在冲突 · " + Compat.first(problems).kind().label);
         String id = UUID.nameUUIDFromBytes(file).toString();
         if (!editions.containsKey(id)) {
             editions.put(id, new String(file, StandardCharsets.UTF_8));
@@ -127,7 +129,7 @@ public final class DispatchCentre implements ServerRacks.Database {
                     now,
                     author
                             + " 发布基本图 "
-                            + result.routes().getFirst().line().name()
+                            + Compat.first(result.routes()).line().name()
                             + " "
                             + id.substring(0, 8));
         }
@@ -236,7 +238,7 @@ public final class DispatchCentre implements ServerRacks.Database {
             next.trains.add(copy);
         }
         while (next.trains.size() > 1 && !PlanFile.fits(next)) {
-            next.trains.removeLast();
+            next.trains.remove(next.trains.size() - 1);
         }
     }
 
@@ -302,8 +304,8 @@ public final class DispatchCentre implements ServerRacks.Database {
         long endOffset = Math.addExact(offset, 86400L);
         for (var run : data.runs()) {
             var calls = run.calls();
-            if (calls.getFirst().departure() >= endOffset
-                    || calls.getLast().arrival() < offset) continue;
+            if (Compat.first(calls).departure() >= endOffset
+                    || Compat.last(calls).arrival() < offset) continue;
             var request = data.request(run);
             var train = new Train(run.number());
             train.initialNumber = train.number;
@@ -318,7 +320,7 @@ public final class DispatchCentre implements ServerRacks.Database {
                                     + "/"
                                     + run.number()
                                     + "/"
-                                    + Math.floorMod(calls.getFirst().departure(), 86400));
+                                    + Math.floorMod(Compat.first(calls).departure(), 86400));
             for (int i = 0; i < calls.size(); i++) {
                 var stop = calls.get(i);
                 var station = request.station(data.routes(), i);

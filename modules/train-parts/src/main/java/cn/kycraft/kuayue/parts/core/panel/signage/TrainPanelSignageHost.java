@@ -32,11 +32,11 @@ import java.util.Set;
 public final class TrainPanelSignageHost implements SignageHost {
 
     private static final TagKey<Block> BOTTOM_PANEL_TAG =
-            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "panel/bottom_panel"));
+            TagKey.create(Registries.BLOCK, new ResourceLocation(KuaYue.MODID, "panel/bottom_panel"));
     private static final TagKey<Block> FLOOR_TAG =
-            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "panel/floor"));
+            TagKey.create(Registries.BLOCK, new ResourceLocation(KuaYue.MODID, "panel/floor"));
     private static final TagKey<Block> UPPER_PANEL_TAG =
-            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(KuaYue.MODID, "panel/upper_panel"));
+            TagKey.create(Registries.BLOCK, new ResourceLocation(KuaYue.MODID, "panel/upper_panel"));
 
     private final Level level;
     private final BlockPos pos;

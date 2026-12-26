@@ -11,7 +11,7 @@ import java.util.Objects;
  * Registration never grants authority to change server-side controls or vehicle data.
  */
 public final class LkjCurveCalculators {
-    public static final ResourceLocation DEFAULT = ResourceLocation.parse("kuayue:braking_envelope_v2");
+    public static final ResourceLocation DEFAULT = new ResourceLocation("kuayue:braking_envelope_v2");
     private static final Map<ResourceLocation, Calculator> CALCULATORS = new HashMap<>();
     private static long revision;
 

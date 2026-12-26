@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.survey.*;
 
 import cn.kycraft.kuayue.interlocking.plan.InterlockingPlan.*;
@@ -239,7 +241,7 @@ public final class StationDiff {
             var ways = entry.getValue();
             String text;
             try {
-                var gen = new Departure6502(p, ways.getFirst().area());
+                var gen = new Departure6502(p, Compat.first(ways).area());
                 var display = gen.classify(signal, ways, s);
                 text =
                         (display.dual() ? "2LXF" : "1LXF")

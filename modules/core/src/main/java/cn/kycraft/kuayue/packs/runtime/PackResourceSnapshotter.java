@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.packs.runtime;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.packs.DiscoveredPack;
 import cn.kycraft.kuayue.packs.PackFileEntry;
 import cn.kycraft.kuayue.packs.PackLimits;
@@ -215,7 +217,7 @@ public final class PackResourceSnapshotter {
                         definition.rank(),
                         Set.copyOf(pack.manifest().namespaces()),
                         definition.declaredIndexes(),
-                        sources.getLast()
+                        Compat.last(sources)
                 ));
             }
             return new CapturedPack(pack.packId(), List.copyOf(roots), nextRank);

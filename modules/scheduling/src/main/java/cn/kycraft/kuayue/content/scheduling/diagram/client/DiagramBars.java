@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.diagram.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.content.scheduling.diagram.client.DeskPaint.*;
 
 import java.util.function.DoubleConsumer;
@@ -16,7 +18,7 @@ final class DiagramBars {
 
     private record Drag(boolean vertical, int start, int travel, DoubleConsumer update) {
         void move(int x, int y) {
-            update.accept(Math.clamp(((vertical ? y : x) - start) / (double) travel, 0, 1));
+            update.accept(Compat.clamp(((vertical ? y : x) - start) / (double) travel, 0, 1));
         }
     }
 
@@ -116,7 +118,7 @@ final class DiagramBars {
             DoubleConsumer update) {
         int track = size - 2 * SIZE;
         int length =
-                Math.clamp(
+                Compat.clamp(
                         (int) Math.round(track * fraction), SIZE, fraction < 1 ? track - 1 : track);
         int travel = track - length;
         int pos = (int) Math.round(travel * offset);

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.time.RailwayClock;
 
 import cn.kycraft.kuayue.content.booking.KynFeed;
@@ -416,9 +418,9 @@ final class KynPortal {
 
     void scroll(int step) {
         if (isFullArticle(currentArticle())) articleView.scroll(step);
-        else if (community() != null) page = Math.clamp(page + step, 0, community().lastPage());
+        else if (community() != null) page = Compat.clamp(page + step, 0, community().lastPage());
         else if (HOME.equals(address) || "kyos://home".equals(address) || NEWS.equals(address)) {
-            page = Math.clamp(page + step, 0, Math.max(0, (news.size() - 2) / 3));
+            page = Compat.clamp(page + step, 0, Math.max(0, (news.size() - 2) / 3));
         }
     }
 
@@ -437,7 +439,7 @@ final class KynPortal {
     }
 
     private void photo(GuiGraphics g, int index, int x, int y, int width, int height) {
-        var texture = ResourceLocation.fromNamespaceAndPath("kuayue", "textures/gui/booking/wallpapers/" + index + ".png");
+        var texture = new ResourceLocation("kuayue", "textures/gui/booking/wallpapers/" + index + ".png");
         int textureWidth = index == 2 ? 1280 : index == 4 ? 1850 : 1728;
         int textureHeight = index == 2 ? 800 : 1080;
         int crop = Math.min(textureHeight, textureWidth * height / width);

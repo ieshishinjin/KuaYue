@@ -63,23 +63,23 @@ import java.util.concurrent.atomic.AtomicInteger;
 /** Concrete client menu pages. */
 public final class KuaYueSettingsScreens {
     private static final ResourceLocation DEFAULT_FONT =
-            ResourceLocation.withDefaultNamespace("default");
+            new ResourceLocation("minecraft", "default");
     private static final ResourceLocation SELECT_SPRITE =
-            ResourceLocation.withDefaultNamespace("transferable_list/select");
+            new ResourceLocation("minecraft", "transferable_list/select");
     private static final ResourceLocation SELECT_HIGHLIGHTED_SPRITE =
-            ResourceLocation.withDefaultNamespace("transferable_list/select_highlighted");
+            new ResourceLocation("minecraft", "transferable_list/select_highlighted");
     private static final ResourceLocation UNSELECT_SPRITE =
-            ResourceLocation.withDefaultNamespace("transferable_list/unselect");
+            new ResourceLocation("minecraft", "transferable_list/unselect");
     private static final ResourceLocation UNSELECT_HIGHLIGHTED_SPRITE =
-            ResourceLocation.withDefaultNamespace("transferable_list/unselect_highlighted");
+            new ResourceLocation("minecraft", "transferable_list/unselect_highlighted");
     private static final ResourceLocation MOVE_UP_SPRITE =
-            ResourceLocation.withDefaultNamespace("transferable_list/move_up");
+            new ResourceLocation("minecraft", "transferable_list/move_up");
     private static final ResourceLocation MOVE_UP_HIGHLIGHTED_SPRITE =
-            ResourceLocation.withDefaultNamespace("transferable_list/move_up_highlighted");
+            new ResourceLocation("minecraft", "transferable_list/move_up_highlighted");
     private static final ResourceLocation MOVE_DOWN_SPRITE =
-            ResourceLocation.withDefaultNamespace("transferable_list/move_down");
+            new ResourceLocation("minecraft", "transferable_list/move_down");
     private static final ResourceLocation MOVE_DOWN_HIGHLIGHTED_SPRITE =
-            ResourceLocation.withDefaultNamespace("transferable_list/move_down_highlighted");
+            new ResourceLocation("minecraft", "transferable_list/move_down_highlighted");
     private static final AtomicInteger NEXT_ICON_ID = new AtomicInteger();
     private static final IGuiTexture TRANSPARENT = new ColorRectTexture(0x00000000);
     private static final IGuiTexture PANEL_BACKGROUND = new ColorRectTexture(0x78000000);
@@ -803,7 +803,7 @@ public final class KuaYueSettingsScreens {
             NativeImage image = null;
             try {
                 image = NativeImage.read(new ByteArrayInputStream(icon.bytes()));
-                ResourceLocation location = ResourceLocation.fromNamespaceAndPath(
+                ResourceLocation location = new ResourceLocation(
                         "kuayue",
                         "dynamic/pack_icon/" + NEXT_ICON_ID.incrementAndGet()
                 );

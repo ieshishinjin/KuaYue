@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.design.InterlockingProject.*;
 import cn.kycraft.kuayue.interlocking.plan.InterlockingPlan.Kind;
 
@@ -218,7 +220,7 @@ final class ObjectBrowser {
                             - viewport.getContentY();
             if (span > 0 && (y < 12 || y > height - 12)) {
                 var scroll = ui.tree.verticalScroller;
-                scroll.setValue(Math.clamp(scroll.getValue() + (y < 12 ? -9 : 9) / span, 0f, 1f));
+                scroll.setValue(Compat.clamp(scroll.getValue() + (y < 12 ? -9 : 9) / span, 0f, 1f));
             }
         }
         if (active == null || ui.hovered.isEmpty() || !mapHovered()) {
@@ -243,7 +245,7 @@ final class ObjectBrowser {
                         || item.getPositionY() + item.getSizeHeight()
                                 > viewport.getContentY() + viewport.getContentHeight()))
             ui.tree.verticalScroller.setValue(
-                    Math.clamp(
+                    Compat.clamp(
                             (item.getPositionY()
                                             - ui.tree.viewContainer.getPositionY()
                                             - viewport.getContentHeight() / 2)

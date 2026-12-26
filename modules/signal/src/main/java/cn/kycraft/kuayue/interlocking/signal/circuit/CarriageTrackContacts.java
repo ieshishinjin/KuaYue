@@ -18,7 +18,7 @@ import java.util.UUID;
 public final class CarriageTrackContacts implements CarriageDeviceSystem {
     public static final CarriageSystemReg<CarriageTrackContacts> TYPE =
             CarriageSystemReg.create(
-                    ResourceLocation.parse("kuayue:track_contacts"), CarriageTrackContacts::new);
+                    new ResourceLocation("kuayue:track_contacts"), CarriageTrackContacts::new);
 
     private final CarriageDeviceManager car;
 

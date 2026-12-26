@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.client.creative;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.packs.CreativeFilter;
 import cn.kycraft.kuayue.packs.ParcelManifest;
 import cn.kycraft.kuayue.packs.bootstrap.KuaYuePackBootstrap;
@@ -46,7 +48,7 @@ public final class CreativeFilterCatalog {
             if (tab == null) continue;
             String packId = train.contributors().isEmpty()
                     ? train.id().getNamespace()
-                    : train.contributors().getLast().ownerId();
+                    : Compat.last(train.contributors()).ownerId();
             if (train.contributors().isEmpty()) {
                 trainPackIds.add(packId);
             } else {
@@ -74,10 +76,10 @@ public final class CreativeFilterCatalog {
             for (ParcelManifest parcel : root.parcels().values()) {
                 CreativeFilter filter = parcel.creativeFilter();
                 if (filter == null) continue;
-                ResourceLocation tab = ResourceLocation.parse(filter.tab());
+                ResourceLocation tab = new ResourceLocation(filter.tab());
                 entries.computeIfAbsent(tab, ignored -> new ArrayList<>()).add(new Entry(
                         root.id(),
-                        ResourceLocation.parse(parcel.id()),
+                        new ResourceLocation(parcel.id()),
                         tab,
                         parcel.nameKey(),
                         parcel.descriptionKey(),
@@ -86,7 +88,7 @@ public final class CreativeFilterCatalog {
                         filter.itemTags().stream()
                                 .map(id -> TagKey.create(
                                         Registries.ITEM,
-                                        ResourceLocation.parse(id)
+                                        new ResourceLocation(id)
                                 ))
                                 .toList(),
                         filter.items().stream()

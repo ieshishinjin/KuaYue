@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.signal.SignalConfiguration;
 import cn.kycraft.kuayue.interlocking.signal.turnout.SwitchGeometry;
 
@@ -46,7 +48,7 @@ public final class SurveyRails {
 
         public Vec3 xyz(double at) {
             if (source != null && source.straight()) return source.at(at).straightPosition();
-            double i = Math.clamp((at - lo) / (hi - lo), 0, 1) * (shape.size() - 1);
+            double i = Compat.clamp((at - lo) / (hi - lo), 0, 1) * (shape.size() - 1);
             int n = Math.min((int) i, shape.size() - 2);
             return shape.get(n).lerp(shape.get(n + 1), i - n);
         }
@@ -352,7 +354,7 @@ public final class SurveyRails {
                         leg.edge,
                         leg.from
                                 + Math.copySign(
-                                        Math.clamp(distance, 0, leg.length()), leg.to - leg.from));
+                                        Compat.clamp(distance, 0, leg.length()), leg.to - leg.from));
             distance -= leg.length();
         }
         return null;
@@ -769,7 +771,7 @@ public final class SurveyRails {
                 if (delta.lengthSqr() < EPS
                         || tangent.lengthSqr() > EPS
                                 && Math.abs(delta.normalize().dot(tangent)) < 0.995) continue;
-                double f = Math.clamp(old.xyz.subtract(a).dot(delta) / delta.lengthSqr(), 0, 1);
+                double f = Compat.clamp(old.xyz.subtract(a).dot(delta) / delta.lengthSqr(), 0, 1);
                 var projected = a.add(delta.scale(f));
                 if (projected.distanceToSqr(old.xyz) > .0004) continue;
                 var p = r.point(r.lo + (r.hi - r.lo) * (i - 1 + f) / (r.shape.size() - 1));

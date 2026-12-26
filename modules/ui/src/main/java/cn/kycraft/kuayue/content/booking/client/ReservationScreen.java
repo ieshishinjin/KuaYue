@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.time.RailwayClock;
 
 import cn.kycraft.kuayue.content.booking.client.BookingLedger.Reservation;
@@ -670,8 +672,8 @@ final class ReservationScreen extends ModularUIScreen implements KuaYueOsSession
     }
 
     private void moveRow(int delta) {
-        row = Math.clamp(row + delta, 0, Math.max(0, matches().size() - 1));
-        scroll = Math.clamp(scroll, Math.max(0, row - ROWS + 1), row);
+        row = Compat.clamp(row + delta, 0, Math.max(0, matches().size() - 1));
+        scroll = Compat.clamp(scroll, Math.max(0, row - ROWS + 1), row);
     }
 
     @Override

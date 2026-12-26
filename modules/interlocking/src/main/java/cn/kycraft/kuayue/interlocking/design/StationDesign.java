@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.plan.*;
 import cn.kycraft.kuayue.interlocking.survey.*;
 import cn.kycraft.kuayue.interlocking.plan.InterlockingPlan.Kind;
@@ -400,8 +402,8 @@ public final class StationDesign {
             var in = arriving.get(signal);
             var out = leaving.getOrDefault(signal, List.of());
             if (p.plan.signals.get(signal).entry() || in.size() != 1 || out.size() != 1) continue;
-            adjacent.computeIfAbsent(in.getFirst(), k -> new ArrayList<>()).add(out.getFirst());
-            adjacent.computeIfAbsent(out.getFirst(), k -> new ArrayList<>()).add(in.getFirst());
+            adjacent.computeIfAbsent(Compat.first(in), k -> new ArrayList<>()).add(Compat.first(out));
+            adjacent.computeIfAbsent(Compat.first(out), k -> new ArrayList<>()).add(Compat.first(in));
         }
         for (var first : blocks) {
             if (blockBands.containsKey(first.id())) continue;
@@ -623,7 +625,7 @@ public final class StationDesign {
         for (var e : at.entrySet()) {
             String id = e.getKey();
             var lines = e.getValue().stream().map(Service::line).distinct().toList();
-            String lineId = lines.size() == 1 ? lines.getFirst().toString() : "";
+            String lineId = lines.size() == 1 ? Compat.first(lines).toString() : "";
             var lineObj =
                     sheet.lines().stream()
                             .filter(l -> l.id().toString().equals(lineId))
@@ -701,8 +703,8 @@ public final class StationDesign {
                     if (!conflictIssue.isEmpty()) {
                         directionIssue = conflictIssue;
                     } else {
-                        receivingBand = dirs.getFirst().title;
-                        departingBand = dirs.getFirst().title;
+                        receivingBand = Compat.first(dirs).title;
+                        departingBand = Compat.first(dirs).title;
                     }
                 } else {
                     use = Use.BOTH;
@@ -713,7 +715,7 @@ public final class StationDesign {
             String lineIssue = lines.size() > 1 ? "多条正线共用站口" : "";
             String intervalIssue = intervals.size() > 1 ? "区间衔接不唯一" : "";
             if (intervalIssue.isEmpty() && intervals.size() == 1 && !lineId.isEmpty()) {
-                var interval = sheets.get(intervals.getFirst());
+                var interval = sheets.get(Compat.first(intervals));
                 if (!interval.lines().isEmpty()
                         && interval.lines().stream()
                                 .noneMatch(l -> l.id().toString().equals(lineId))) {
@@ -734,7 +736,7 @@ public final class StationDesign {
                             departingBand,
                             use,
                             layout,
-                            intervals.size() == 1 ? intervals.getFirst() : "",
+                            intervals.size() == 1 ? Compat.first(intervals) : "",
                             terminal == null ? null : terminal.id(),
                             lineIssue,
                             intervalIssue,

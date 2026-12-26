@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.design.LogicGraph.*;
 
 import com.lowdragmc.lowdraglib2.gui.texture.ColorRectTexture;
@@ -456,7 +458,7 @@ final class DesignGraphView extends GraphView {
                     .setSelected(
                             !fit && labels.contains(focus.getValue())
                                     ? focus.getValue()
-                                    : labels.getFirst(),
+                                    : Compat.first(labels),
                             false);
         }
         if (fit) fitIn = 3;

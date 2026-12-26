@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.driving.data.LkjData;
 import cn.kycraft.lattice.create.content.train.circuit.TrainCircuitSystem;
 import cn.kycraft.lattice.create.content.train.device.CarriageDeviceManager;
@@ -29,7 +31,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 public final class CabMenu implements PlayerUIMenuType.PlayerUIHolder {
-    public static final ResourceLocation ID = ResourceLocation.parse("kuayue:driving_cab");
+    public static final ResourceLocation ID = new ResourceLocation("kuayue:driving_cab");
     private BlockPos pos;
     private int entity = -1;
     private DriverSeatAccess.Seat seat;
@@ -258,7 +260,7 @@ public final class CabMenu implements PlayerUIMenuType.PlayerUIHolder {
         if (hosts.isEmpty()) return new SignalHostSelection(null, "");
         if (hasExplicitBinding) return new SignalHostSelection(null, "绑定主机缺失");
         if (hosts.size() == 1) {
-            var host = hosts.getFirst();
+            var host = Compat.first(hosts);
             return new SignalHostSelection(host, shortHostId(host.id()));
         }
         return new SignalHostSelection(null, "未绑定主机");

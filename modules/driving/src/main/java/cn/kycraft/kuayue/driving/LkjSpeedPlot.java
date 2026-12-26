@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -43,7 +45,7 @@ public record LkjSpeedPlot(int maximum, List<Line> control, List<Line> actual,
             }
             previous = next;
         }
-        var head = curve.points().isEmpty() ? null : curve.points().getFirst();
+        var head = curve.points().isEmpty() ? null : Compat.first(curve.points());
         var warning = LkjWarning.at(view.route(), head, view.speed(), history.specialLimit(), tick);
         return new LkjSpeedPlot(maximum, List.copyOf(control), List.copyOf(actual), warning,
                 head == null ? BOTTOM : y(head.allowedSpeedKph(), maximum));

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.survey;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.survey.*;
 import cn.kycraft.kuayue.interlocking.survey.RailwaySnapshot.Part;
 
@@ -135,18 +137,18 @@ final class LkjStockImport {
                 && r.service().direction() == main.service().direction() && r.startPoint() != null && r.endPoint() != null
                 && PaperNetwork.matches(r.startPoint(), main.startPoint()) && PaperNetwork.matches(r.endPoint(), main.endPoint())
                 && StockMeasurements.containsStock(r.path(), stock.path())).map(RailwaySnapshot.Route::path).distinct().toList();
-        if (saved.size() == 1) return saved.getFirst();
+        if (saved.size() == 1) return Compat.first(saved);
         if (saved.size() > 1 || stock.path().isEmpty()) return List.of();
         var candidates = SurveySnapshots.paths(part.document(), main).stream()
                 .filter(path -> StockMeasurements.containsStock(path, stock.path())).toList();
-        return candidates.size() == 1 ? candidates.getFirst() : List.of();
+        return candidates.size() == 1 ? Compat.first(candidates) : List.of();
     }
 
     private static boolean sameComponent(SurveyRails map, List<Leg> main, List<Leg> stock) {
         if (stock.isEmpty()) return true; // registered but not yet located: retain a diagnostic record
         var components = map.components();
-        var mainRail = map.rails.stream().filter(r -> r.edge().equals(main.getFirst().edge())).findFirst().orElse(null);
-        var stockRail = map.rails.stream().filter(r -> r.edge().equals(stock.getFirst().edge())).findFirst().orElse(null);
+        var mainRail = map.rails.stream().filter(r -> r.edge().equals(Compat.first(main).edge())).findFirst().orElse(null);
+        var stockRail = map.rails.stream().filter(r -> r.edge().equals(Compat.first(stock).edge())).findFirst().orElse(null);
         return mainRail == null || stockRail == null || Objects.equals(components.get(mainRail.a()), components.get(stockRail.a()));
     }
 
@@ -168,7 +170,7 @@ final class LkjStockImport {
     private static Double offset(List<Leg> path, Gate gate) {
         if (gate == null) return null;
         var offsets = SurveyRails.offsets(path, gate.point());
-        return offsets.size() == 1 ? offsets.getFirst() : null;
+        return offsets.size() == 1 ? Compat.first(offsets) : null;
     }
     private static Double plus(Double value, double offset) { return value == null ? null : value + offset; }
     private static UUID id(RailwaySnapshot.Area doc, Gate gate) {

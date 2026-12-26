@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving.data;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.driving.data.LkjData.*;
 
 import cn.kycraft.kuayue.driving.data.LkjProjectEdits.*;
@@ -97,6 +99,6 @@ public final class LkjRecordIdentity {
                                                 && of(project, route, row).equals(identity))
                         .toList();
         if (matches.size() != 1) throw new IllegalArgumentException("记录已变化或身份不唯一，请刷新后重试");
-        return matches.getFirst().index();
+        return Compat.first(matches).index();
     }
 }

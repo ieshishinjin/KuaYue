@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.survey.SurveyDocument;
 import cn.kycraft.kuayue.storage.WorkVolume;
 
@@ -149,7 +151,7 @@ public final class DesignApplication {
                     String screenName = target == null ? "" : target.strip();
                     if (screenName.isEmpty()) {
                         screenName =
-                                sheets.isEmpty() ? "CBI画面" : sheets.getFirst().name() + "_CBI";
+                                sheets.isEmpty() ? "CBI画面" : Compat.first(sheets).name() + "_CBI";
                     }
                     var layout = CbiScreenLayout.generate(sheets, managed, screenName);
                     CbiScreenLayout.exportToVolume(host.volume(), screenName, layout);

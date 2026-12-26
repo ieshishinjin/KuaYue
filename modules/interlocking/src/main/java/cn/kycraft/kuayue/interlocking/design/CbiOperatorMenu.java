@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.design.CbiOperatorPackets.Command;
 import cn.kycraft.kuayue.interlocking.design.CbiOperatorPackets.Op;
 import cn.kycraft.kuayue.interlocking.design.InterlockingHostEndpoint.ActionResult;
@@ -37,7 +39,7 @@ import java.util.*;
  * works identically with a 6502 interface cabinet or a pure CBI interlocking machine.
  */
 public final class CbiOperatorMenu implements PlayerUIMenuType.PlayerUIHolder {
-    public static final ResourceLocation ID = ResourceLocation.parse("kuayue:cbi_operator");
+    public static final ResourceLocation ID = new ResourceLocation("kuayue:cbi_operator");
     static final UUID VIEW_ID = new UUID(0, 41);
     static final ExternalNbtView<CompoundTag> VIEW = new ExternalNbtView<>(ID, (tag, r) -> tag);
 
@@ -63,7 +65,7 @@ public final class CbiOperatorMenu implements PlayerUIMenuType.PlayerUIHolder {
                         if (!files.contains(file))
                             throw new IllegalArgumentException("请选择本站 CBI 画面");
                         drawing = view.loadScreen(file);
-                    } else if (files.size() == 1) drawing = view.loadScreen(files.getFirst());
+                    } else if (files.size() == 1) drawing = view.loadScreen(Compat.first(files));
                     else if (files.isEmpty())
                         drawing =
                                 CbiScreenLayout.generate(
@@ -285,7 +287,7 @@ public final class CbiOperatorMenu implements PlayerUIMenuType.PlayerUIHolder {
     }
 
     public static void onContainerClosed(
-            net.neoforged.neoforge.event.entity.player.PlayerContainerEvent.Close event) {
+            net.minecraftforge.event.entity.player.PlayerContainerEvent.Close event) {
         if (event.getContainer() instanceof ModularUIContainerMenu menu
                 && menu.uiHolder instanceof CbiOperatorMenu holder) {
             holder.notifyDisconnect();
@@ -417,7 +419,7 @@ public final class CbiOperatorMenu implements PlayerUIMenuType.PlayerUIHolder {
             switch (cmd.op()) {
                 case REFRESH -> {
                     if (activeScreen == null && files.size() == 1) {
-                        String candidate = files.getFirst();
+                        String candidate = Compat.first(files);
                         if (!candidate.equals(lastAutoLoadFailedFile)) {
                             try {
                                 setScreen(candidate, loadScreen(candidate));

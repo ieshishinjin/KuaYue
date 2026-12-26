@@ -19,11 +19,11 @@ import java.util.*;
 /** Clients choose an operation. Paths, software ownership, USB drives and peripherals are resolved on the server. */
 public final class ComputerNetwork {
     public record Action(CompoundTag data) implements CustomPacketPayload {
-        static final Type<Action> TYPE = new Type<>(ResourceLocation.parse("kuayue:computer_action"));
+        static final Type<Action> TYPE = new Type<>(new ResourceLocation("kuayue:computer_action"));
         @Override public Type<Action> type() { return TYPE; }
     }
     record Snapshot(CompoundTag data) implements CustomPacketPayload {
-        static final Type<Snapshot> TYPE = new Type<>(ResourceLocation.parse("kuayue:computer_view"));
+        static final Type<Snapshot> TYPE = new Type<>(new ResourceLocation("kuayue:computer_view"));
         @Override public Type<Snapshot> type() { return TYPE; }
     }
 

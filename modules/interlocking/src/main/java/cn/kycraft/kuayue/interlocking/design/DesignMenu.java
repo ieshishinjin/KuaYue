@@ -26,7 +26,7 @@ import java.io.*;
 import java.util.*;
 
 public final class DesignMenu implements PlayerUIMenuType.PlayerUIHolder {
-    public static final ResourceLocation ID = ResourceLocation.parse("kuayue:interlocking");
+    public static final ResourceLocation ID = new ResourceLocation("kuayue:interlocking");
     static final UUID VIEW_ID = new UUID(0, 1);
     static final ExternalNbtView<Snapshot> VIEW =
             new ExternalNbtView<>(ID, (tag, r) -> DesignWorkspaceCodec.read(tag));

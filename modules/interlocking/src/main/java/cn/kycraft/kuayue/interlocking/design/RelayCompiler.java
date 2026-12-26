@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.design.InterlockingProject.Page;
 import static cn.kycraft.kuayue.interlocking.design.LogicGraph.*;
 import static cn.kycraft.kuayue.interlocking.design.RelayPlan.*;
@@ -554,7 +556,7 @@ final class RelayCompiler {
             }
             var group = groups.get(owner);
             int size = group.stream().mapToInt(this::copies).sum();
-            int rows = Math.ceilDiv(size, HOLES);
+            int rows = Compat.ceilDiv(size, HOLES);
             if (rows > LAYERS) throw new IllegalArgumentException(project.name(owner) + " 超过一整架容量");
             int rack = first;
             boolean top = Set.of("F", "DY").contains(code(owner));

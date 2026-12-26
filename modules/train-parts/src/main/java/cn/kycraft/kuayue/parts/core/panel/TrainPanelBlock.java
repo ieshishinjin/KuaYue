@@ -19,7 +19,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -173,9 +173,7 @@ public class TrainPanelBlock extends Block implements IWrenchable, EntityBlock, 
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(
-            ItemStack item,
-            BlockState pState,
+    protected InteractionResult use(BlockState pState,
             Level pLevel,
             BlockPos pPos,
             Player pPlayer,
@@ -184,14 +182,14 @@ public class TrainPanelBlock extends Block implements IWrenchable, EntityBlock, 
     ) {
         Optional<SignageHost> host = resolve(pLevel, pPos, pState);
         if (host.isPresent()) {
-            ItemInteractionResult result = SignageSpi.handleUse(
+            InteractionResult result = SignageSpi.handleUse(
                     new SignageUseContext(pLevel, pPos, pState, pPlayer, pHand, item, pHit, host.get())
             );
-            if (result != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {
+            if (result != InteractionResult.PASS) {
                 return result;
             }
         }
-        return super.useItemOn(item, pState, pLevel, pPos, pPlayer, pHand, pHit);
+        return super.use(pState, pLevel, pPos, pPlayer, pHand, pHit);
     }
 
     @Override

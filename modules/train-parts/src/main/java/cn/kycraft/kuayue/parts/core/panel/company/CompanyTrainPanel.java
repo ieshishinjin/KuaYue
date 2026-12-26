@@ -10,7 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -144,11 +144,11 @@ public class CompanyTrainPanel extends BaseEntityBlock implements IWrenchable {
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+    protected InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         BlockPos parentPos = getParentPos(level, pos);
-        if (parentPos == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (parentPos == null) return InteractionResult.PASS;
         BlockState parentState = level.getBlockState(parentPos);
-        if (parentState.getBlock() instanceof CompanyTrainPanel) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (parentState.getBlock() instanceof CompanyTrainPanel) return InteractionResult.PASS;
         BlockHitResult parentResult = new BlockHitResult(
                 hitResult.getLocation(),
                 hitResult.getDirection(),
@@ -156,7 +156,7 @@ public class CompanyTrainPanel extends BaseEntityBlock implements IWrenchable {
                 hitResult.isInside()
         );
 
-        return parentState.useItemOn(stack, level, player, hand, parentResult);
+        return parentState.use(level, player, hand, parentResult);
     }
 
     @Override

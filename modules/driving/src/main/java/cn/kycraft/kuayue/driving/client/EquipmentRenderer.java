@@ -25,7 +25,7 @@ import java.util.*;
 public final class EquipmentRenderer<T extends BlockEntity & DeviceContainerEntity>
         implements BlockEntityRenderer<T> {
     static final ResourceLocation WHITE =
-            ResourceLocation.parse("kuayue:textures/block/equipment_white.png");
+            new ResourceLocation("kuayue:textures/block/equipment_white.png");
 
     private record Address(int entity, BlockPos position) {}
 

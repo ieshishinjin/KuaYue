@@ -173,7 +173,7 @@ public final class RailwayTimeSync {
     }
 
     private record Stamp(long offset, long millis) implements CustomPacketPayload {
-        static final Type<Stamp> TYPE = new Type<>(ResourceLocation.parse("kuayue:railway_time"));
+        static final Type<Stamp> TYPE = new Type<>(new ResourceLocation("kuayue:railway_time"));
 
         public Type<Stamp> type() {
             return TYPE;

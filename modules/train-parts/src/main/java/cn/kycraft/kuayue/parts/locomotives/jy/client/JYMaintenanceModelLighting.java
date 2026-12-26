@@ -27,7 +27,7 @@ public final class JYMaintenanceModelLighting {
 
     public static void registerDefaults() {
         for (String model : MODELS) {
-            ModelLightingDefaults.register(ResourceLocation.fromNamespaceAndPath(
+            ModelLightingDefaults.register(new ResourceLocation(
                     "kuayue", "models/block/jy_maintenance/" + model + ".bbmodel"),
                     ModelLightingMode.BLOCK);
         }

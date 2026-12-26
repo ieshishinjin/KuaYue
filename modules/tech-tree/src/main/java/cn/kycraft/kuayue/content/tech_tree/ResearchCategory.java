@@ -34,7 +34,7 @@ public enum ResearchCategory {
     }
 
     public ResourceLocation group() {
-        return this == OVERHEAD ? ResourceLocation.fromNamespaceAndPath("kuayue", "overhead_line_blueprint_group")
+        return this == OVERHEAD ? new ResourceLocation("kuayue", "overhead_line_blueprint_group")
                 : VehicleSeries.GROUP;
     }
 

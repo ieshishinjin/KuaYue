@@ -31,7 +31,7 @@ import java.util.*;
 @EventBusSubscriber(modid = "kuayue", value = Dist.CLIENT)
 public final class DriverSeatRenderer implements BlockEntityRenderer<DriverSeatBlockEntity> {
     public static final ResourceLocation MODEL =
-            ResourceLocation.parse("kuayue:models/block/seats/double_driver_seat.geo.json");
+            new ResourceLocation("kuayue:models/block/seats/double_driver_seat.geo.json");
 
     private record Mounted(McModelHandle handle, long touched) {}
 
@@ -87,7 +87,7 @@ public final class DriverSeatRenderer implements BlockEntityRenderer<DriverSeatB
                         ? McModelHandle.of(
                                         MODEL,
                                         null,
-                                        ResourceLocation.parse(
+                                        new ResourceLocation(
                                                 "kuayue:driver_seat/" + UUID.randomUUID()),
                                         null)
                                 .scheduleVanillaRenderer()

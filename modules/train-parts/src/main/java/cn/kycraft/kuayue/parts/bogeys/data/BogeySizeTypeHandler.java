@@ -53,7 +53,7 @@ public final class BogeySizeTypeHandler implements TypeHandler<BogeySizeDefiniti
             BogeySizeDefinition definition,
             ValidationContext context
     ) {
-        ResourceLocation id = ResourceLocation.parse(
+        ResourceLocation id = new ResourceLocation(
                 EffectiveId.of(context.hostModId(), definition.id()));
         return List.of(context.claim("create:bogey_size", id));
     }
@@ -68,7 +68,7 @@ public final class BogeySizeTypeHandler implements TypeHandler<BogeySizeDefiniti
         if (!(baseContext instanceof RegBuildContext context)) {
             throw new IllegalArgumentException(getTypeName() + " requires RegBuildContext");
         }
-        ResourceLocation id = ResourceLocation.parse(definition.id());
+        ResourceLocation id = new ResourceLocation(definition.id());
         BogeySizeReg reg = new BogeySizeReg(id.getPath(), definition.wheelRadius())
                 .withProperty(ResourceLocation.class, ignored -> id)
                 .setParent(context.getRootGroup());

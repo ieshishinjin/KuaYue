@@ -17,7 +17,7 @@ final class DevicePaint {
             INPUT = 0xffe0e0e0,
             SELECT = 0xffa80000,
             SELECT_TEXT = 0xfffc5454;
-    private static final Style FONT = Style.EMPTY.withFont(ResourceLocation.parse("kuayue:lkj"));
+    private static final Style FONT = Style.EMPTY.withFont(new ResourceLocation("kuayue:lkj"));
 
     static void fill(GuiGraphics g, int x, int y, int w, int h, int color) {
         g.fill(x, y, x + w, y + h, color);

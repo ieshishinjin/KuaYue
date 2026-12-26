@@ -11,7 +11,7 @@ import cn.kycraft.lattice.compat.network.RegisterPayloadHandlersEvent;
 
 public record PaperPacket(int menu, String action, String argument) implements CustomPacketPayload {
     private static final Type<PaperPacket> TYPE =
-            new Type<>(ResourceLocation.parse("kuayue:paper_action"));
+            new Type<>(new ResourceLocation("kuayue:paper_action"));
 
     @Override
     public Type<PaperPacket> type() {

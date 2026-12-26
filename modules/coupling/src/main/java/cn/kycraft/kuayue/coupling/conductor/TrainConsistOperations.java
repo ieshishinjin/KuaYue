@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.coupling.conductor;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.coupling.CarriageAdditionalData;
 import cn.kycraft.kuayue.coupling.TrainExtensionSystem;
 import cn.kycraft.kuayue.coupling.device.CouplingDeviceSystem;
@@ -507,8 +509,8 @@ public final class TrainConsistOperations {
         List<CarriageAdditionalData> kept = new ArrayList<>(original.getCarriages().subList(0, splitIndex + 1));
         List<CarriageAdditionalData> split = new ArrayList<>(original.getCarriages().subList(splitIndex + 1, original.getCarriages().size()));
 
-        kept.getLast().ports.disconnect(false);
-        split.getFirst().ports.disconnect(true);
+        Compat.last(kept).ports.disconnect(false);
+        Compat.first(split).ports.disconnect(true);
         Conductable leftTail = kept.get(kept.size() - 1).getSecondConductor();
         Conductable rightHead = split.get(0).getFirstConductor();
         if (leftTail != null) {
@@ -613,7 +615,7 @@ public final class TrainConsistOperations {
         } else {
             return;
         }
-        ResourceLocation oppositeId = ResourceLocation.fromNamespaceAndPath("kuayue", oppositePath);
+        ResourceLocation oppositeId = new ResourceLocation("kuayue", oppositePath);
         if (BuiltInRegistries.BLOCK.containsKey(oppositeId)) {
             Block opposite = BuiltInRegistries.BLOCK.get(oppositeId);
             if (opposite instanceof AbstractBogeyBlock<?> bogeyBlock) {

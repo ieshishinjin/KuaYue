@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.client.ui.DeskPaint.*;
 import static cn.kycraft.kuayue.interlocking.design.CbiScreenLayout.*;
 import static cn.kycraft.kuayue.interlocking.design.StandardPorts.*;
@@ -94,8 +96,8 @@ final class CbiOperatorScreen {
                 if (screen.page() != null) screen.station(screen.page());
                 if (!screen.codeTip.isEmpty() && !screen.dmis.modal() && width >= 8 && end - first >= 22) {
                     int n = paint.width(screen.codeTip) + 12;
-                    int left = Math.clamp(paint.mx + 13, 3, Math.max(3, width - n - 3));
-                    int y = Math.clamp(paint.my + 17, first, Math.max(first, end - 22));
+                    int left = Compat.clamp(paint.mx + 13, 3, Math.max(3, width - n - 3));
+                    int y = Compat.clamp(paint.my + 17, first, Math.max(first, end - 22));
                     paint.fill(left, y, n, 21, 0xffffffd8);
                     paint.box(left, y, n, 21, BLACK);
                     paint.text(screen.codeTip, left + 6, y + 4);
@@ -441,7 +443,7 @@ final class CbiOperatorScreen {
     }
 
     private void zoom(double by, int x, int y) {
-        double next = Math.clamp(zoom * by, .6, 5.);
+        double next = Compat.clamp(zoom * by, .6, 5.);
         panX = (x - w / 2. - panX) * (1 - next / zoom) + panX;
         panY = (y - (top + bottom) / 2. - panY) * (1 - next / zoom) + panY;
         zoom = next;
@@ -908,7 +910,7 @@ final class CbiOperatorScreen {
                         var v = line.get(k);
                         double ax = x(u.x()), ay = y(u.y()), dx = x(v.x()) - ax, dy = y(v.y()) - ay;
                         double f =
-                                Math.clamp(
+                                Compat.clamp(
                                         ((p.mx - ax) * dx + (p.my - ay) * dy)
                                                 / Math.max(1, dx * dx + dy * dy),
                                         0,
@@ -1168,8 +1170,8 @@ final class CbiOperatorScreen {
                         ? 1
                         : cfg.columns().stream().mapToInt(c -> c.lamps().size()).max().orElse(1);
         int width = 180, height = 44 + 21 * rows;
-        int left = Math.clamp(p.mx + 19, 3, Math.max(3, w - width - 3)),
-                topY = Math.clamp(p.my + 14, top, Math.max(top, bottom - height - 2));
+        int left = Compat.clamp(p.mx + 19, 3, Math.max(3, w - width - 3)),
+                topY = Compat.clamp(p.my + 14, top, Math.max(top, bottom - height - 2));
         p.fill(left, topY, width, height, 0xff101416);
         p.box(left, topY, width, height, GRAY);
         p.center(sig.label() + "   " + status, left, topY + 2, width, 22, WHITE);
@@ -1372,7 +1374,7 @@ final class CbiOperatorScreen {
             return;
         }
         var choices = popup;
-        scroll = Math.clamp(scroll, 0, Math.max(0, choices.rows().size() - rows));
+        scroll = Compat.clamp(scroll, 0, Math.max(0, choices.rows().size() - rows));
         p.well(x + 12, y + 32, width - 24, 26 * rows + 4, WHITE);
         if (choices.rows().isEmpty()) p.text("没有可显示的项目", x + 22, y + 41, DARK);
         for (int j = 0; j < rows && scroll + j < choices.rows().size(); j++) {

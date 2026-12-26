@@ -42,8 +42,8 @@ public final class BogeyMotionTypeHandler implements TypeHandler<BogeyMotionDefi
     @Override
     public void validate(BogeyMotionDefinition definition, ValidationContext context) {
         if ("formula".equals(definition.type())) {
-            var clip = ResourceLocation.parse(definition.clip());
-            var clipFile = ResourceLocation.fromNamespaceAndPath(
+            var clip = new ResourceLocation(definition.clip());
+            var clipFile = new ResourceLocation(
                     clip.getNamespace(),
                     "animation_clips/" + clip.getPath() + ".json"
             );

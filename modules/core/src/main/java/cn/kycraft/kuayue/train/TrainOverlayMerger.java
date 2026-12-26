@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.train;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -75,7 +77,7 @@ public final class TrainOverlayMerger {
                 .comparingInt(LocatedDefinition<TrainPatch>::sourceOrder)
                 .thenComparingInt(LocatedDefinition<TrainPatch>::declarationOrder));
 
-        String id = ordered.getFirst().definition().id();
+        String id = Compat.first(ordered).definition().id();
         JsonObject merged = new JsonObject();
         List<KuaYueTrainDefinition.Contributor> contributors = new ArrayList<>(ordered.size());
         Map<String, KuaYueTrainDefinition.Contributor> fieldProvenance =
@@ -116,7 +118,7 @@ public final class TrainOverlayMerger {
         JsonObject members = normalized.getAsJsonObject(TrainDataDrivenTypes.MEMBERS);
 
         return new KuaYueTrainDefinition(
-                ResourceLocation.parse(id),
+                new ResourceLocation(id),
                 normalized.get(TrainDataDrivenTypes.CATEGORY).getAsString(),
                 normalized.get(TrainDataDrivenTypes.NAME_KEY).getAsString(),
                 normalized.get(TrainDataDrivenTypes.DESCRIPTION_KEY).getAsString(),
@@ -377,7 +379,7 @@ public final class TrainOverlayMerger {
         JsonArray array = members.getAsJsonArray(field);
         List<ResourceLocation> result = new ArrayList<>(array.size());
         for (JsonElement element : array) {
-            result.add(ResourceLocation.parse(element.getAsString()));
+            result.add(new ResourceLocation(element.getAsString()));
         }
         return List.copyOf(result);
     }

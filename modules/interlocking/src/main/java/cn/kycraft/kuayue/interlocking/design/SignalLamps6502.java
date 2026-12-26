@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.plan.*;
 import cn.kycraft.kuayue.interlocking.survey.*;
 
@@ -48,7 +50,7 @@ record SignalLamps6502(List<String> installed, Map<String, String> actual) {
                 if (ids.size() != 1)
                     throw new IllegalArgumentException(
                             "标准组合只有一个 " + c + " 灯位，无法区分 " + String.join("、", ids) + " 的用途");
-                actual.put(c, ids.getFirst());
+                actual.put(c, Compat.first(ids));
             }
         }
         for (String c : required.split(""))

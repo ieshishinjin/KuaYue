@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.dmis.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.client.ui.DeskPaint;
 
 import static cn.kycraft.kuayue.client.ui.DeskPaint.*;
@@ -26,13 +28,13 @@ final class DeskDialog {
         int start, limit, left, top, width, height;
 
         void move(int n) {
-            start = Math.clamp(start + n, 0, Math.max(0, limit));
+            start = Compat.clamp(start + n, 0, Math.max(0, limit));
         }
     }
 
     void showRow(int index) {
         GridCursor grid = grids.get(0);
-        if (grid != null) grid.start = Math.clamp(index - 5, 0, Math.max(0, grid.limit));
+        if (grid != null) grid.start = Compat.clamp(index - 5, 0, Math.max(0, grid.limit));
     }
 
     void wheel(int n) {
@@ -45,7 +47,7 @@ final class DeskDialog {
                 g.move(n * 3);
                 return;
             }
-        scroll = Math.clamp(scroll + n * 3, 0, Math.max(0, maxScroll));
+        scroll = Compat.clamp(scroll + n * 3, 0, Math.max(0, maxScroll));
     }
 
     final Map<String, String> values = new LinkedHashMap<>();
@@ -91,8 +93,8 @@ final class DeskDialog {
                     int a = p.mx - x, b = p.my - y;
                     d.drag =
                             end -> {
-                                x = Math.clamp(p.mx - a, 0, d.w - w);
-                                y = Math.clamp(p.my - b, 0, d.h - h);
+                                x = Compat.clamp(p.mx - a, 0, d.w - w);
+                                y = Compat.clamp(p.my - b, 0, d.h - h);
                             };
                 });
         p.captionButton(w - 21, 5, 2, cancel);
@@ -165,7 +167,7 @@ final class DeskDialog {
             cursor += raw.length() + 1;
         }
         int visible = Math.max(1, (height - 5) / 16), first = firstLines.getOrDefault(key, 0);
-        if (active) first = Math.clamp(first, Math.max(0, current - visible + 1), current);
+        if (active) first = Compat.clamp(first, Math.max(0, current - visible + 1), current);
         first = Math.min(first, Math.max(0, lines.size() - visible));
         firstLines.put(key, first);
         int line = 0;
@@ -264,7 +266,7 @@ final class DeskDialog {
         }
         if (code == GLFW_KEY_BACKSPACE || code == GLFW_KEY_DELETE) {
             if (anchor == caret)
-                anchor = Math.clamp(caret + (code == GLFW_KEY_DELETE ? 1 : -1), 0, v.length());
+                anchor = Compat.clamp(caret + (code == GLFW_KEY_DELETE ? 1 : -1), 0, v.length());
             edit("");
             return;
         }
@@ -393,7 +395,7 @@ final class DeskDialog {
                             d.drag =
                                     done ->
                                             cursor.start =
-                                                    Math.clamp(
+                                                    Compat.clamp(
                                                             (p.my - this.y - y - 18 - s / 2)
                                                                     * maxScroll
                                                                     / Math.max(1, track - s),

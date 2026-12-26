@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.driving;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.driving.data.LkjData;
 
 import java.util.*;
@@ -209,7 +211,7 @@ public final class LkjRuntime {
                         .findFirst()
                         .orElseThrow();
         if (pieces.isEmpty()) build();
-        position = pieces.getFirst().axis(point.alignmentAt());
+        position = Compat.first(pieces).axis(point.alignmentAt());
         positioned = true;
         distance = 0;
         lastDisplacement = 0;
@@ -307,7 +309,7 @@ public final class LkjRuntime {
             }
         }
         if (matches.size() != 1) return Result.no(matches.isEmpty() ? "校正条件不符" : "校正目标不唯一");
-        double offset = matches.getFirst();
+        double offset = Compat.first(matches);
         position += offset;
         history.replaceAll((t, p) -> t >= tick ? p + offset : p);
         return Result.yes();
@@ -365,12 +367,12 @@ public final class LkjRuntime {
             double targetEntry;
             int targetDirection;
             if (junctions.size() == 1) {
-                var choice = selected(junctions.getFirst());
+                var choice = selected(Compat.first(junctions));
                 target = choice.routeId();
                 targetEntry = choice.entryAt();
                 targetDirection = choice.direction().sign();
             } else {
-                UUID switchSignal = junctions.getFirst().switchSignalId();
+                UUID switchSignal = Compat.first(junctions).switchSignalId();
                 if (junctions.size() != 2 || junctions.stream().anyMatch(j -> !j.switchSignalId().equals(switchSignal)))
                     throw new IllegalArgumentException("切换点连接不唯一");
                 var branch = junctions.stream().filter(j -> j.kind() == LkjData.ChoiceKind.BRANCH).findFirst().orElseThrow();
@@ -379,7 +381,7 @@ public final class LkjRuntime {
                 var matches = route.combinations().stream().filter(c -> c.switchSignalId().equals(switchSignal)
                         && c.branchChoiceId().equals(branchChoice) && c.sidingChoiceId().equals(sidingChoice)).toList();
                 if (matches.size() != 1) throw new IllegalArgumentException("支线与侧线组合无效");
-                var combined = matches.getFirst();
+                var combined = Compat.first(matches);
                 target = combined.routeId();
                 targetEntry = combined.entryAt();
                 targetDirection = combined.direction().sign();
@@ -435,7 +437,7 @@ public final class LkjRuntime {
     public Result choose(LkjData.ChoiceKind kind, int number) {
         var allowed = permissions().stream().filter(p -> p.kind() == kind).toList();
         if (allowed.size() != 1) return Result.no("当前分区不允许此输入");
-        return choose(Map.of(allowed.getFirst().connectionId(), number));
+        return choose(Map.of(Compat.first(allowed).connectionId(), number));
     }
 
     /** Validate every field against the original window, then replace the combined route atomically. */
@@ -558,7 +560,7 @@ public final class LkjRuntime {
                     && signal.at() <= position + horizon)
                 result.add(new LkjCurve.Target("red/" + signal.id(), signal.at(), 0, true));
         if (!pieces.isEmpty()) {
-            double routeEnd = pieces.getLast().end();
+            double routeEnd = Compat.last(pieces).end();
             if (routeEnd <= position + horizon)
                 result.add(new LkjCurve.Target("route_end", routeEnd, 0, true));
         }

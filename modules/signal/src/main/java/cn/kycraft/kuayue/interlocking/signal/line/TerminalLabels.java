@@ -23,12 +23,12 @@ public final class TerminalLabels {
     static Consumer<View> receive = v -> {};
 
     record View(UUID token, String location, String name) implements CustomPacketPayload {
-        static final Type<View> TYPE = new Type<>(ResourceLocation.parse("kuayue:terminal_label"));
+        static final Type<View> TYPE = new Type<>(new ResourceLocation("kuayue:terminal_label"));
         @Override public Type<View> type() { return TYPE; }
     }
 
     record Save(UUID token, String name) implements CustomPacketPayload {
-        static final Type<Save> TYPE = new Type<>(ResourceLocation.parse("kuayue:terminal_label_save"));
+        static final Type<Save> TYPE = new Type<>(new ResourceLocation("kuayue:terminal_label_save"));
         @Override public Type<Save> type() { return TYPE; }
     }
 

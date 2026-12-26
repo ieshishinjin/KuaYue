@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.dmis.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.client.ui.DeskPaint.*;
 import static cn.kycraft.kuayue.content.scheduling.dmis.client.DispatchDesk.stamp;
 import static cn.kycraft.kuayue.time.RailwayClock.displayMinute;
@@ -89,18 +91,18 @@ final class StationDesk {
             int left = d.w / 2;
             if (p.my >= 91 && p.my <= 401 && p.mx >= 9 && p.mx <= left - 9) {
                 versionScroll =
-                        Math.clamp(
+                        Compat.clamp(
                                 versionScroll + direction, 0, Math.max(0, v().versions.size() - 10));
             } else if (p.my >= 91 && p.my <= 401 && p.mx >= left + 4 && p.mx <= d.w - 11) {
                 terminalScroll =
-                        Math.clamp(
+                        Compat.clamp(
                                 terminalScroll + direction,
                                 0,
                                 Math.max(0, v().terminals.size() - 10));
             } else {
-                scroll = Math.clamp(scroll + direction, 0, Math.max(0, v().audit.size() - 1));
+                scroll = Compat.clamp(scroll + direction, 0, Math.max(0, v().audit.size() - 1));
             }
-        } else if (journal) scroll = Math.clamp(scroll + direction, 0, Math.max(0, rows.size() - 1));
+        } else if (journal) scroll = Compat.clamp(scroll + direction, 0, Math.max(0, rows.size() - 1));
         else surface.wheel(direction);
     }
 
@@ -649,7 +651,7 @@ final class StationDesk {
         }
         p.fill(58, 277, w - 58, 6, GRAY);
         int visible = (foot - 284) / 22;
-        scroll = Math.clamp(scroll, 0, Math.max(0, rows.size() - visible));
+        scroll = Compat.clamp(scroll, 0, Math.max(0, rows.size() - visible));
         for (int i = 0; i < visible; i++) {
             int index = i + scroll, y = 283 + 22 * i;
             Row r = index < rows.size() ? rows.get(index) : null;
@@ -1062,7 +1064,7 @@ final class StationDesk {
         p.well(20, 116, left - 40, 238, WHITE);
         var versions = new ArrayList<>(v().versions.entrySet());
         int maxVersionScroll = Math.max(0, versions.size() - 10);
-        versionScroll = Math.clamp(versionScroll, 0, maxVersionScroll);
+        versionScroll = Compat.clamp(versionScroll, 0, maxVersionScroll);
         int versionBar = maxVersionScroll > 0 ? 18 : 0;
         for (int i = versionScroll; i < Math.min(versions.size(), versionScroll + 10); i++) {
             var e = versions.get(i);
@@ -1101,7 +1103,7 @@ final class StationDesk {
         p.well(left + 15, 116, left - 38, 238, WHITE);
         var terminals = v().terminals;
         int maxTerminalScroll = Math.max(0, terminals.size() - 10);
-        terminalScroll = Math.clamp(terminalScroll, 0, maxTerminalScroll);
+        terminalScroll = Compat.clamp(terminalScroll, 0, maxTerminalScroll);
         int terminalBar = maxTerminalScroll > 0 ? 18 : 0;
         for (int i = terminalScroll; i < Math.min(terminals.size(), terminalScroll + 10); i++) {
             var station = terminals.get(i);
@@ -1154,7 +1156,7 @@ final class StationDesk {
         p.well(20, 435, w - 40, h - 463, WHITE);
         int auditVisible = Math.max(1, (h - 492) / 20);
         int maxAuditScroll = Math.max(0, v().audit.size() - auditVisible);
-        scroll = Math.clamp(scroll, 0, maxAuditScroll);
+        scroll = Compat.clamp(scroll, 0, maxAuditScroll);
         int auditBar = maxAuditScroll > 0 ? 18 : 0;
         int y = 442;
         for (int i = v().audit.size() - 1 - scroll; i >= 0 && y < h - 50; i--) {

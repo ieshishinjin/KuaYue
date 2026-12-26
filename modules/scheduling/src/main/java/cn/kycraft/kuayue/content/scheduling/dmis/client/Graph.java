@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.dmis.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.client.ui.DeskPaint.*;
 import static cn.kycraft.kuayue.content.scheduling.dmis.DispatchPlan.*;
 
@@ -82,7 +84,7 @@ final class Graph {
     }
 
     int timeAt(int x) {
-        return Math.clamp(origin + (int) Math.round((x - left) / scale), minTime(), LIMIT);
+        return Compat.clamp(origin + (int) Math.round((x - left) / scale), minTime(), LIMIT);
     }
 
     int rowAt(int y) {
@@ -169,18 +171,18 @@ final class Graph {
 
     void scrollX(int by) {
         int min = minTime();
-        origin = Math.clamp(origin + by, min, Math.max(min, LIMIT - (int) ((right - left) / scale)));
+        origin = Compat.clamp(origin + by, min, Math.max(min, LIMIT - (int) ((right - left) / scale)));
     }
 
     void scrollY(int by) {
-        scroll = Math.clamp(scroll + by, 0, Math.max(0, endY - (bottom - top)));
+        scroll = Compat.clamp(scroll + by, 0, Math.max(0, endY - (bottom - top)));
     }
 
     void zoom(double factor) {
         int anchor = p.hover(left, top, right - left, bottom - top) ? p.mx : (right + left) / 2,
                 old = timeAt(anchor);
-        scale = Math.clamp(scale * factor, .4, 12);
-        spacing = Math.clamp(spacing * factor, 15, 110);
+        scale = Compat.clamp(scale * factor, .4, 12);
+        spacing = Compat.clamp(spacing * factor, 15, 110);
         scrollX(old - timeAt(anchor));
         scrollY(0);
     }
@@ -232,7 +234,7 @@ final class Graph {
                 if (tx >= nextLabel) {
                     String text = d.book.moment(t);
                     int width = p.width(text) + 4;
-                    int label = Math.clamp(tx - width / 2, left, Math.max(left, right - width));
+                    int label = Compat.clamp(tx - width / 2, left, Math.max(left, right - width));
                     if (label >= nextLabel) {
                         p.center(text, label, y + 1, width, 14, GREEN);
                         nextLabel = label + width + 6;
@@ -338,7 +340,7 @@ final class Graph {
     }
 
     void scrollbar(int x, int y, int length, boolean v, int pos, int total, int view) {
-        int size = Math.clamp((length - 32) * view / Math.max(1, total), 15, length - 32),
+        int size = Compat.clamp((length - 32) * view / Math.max(1, total), 15, length - 32),
                 travel = length - 32 - size;
         int limit = Math.max(0, total - view);
         int thumb = 16 + travel * pos / Math.max(1, limit);
@@ -371,7 +373,7 @@ final class Graph {
                     d.drag =
                             done -> {
                                 int n =
-                                        Math.clamp(
+                                        Compat.clamp(
                                                 ((v ? p.my - y : p.mx - x) - anchor - 16)
                                                         * limit
                                                         / Math.max(1, travel),
@@ -398,13 +400,13 @@ final class Graph {
         for (int step = 0; step < laneCount * 4; step++) {
             int rise = 15 + (step % laneCount) * 15;
             int center = a - (step / laneCount) * (width / 2 + 4);
-            int x = Math.clamp(center - width / 2, left + 2, right - width - 2);
+            int x = Compat.clamp(center - width / 2, left + 2, right - width - 2);
             int ly = y + sign * rise, ty = ly + (sign < 0 ? -14 : 3);
             var candidate = new Caption(x - 2, ty - 1, x + width + 2, ty + 12);
             if (ty < top || ty + 12 > bottom || captions.stream().anyMatch(candidate::overlaps))
                 continue;
             captions.add(candidate);
-            int stem = Math.clamp(a, x, x + width);
+            int stem = Compat.clamp(a, x, x + width);
             for (var box : captions)
                 if (box.bottom >= Math.min(ly, y)
                         && box.top <= Math.max(ly, y)

@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.diagram.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.content.scheduling.diagram.Timetable.*;
 import static cn.kycraft.kuayue.content.scheduling.diagram.TrainDiagram.clock;
 import static cn.kycraft.kuayue.content.scheduling.diagram.client.DeskPaint.*;
@@ -89,7 +91,7 @@ public final class TimetableDesk {
             drag =
                     new SectionEdit(
                             result, result.runs().get(selected), point.leg(), point.arrival());
-            row = Math.clamp(row, Math.max(0, point.leg() - 6), point.leg());
+            row = Compat.clamp(row, Math.max(0, point.leg() - 6), point.leg());
         } else if (i < 0) {
             var window = graph.closureAt(x, y);
             if (window != null) work(window.index());
@@ -207,8 +209,8 @@ public final class TimetableDesk {
                     else if (!routes.isEmpty()) {
                         if (p.my > height - 245) {
                             if (p.mx < 311 + routeColumn())
-                                first = Math.clamp(first + s, 0, Math.max(0, runCount() - 8));
-                            else row = Math.clamp(row + s, 0, Math.max(0, count() - 8));
+                                first = Compat.clamp(first + s, 0, Math.max(0, runCount() - 8));
+                            else row = Compat.clamp(row + s, 0, Math.max(0, count() - 8));
                         } else if (e.isCtrlDown() && e.isShiftDown())
                             graph.zoomStations(p.my - 80, s < 0 ? 1.25 : .8);
                         else if (e.isCtrlDown()) graph.zoom(p.mx - 5, s < 0 ? 1.25 : .8);
@@ -418,7 +420,7 @@ public final class TimetableDesk {
         result = view;
         checkDiagram();
         graph.set(TrainDiagram.from(view), view.startDate());
-        select(runCount() == 0 ? -1 : Math.clamp(selected, 0, runCount() - 1));
+        select(runCount() == 0 ? -1 : Compat.clamp(selected, 0, runCount() - 1));
     }
 
     private void checkDiagram() {
@@ -441,7 +443,7 @@ public final class TimetableDesk {
         }
         if (i < 0) return;
         select(i);
-        row = Math.clamp(at.call() - 2, 0, Math.max(0, count() - 8));
+        row = Compat.clamp(at.call() - 2, 0, Math.max(0, count() - 8));
         graph.reveal(i, at.call());
     }
 
@@ -472,7 +474,7 @@ public final class TimetableDesk {
 
     private void select(int i) {
         selected = i;
-        first = Math.clamp(i - 3, 0, Math.max(0, runCount() - 8));
+        first = Compat.clamp(i - 3, 0, Math.max(0, runCount() - 8));
         row = 0;
         graph.select(i);
     }
@@ -524,8 +526,8 @@ public final class TimetableDesk {
         } else {
             graph.replaceTimes(TrainDiagram.from(result), target);
             selected = target;
-            row = Math.clamp(row, 0, Math.max(0, count() - 8));
-            first = Math.clamp(first, 0, Math.max(0, runCount() - 8));
+            row = Compat.clamp(row, 0, Math.max(0, count() - 8));
+            first = Compat.clamp(first, 0, Math.max(0, runCount() - 8));
         }
         status = "修改尚未保存";
         cancel();
@@ -681,7 +683,7 @@ public final class TimetableDesk {
         p.text("铁路时间", width - 118, 60, 0xffaa5a00);
         int h = height - 324 - DiagramBars.SIZE, w = width - 11 - DiagramBars.SIZE;
         long cursor = Duration.between(firstDate().atStartOfDay(), now).getSeconds();
-        graph.draw(p.g, 5, 80, w, h, (int) Math.clamp(cursor, -86400L * 100, 86400L * 100));
+        graph.draw(p.g, 5, 80, w, h, (int) Compat.clamp(cursor, -86400L * 100, 86400L * 100));
         p.hit(5, 80, w, h, this::pressGraph);
         bars.draw(p, 5, 80, w, h);
         tables(height - 240);

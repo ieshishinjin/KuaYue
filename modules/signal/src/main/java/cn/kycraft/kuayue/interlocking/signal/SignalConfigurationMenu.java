@@ -24,7 +24,7 @@ import java.util.Objects;
 
 /** Shared server-owned editing session for placed signal installations. */
 public final class SignalConfigurationMenu implements PlayerUIMenuType.PlayerUIHolder {
-    public static final ResourceLocation ID = ResourceLocation.parse("kuayue:signal_configuration");
+    public static final ResourceLocation ID = new ResourceLocation("kuayue:signal_configuration");
     private final Player owner;
     private ResourceKey<Level> dimension;
     private BlockPos pos;

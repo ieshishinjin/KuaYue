@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.time.RailwayClock;
 
 import cn.kycraft.kuayue.content.booking.client.TicketOfficeModel.Issued;
@@ -121,7 +123,7 @@ final class BookingLedger {
     }
 
     long remainingSeconds(OnlineOrder order) {
-        return Math.max(0, Math.ceilDiv(order.expiresAtNanos() - nanoTime.getAsLong(), 1_000_000_000L));
+        return Math.max(0, Compat.ceilDiv(order.expiresAtNanos() - nanoTime.getAsLong(), 1_000_000_000L));
     }
 
     record OnlineOrder(String number, ReservedLeg leg, long expiresAtNanos) {

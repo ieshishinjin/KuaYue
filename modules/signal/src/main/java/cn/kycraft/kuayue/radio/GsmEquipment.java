@@ -31,8 +31,8 @@ import java.util.*;
 
 /** The switch provides coverage. Station applications must use a local wired access terminal. */
 public final class GsmEquipment {
-    private static final ResourceLocation SWITCH = ResourceLocation.parse("kuayue:gsmr_switch");
-    private static final ResourceLocation TERMINAL = ResourceLocation.parse("kuayue:gsmr_terminal");
+    private static final ResourceLocation SWITCH = new ResourceLocation("kuayue:gsmr_switch");
+    private static final ResourceLocation TERMINAL = new ResourceLocation("kuayue:gsmr_terminal");
     private static Block exchange, terminal;
     private static BlockEntityType<Terminal> type;
 

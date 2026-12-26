@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.interlocking.design.LogicGraph.*;
 
 import cn.kycraft.kuayue.interlocking.plan.InterlockingPlan.Kind;
@@ -85,7 +87,7 @@ public enum StateReader {
             } else if (kind != d.kind()) continue;
             if (kind == Kind.TRACK && (this == PART) != p.partWays.containsKey(d.id())) continue;
             var source = new Source(d.id(), "");
-            if (d.id().equals(owner)) result.addFirst(source);
+            if (d.id().equals(owner)) result.add(0, source);
             else result.add(source);
         }
         if (this == TRACKS) {
@@ -101,7 +103,7 @@ public enum StateReader {
     public Node add(InterlockingProject p, String owner, LogicGraph graph, int x, int y) {
         var choices = sources(p, owner);
         if (choices.isEmpty()) throw new IllegalArgumentException("本图中没有" + label);
-        var source = choices.getFirst();
+        var source = Compat.first(choices);
         var n = graph.add(Op.READ, source.target(), ports(p, owner, source).getFirst(), x, y);
         n.reader = this;
         n.range = source.range();

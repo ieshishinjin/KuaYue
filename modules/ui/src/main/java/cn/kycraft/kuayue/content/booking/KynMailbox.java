@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.booking;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.time.RailwayClock;
 
 import net.minecraft.core.HolderLookup;
@@ -121,7 +123,7 @@ final class KynMailbox extends SavedData {
         inbox.add(mail);
 
         ListTag sent = folder(player.getUUID(), "sent");
-        if (sent.size() >= CAPACITY) sent.removeFirst();
+        if (sent.size() >= CAPACITY) sent.remove(0);
         var copy = mail.copy();
         copy.putBoolean("read", true);
         sent.add(copy);

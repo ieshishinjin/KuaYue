@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.interlocking.plan;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import cn.kycraft.kuayue.interlocking.plan.*;
 import cn.kycraft.kuayue.interlocking.survey.*;
 
@@ -97,10 +99,10 @@ final class Td5Tiles {
             if (p.marked.containsKey(k))
                 throw new Limit(p.marked.get(k).label() + " 与 " + f.name() + " 号岔共用岔尖，缺少独立信号单元");
             if (left.size() != 2 || right.size() != 2) continue;
-            int a = Math.min(left.getFirst().b.row(), left.getLast().b.row()),
-                    b = Math.max(left.getFirst().b.row(), left.getLast().b.row());
+            int a = Math.min(Compat.first(left).b.row(), Compat.last(left).b.row()),
+                    b = Math.max(Compat.first(left).b.row(), Compat.last(left).b.row());
             int c = Math.min(right.getFirst().b.row(), right.getLast().b.row()),
-                    d = Math.max(right.getFirst().b.row(), right.getLast().b.row());
+                    d = Math.max(Compat.first(right).b.row(), Compat.last(right).b.row());
             if (a == b || c == d) throw new Limit(f.name() + " 号交叉的同侧岔臂重合");
             int here = left.getFirst().a.row();
             if (a < here && here < d || c < here && here < b) continue;
@@ -143,10 +145,10 @@ final class Td5Tiles {
                     row =
                             arms.size() == 3
                                     ? levels.get(1)
-                                    : Math.clamp(here, levels.getFirst(), levels.getLast());
+                                    : Compat.clamp(here, levels.getFirst(), levels.getLast());
                 moves.put(f.node(), p.rows.get(row));
             } else if (arms.size() == 3 && levels.size() == 2) {
-                if (arms.getFirst().slope() == arms.get(1).slope()
+                if (Compat.first(arms).slope() == arms.get(1).slope()
                         || arms.getLast().slope() == arms.get(1).slope()
                         || arms.getFirst().b.row() >= arms.getLast().b.row())
                     throw new Limit(f.name() + " 号三向岔无法区分出口");
@@ -183,8 +185,8 @@ final class Td5Tiles {
             var l = side(f.node(), -1);
             var r = side(f.node(), 1);
             if (l.size() == 2 && r.size() == 2) {
-                var a = l.getFirst();
-                var b = l.getLast();
+                var a = Compat.first(l);
+                var b = Compat.last(l);
                 var c = r.getFirst();
                 var d = r.getLast();
                 boolean down = a.rise() < 0 && d.rise() > 0, up = b.rise() > 0 && c.rise() < 0;
@@ -263,7 +265,7 @@ final class Td5Tiles {
                     else lo = Math.max(lo, near + clearance);
                 }
             if (lo > hi) continue;
-            int left = Math.clamp((x + z - 1) / 2, lo, hi);
+            int left = Compat.clamp((x + z - 1) / 2, lo, hi);
             for (var node : ends)
                 moved.put(node, left + (adj.get(node).getFirst().a.u() == k.b ? 1 : 0));
         }
@@ -349,7 +351,7 @@ final class Td5Tiles {
             double offset = 0, measured = 0;
             for (var part : run.parts()) {
                 measured += Math.abs(part.stop() - part.start()) / total;
-                double next = part == run.parts().getLast() ? 1 : measured;
+                double next = part == Compat.last(run.parts()) ? 1 : measured;
                 var rail = part.rail();
                 if (part != run.parts().getLast()
                         && dy == 0

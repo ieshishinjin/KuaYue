@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.dmis.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.client.ui.DeskPaint.*;
 import static cn.kycraft.kuayue.content.scheduling.dmis.DispatchPlan.*;
 
@@ -23,7 +25,7 @@ final class TrainWindows {
         var draft = new ArrayList<>(d.book.work);
         int[] sel = {-1};
         var tracks = new ArrayList<>(d.trackNames());
-        tracks.addFirst("随机股道");
+        tracks.add(0, "随机股道");
         var numbers = d.book.trains.stream().map(t -> t.number).distinct().toList();
         f.put(
                 "number",
@@ -134,8 +136,8 @@ final class TrainWindows {
         var stops = train.calls.stream().map(c -> d.names().get(c.row)).toList();
         f.put("mode", "牵引机车");
         f.put("kind", "柴油机车");
-        f.put("from", stops.getFirst());
-        f.put("to", stops.getLast());
+        f.put("from", Compat.first(stops));
+        f.put("to", Compat.last(stops));
         f.focus("number");
         Runnable add =
                 () -> {
@@ -273,7 +275,7 @@ final class TrainWindows {
                         : d.names().get(d.chart.point().row));
         f.put("track", "Ⅰ");
         f.put("kind", "空车");
-        f.put("model", types.getFirst());
+        f.put("model", Compat.first(types));
         f.put("count", "1");
         int[] selected = {-1};
         Supplier<Stock> entry =

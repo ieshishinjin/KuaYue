@@ -41,7 +41,7 @@ public final class BlueprintPreview {
     private static final String DIRECTORY = "blueprints";
 
     /** Currently shipped blueprint, used until the table selects another one. */
-    public static final ResourceLocation DEFAULT = ResourceLocation.fromNamespaceAndPath("kuayue", "test_ss8");
+    public static final ResourceLocation DEFAULT = new ResourceLocation("kuayue", "test_ss8");
 
     /** Guards compound cache transitions (decode/open/closeAll) across the maps below. */
     private static final Object LOCK = new Object();
@@ -116,7 +116,7 @@ public final class BlueprintPreview {
         // Part blocks come from another module whose classes are not linkable here in the dev client, so
         // ask the registry instead of touching their holders.
         if (!net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(
-                ResourceLocation.fromNamespaceAndPath("kuayue", "ss8_cowcatcher"))) {
+                new ResourceLocation("kuayue", "ss8_cowcatcher"))) {
             TechTreeSystem.LOGGER.warn("Blueprint {} references train-part blocks that are not registered",
                     blueprint);
         }
@@ -205,7 +205,7 @@ public final class BlueprintPreview {
 
     /** {@code kuayue:test_ss8} -> {@code kuayue:blueprints/test_ss8.nbt}. */
     public static ResourceLocation blueprintFile(ResourceLocation blueprint) {
-        return ResourceLocation.fromNamespaceAndPath(blueprint.getNamespace(),
+        return new ResourceLocation(blueprint.getNamespace(),
                 DIRECTORY + "/" + blueprint.getPath() + ".nbt");
     }
 
@@ -213,7 +213,7 @@ public final class BlueprintPreview {
     @Nullable
     public static ResourceLocation vehicleFile(TreeSnapshot.NodeView node) {
         NodeLocation location = node.location();
-        if (location.groupId().equals(ResourceLocation.fromNamespaceAndPath("kuayue", "carriage_blueprint_group"))
+        if (location.groupId().equals(new ResourceLocation("kuayue", "carriage_blueprint_group"))
                 && location.name().startsWith("node_")) {
             ResourceLocation file = vehicleFile(location.name().substring("node_".length()));
             if (file != null) return file;
@@ -240,7 +240,7 @@ public final class BlueprintPreview {
             case "head_ss8_blueprint" -> "ss8";
             default -> null;
         };
-        return vehicle == null ? null : ResourceLocation.fromNamespaceAndPath("kuayue", "schematic/" + vehicle + ".nbt");
+        return vehicle == null ? null : new ResourceLocation("kuayue", "schematic/" + vehicle + ".nbt");
     }
 
     /** Decodes a schematic file into its non-air structure blocks, cached by file id. */

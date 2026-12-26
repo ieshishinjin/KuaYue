@@ -12,28 +12,35 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.registries.*;
 
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
 import java.util.*;
 
 public final class EndFittings {
-    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("kuayue");
-    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("kuayue");
-    public static final DeferredItem<net.minecraft.world.item.Item> TESTER =
-            ITEMS.registerSimpleItem(
-                    "vehicle_tester", new net.minecraft.world.item.Item.Properties().stacksTo(1));
-    public static final DeferredItem<net.minecraft.world.item.Item> CABLE =
-            ITEMS.registerSimpleItem(
-                    "connector_cable", new net.minecraft.world.item.Item.Properties());
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, "kuayue");
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, "kuayue");
+    public static final RegistryObject<Item> TESTER =
+            ITEMS.register(
+                    "vehicle_tester", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> CABLE =
+            ITEMS.register(
+                    "connector_cable", () -> new Item(new Item.Properties()));
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "kuayue");
-    private static final List<DeferredBlock<EndFittingBlock>> TYPES = new ArrayList<>();
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FittingEntity>> ENTITY =
+    private static final List<RegistryObject<EndFittingBlock>> TYPES = new ArrayList<>();
+    public static final RegistryObject<BlockEntityType<FittingEntity>> ENTITY =
             ENTITIES.register(
                     "end_fitting",
                     () ->
                             BlockEntityType.Builder.of(
                                             FittingEntity::new,
                                             TYPES.stream()
-                                                    .map(DeferredBlock::get)
+                                                    .map(RegistryObject::get)
                                                     .toArray(EndFittingBlock[]::new))
                                     .build(null));
 
@@ -52,11 +59,11 @@ public final class EndFittings {
             KuaYue.reserveClaim("minecraft:item", block.getId().withSuffix("_pair"));
         }
         KuaYue.reserveClaim("minecraft:block_entity_type", ENTITY.getId());
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
-                (net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
+                (net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock
                                 event) -> {
                     if (event.getItemStack().getItem() instanceof EndFittingItem)
-                        event.setUseBlock(net.neoforged.neoforge.common.util.TriState.FALSE);
+                        event.setUseBlock(net.minecraftforge.event.entity.player.PlayerInteractEvent.Result.DENY);
                 });
         BLOCKS.register(bus);
         ITEMS.register(bus);

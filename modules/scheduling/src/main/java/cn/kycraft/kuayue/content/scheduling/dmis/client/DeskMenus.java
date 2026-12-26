@@ -1,5 +1,7 @@
 package cn.kycraft.kuayue.content.scheduling.dmis.client;
 
+import cn.kycraft.lattice.rendering.compat.Compat;
+
 import static cn.kycraft.kuayue.client.ui.DeskPaint.*;
 import static cn.kycraft.kuayue.content.scheduling.dmis.DispatchPlan.*;
 
@@ -136,7 +138,7 @@ final class DeskMenus {
 
     void wheel(int n) {
         if (current == -3 && main != null)
-            main.offset = Math.clamp(main.offset + n, 0, Math.max(0, main.rows.length - main.limit));
+            main.offset = Compat.clamp(main.offset + n, 0, Math.max(0, main.rows.length - main.limit));
     }
 
     boolean click() {
@@ -199,8 +201,8 @@ final class DeskMenus {
             int height = 5;
             for (int i = 0; i < limit; i++) height += current != -3 && rows[i].isEmpty() ? 8 : 17;
             h = height;
-            x = Math.clamp(left, 0, d.w - w);
-            y = Math.clamp(top, 0, Math.max(0, d.h - h));
+            x = Compat.clamp(left, 0, d.w - w);
+            y = Compat.clamp(top, 0, Math.max(0, d.h - h));
         }
 
         boolean inside() {
