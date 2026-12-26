@@ -1,21 +1,20 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "category": "building",
-    "key": {
-        "A": {
-            "item": "create:iron_sheet"
-        },
-        "B": {
-            "item": "minecraft:glowstone_dust"
-        }
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "A": {
+      "item": "create:iron_sheet"
     },
-    "pattern": [
-        "AAA",
-        "BBB"
-    ],
-    "result": {
-        "count": 1,
-        "item": "kuayue:flourescent_light"
-    },
-    "show_notification": true
+    "B": {
+      "item": "minecraft:glowstone_dust"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "item": "kuayue:flourescent_light"
+  }
 }

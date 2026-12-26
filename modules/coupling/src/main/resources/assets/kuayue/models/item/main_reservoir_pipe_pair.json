@@ -1,11 +1,11 @@
 {
-  "loader": "neoforge:composite",
+  "loader": "forge:composite",
   "textures": {
     "particle": "minecraft:block/polished_deepslate"
   },
   "children": {
     "a": {
-      "loader": "neoforge:obj",
+      "loader": "forge:obj",
       "model": "kuayue:models/block/fittings/angle_cock.obj",
       "flip_v": true,
       "automatic_culling": false,
@@ -21,7 +21,7 @@
       }
     },
     "b": {
-      "loader": "neoforge:obj",
+      "loader": "forge:obj",
       "model": "kuayue:models/block/fittings/angle_cock.obj",
       "flip_v": true,
       "automatic_culling": false,
@@ -43,7 +43,7 @@
       }
     },
     "connection": {
-      "loader": "neoforge:obj",
+      "loader": "forge:obj",
       "model": "kuayue:models/block/fittings/angle_cock.obj",
       "flip_v": true,
       "automatic_culling": false,

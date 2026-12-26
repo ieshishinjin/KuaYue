@@ -121,7 +121,12 @@ final class PackManifestParser {
 
         JsonValue modsObject = JsonProtocol.requireObject(root, "mods", "/dependencies");
         JsonProtocol.requireExactKeys(modsObject, PackManifest.HOST_MODS, "/dependencies/mods");
-        JsonProtocol.requirePresent(modsObject, PackManifest.HOST_MODS, "/dependencies/mods");
+        JsonProtocol.requirePresent(modsObject, PackManifest.REQUIRED_HOST_MODS, "/dependencies/mods");
+        if (!modsObject.has("forge") && !modsObject.has("neoforge")) {
+            throw JsonProtocol.invalid(
+                    "/dependencies/mods",
+                    "Mod dependencies must declare either forge or neoforge");
+        }
         Map<String, VersionRange> mods = parseVersionRanges(
                 modsObject, "/dependencies/mods");
 

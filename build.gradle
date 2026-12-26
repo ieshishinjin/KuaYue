@@ -54,6 +54,7 @@ sourceSets {
             setSrcDirs(portedModules.collect { "modules/${it}/src/main/java" } + ['distribution/src/main/java'])
         }
         resources {
+            // Replaced by gradle/forge-resources.gradle with the merged/generated resource root.
             setSrcDirs(portedModules.collect { "modules/${it}/src/main/resources" })
         }
     }
@@ -111,6 +112,13 @@ dependencies {
     compileOnly files('../Lattice/libs/MixinExtras-0.4.1.jar')
     runtimeOnly 'io.github.llamalad7:mixinextras-forge:0.4.1'
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+apply from: rootProject.file('gradle/forge-preset-packs.gradle')
+apply from: rootProject.file('gradle/forge-resources.gradle')
+
+tasks.named('compileJava') {
+    dependsOn tasks.named('mergeKuaYueResources')
 }
 
 mixin {

@@ -1,28 +1,27 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "category": "building",
-    "key": {
-        "A": {
-            "item": "create:iron_sheet"
-        },
-        "B": {
-            "item": "minecraft:oak_planks"
-        },
-        "C": {
-            "item": "create:andesite_alloy"
-        },
-        "D": {
-            "item": "minecraft:green_dye"
-        }
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "A": {
+      "item": "create:iron_sheet"
     },
-    "pattern": [
-        "DAD",
-        "BCB",
-        "C C"
-    ],
-    "result": {
-        "count": 1,
-        "item": "kuayue:seat_m1"
+    "B": {
+      "item": "minecraft:oak_planks"
     },
-    "show_notification": true
+    "C": {
+      "item": "create:andesite_alloy"
+    },
+    "D": {
+      "item": "minecraft:green_dye"
+    }
+  },
+  "pattern": [
+    "DAD",
+    "BCB",
+    "C C"
+  ],
+  "result": {
+    "count": 1,
+    "item": "kuayue:seat_m1"
+  }
 }

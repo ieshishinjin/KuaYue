@@ -1,6 +1,7 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
 import cn.kycraft.lattice.compat.saved.SavedDataFactory;
+import cn.kycraft.lattice.rendering.compat.Compat;
 
 import com.mojang.datafixers.DataFixer;
 
@@ -204,7 +205,7 @@ public final class PaperArchive extends ScopedNbtSavedData<PaperArchive.Document
                 var ops = NbtOps.INSTANCE;
                 out.put(
                         "Pages",
-                        ItemContainerContents.CODEC.listOf().encodeStart(ops, pages).getOrThrow());
+                        Compat.getOrThrow(ItemContainerContents.CODEC.listOf().encodeStart(ops, pages)));
             }
             return out;
         }
@@ -219,10 +220,9 @@ public final class PaperArchive extends ScopedNbtSavedData<PaperArchive.Document
             if (tag.contains("Pages")) {
                 var ops = NbtOps.INSTANCE;
                 doc.pages =
-                        ItemContainerContents.CODEC
-                                .listOf(0, AtlasPages.LIMIT)
-                                .parse(ops, tag.get("Pages"))
-                                .getOrThrow();
+                        Compat.getOrThrow(
+                                Compat.listOfRange(ItemContainerContents.CODEC, 0, AtlasPages.LIMIT)
+                                        .parse(ops, tag.get("Pages")));
             }
             return doc;
         }

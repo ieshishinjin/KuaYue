@@ -117,7 +117,7 @@
       ]
     }
   },
-  "loader": "neoforge:obj",
+  "loader": "forge:obj",
   "model": "kuayue:models/block/gc220ii/gc220ii_vent_2.obj",
   "flip_v": true,
   "automatic_culling": false,

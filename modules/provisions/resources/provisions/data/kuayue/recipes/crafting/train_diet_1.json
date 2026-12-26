@@ -8,19 +8,37 @@
       "item": "minecraft:egg"
     },
     "C": [
-      { "item": "minecraft:cooked_beef" },
-      { "item": "minecraft:cooked_chicken" },
-      { "item": "minecraft:cooked_porkchop" }
+      {
+        "item": "minecraft:cooked_beef"
+      },
+      {
+        "item": "minecraft:cooked_chicken"
+      },
+      {
+        "item": "minecraft:cooked_porkchop"
+      }
     ],
     "D": [
-      { "item": "minecraft:baked_potato" },
-      { "item": "minecraft:carrot" },
-      { "item": "minecraft:beetroot" }
+      {
+        "item": "minecraft:baked_potato"
+      },
+      {
+        "item": "minecraft:carrot"
+      },
+      {
+        "item": "minecraft:beetroot"
+      }
     ],
     "E": [
-      { "item": "minecraft:baked_potato" },
-      { "item": "minecraft:carrot" },
-      { "item": "minecraft:beetroot" }
+      {
+        "item": "minecraft:baked_potato"
+      },
+      {
+        "item": "minecraft:carrot"
+      },
+      {
+        "item": "minecraft:beetroot"
+      }
     ],
     "F": {
       "item": "minecraft:wheat"
@@ -34,6 +52,5 @@
   "result": {
     "item": "kuayue:train_diet_1",
     "count": 1
-  },
-  "show_notification": true
+  }
 }

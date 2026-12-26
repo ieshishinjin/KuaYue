@@ -1,0 +1,176 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+import java.nio.file.Files
+import java.nio.file.Path
+
+// Forge 1.20.1 port resource pipeline:
+// 1. compile source trees that use Lattice's module.toml resource layout with ResourceCompilerMain
+// 2. stage/compile the train-parts runtime resources (common/seat/toilet)
+// 3. generate the built-in preset train packs (see forge-preset-packs.gradle)
+// 4. deep-merge all module resources, licenses and generated resources into one pack root
+//    that processResources packages into the mod jar.
+
+def resourceModuleNames = [
+        'core', 'signal', 'interlocking', 'driving', 'coupling', 'train-parts',
+        'ui', 'scheduling', 'tech-tree', 'signage', 'provisions', 'update', 'compat'
+]
+def compiledSourceModules = ['core', 'driving', 'provisions', 'signage', 'tech-tree']
+def resourceCompilerJar = file('../Lattice/modules/resource-compiler/build/libs/resource-compiler-1.0.0.jar')
+
+if (!resourceCompilerJar.isFile()) {
+    logger.warn("Lattice resource-compiler jar not found at ${resourceCompilerJar}; resource compilation tasks will fail until Lattice is built.")
+}
+
+configurations {
+    resourceCompilerRuntime
+}
+
+dependencies {
+    resourceCompilerRuntime files(resourceCompilerJar)
+    resourceCompilerRuntime 'com.electronwill.night-config:toml:3.6.7'
+    resourceCompilerRuntime 'com.google.code.gson:gson:2.10.1'
+}
+
+def registerResourceCompilerTask = { String taskName, File sourceDir, Provider<Directory> outputDir, List<Object> extraDependencies = [] ->
+    tasks.register(taskName, JavaExec) {
+        group = 'resources'
+        description = "Compiles ${sourceDir.name} resources for Forge 1.20.1."
+        dependsOn(extraDependencies)
+        inputs.dir(sourceDir)
+        outputs.dir(outputDir)
+        classpath = configurations.resourceCompilerRuntime
+        mainClass = 'cn.kycraft.lattice.resource.ResourceCompilerMain'
+        javaLauncher.set(project.javaToolchains.launcherFor {
+            languageVersion = JavaLanguageVersion.of(17)
+        })
+        args(sourceDir.absolutePath, outputDir.get().asFile.absolutePath, project.property('mod_id'))
+        doFirst {
+            delete(outputDir)
+        }
+    }
+}
+
+def compileTasks = []
+compiledSourceModules.each { String moduleName ->
+    compileTasks << registerResourceCompilerTask(
+            "compile${moduleName.capitalize()}PortedResources",
+            file("modules/${moduleName}/resources"),
+            layout.buildDirectory.dir("generated/compiled-resources/${moduleName}")
+    )
+}
+
+def runtimeInputDir = layout.buildDirectory.dir('tmp/kuayue-runtime-input')
+def runtimeResourcesDir = layout.buildDirectory.dir('generated/kuayue-runtime-resources')
+def compileRuntimeTask = registerResourceCompilerTask(
+        'compileKuaYueRuntimeResources',
+        runtimeInputDir.get().asFile,
+        runtimeResourcesDir,
+        [tasks.named('stageKuaYueRuntimeResources')]
+)
+
+def mergedResourcesDir = layout.buildDirectory.dir('generated/kuayue-resources')
+
+def mergeResourcesTask = tasks.register('mergeKuaYueResources') {
+    group = 'resources'
+    description = 'Merges all KuaYue module, compiled, runtime and preset resources into one Forge 1.20.1 resource root.'
+    dependsOn compileTasks
+    dependsOn compileRuntimeTask
+    dependsOn tasks.named('generateKuaYuePresetPacks')
+    dependsOn tasks.named('stageKuaYueRuntimeResources')
+
+    def rawResourceDirs = resourceModuleNames.collect { file("modules/${it}/src/main/resources") }.findAll { it.isDirectory() }
+    def compiledDirs = compiledSourceModules.collect { layout.buildDirectory.dir("generated/compiled-resources/${it}").get().asFile }
+    def presetDir = layout.buildDirectory.dir('generated/kuayue-preset-packs').get().asFile
+    def runtimeDir = runtimeResourcesDir.get().asFile
+    def licenseFiles = [file('LICENSE'), file('LICENSE-RESOURCES')].findAll { it.isFile() } + fileTree('modules/core/src/shadow/licenses').files.toList()
+
+    inputs.files(rawResourceDirs)
+    inputs.files(compiledDirs)
+    inputs.dir(presetDir)
+    inputs.dir(runtimeDir)
+    inputs.files(licenseFiles)
+    outputs.dir(mergedResourcesDir)
+
+    doLast {
+        File destination = mergedResourcesDir.get().asFile
+        project.delete(destination)
+        destination.mkdirs()
+
+        // Each root contributes (source file -> target path) pairs.
+        def buckets = [:].withDefault { [] }
+        def addRoot = { File root, String prefix, boolean skipMetadata ->
+            if (root == null || !root.isDirectory()) {
+                return
+            }
+            root.eachFileRecurse { File source ->
+                if (!source.isFile()) {
+                    return
+                }
+                String relative = root.toPath().relativize(source.toPath()).toString().replace('\\', '/')
+                if (relative.endsWith('.DS_Store') || relative == 'module.toml' || relative == '.DS_Store') {
+                    return
+                }
+                if (skipMetadata && (relative == 'META-INF/mods.toml' || relative == 'META-INF/neoforge.mods.toml')) {
+                    return
+                }
+                buckets[prefix + relative] << source
+            }
+        }
+
+        rawResourceDirs.each { addRoot(it, '', true) }
+        compiledDirs.each { addRoot(it, '', true) }
+        addRoot(runtimeDir, '', true)
+        addRoot(presetDir, 'kuayue-packs/', false)
+
+        licenseFiles.each { File license ->
+            String name = license.name
+            if (license.parentFile?.name == 'licenses') {
+                buckets["META-INF/licenses/kuayue/bundled/${name}"] << license
+            } else {
+                buckets["META-INF/licenses/kuayue/${name}"] << license
+            }
+        }
+
+        def deepMerge
+        deepMerge = { a, b ->
+            if (a instanceof Map && b instanceof Map) {
+                def result = new LinkedHashMap(a)
+                b.each { k, v -> result[k] = result.containsKey(k) ? deepMerge(result[k], v) : v }
+                return result
+            }
+            if (a instanceof List && b instanceof List) {
+                def result = new ArrayList(a)
+                b.each { item -> if (!result.contains(item)) result.add(item) }
+                return result
+            }
+            if (a != b) {
+                throw new GradleException("Conflicting resource values: $a / $b")
+            }
+            return a
+        }
+
+        buckets.each { String path, List<File> files ->
+            File output = new File(destination, path)
+            output.parentFile.mkdirs()
+            File first = files.first()
+            if (files.size() == 1 || files.tail().every { Files.mismatch(first.toPath(), it.toPath()) == -1L }) {
+                Files.copy(first.toPath(), output.toPath())
+            } else if (path.endsWith('.json')) {
+                def json = new JsonSlurper()
+                def merged = files.collect { json.parse(it) }.inject { a, b -> deepMerge(a, b) }
+                output.setText(JsonOutput.prettyPrint(JsonOutput.toJson(merged)) + '\n', 'UTF-8')
+            } else {
+                throw new GradleException("Conflicting resource $path in $files")
+            }
+        }
+    }
+}
+
+sourceSets.main.resources.setSrcDirs([layout.buildDirectory.dir('generated/kuayue-resources')])
+
+tasks.named('processResources', ProcessResources) {
+    dependsOn mergeResourcesTask
+}
+
+ext.kuayueMergeResourcesTask = mergeResourcesTask

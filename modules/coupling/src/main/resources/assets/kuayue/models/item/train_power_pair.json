@@ -1,5 +1,5 @@
 {
-  "loader": "neoforge:composite",
+  "loader": "forge:composite",
   "textures": {
     "particle": "minecraft:block/polished_deepslate"
   },

@@ -1,5 +1,5 @@
 {
-  "loader": "neoforge:obj",
+  "loader": "forge:obj",
   "model": "kuayue:models/block/gc220ii/gc220ii_head_2.obj",
   "render_type": "cutout_mipped",
   "flip_v": true,

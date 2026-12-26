@@ -1,5 +1,5 @@
 {
-  "loader": "neoforge:obj",
+  "loader": "forge:obj",
   "model": "kuayue:models/block/fittings/train_power.obj",
   "flip_v": true,
   "automatic_culling": false,

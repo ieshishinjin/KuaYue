@@ -1,25 +1,24 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "category": "building",
-    "key": {
-        "A": {
-            "item": "minecraft:white_wool"
-        },
-        "B": {
-            "item": "create:andesite_alloy"
-        },
-        "C": {
-            "item": "minecraft:yellow_dye"
-        }
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "A": {
+      "item": "minecraft:white_wool"
     },
-    "pattern": [
-        "CAC",
-        "AAA",
-        "B B"
-    ],
-    "result": {
-        "count": 1,
-        "item": "kuayue:yz_seat_yellow"
+    "B": {
+      "item": "create:andesite_alloy"
     },
-    "show_notification": true
+    "C": {
+      "item": "minecraft:yellow_dye"
+    }
+  },
+  "pattern": [
+    "CAC",
+    "AAA",
+    "B B"
+  ],
+  "result": {
+    "count": 1,
+    "item": "kuayue:yz_seat_yellow"
+  }
 }

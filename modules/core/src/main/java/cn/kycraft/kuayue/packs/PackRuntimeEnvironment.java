@@ -16,9 +16,17 @@ public record PackRuntimeEnvironment(Map<String, String> versions) implements Se
         for (String modId : PackManifest.HOST_MODS) {
             String version = versions.get(modId);
             if (version == null || version.isBlank()) {
-                throw new IllegalArgumentException("Missing runtime version for mod: " + modId);
+                continue;
             }
             copy.put(modId, version);
+        }
+        for (String modId : PackManifest.REQUIRED_HOST_MODS) {
+            if (!copy.containsKey(modId)) {
+                throw new IllegalArgumentException("Missing runtime version for mod: " + modId);
+            }
+        }
+        if (!copy.containsKey("forge") && !copy.containsKey("neoforge")) {
+            throw new IllegalArgumentException("Missing runtime version for mod: forge");
         }
         versions = Collections.unmodifiableMap(copy);
     }

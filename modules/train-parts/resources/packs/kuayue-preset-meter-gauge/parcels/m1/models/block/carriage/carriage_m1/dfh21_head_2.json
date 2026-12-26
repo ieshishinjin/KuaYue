@@ -1,6 +1,6 @@
 {
   "parent": "block/block",
-  "loader": "neoforge:obj",
+  "loader": "forge:obj",
   "flip_v": true,
   "model": "kuayue:models/block/carriage/carriage_m1/dfh21_head_2.obj",
   "textures": {
