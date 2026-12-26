@@ -71,7 +71,7 @@ public final class LineApproval extends Item {
 
     @Override
     public void appendHoverText(
-            ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+            ItemStack stack, net.minecraft.world.level.Level context, List<Component> tooltip, TooltipFlag flag) {
         if (isIssued(stack)) {
             var data = data(stack);
             tooltip.add(

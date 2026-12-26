@@ -28,9 +28,9 @@ public final class DriverSeatEntity extends SeatEntity {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder b) {
-        super.defineSynchedData(b);
-        b.define(INDEX, 0);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(INDEX, 0);
     }
 
     @Override

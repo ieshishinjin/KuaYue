@@ -28,7 +28,6 @@ public final class CouplingClientSetup {
         LinkPreview.register();
         cn.kycraft.kuayue.coupling.client.diagnostics.TesterLayout.register();
         modEventBus.addListener(FittingRenderer::register);
-        MinecraftForge.EVENT_BUS.addListener(VehicleEndRenderer::addStaticParts);
         MinecraftForge.EVENT_BUS.addListener(
                 EventPriority.HIGHEST, CouplingClientSetup::onInteractionKey);
     }

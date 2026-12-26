@@ -31,6 +31,7 @@ public final class InterlockingModule {
         cn.kycraft.kuayue.interlocking.dispatch.StationFeed.register(CbiOperatorMenu.stationFeed());
         InterlockingDispatch.registerProvider(RelayDispatch::stations);
         RelayEquipment.register(modEventBus);
+        modEventBus.addListener(cn.kycraft.kuayue.interlocking.design.WireLocatorRenderer::register);
         CbiEquipment.register(modEventBus);
         modEventBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, RegisterPayloadHandlersEvent.class, DesignMenu::register);
         modEventBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, RegisterPayloadHandlersEvent.class, CbiOperatorPackets::register);

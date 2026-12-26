@@ -17,7 +17,6 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.client.event.*;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 import org.joml.Vector4f;
 
@@ -27,17 +26,17 @@ public final class WireLocatorRenderer {
     private static final int MUTED = 0xffa4b8c4, DARK = 0xdc0a141d;
     private static Vector4f plate;
 
-    @SubscribeEvent
-    public static void register(RegisterGuiLayersEvent event) {
-        event.registerAboveAll(RelayEquipment.id("wire_locator"), (g, t) -> draw(g));
+    public static void register(RegisterGuiOverlaysEvent event) {
+        event.registerAboveAll(
+                RelayEquipment.id("wire_locator").toString(),
+                (gui, graphics, partialTick, width, height) -> draw(graphics));
     }
 
     @SubscribeEvent
-    public static void experience(RenderGuiLayerEvent.Pre event) {
+    public static void experience(RenderGuiOverlayEvent.Pre event) {
         if (visible()
                 && selected() != null
-                && (event.getName().equals(VanillaGuiLayers.EXPERIENCE_BAR)
-                        || event.getName().equals(VanillaGuiLayers.EXPERIENCE_LEVEL)))
+                && event.getOverlay().id().getPath().startsWith("experience"))
             event.setCanceled(true);
     }
 

@@ -55,7 +55,7 @@ public final class CabUiWrapper extends UIElement {
         return false;
     }
 
-    @net.minecraftforge.fml.common.EventBusSubscriber(modid="kuayue", value=net.minecraftforge.api.distmarker.Dist.CLIENT)
+    @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid="kuayue", value=net.minecraftforge.api.distmarker.Dist.CLIENT)
     public static final class Keys {
         private static CabUiWrapper current(net.minecraft.client.gui.screens.Screen screen) {
             if (screen instanceof com.lowdragmc.lowdraglib2.gui.holder.ModularUIContainerScreen gui

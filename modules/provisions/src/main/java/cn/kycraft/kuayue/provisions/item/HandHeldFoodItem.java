@@ -15,7 +15,7 @@ public class HandHeldFoodItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip,
+    public void appendHoverText(ItemStack stack, net.minecraft.world.level.Level context, List<Component> tooltip,
                                 TooltipFlag flag) {
         EffectUtil.addFoodEffectToTooltip(stack, context, tooltip, flag);
         super.appendHoverText(stack, context, tooltip, flag);

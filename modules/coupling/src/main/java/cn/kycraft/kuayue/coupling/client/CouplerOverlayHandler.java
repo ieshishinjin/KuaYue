@@ -32,7 +32,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.event.RegisterGuiLayersEvent;
+import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -56,8 +56,11 @@ public final class CouplerOverlayHandler {
 
     private CouplerOverlayHandler() {}
 
-    public static void registerGuiLayers(RegisterGuiLayersEvent event) {
-        event.registerAboveAll(OVERLAY_ID, CouplerOverlayHandler::render);
+    public static void registerGuiLayers(RegisterGuiOverlaysEvent event) {
+        event.registerAboveAll(
+                OVERLAY_ID.toString(),
+                (gui, graphics, partialTick, width, height) ->
+                        render(graphics, DeltaTracker.of(partialTick)));
     }
 
     public static @Nullable AimedCouplerTarget findAimedTarget(Minecraft mc, float partialTick) {

@@ -142,9 +142,11 @@ public final class TechTreeClientEvents {
         if (TechTreeTableSurface.isPointerOpen()) event.setCanceled(true);
     }
 
-    private static void hidePointerCrosshair(net.minecraftforge.client.event.RenderGuiLayerEvent.Pre event) {
+    private static void hidePointerCrosshair(net.minecraftforge.client.event.RenderGuiOverlayEvent.Pre event) {
         if (TechTreeTableSurface.isPointerOpen()
-                && net.neoforged.neoforge.client.gui.VanillaGuiLayers.CROSSHAIR.equals(event.getName())) {
+                && net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.CROSSHAIR
+                        .id()
+                        .equals(event.getOverlay().id())) {
             event.setCanceled(true);
         }
     }

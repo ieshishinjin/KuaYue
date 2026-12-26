@@ -185,7 +185,7 @@ public final class PaperArchive extends ScopedNbtSavedData<PaperArchive.Document
     }
 
     static final class Document extends SavedData {
-        static final Factory<Document> FACTORY = new SavedDataFactory<>(Document::new, Document::read);
+        static final SavedDataFactory<Document> FACTORY = new SavedDataFactory<>(Document::new, Document::read);
         SurveyDocument sheet = new SurveyDocument();
         FieldTarget field;
         List<ItemContainerContents> pages = List.of();

@@ -59,7 +59,7 @@ public class DriedInstantNoodlesBlockItem extends PlacementFoodBlockItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip,
+    public void appendHoverText(ItemStack stack, net.minecraft.world.level.Level context, List<Component> tooltip,
                                 TooltipFlag flag) {
         tooltip.add(Component.translatable("item.kuayue.tooltip.dried_instant_noodles.tip1"));
         super.appendHoverText(stack, context, tooltip, flag);

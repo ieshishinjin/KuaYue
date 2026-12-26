@@ -13,7 +13,6 @@ import cn.kycraft.lattice.registration.minecraft.block_entity.BlockEntityRendere
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.event.BlockEntityTypeAddBlocksEvent;
 
 /**
  * Registers the host {@link TrainPanelSignageBlockEntity}, its renderer, and Create contraption
@@ -38,7 +37,6 @@ public class TrainPanelSignageRegistries {
 
     @PostConstruct
     public void init() {
-        modEventBus.addListener(TrainPanelSignageRegistries::onAddBlockEntityBlocks);
         TrainPanelSignageMovementBehaviour behaviour = new TrainPanelSignageMovementBehaviour();
         MovementBehaviour.REGISTRY.registerProvider(
                 block -> (block instanceof TrainPanelBlock
@@ -50,12 +48,4 @@ public class TrainPanelSignageRegistries {
         MovementBehaviour.REGISTRY.invalidate();
     }
 
-    private static void onAddBlockEntityBlocks(BlockEntityTypeAddBlocksEvent event) {
-        Block[] panels = BuiltInRegistries.BLOCK.stream()
-                .filter(block -> block instanceof TrainPanelBlock)
-                .toArray(Block[]::new);
-        if (panels.length > 0) {
-            event.modify(EDITABLE_PANEL_BE.getEntry(), panels);
-        }
-    }
 }

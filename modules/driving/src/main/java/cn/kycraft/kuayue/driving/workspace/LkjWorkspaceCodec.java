@@ -5,7 +5,7 @@ import cn.kycraft.kuayue.driving.survey.LkjSurveyImport.ImportOption;
 import cn.kycraft.kuayue.driving.survey.NoticeSurvey;
 
 import net.minecraft.nbt.*;
-import net.minecraft.network.chat.ComponentSerialization;
+import net.minecraft.network.chat.Component;
 
 import java.util.*;
 
@@ -112,11 +112,7 @@ public final class LkjWorkspaceCodec {
         tag.putString("directory", view.directory());
         tag.put("disk", writeFiles(view.disk()));
         tag.put("files", writeFiles(view.files()));
-        tag.put(
-                "status",
-                ComponentSerialization.CODEC
-                        .encodeStart(NbtOps.INSTANCE, view.status())
-                        .getOrThrow());
+        tag.put("status", Component.Serializer.toJson(view.status()));
         tag.putInt("completed", view.completed());
         tag.putInt("total", view.total());
         tag.putString("current", view.current());
@@ -202,7 +198,7 @@ public final class LkjWorkspaceCodec {
                 tag.getString("directory"),
                 readFiles(tag.getList("disk", Tag.TAG_COMPOUND)),
                 readFiles(tag.getList("files", Tag.TAG_COMPOUND)),
-                ComponentSerialization.CODEC.parse(NbtOps.INSTANCE, tag.get("status")).getOrThrow(),
+                readStatus(tag),
                 tag.getInt("completed"),
                 tag.getInt("total"),
                 tag.getString("current"),
@@ -238,6 +234,11 @@ public final class LkjWorkspaceCodec {
                         .toList(),
                 points,
                 rails);
+    }
+
+    private static Component readStatus(CompoundTag tag) {
+        var status = Component.Serializer.fromJson(tag.getString("status"));
+        return status == null ? Component.empty() : status;
     }
 
     private static ListTag writeFiles(List<LkjWorkspace.FileInfo> files) {

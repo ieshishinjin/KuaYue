@@ -1,13 +1,12 @@
 package cn.kycraft.kuayue.provisions.food.effect;
 
+import com.mojang.datafixers.util.Pair;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffectUtil;
-import net.minecraft.world.food.FoodConstants;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
@@ -52,7 +51,7 @@ public final class EffectUtil {
      *
      * @param hasField {@code true} 时显示一条前导的 "可食用" 说明
      */
-    public static void addFoodEffectToTooltip(ItemStack stack, Item.TooltipContext context,
+    public static void addFoodEffectToTooltip(ItemStack stack, Level context,
                                               List<Component> tooltip, TooltipFlag flag, boolean hasField) {
         FoodProperties food = foodOf(stack);
         if (food == null) {
@@ -62,18 +61,19 @@ public final class EffectUtil {
             tooltip.add(Component.translatable("item.kuayue.tooltip.edible")
                     .withStyle(ChatFormatting.DARK_GREEN));
         }
-        tooltip.add(Component.translatable("item.kuayue.tooltip.restores_health", food.nutrition())
+        tooltip.add(Component.translatable("item.kuayue.tooltip.restores_health", food.getNutrition())
                 .withStyle(ChatFormatting.DARK_GREEN));
+        float saturation = food.getNutrition() * food.getSaturationModifier() * 2.0F;
         tooltip.add(Component.translatable("item.kuayue.tooltip.restores_saturation",
-                        Math.round(food.saturation() * 10.0) / 10.0)
+                        Math.round(saturation * 10.0) / 10.0)
                 .withStyle(ChatFormatting.DARK_GREEN));
 
-        List<FoodProperties.PossibleEffect> effects = food.effects();
+        List<Pair<MobEffectInstance, Float>> effects = food.getEffects();
         if (effects.isEmpty()) {
             return;
         }
-        for (FoodProperties.PossibleEffect possible : effects) {
-            MobEffectInstance instance = possible.effect();
+        for (Pair<MobEffectInstance, Float> possible : effects) {
+            MobEffectInstance instance = possible.getFirst();
             MutableComponent translation = Component.translatable(instance.getDescriptionId());
             if (instance.getAmplifier() > 0) {
                 translation = Component.translatable("potion.withAmplifier", translation,
@@ -81,15 +81,15 @@ public final class EffectUtil {
             }
             if (instance.getDuration() > 20) {
                 translation = Component.translatable("potion.withDuration", translation,
-                        MobEffectUtil.formatDuration(instance, 1.0F, 20));
+                        MobEffectUtil.formatDuration(instance, 1.0F));
             }
-            tooltip.add(translation.withStyle(instance.getEffect().value().getCategory()
+            tooltip.add(translation.withStyle(instance.getEffect().getCategory()
                     .getTooltipFormatting()));
         }
     }
 
     /** 简写：供物品 {@code appendHoverText} 直接调用。 */
-    public static void addFoodEffectToTooltip(ItemStack stack, Item.TooltipContext context,
+    public static void addFoodEffectToTooltip(ItemStack stack, Level context,
                                               List<Component> tooltip, TooltipFlag flag) {
         addFoodEffectToTooltip(stack, context, tooltip, flag, false);
     }

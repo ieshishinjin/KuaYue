@@ -7,7 +7,6 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.DefaultPlayerSkin;
-import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.opengl.GL11;
@@ -21,7 +20,7 @@ final class KynPortrait {
     private static final int SIZE = 8;
     private static final LinkedHashMap<ResourceLocation, Illustration> ILLUSTRATIONS = new LinkedHashMap<>();
     private record Illustration(ResourceLocation texture, int width, int height) {}
-    private final LinkedHashMap<UUID, CompletableFuture<PlayerSkin>> skins = new LinkedHashMap<>();
+    private final LinkedHashMap<UUID, CompletableFuture<ResourceLocation>> skins = new LinkedHashMap<>();
     private final LinkedHashMap<ResourceLocation, int[]> portraits = new LinkedHashMap<>();
 
     void clear() {
@@ -33,10 +32,10 @@ final class KynPortrait {
         if (player == null) return;
         var request = skins.computeIfAbsent(player, KynPortrait::skin);
         if (skins.size() > KynFeed.LIMIT) skins.pollFirstEntry();
-        var fallback = DefaultPlayerSkin.get(player);
+        var fallback = DefaultPlayerSkin.getDefaultSkin(player);
         var selected = request.getNow(fallback);
-        int[] pixels = face(g, selected.texture());
-        if (pixels == null && !selected.texture().equals(fallback.texture())) pixels = face(g, fallback.texture());
+        int[] pixels = face(g, selected);
+        if (pixels == null && !selected.equals(fallback)) pixels = face(g, fallback);
         TrsSkin.rect(g, x - 1, y - 1, size + 2, size + 2, TrsSkin.BLACK);
         TrsSkin.rect(g, x, y, size, size, TrsSkin.SILVER_DARK);
         if (pixels == null) return;
@@ -81,17 +80,20 @@ final class KynPortrait {
         }
     }
 
-    private static CompletableFuture<PlayerSkin> skin(UUID id) {
+    private static CompletableFuture<ResourceLocation> skin(UUID id) {
         var minecraft = Minecraft.getInstance();
         var connection = minecraft.getConnection();
         var info = connection == null ? null : connection.getPlayerInfo(id);
         if (info != null) {
-            return minecraft.getSkinManager().getOrLoad(info.getProfile()).exceptionally(e -> DefaultPlayerSkin.get(id));
+            return CompletableFuture.completedFuture(
+                    minecraft.getSkinManager().getInsecureSkinLocation(info.getProfile()));
         }
-        return CompletableFuture.supplyAsync(() -> minecraft.getMinecraftSessionService().fetchProfile(id, true))
-                .thenCompose(result -> result == null ? CompletableFuture.completedFuture(DefaultPlayerSkin.get(id))
-                        : minecraft.getSkinManager().getOrLoad(result.profile()))
-                .exceptionally(e -> DefaultPlayerSkin.get(id));
+        return CompletableFuture.supplyAsync(
+                        () -> minecraft.getMinecraftSessionService().fetchProfile(id, true))
+                .thenApply(result -> result == null
+                        ? DefaultPlayerSkin.getDefaultSkin(id)
+                        : Minecraft.getInstance().getSkinManager().getInsecureSkinLocation(result.profile()))
+                .exceptionally(e -> DefaultPlayerSkin.getDefaultSkin(id));
     }
 
     private int[] face(GuiGraphics g, ResourceLocation texture) {

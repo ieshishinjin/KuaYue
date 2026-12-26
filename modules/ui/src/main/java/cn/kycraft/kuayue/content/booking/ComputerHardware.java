@@ -140,7 +140,7 @@ final class ComputerHardware {
 
         @Override
         public void appendHoverText(
-                ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+                ItemStack stack, net.minecraft.world.level.Level context, List<Component> tooltip, TooltipFlag flag) {
             UUID id = UsbDrives.existingIdentity(stack);
             if (id == null) {
                 tooltip.add(Component.literal("空 U 盘 · 插入电脑或联锁机初始化").withStyle(ChatFormatting.GRAY));

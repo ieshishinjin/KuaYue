@@ -1,5 +1,6 @@
 package cn.kycraft.kuayue.interlocking.survey;
 
+import net.minecraftforge.event.TickEvent.ClientTickEvent;
 import cn.kycraft.lattice.rendering.compat.Compat;
 
 import static cn.kycraft.kuayue.interlocking.survey.BoundaryEditor.*;

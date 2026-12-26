@@ -1,6 +1,5 @@
 package cn.kycraft.kuayue.content.tech_tree;
 
-import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -34,7 +33,7 @@ public final class Visibility {
         if (!rules.advancements.isEmpty()) {
             PlayerAdvancements progress = player.getAdvancements();
             for (ResourceLocation id : rules.advancements) {
-                AdvancementHolder holder = player.server.getAdvancements().get(id);
+                var holder = player.server.getAdvancements().getAdvancement(id);
                 if (holder == null) return false;
                 AdvancementProgress advancementProgress = progress.getOrStartProgress(holder);
                 if (!advancementProgress.isDone()) return false;

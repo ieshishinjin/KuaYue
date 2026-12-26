@@ -4,17 +4,19 @@ import cn.kycraft.kuayue.interlocking.signal.SignalModule;
 
 import cn.kycraft.lattice.core.saved.SavedSystem;
 
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
-import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 import net.minecraft.world.level.Level;
 
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.WeakHashMap;
@@ -27,29 +29,39 @@ public final class CopySurveyDocument extends CustomRecipe {
     private final Map<ItemStack, UUID> previews =
             Collections.synchronizedMap(new WeakHashMap<>());
 
-    public CopySurveyDocument(CraftingBookCategory category) {
-        super(category);
+    public CopySurveyDocument(net.minecraft.resources.ResourceLocation id, CraftingBookCategory category) {
+        super(id, category);
+    }
+
+    private static List<ItemStack> items(CraftingContainer input) {
+        var items = new ArrayList<ItemStack>();
+        for (int i = 0; i < input.getContainerSize(); i++) {
+            var stack = input.getItem(i);
+            if (!stack.isEmpty()) items.add(stack);
+        }
+        return items;
     }
 
     @Override
-    public boolean matches(CraftingInput input, Level level) {
-        if (input.ingredientCount() != 2) return false;
-        if (input.items().stream().anyMatch(SurveyPaper::isSheet))
-            return input.items().stream()
+    public boolean matches(CraftingContainer input, Level level) {
+        var items = items(input);
+        if (items.size() != 2) return false;
+        if (items.stream().anyMatch(SurveyPaper::isSheet))
+            return items.stream()
                             .anyMatch(
                                     stack ->
                                             SurveyPaper.isSheet(stack)
                                                     && StationSheet.of(stack).measured())
-                    && input.items().stream()
+                    && items.stream()
                             .anyMatch(stack -> stack.is(net.minecraft.world.item.Items.PAPER));
-        return input.items().stream().anyMatch(LineApproval::isIssued)
-                && input.items().stream()
+        return items.stream().anyMatch(LineApproval::isIssued)
+                && items.stream()
                         .anyMatch(stack -> stack.is(SignalModule.BLANK_LINE_CARD.getEntry()));
     }
 
     @Override
-    public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
-        return input.items().stream()
+    public ItemStack assemble(CraftingContainer input, RegistryAccess registries) {
+        return items(input).stream()
                 .filter(CopySurveyDocument::original)
                 .findFirst()
                 .map(this::preview)
@@ -66,9 +78,9 @@ public final class CopySurveyDocument extends CustomRecipe {
     }
 
     @Override
-    public NonNullList<ItemStack> getRemainingItems(CraftingInput input) {
-        var remaining = NonNullList.withSize(input.size(), ItemStack.EMPTY);
-        for (int i = 0; i < input.size(); i++) {
+    public NonNullList<ItemStack> getRemainingItems(CraftingContainer input) {
+        var remaining = NonNullList.withSize(input.getContainerSize(), ItemStack.EMPTY);
+        for (int i = 0; i < input.getContainerSize(); i++) {
             var source = input.getItem(i);
             if (!original(source)) continue;
             remaining.set(i, source.copyWithCount(1));

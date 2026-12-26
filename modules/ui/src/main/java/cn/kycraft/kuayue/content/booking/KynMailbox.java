@@ -22,7 +22,7 @@ import java.util.WeakHashMap;
 
 final class KynMailbox extends SavedData {
     private static final int CAPACITY = 64;
-    private static final Factory<KynMailbox> FACTORY = new SavedDataFactory<>(KynMailbox::new, KynMailbox::load);
+    private static final SavedDataFactory<KynMailbox> FACTORY = new SavedDataFactory<>(KynMailbox::new, KynMailbox::load);
     private static final WeakHashMap<ServerPlayer, Long> LAST_SEND = new WeakHashMap<>();
     private final CompoundTag mailboxes = new CompoundTag();
 

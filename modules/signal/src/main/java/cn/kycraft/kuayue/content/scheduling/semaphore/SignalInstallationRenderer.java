@@ -1,5 +1,6 @@
 package cn.kycraft.kuayue.content.scheduling.semaphore;
 
+import net.minecraftforge.event.TickEvent.ClientTickEvent;
 import cn.kycraft.kuayue.interlocking.signal.*;
 
 import com.mojang.blaze3d.vertex.PoseStack;

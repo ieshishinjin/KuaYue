@@ -109,7 +109,7 @@ final class SignalTool extends Item {
 
     @Override
     public void appendHoverText(
-            ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
+            ItemStack stack, net.minecraft.world.level.Level context, List<Component> lines, TooltipFlag flag) {
         var tag = CustomData.of(cn.kycraft.kuayue.compat.ItemComponents.copyTag(stack)).copyTag();
         lines.add(
                 Component.translatable(getDescriptionId() + ".hint")

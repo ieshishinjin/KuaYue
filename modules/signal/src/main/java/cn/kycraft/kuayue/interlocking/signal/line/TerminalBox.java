@@ -27,7 +27,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import java.util.*;
 
 /** Select an existing entry, optionally a head, then place a box or click an installed box. */
-@net.minecraftforge.fml.common.EventBusSubscriber(modid = "kuayue")
+@net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = "kuayue")
 public final class TerminalBox extends Block {
     @net.minecraftforge.eventbus.api.SubscribeEvent
     public static void allowMaintenance(
@@ -86,7 +86,7 @@ public final class TerminalBox extends Block {
 
         @Override
         public void appendHoverText(
-                ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
+                ItemStack stack, net.minecraft.world.level.Level ctx, List<Component> lines, TooltipFlag flag) {
             var card = Card.read(data(stack));
             lines.add(Component.literal(card == null ? "右键拆出一对通信模块" : card.name() + " · 右键查找互补模块"));
         }
@@ -127,7 +127,7 @@ public final class TerminalBox extends Block {
 
         @Override
         public void appendHoverText(
-                ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
+                ItemStack stack, net.minecraft.world.level.Level ctx, List<Component> lines, TooltipFlag flag) {
             lines.add(Component.literal("选进站机 → 可选计轴头 → 放置或点已有箱"));
             lines.add(Component.literal("空手右击查看切排，潜行空手右击填写本排方向名称。"));
             lines.add(Component.literal("持模块插入，潜行使用备用槽。扳手拆排，红石火把确认区间无车。"));

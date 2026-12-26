@@ -13,8 +13,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.event.AddSectionGeometryEvent;
-import net.neoforged.neoforge.client.model.data.ModelData;
 
 import org.joml.Quaternionf;
 
@@ -36,60 +34,13 @@ final class VehicleEndRenderer {
                 .setValue(EndFittingBlock.LINKED, coupled);
     }
 
-    private record StaticPart(BlockPos pos, Vec3 origin, BlockState state) {}
 
     /**
      * Bake only sections containing a preset. This works for both OBJ and animated 25K hosts and
      * does not bake a second, permanently dangling pipe into a Create contraption.
      */
-    static void addStaticParts(AddSectionGeometryEvent event) {
-        var base = event.getSectionOrigin();
-        var level = event.getLevel();
-        var chunk = level.getChunkSource().getChunkNow(base.getX() >> 4, base.getZ() >> 4);
-        if (chunk == null || level.isOutsideBuildHeight(base)) return;
-        var section = chunk.getSection(level.getSectionIndex(base.getY()));
-        if (section.hasOnlyAir() || !section.maybeHas(s -> EndLayout.of(s) != null)) return;
-        var parts = new ArrayList<StaticPart>();
-        for (var local : BlockPos.betweenClosed(0, 0, 0, 15, 15, 15)) {
-            var host = section.getBlockState(local.getX(), local.getY(), local.getZ());
-            if (host.isAir()) continue;
-            var layout = EndLayout.of(host);
-            if (layout == null) continue;
-            var out = layout.outward(host);
-            for (var socket : layout.sockets()) {
-                if (socket.line().mechanical()) continue;
-                parts.add(
-                        new StaticPart(
-                                base.offset(local),
-                                socket.origin(local, out),
-                                state(socket.line(), out, !socket.line().electrical(), false)));
-            }
-        }
-        if (parts.isEmpty()) return;
-        event.addRenderer(
-                ctx -> {
-                    var pose = ctx.getPoseStack();
-                    var renderer = Minecraft.getInstance().getBlockRenderer();
-                    var random = RandomSource.create();
-                    var layer = RenderType.solid();
-                    var target = ctx.getOrCreateChunkBuffer(layer);
-                    for (var part : parts) {
-                        pose.pushPose();
-                        translate(pose, part.origin);
-                        renderer.renderBatched(
-                                part.state,
-                                part.pos,
-                                ctx.getRegion(),
-                                pose,
-                                target,
-                                false,
-                                random,
-                                ModelData.EMPTY,
-                                layer);
-                        pose.popPose();
-                    }
-                });
-    }
+    // Forge 1.20.1 has no chunk section geometry bake event; static end fittings
+    // are rendered by the contraption renderer hook instead.
 
     static void rotateCar(PoseStack pose, CarriageContraptionEntity car, float partial) {
         var forward = car.applyRotation(new Vec3(0, 0, -1), partial);

@@ -18,7 +18,7 @@ public class LaqueredBoardItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltips, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, net.minecraft.world.level.Level context, List<Component> tooltips, TooltipFlag flag) {
         tooltips.add(Component.translatable("item.kuayue.laquered_board_tooltip"));
         super.appendHoverText(stack, context, tooltips, flag);
     }

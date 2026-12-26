@@ -1,5 +1,6 @@
 package cn.kycraft.kuayue.interlocking.design;
 
+import net.minecraftforge.event.TickEvent.ClientTickEvent;
 import cn.kycraft.lattice.rendering.compat.Compat;
 
 import net.minecraft.client.Minecraft;
