@@ -58,7 +58,7 @@ public final class CouplerOverlayHandler {
 
     public static void registerGuiLayers(RegisterGuiOverlaysEvent event) {
         event.registerAboveAll(
-                OVERLAY_ID.toString(),
+                "kuayue_coupler_overlay",
                 (gui, graphics, partialTick, width, height) ->
                         render(graphics, DeltaTracker.of(partialTick)));
     }

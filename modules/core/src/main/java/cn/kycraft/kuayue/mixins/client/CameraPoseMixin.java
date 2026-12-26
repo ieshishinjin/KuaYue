@@ -17,7 +17,7 @@ abstract class CameraPoseMixin {
     protected abstract void setPosition(Vec3 position);
 
     @Shadow
-    protected abstract void setRotation(float yaw, float pitch, float roll);
+    protected abstract void setRotation(float yaw, float pitch);
 
     @Inject(method = "setup", at = @At("TAIL"))
     private void kuayue$applyPose(BlockGetter level, Entity entity, boolean detached,
@@ -25,6 +25,6 @@ abstract class CameraPoseMixin {
         ClientCameraPose pose = ClientCameraPose.resolve((Camera) (Object) this);
         if (pose == null) return;
         setPosition(pose.position());
-        setRotation(pose.yaw(), pose.pitch(), 0f);
+        setRotation(pose.yaw(), pose.pitch());
     }
 }

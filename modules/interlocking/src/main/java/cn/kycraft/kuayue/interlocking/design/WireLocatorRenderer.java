@@ -28,7 +28,7 @@ public final class WireLocatorRenderer {
 
     public static void register(RegisterGuiOverlaysEvent event) {
         event.registerAboveAll(
-                RelayEquipment.id("wire_locator").toString(),
+                "kuayue_wire_locator",
                 (gui, graphics, partialTick, width, height) -> draw(graphics));
     }
 
