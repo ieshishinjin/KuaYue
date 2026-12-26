@@ -41,9 +41,9 @@ test {
 }
 
 dependencies {
-    testImplementation 'com.google.code.gson:gson:2.10.1'
+    testImplementation 'com.google.code.gson:gson:2.10'
     testImplementation 'org.joml:joml:1.10.5'
-    testImplementation 'com.mojang:datafixerupper:8.0.16'
+    testImplementation 'com.mojang:datafixerupper:6.0.8'
     testCompileOnly("dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}")
     testRuntimeOnly('io.micronaut:micronaut-aop:4.9.10') { exclude group: 'org.slf4j', module: 'slf4j-api' }
 }

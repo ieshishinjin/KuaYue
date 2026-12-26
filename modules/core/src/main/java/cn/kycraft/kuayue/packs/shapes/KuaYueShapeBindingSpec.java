@@ -224,7 +224,7 @@ public final class KuaYueShapeBindingSpec {
             throw invalid(path, "requires when");
         }
         JsonObject when = requireObject(object.get("when"), path + ".when");
-        if (when.isEmpty()) {
+        if (when.entrySet().isEmpty()) {
             throw invalid(path + ".when", "must contain at least one state property");
         }
         Map<String, String> conditions = new LinkedHashMap<>();

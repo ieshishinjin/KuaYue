@@ -3,9 +3,18 @@
   "minVersion": "0.8",
   "package": "cn.kycraft.kuayue.content.booking.mixin",
   "compatibilityLevel": "JAVA_17",
-  "mixins": ["KynTrainCollisionMixin", "KynOperatorMixin", "KynKickCommandMixin", "KynBanCommandMixin"],
-  "client": ["client.WorkstationScreenFailureMixin", "client.ComputerFrameMixin"],
+  "mixins": [
+    "KynTrainCollisionMixin",
+    "KynOperatorMixin",
+    "KynKickCommandMixin",
+    "KynBanCommandMixin"
+  ],
+  "client": [
+    "client.WorkstationScreenFailureMixin",
+    "client.ComputerFrameMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
-  }
+  },
+  "refmap": "kuayue.refmap.json"
 }

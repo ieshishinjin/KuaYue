@@ -14,5 +14,6 @@
   "client": [
     "client.SurveyToolboxMixin",
     "client.TurnoutCurveMixin"
-  ]
+  ],
+  "refmap": "kuayue.refmap.json"
 }

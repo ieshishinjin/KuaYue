@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "kuayue:laquered_board_item"
+      "item": "kuayue:laquered_board_item"
     },
     "title": {
       "translate": "kuayue.advancement.laquered_board"
@@ -21,7 +21,9 @@
       "conditions": {
         "items": [
           {
-            "items": "kuayue:laquered_board_item"
+            "items": [
+              "kuayue:laquered_board_item"
+            ]
           }
         ]
       }

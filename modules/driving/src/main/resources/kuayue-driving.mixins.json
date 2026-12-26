@@ -10,5 +10,6 @@
     "DriverSeatContraptionMixin",
     "DriverSeatPassengerMixin"
   ],
-  "client": []
+  "client": [],
+  "refmap": "kuayue.refmap.json"
 }

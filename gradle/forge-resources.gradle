@@ -29,7 +29,7 @@ configurations {
 dependencies {
     resourceCompilerRuntime files(resourceCompilerJar)
     resourceCompilerRuntime 'com.electronwill.night-config:toml:3.6.7'
-    resourceCompilerRuntime 'com.google.code.gson:gson:2.10.1'
+    resourceCompilerRuntime 'com.google.code.gson:gson:2.10'
 }
 
 def registerResourceCompilerTask = { String taskName, File sourceDir, Provider<Directory> outputDir, List<Object> extraDependencies = [] ->
