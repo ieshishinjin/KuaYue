@@ -1,8 +1,8 @@
 {
   "mappings": {
     "cn/kycraft/kuayue/mixins/client/CameraPoseMixin": {
-      "setPosition": "m_90581_(Lnet/minecraft/world/phys/Vec3;)V",
-      "setRotation": "m_90572_(FF)V"
+      "setPosition": "m_90581_",
+      "setRotation": "m_90572_"
     }
   }
 }
